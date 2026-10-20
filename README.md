@@ -1,6 +1,6 @@
 # Cryptid: Nightfall
 
-[Download v0.9.2 ZIP](https://raw.githubusercontent.com/rcl0ng/Cryptid-Nightfall/main/Cryptid_Nightfall_v0.9.2.zip)
+[Download v0.9.2 ZIP](https://raw.githubusercontent.com/rcl0ng/Cryptid-Nightfall/6a7f3e886e125e2e3faf0ce335d8883d34953662/Cryptid_Nightfall_v0.9.2.zip)
 
 v0.9.2 adds continuous forward highway motion, flying-only Chapter 6 spawns,
 consistent pickup icons, a readable UFO defeat prompt, one ending dialogue
