@@ -1,6 +1,6 @@
 # Cryptid: Nightfall
 
-[Download v0.9.1 ZIP](https://github.com/rcl0ng/Cryptid-Nightfall/raw/refs/heads/main/Cryptid_Nightfall_v0.9.1.zip)
+[Download v0.9.1 ZIP](https://raw.githubusercontent.com/rcl0ng/Cryptid-Nightfall/c0be4ca16c53372e05369835ed12fcb03a3a2e05/Cryptid_Nightfall_v0.9.1.zip)
 
 v0.9.1 fixes the Chapter 4-2 offscreen-enemy stall and orphaned health bars,
 adds the new title art and clearer boss casting/lunge poses, spells Machine Gun
