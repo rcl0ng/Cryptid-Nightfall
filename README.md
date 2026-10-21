@@ -1,5 +1,39 @@
 # Cryptid: Nightfall
 
+[Download v0.9.63 ZIP](https://raw.githubusercontent.com/rcl0ng/Cryptid-Nightfall/8cc70cff1eedb7f234a7ccb5d04f459ac110f8c3/Cryptid_Nightfall_v0.9.63.zip)
+
+- Boss casting poses appear before fireballs/rings launch; projectiles draw in
+  front. All boss combat phases accept body damage, with much larger HP pools.
+- Pickups use the exact accepted HUD weapon art and colors. Compact mechanical
+  fire, clustered red/green organic splats and detailed foamy water-entry waves.
+- Pale cyan saucer rings, a higher UFO boss, localized32px rocket splash/blast,
+  and restored rocket effects/pause text on the Chapter6 highway.
+- No armed guards/sentries in Chapter4. Remove laser traveling-ball trails and
+  extend the existing dark top-HUD backing across all three adjacent lines.
+- Modestly fewer health supplies: one fewer ordinary healing box per chapter,
+  at most one boss healing drop per form, existing healing amounts retained.
+
+The ZIP includes the4MiB SNES ROM, source, native/editable assets, tools and
+focused QA evidence in the established project folder structure.
+
+Focused native-core checks passed for this release's reported issues: exact
+pickup pixels/colors and collection, compact splash/effects, highway pause and
+rendering, boss HP/damage, and actual displayed casting poses before launch.
+The second Vesper form is included in the casting/HP/damage checks. No late DMA
+or sprite overflow in these runs. Full campaigns and older, unreported issues
+were not rerun. Windows/Wiimote hardware and difficulty balance need playtesting.
+ZIP CRC and every extracted file were verified; report hashes match the ROM.
+
+Back up your `.srm`, then copy/rename it to match the new ROM basename.
+The v7 battery-save format is unchanged. Upgrade with SRAM rather than an older
+ROM's emulator save state.
+
+---
+
+Earlier release notes follow.
+
+## v0.9.62
+
 [Download v0.9.62 ZIP](https://raw.githubusercontent.com/rcl0ng/Cryptid-Nightfall/6b9a95bc74c7ab2afe994dfc7e7014ad711a71c8/Cryptid_Nightfall_v0.9.62.zip)
 
 - Fixes graphics starvation during firing, including enemies frozen and immune
