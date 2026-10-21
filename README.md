@@ -1,5 +1,33 @@
 # Cryptid: Nightfall
 
+[Download v0.9.62 ZIP](https://raw.githubusercontent.com/rcl0ng/Cryptid-Nightfall/6b9a95bc74c7ab2afe994dfc7e7014ad711a71c8/Cryptid_Nightfall_v0.9.62.zip)
+
+- Fixes graphics starvation during firing, including enemies frozen and immune
+  while waiting for lunge art. The visible normal sprite stays shootable.
+- Fair actor uploads, articulated walking/flying cycles, visible movement before
+  first attacks and projectile origins tied to the displayed attacker.
+- Mechanical fire bursts; red/green organic droplets spray from the death center
+  and use rotated frames to follow upward, outward and downward arcs.
+- Rockets make an expanding fire impact and damage nearby enemies around the aim
+  point: 56px splash radius, 6 direct damage and 4 splash. Boss direct damage stays6.
+- Restores Chapter1's exact darker v0.9.5 music track. Other chapter themes remain.
+
+The ZIP includes the ROM, source, assets, native sprite tools and focused QA
+reports, retaining the project folder structure. The release checks passed:
+sustained two-player firing, pending-lunge damage, visible attack origins, rocket
+splash/impact, material effects and matching sprite masks/bounds. ZIP CRC and all
+extracted bytes passed. Full campaigns and older unreported bugs were not rerun.
+Testing uses the Linux Snes9x IR Gun debug core; hardware audio reports remain
+unconfirmed. See the included QA.txt for scope and exact ROM hash.
+
+Back up your `.srm`, then copy/rename it to match the new ROM basename.
+The v7 battery-save format is unchanged. Upgrade with SRAM rather than an older
+ROM's emulator save state.
+
+---
+
+Previous release notes:
+
 [Download v0.9.6 ZIP](https://raw.githubusercontent.com/rcl0ng/Cryptid-Nightfall/49a86584cdef2cab15908ca68c0c870c06444c69/Cryptid_Nightfall_v0.9.6.zip)
 
 - Seven chapter-specific music arrangements, a sci-fi highway theme and original
