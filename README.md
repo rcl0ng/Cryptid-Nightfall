@@ -1,45 +1,40 @@
 # Cryptid: Nightfall
 
-[Download v0.9.5 ZIP](https://raw.githubusercontent.com/rcl0ng/Cryptid-Nightfall/a6285aa005ffc7e43007a3b474d969ee7709d8c2/Cryptid_Nightfall_v0.9.5.zip)
+[Download v0.9.6 ZIP](https://raw.githubusercontent.com/rcl0ng/Cryptid-Nightfall/49a86584cdef2cab15908ca68c0c870c06444c69/Cryptid_Nightfall_v0.9.6.zip)
 
-v0.9.5 adds compact bottom-corner weapon/ammo HUDs, a tighter top HUD,
-centered solo feedback, faster reloads and a loaded pistol after special depletion.
-
-- Highway enemies follow stable flight paths. Moths have a dedicated wing-only
-  design; saucer drones and the UFO fire three expanding, individually destructible
-  sonic rings. Green road signs and trees lead to a wooded base approach.
-- The UFO crashes toward the horizon, revealing the base. Road motion stops at
-  the entrance before the defeat prompt. Its HP bar stays in the visible sky.
-- Bosses have consistent sand-crab art, pale hit highlights, shorter casting
-  warnings, spinning blue charges, two-hit fireballs and stronger attack patterns.
-  Boss pickups use sprites without moving background repairs.
-- Vesper's first defeat is a fake-out. A fresh trigger starts dialogue and a
-  thirteen-step pulsing transformation into Vesperoth, the Hollow Ascendant,
-  followed by a full second fight.
-- Five original dry-humor endings share a consistent black dialogue band.
-  Best and Trainer have separate splash illustrations; Trainer is the meta-humor route.
-- Team defeat shows a GAME OVER sprite and short sting. After two seconds,
-  Press Reload to Continue appears. A fresh reload opens the retry menu;
-  held reload cannot skip the cooldown, and a surviving co-op partner keeps playing.
+- Seven chapter-specific music arrangements, a sci-fi highway theme and original
+  high-energy industrial final-boss music.
+- Smooth anatomical Vesper transformation with sixteen poses and a pulsing
+  sequence; clearer boss movement, casting, counters and longer death sequences.
+- Foreground projectiles, lunges, detached parts and drops; restored sand-crab
+  attack poses, both-hand Vesper casting and broader UFO damage windows.
+- Detailed wider weapon icons, C credit coin/count, independent badge slots and
+  exactly three adjacent center HUD rows: level, credits, badges. Clears stale CONT?.
+- More detailed highway-only drones, wing-only moths, shoulder trees and sparse
+  highway signs, all moving with the road. The Strange Saucer crashes into a
+  persistent mangled sideways wreck in front of the detailed base entrance.
+- Timed pulsing badges, a shared supply budget split between boxes and enemy
+  drops, faster encounter pacing and difficulty-specific health recovery.
 
 The ZIP includes the 4 MiB SNES ROM, source, native assets, editable references,
-sprite tools, documentation and matching QA evidence, in the same project folder
-layout as v0.8.6. Extract it before loading the ROM. The existing IR Gun core and
-Machine Gun tap-burst/held-rapid-fire behavior are retained.
+sprite/music tools, documentation and QA evidence, retaining the project folder
+layout used in v0.8.6. Extract before loading the ROM. Existing IR Gun controls,
+Machine Gun tap bursts/held rapid fire, five endings and GAME OVER flow remain.
 
-Full solo/co-op campaigns, all 21 badges, both final forms, the old 4-2 regression,
-4,000-frame UFO stress test, ending pages, weapon guards, boss-drop background
-checks, save import, art rebuild, byte-identical clean build and archive validation
-passed. Final runs recorded no late graphics uploads or hardware sprite overflow.
-Testing uses the Linux Snes9x IR Gun core; Windows/Wiimote hardware needs playtesting.
-
-The extra laser sound was not reproduced as an extra accepted firing event.
-Audio queues are more tightly bounded, and both-player empty/depletion tests pass.
-The hardware laser report and original intermittent audio freeze remain unconfirmed.
+Release gameplay checks cover the HUD, foreground rendering, morph/final fights,
+UFO crash/entrance and field/highway drops. Solo/co-op full campaigns passed on
+an earlier candidate; they were not repeated after the final graphics changes.
+The final build differs from the tested gameplay image only in its displayed
+version label and header checksums, verified byte-for-byte. Original hashes and
+validation limits are documented in QA.txt. ZIP CRC and extracted bytes passed.
+Testing uses the Linux Snes9x IR Gun core; Windows/Wiimote hardware still needs
+playtesting. Intermittent hardware audio freeze/extra laser reports are unconfirmed.
 
 Back up your battery save (`.srm`), then copy/rename it to match the new ROM
 basename. Existing v7 progress, scores and checkpoints carry over unchanged.
 Use SRAM to upgrade rather than an older ROM's emulator save state.
+
+[Previous v0.9.5 ZIP](https://raw.githubusercontent.com/rcl0ng/Cryptid-Nightfall/a6285aa005ffc7e43007a3b474d969ee7709d8c2/Cryptid_Nightfall_v0.9.5.zip)
 
 [Previous v0.9.2 ZIP](https://raw.githubusercontent.com/rcl0ng/Cryptid-Nightfall/6a7f3e886e125e2e3faf0ce335d8883d34953662/Cryptid_Nightfall_v0.9.2.zip)
 
