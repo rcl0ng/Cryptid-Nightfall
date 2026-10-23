@@ -1,0 +1,16 @@
+[
+  {
+    "effect": "hurt",
+    "source": "male oof.flac",
+    "source_sha256": "5cc6c6f505bb8592c180fb5863dbb7813476b6f6644c7399db664df22a7af870",
+    "seconds": 0.2362788473035992,
+    "source_seconds": 0.2728685878273347
+  },
+  {
+    "effect": "hurt_female",
+    "source": "female oof.wav",
+    "source_sha256": "5fa1f8ee8daf1d0f1fd0104841bf06ec7a57ebb04fca7d36d017e04dc2a04e01",
+    "seconds": 0.43692454860695923,
+    "source_seconds": 0.4582087767547531
+  }
+]

@@ -1,0 +1,14 @@
+{
+  "ROM_SHA256": "4e869d6985c8c2c480675bc489fef59c4e7d2cc59aba5e03c39565f3b7efa709",
+  "HUD_exact_field_boss_atlases": 8,
+  "HUD_exact_road_weapon_images": 3,
+  "droplets_per_cluster": [
+    4,
+    5
+  ],
+  "pale_ring_cells": 2,
+  "foamy_wave_white_pixels": 37,
+  "three_row_backings": 29,
+  "road_palette_independent_of_effects": true
+}
+PASS art063

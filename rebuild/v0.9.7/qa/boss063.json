@@ -1,0 +1,335 @@
+{
+  "bosses": [
+    {
+      "chapter": 1,
+      "players": 1,
+      "max_HP": 176,
+      "damage_in_all_four_phases": [
+        {
+          "phase": 1,
+          "lunge": false,
+          "HP_before": 175,
+          "HP_after": 173
+        },
+        {
+          "phase": 2,
+          "lunge": false,
+          "HP_before": 173,
+          "HP_after": 172
+        },
+        {
+          "phase": 3,
+          "lunge": false,
+          "HP_before": 172,
+          "HP_after": 171
+        },
+        {
+          "phase": 4,
+          "lunge": false,
+          "HP_before": 171,
+          "HP_after": 170
+        },
+        {
+          "phase": 3,
+          "lunge": true,
+          "HP_before": 170,
+          "HP_after": 169
+        }
+      ],
+      "casting": {
+        "first_visible_cast_frame": 2425,
+        "first_launch_frame": 2471,
+        "projectile_in_front": true
+      },
+      "boss_weapon_matches_HUD": true
+    },
+    {
+      "chapter": 2,
+      "players": 2,
+      "max_HP": 294,
+      "damage_in_all_four_phases": [
+        {
+          "phase": 1,
+          "lunge": false,
+          "HP_before": 293,
+          "HP_after": 291
+        },
+        {
+          "phase": 2,
+          "lunge": false,
+          "HP_before": 291,
+          "HP_after": 290
+        },
+        {
+          "phase": 3,
+          "lunge": false,
+          "HP_before": 290,
+          "HP_after": 289
+        },
+        {
+          "phase": 4,
+          "lunge": false,
+          "HP_before": 289,
+          "HP_after": 288
+        },
+        {
+          "phase": 3,
+          "lunge": true,
+          "HP_before": 288,
+          "HP_after": 287
+        }
+      ],
+      "casting": {
+        "first_visible_cast_frame": 4541,
+        "first_launch_frame": 4593,
+        "projectile_in_front": true
+      },
+      "boss_weapon_matches_HUD": true
+    },
+    {
+      "chapter": 3,
+      "players": 2,
+      "max_HP": 307,
+      "damage_in_all_four_phases": [
+        {
+          "phase": 1,
+          "lunge": false,
+          "HP_before": 305,
+          "HP_after": 303
+        },
+        {
+          "phase": 2,
+          "lunge": false,
+          "HP_before": 303,
+          "HP_after": 302
+        },
+        {
+          "phase": 3,
+          "lunge": false,
+          "HP_before": 302,
+          "HP_after": 301
+        },
+        {
+          "phase": 4,
+          "lunge": false,
+          "HP_before": 301,
+          "HP_after": 300
+        },
+        {
+          "phase": 3,
+          "lunge": true,
+          "HP_before": 300,
+          "HP_after": 299
+        }
+      ],
+      "casting": {
+        "first_visible_cast_frame": 6607,
+        "first_launch_frame": 6659,
+        "projectile_in_front": true
+      },
+      "boss_weapon_matches_HUD": true
+    },
+    {
+      "chapter": 4,
+      "players": 2,
+      "max_HP": 320,
+      "damage_in_all_four_phases": [
+        {
+          "phase": 1,
+          "lunge": false,
+          "HP_before": 318,
+          "HP_after": 316
+        },
+        {
+          "phase": 2,
+          "lunge": false,
+          "HP_before": 316,
+          "HP_after": 315
+        },
+        {
+          "phase": 3,
+          "lunge": false,
+          "HP_before": 315,
+          "HP_after": 314
+        },
+        {
+          "phase": 4,
+          "lunge": false,
+          "HP_before": 314,
+          "HP_after": 313
+        },
+        {
+          "phase": 3,
+          "lunge": true,
+          "HP_before": 313,
+          "HP_after": 312
+        }
+      ],
+      "casting": {
+        "first_visible_cast_frame": 8682,
+        "first_launch_frame": 8734,
+        "projectile_in_front": true
+      },
+      "boss_weapon_matches_HUD": true
+    },
+    {
+      "chapter": 5,
+      "players": 2,
+      "max_HP": 332,
+      "damage_in_all_four_phases": [
+        {
+          "phase": 1,
+          "lunge": false,
+          "HP_before": 330,
+          "HP_after": 329
+        },
+        {
+          "phase": 2,
+          "lunge": false,
+          "HP_before": 329,
+          "HP_after": 328
+        },
+        {
+          "phase": 3,
+          "lunge": false,
+          "HP_before": 328,
+          "HP_after": 327
+        },
+        {
+          "phase": 4,
+          "lunge": false,
+          "HP_before": 327,
+          "HP_after": 326
+        },
+        {
+          "phase": 3,
+          "lunge": true,
+          "HP_before": 326,
+          "HP_after": 325
+        }
+      ],
+      "casting": {
+        "first_visible_cast_frame": 10756,
+        "first_launch_frame": 10804,
+        "projectile_in_front": true
+      },
+      "boss_weapon_matches_HUD": true
+    },
+    {
+      "chapter": 6,
+      "players": 2,
+      "max_HP": 345,
+      "damage_in_all_four_phases": [
+        {
+          "phase": 1,
+          "lunge": false,
+          "HP_before": 343,
+          "HP_after": 341
+        },
+        {
+          "phase": 2,
+          "lunge": false,
+          "HP_before": 341,
+          "HP_after": 340
+        },
+        {
+          "phase": 3,
+          "lunge": false,
+          "HP_before": 340,
+          "HP_after": 339
+        },
+        {
+          "phase": 4,
+          "lunge": false,
+          "HP_before": 339,
+          "HP_after": 338
+        }
+      ],
+      "casting": {
+        "first_visible_cast_frame": 12719,
+        "first_launch_frame": 12862,
+        "projectile_in_front": true
+      },
+      "boss_weapon_matches_HUD": true
+    },
+    {
+      "chapter": 7,
+      "players": 2,
+      "max_HP": 358,
+      "damage_in_all_four_phases": [
+        {
+          "phase": 1,
+          "lunge": false,
+          "HP_before": 358,
+          "HP_after": 357
+        },
+        {
+          "phase": 2,
+          "lunge": false,
+          "HP_before": 357,
+          "HP_after": 356
+        },
+        {
+          "phase": 3,
+          "lunge": false,
+          "HP_before": 356,
+          "HP_after": 355
+        },
+        {
+          "phase": 4,
+          "lunge": false,
+          "HP_before": 355,
+          "HP_after": 354
+        },
+        {
+          "phase": 3,
+          "lunge": true,
+          "HP_before": 354,
+          "HP_after": 353
+        }
+      ],
+      "casting": {
+        "first_visible_cast_frame": 15563,
+        "first_launch_frame": 15613,
+        "projectile_in_front": true
+      },
+      "boss_weapon_matches_HUD": true
+    }
+  ],
+  "boss_health_limited_to_one": true,
+  "final_form": {
+    "max_HP": 486,
+    "casting": {
+      "first_visible_cast_frame": 16570,
+      "first_launch_frame": 16613,
+      "projectile_in_front": true
+    },
+    "damage_in_all_four_phases": [
+      {
+        "phase": 1,
+        "lunge": false,
+        "HP_before": 486,
+        "HP_after": 485
+      },
+      {
+        "phase": 2,
+        "lunge": false,
+        "HP_before": 485,
+        "HP_after": 484
+      },
+      {
+        "phase": 3,
+        "lunge": false,
+        "HP_before": 484,
+        "HP_after": 483
+      },
+      {
+        "phase": 4,
+        "lunge": false,
+        "HP_before": 483,
+        "HP_after": 482
+      }
+    ]
+  },
+  "ROM_SHA256": "4e869d6985c8c2c480675bc489fef59c4e7d2cc59aba5e03c39565f3b7efa709"
+}

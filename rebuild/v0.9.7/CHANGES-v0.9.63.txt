@@ -1,0 +1,30 @@
+CRYPTID: NIGHTFALL v0.9.63
+
+- Export the accepted HUD shotgun, Machine Gun, rocket launcher and laser pixels
+  directly into field/boss/highway pickup atlases; preserve their UI palette.
+  Weapon drops use the complete24x16 silhouette and matching collection center.
+- Mechanical deaths use a compact coherent fire cell without vertical wrapping.
+  Organic deaths use two clusters containing at least six teardrops, close to
+  the death center. Native rotated frames/flips follow short rising/falling arcs.
+- Water entry uses a detailed foamy crest with secondary wave pieces.
+- Restore effect colors after Mode7 initialization; saucer rings are pale cyan.
+- Localize rocket splash to32px from impact to an enemy's visible bounds;
+  direct damage6, nearby damage4. The four-puff visible blast fits the radius.
+- Separate road-sign OAM slots from rocket slots. Restore the normal text plane
+  while paused on the highway; resume highway rendering when unpaused.
+- Remove armed sentries from Chapter4's encounter roster (guards are excluded).
+- Raise The Strange Saucer to y78..89 and keep its HP bar at y32.
+- Every boss body accepts damage in all four combat phases, including lunges;
+  weak-point bonuses and projectile counters remain available. Remove the old
+  per-cycle damage ceiling. Base HP is four times the old value, plus chapter
+  progression; co-op scales by1.6. Vesperoth receives the larger final-form pool.
+- Latch completed boss poses only after hardware OAM publication. Warning/attack
+  timers wait for that visible pose. Fireballs/rings launch after the casting
+  gesture is visible; charge effects and projectiles use foreground layers.
+- Remove traveling laser balls; retain target impact flashes.
+- Extend the existing dark top-HUD backing across all three adjacent rows,
+  including scene/route caches and the highway sky map.
+- Remove one ordinary health box in the second section of each chapter; allow
+  at most one boss healing drop per form. Retain existing healing values.
+
+Compatibility:4MiB LoROM,8KiB SRAM; v7 progress/scores/checkpoints unchanged.

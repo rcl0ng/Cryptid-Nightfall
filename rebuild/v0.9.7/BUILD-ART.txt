@@ -1,0 +1,25 @@
+v0.9.63 native source and art pipeline
+
+Python3 + Pillow + NumPy; PVSnesLib4.6.0.
+python3 tools/art063.py
+PVSNESLIB_HOME=/path/to/pvsneslib make
+
+art063.py edits native indexed sprites and exports HUD-identical pickups,
+compact fire/organic/wave effects, pale rings and three-row scene/route backing.
+It uses the included assets/reference063 snapshots, HUD tile sources and
+palette files; no external image service or earlier checkout is needed.
+assets/art-v063.png is an enlarged editing preview of the changed cells.
+
+Historical art062.py and v0.9.6 prop/morph/music editors are included as source
+history. Do not run full historical rebuilds after art063.py: they overwrite
+newer assets. The darker Chapter1 track remains the preserved v0.9.5 module;
+music096.py recreates a different forest arrangement, so restore the included
+assets/reference062/forest-v095.it afterward if experimenting with that editor.
+Make regenerates/patches the soundbank and module-to-effect sample mapping.
+
+qa/art063.py checks exported native art. qa/field063.py, qa/road063.py and
+qa/boss063.py exercise only this release's reported issues using the Linux
+Snes9x IR Gun debug core supplied through CORE_PATH. Set RUN_NAME to the
+script basename to group its screenshots. QA.txt records exact ROM checksums
+and the scope/limits of validation. tools/package063.py checks matching report
+hashes and validates ZIP CRC plus every extracted file before delivery.

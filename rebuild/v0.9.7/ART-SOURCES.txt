@@ -1,0 +1,95 @@
+Original project artwork. Built-in image-generation tool used for v0.5:
+roster-a-v05.png: bat, feral hound, moss stalker in right-facing locomotion,
+anticipation and frontal lunge poses; transparent3x3 equal-cell atlas.
+roster-b-v05.png: armored crawler, spitting amphibian and signal-corrupted
+maintenance sentry in locomotion, anticipation and attack poses; no fireballs
+baked into sprites, transparent3x3 atlas.
+Existing originals: routes-v04.png six route panoramas; hero-chapters.png six
+hero panels; attack-poses-v04.png three original enemy types; creature-cutout.png
+boss poses. Converters generate palettes, alpha hitmasks and approach sizes.
+Boss artwork uses cleaned connected components and transparent canvas margins.
+Native pixel drawings supply persistent props, packs, cabinets, logs, badges,
+HUD and rounded menus. All source conversion code is included.
+All twelve v0.5 effects are original procedural synthesis from tools/music.py.
+No Freesound samples were downloaded or incorporated into this version.
+No commercial game artwork, audio or ROM code was copied.
+
+v0.6 additions, generated as original project artwork:
+chapters4-7-v06.png — two panels per chapter: desert research compound/hangar,
+CBI archive/control room, forest highway/UFO crash entrance, lab/reactor.
+heroes4-7-v06.png — Mercer and Vale arrival/debrief scenes for four chapters.
+bosses4-7-v06.png — Sandstrider, Containment Warden, UFO and human/transformed
+Vesper, with transparent source backgrounds.
+lab-roster-v06.png — brain-exposed green alien, security quadruped and mutant,
+with locomotion/anticipation/attack poses in an equal-cell atlas.
+Mode 7 road tiles, skyline, distant saucer, DAMAGED comic burst and RELOAD!
+reminder are native code-generated pixel/UI art from tools/mode7_assets.py.
+Yoshi's Safari was viewed only as perspective/presentation inspiration.
+No assets, code, music or commercial ROM bytes from it are included.
+
+v0.7 original artwork, built-in image generation:
+roster-ground-v07.png — three-column/three-row transparent atlas: desert
+scorpion, anomalous CBI containment guard and hunter drone, with right-facing
+locomotion, anticipation and frontal attack poses.
+roster-air-v07.png — the same atlas layout for a winged sky-serpent, alien
+jellyfish parasite and spectral owl-like storm wraith. No scenery, typography
+or projectile graphics are baked into those enemy sources.
+The two prompts requested detailed dark Doom/Metroid-inspired silhouettes,
+fully contained limbs and transparent spacing between equal cells. Source
+atlases are included in assets/original; convert_roster.py quantizes them,
+creates alpha masks, and produces native approach/lunge/death frame data.
+Native background cover, continuous bars, regular death puffs and UFO blast
+frames are code-generated project art. The dialogue font is the PVSnesLib
+bundled font, preserved as source-font.pic and credited in CREDITS.txt.
+
+v0.8 additions: built-in image generation, original new artwork.
+assets/original/routes-v08.png: twelve open-ground horror/scifi locations,
+  exactly two columns and six rows, elevated2.5D view, broad walkable ground.
+assets/original/walk-a-v08.png: six movement poses for Bigfoot, moth creature,
+  swamp reptile, crawler, hound and moss stalker.
+assets/original/walk-b-v08.png: six movement poses for frog, sentry, brain
+  alien, robot, mutant and anomalous CBI guard.
+assets/original/walk-c-v08.png: six flying/hovering/scuttling poses for bat,
+  drone, sky serpent, parasite, wraith and desert scorpion.
+assets/original/props-v08.png: four detailed props for each of six ordinary
+  environments, true transparent atlas, elevated three-quarter perspective.
+assets/original/boss-walk-v08.png: six walking/wingbeat/hover poses per boss,
+  based on the original seven character designs, transparent6x7 atlas.
+Prompt specifications: production16-bit shaded horror arcade assets; coherent
+character identities, full bodies, transparent cell margins, no text/scenery
+on sprite sheets; deliberate alternating walking limbs or aerial movement.
+Background correction requested ground in the lower60 percent of each cell,
+with buildings/trees compressed into the upper40 percent. Detailed setting
+list and full asset layouts are recorded in tools/assets_v08.py. No extracted
+commercial sprites, scenery, dialogue, music, or code were used.
+
+
+v0.9.0: original image-tool-generated 6x3 front-attack reference atlas,
+assets/attack-reference-v090.png, based on the existing 18 species. Includes
+front-facing Bigfoot, mothman, reptile, bat, hound, moss stalker, crawler,
+frog, sentry, brain alien, spider robot, mutant, scorpion, CBI guard, drone,
+serpent, parasite and wraith. Native sprite exporter uses existing species
+palettes and generates coherent firing/warning/growth poses and masks.
+Fire/gunk effects and revised weapon silhouettes are authored in the native
+sprite editor tools/sprites_v090.py. No commercial/extracted sprites used.
+
+V0.9.1: title-reference-v091.png is an original generated adaptation of Ron's
+supplied title composition. boss-reference-v091.png is original generated
+pose art based on the project's seven bosses. Native art_v091.py cleans,
+indexes and exports those references using the existing SNES palettes.
+
+V0.9.2: vesper-reference-v092.png is original generated mutation art based
+on the project's scientist boss. Native art_v092.py cleans, indexes and
+exports its palette, frames and bounds. New ending UI is drawn with native
+BG tiles; original hero art is retained beneath it.
+
+V0.9.5: original generated Best/Trainer ending reference, native sprite-tool highway moth/saucer, sand-crab consistency edits, intermediate Vesperoth morphs, blue orb/rings, roadside props and GAME OVER banner. See tools/art_v095.py and ending_art_v095.py.
+
+V0.9.6: new generated eight-key transformation reference and textured prop/bunker
+reference, then native sprite-tool import, anatomical in-betweens, palette export,
+manual24px gun/metal badge/coin art, and a separate crushed side-on UFO wreck.
+See assets/transformation-reference-v096.png, props-reference-v096.png and the
+portable tools/*096.py editors. Moth art is adapted from existing Mothman lunge art.
+
+V0.9.63: native HUD pickup exports, compact effects, foamy waves, pale rings
+and three-row backing edited with tools/art063.py; existing music retained.

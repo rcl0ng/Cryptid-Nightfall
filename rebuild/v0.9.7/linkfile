@@ -1,0 +1,10 @@
+[objects]
+src/nightfall.obj
+src/render082.obj
+assets/soundbank.obj
+hdr.obj
+src/data.obj
+/workspace/sdk/pvsneslib/pvsneslib/lib/LoROM_SlowROM/crt0_snes.obj
+/workspace/sdk/pvsneslib/pvsneslib/lib/LoROM_SlowROM/libc.obj
+/workspace/sdk/pvsneslib/pvsneslib/lib/LoROM_SlowROM/libm.obj
+/workspace/sdk/pvsneslib/pvsneslib/lib/LoROM_SlowROM/libtcc.obj

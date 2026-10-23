@@ -1,0 +1,12 @@
+{
+  "road_pickup_matches_HUD": true,
+  "road_rocket_draws": true,
+  "pause_text_visible_pixels": 807,
+  "pause_freezes_and_resumes_road": true,
+  "ring_effect_palette_restored": true,
+  "UFO_higher_y": 89,
+  "UFO_HP": 345,
+  "ROM_SHA256": "4e869d6985c8c2c480675bc489fef59c4e7d2cc59aba5e03c39565f3b7efa709"
+}
+PASS road063
+Map_LoROMMap

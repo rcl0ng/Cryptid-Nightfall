@@ -1,0 +1,29 @@
+CRYPTID: NIGHTFALL v0.9.63 — FOCUSED RELEASE VALIDATION
+ROM SHA256: 4e869d6985c8c2c480675bc489fef59c4e7d2cc59aba5e03c39565f3b7efa709
+
+Native art: eight field/boss weapon atlases and three road reward atlases use
+exact HUD gun pixels; UI colors match in native gameplay. Native ring colors,
+foam, droplet clusters and29scene/route/sky HUD backing caches are checked.
+
+Field: all four gun types were collected at their visible centers. A laser shot
+has no traveling balls. Rocket splash killed two nearby fixture enemies while
+a distant target retained its HP. Native impact/six-drop organic/wave effects
+were visible. The second-section healing box was absent; first-section retained.
+
+Highway: native HUD-matching pickup colors, visible rocket impact, readable
+pause text, paused road freeze/resume, restored pale ring palette, higher UFO.
+
+Bosses: all seven initial boss HP pools match solo/co-op initialization. Real
+pistol shots reduce HP in all four combat phases and in non-UFO lunges. The
+second Vesper form uses its larger co-op HP pool and takes damage in all four
+combat phases. Native field/boss weapon sprites match HUD pixels and palette.
+For every boss, including Vesperoth, actual frame-start OAM/VRAM reconstruction
+matches its casting pose before the first launch. Projectiles render ahead of
+boss bodies. Only one boss healing drop is allowed. No late DMA, road VBlank
+overrun, sprite range overflow or sprite time overflow in these focused runs.
+
+QA uses the Linux Snes9x IR Gun debug core and simulated lightgun input with
+short numerical fixtures to isolate these reported issues. It is not a human
+playthrough or Windows/Wiimote hardware certification. Full campaigns and older
+unreported bugs were not rerun. Boss balance and effect appearance still need
+Ron's playtesting. ZIP CRC and all extracted file bytes are verified.

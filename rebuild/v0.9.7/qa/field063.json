@@ -1,0 +1,58 @@
+{
+  "first_section_health_box_available": true,
+  "second_section_health_box_removed": true,
+  "weapon_drops": [
+    {
+      "stage": 1,
+      "section": 1,
+      "HUD_art": 0,
+      "visible_center_collects": true
+    },
+    {
+      "stage": 1,
+      "section": 2,
+      "HUD_art": 1,
+      "visible_center_collects": true
+    },
+    {
+      "stage": 2,
+      "section": 2,
+      "HUD_art": 2,
+      "visible_center_collects": true
+    },
+    {
+      "stage": 4,
+      "section": 1,
+      "HUD_art": 3,
+      "visible_center_collects": true
+    }
+  ],
+  "laser_has_no_traveling_balls": true,
+  "rocket_splash": {
+    "radius": 32,
+    "near_kills": 2,
+    "distant_HP": 3
+  },
+  "compact_death_effects": [
+    {
+      "kind": 0,
+      "mechanical": false,
+      "native_sprites": 2,
+      "palette": 1
+    },
+    {
+      "kind": 5,
+      "mechanical": false,
+      "native_sprites": 2,
+      "palette": 7
+    },
+    {
+      "kind": 10,
+      "mechanical": true,
+      "native_sprites": 3,
+      "palette": 7
+    }
+  ],
+  "foam_wave_native": true,
+  "ROM_SHA256": "4e869d6985c8c2c480675bc489fef59c4e7d2cc59aba5e03c39565f3b7efa709"
+}
