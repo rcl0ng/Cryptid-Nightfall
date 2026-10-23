@@ -1,0 +1,15 @@
+{
+  "two_hit_markers_damage_and_cancel": true,
+  "solo_penalty": 5,
+  "coop_penalty_both": 5,
+  "coop_target_time": 135,
+  "last_chance_healing_only_when_critical": true,
+  "normal_vs_highlight_frames": [
+    60,
+    30
+  ],
+  "rocket_hits_multiple_two_HP_targets": true,
+  "UFO_lunge_beam_sweeps_both_agents": true,
+  "entrance_stop_clock": 467,
+  "ROM_SHA256": "62b5962f58e04fd22f249ce4e40cb16945dd1683c52e7b98c73da762976f6dee"
+}

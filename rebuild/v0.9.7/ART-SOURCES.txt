@@ -93,3 +93,5 @@ portable tools/*096.py editors. Moth art is adapted from existing Mothman lunge 
 
 V0.9.63: native HUD pickup exports, compact effects, foamy waves, pale rings
 and three-row backing edited with tools/art063.py; existing music retained.
+
+Reconstructed v0.9.7: tools/art097.py edits indexed game artwork using Pillow/NumPy; reference097 preserves inputs. New Rookie/Partial splash compositions derive from existing illustrated game backgrounds, with original radio overlay artwork. No new music was generated.

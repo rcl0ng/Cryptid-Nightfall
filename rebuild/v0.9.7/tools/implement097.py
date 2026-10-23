@@ -91,6 +91,13 @@ c=sub(c,'x=lootWX096[i]-camera;y=lootY096[i]','if(lootAge096[i]>(difficulty==0?3
 c=sub(c,'if(s==40){','if(s==42){bgInitTileSet(1,&scene42,&pal42,0,&scene42_end-&scene42,224,BG_16COLORS,0);bgInitMapSet(1,&map42,2048,SC_32x32,0x7800);}\nif(s==43){bgInitTileSet(1,&scene43,&pal43,0,&scene43_end-&scene43,224,BG_16COLORS,0);bgInitMapSet(1,&map43,2048,SC_32x32,0x7800);}\nif(s==40){')
 c=sub(c,'endingKind==4?40:endingKind==0?41:heroScene()','endingKind==4?40:endingKind==0?41:endingKind==1?42:endingKind==2?43:35')
 c=sub(c,'dmaCopyCGram(&effects090,240,32);\nif(s==0)','dmaCopyCGram(&effects090,240,32);dmaCopyCGram(&uiPal,160,32);\nif(s==0)')
+import re
+q=re.search(r'oamMap096\[128\]=\{([^}]+)\}',c);nums=list(map(int,q.group(1).split(',')))
+nums[30],nums[44]=nums[44],nums[30];nums[31],nums[45]=nums[45],nums[31]
+c=c[:q.start(1)]+','.join(map(str,nums))+c[q.end(1):]
+(P/'assets/oamMap096.bin').write_bytes(bytes(nums))
+c=sub(c,'resumeBattle=1;players=replayRun?','resumeBattle=1;for(p=0;p<2;p++){scoreP[p]=replayRun?replayGate097.score[p]:save.runTotal[slot*2+p];chapterBase[p]=replayRun?replayGate097.base[p]:save.chapterStart[slot*2+p];}players=replayRun?')
+c=sub(c,'bossMaxHP=bossHealth063(1);','targetLastCycle097=0;targetState097=targetReady097=0;bossMaxHP=bossHealth063(1);')
 c+='\n#include "v097.inc"\n'
 v=sub(v,'amount=heavy?(difficulty==0?4:5):(difficulty==0?2:3);','amount=heavy==2?maxHP/4:heavy?(difficulty==0?4:5):(difficulty==0?2:3);')
 v=sub(v,'credits--;spentCredits++;','credits--;spentCredits++;gateCredits097();')
@@ -195,6 +202,10 @@ flash097exit:
 asm=asm.replace('ldx #0\n ldy #254','ldx #254\n ldy #0').replace('lda.l oamMemory,y','lda.l oamMemory,x').replace('sta.l flashCache097,x\n iny\n iny\n iny\n iny\n inx\n inx\n cpx #24','sta flashCache097,y\n inx\n inx\n inx\n inx\n iny\n iny\n cpy #24')
 start=asm.index(' ldx #254\n ldy #0',asm.index('flashPublish097:'));end=asm.index(' lda #1\n sta.l flashValid097',start)
 asm=asm[:start]+''.join(f' lda.l oamMemory+{254+i*4}\n and #$f1ff\n sta.l flashCache097+{i*2}\n' for i in range(12))+asm[end:]
+for i,(op,label) in enumerate([('beq','flash097exit'),('bne','flash097exit'),('beq','flash097cached')]):
+    while ' '+op+' '+label in asm:
+        fresh='flash097far'+str(i)+'_'+str(asm.index(' '+op+' '+label))
+        asm=asm.replace(' '+op+' '+label,' '+('bne' if op=='beq' else 'beq')+' '+fresh+'\n jmp '+label+'\n'+fresh+':',1)
 (P/'src/render082.asm').write_text(asm)
 for f in [P/'tools/verify.py',P/'qa/smoke_v08.py']:
     f.write_text(f.read_text().replace('v0.9.63','v0.9.7'))

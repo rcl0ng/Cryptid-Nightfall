@@ -495,15 +495,21 @@ flashPublish097:
  php
  rep #$30
  lda.l boss
- beq flash097exit
+ bne flash097far0_6778
+ jmp flash097exit
+flash097far0_6778:
  lda.l state
  cmp #3
  beq flash097active
  cmp #4
- bne flash097exit
+ beq flash097far1_6887
+ jmp flash097exit
+flash097far1_6887:
 flash097active:
  lda.l vblank_flag
- beq flash097cached
+ bne flash097far2_6982
+ jmp flash097cached
+flash097far2_6982:
  lda.l oamMemory+254
  and #$f1ff
  sta.l flashCache097+0
@@ -544,7 +550,9 @@ flash097active:
  sta.l flashValid097
 flash097cached:
  lda.l flashValid097
- beq flash097exit
+ bne flash097far0_7705
+ jmp flash097exit
+flash097far0_7705:
  lda #127
  sta.l flashAddress097
  ldx #0

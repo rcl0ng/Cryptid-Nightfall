@@ -1,0 +1,5 @@
+Native QA used the uploaded Snes9x IR Gun Source.tar.gz Linux libretro build.
+Three const-pointer C exports expose copies of PPU.OAMData[544], Memory.VRAM
+[65536], and PPU.CGDATA[256 uint16]. The copies are captured immediately before
+S9xMainLoop() in retro_run(). Export nightfall_* in libretro/link.T. No gameplay
+emulation or input routing was changed. Windows core binaries are not bundled.

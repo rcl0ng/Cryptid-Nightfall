@@ -35,7 +35,7 @@ ab=bytearray(original('actorBounds.bin'));preview=Image.new('RGB',(64*6,64*5),(5
 for k in range(18):
     raw=original(f'actor{k}.pic');fs=[field_image(raw[f*2048:(f+1)*2048]) for f in range(16)]
     for bank in [0,8]:
-        for f in range(6):fs[bank+f]=articulated(field_image(raw[bank*2048:(bank+1)*2048]),f,k in [1,4,8,13])
+        for f in range(6):fs[bank+f]=articulated(field_image(raw[bank*2048:(bank+1)*2048]),f,k==1 or k==3 or k>=14)
     (A/f'actor{k}.pic').write_bytes(b''.join(field_bytes(im) for im in fs))
     (A/f'mask{k}.bin').write_bytes(b''.join(np.packbits(np.array(im)!=0,axis=1).tobytes() for im in fs))
     for f,im in enumerate(fs):ab[(k*16+f)*4:(k*16+f+1)*4]=bounds(im)

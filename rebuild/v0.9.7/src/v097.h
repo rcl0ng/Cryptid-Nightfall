@@ -1,7 +1,7 @@
 /* Reconstructed v0.9.7 mechanics; native SNES source. */
 extern char bossTargets097,smokePal097,scene42,scene42_end,map42,pal42,scene43,scene43_end,map43,pal43;
 typedef struct {u16 valid,stage,players,credits,hp[2],weapon[2],rounds[2],ammo[2],used;u32 score[2],base[2];} ReplayGate097;
-ReplayGate097 replayGate097;
+ReplayGate097 replayGate097={0};
 u16 restoreGate097=0,walkWanted097[4],walkSeen097[4],walkStamp097[4];
 u16 supplyAge097[8],supplyStarted097[8],lootStarted097[4];
 volatile u16 dialogPress097[2]={0,0};u16 dialogSeen097[2]={0,0};

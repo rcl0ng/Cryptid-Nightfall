@@ -1,0 +1,19 @@
+{
+  "v7_to_v8_preserves_progress_scores": true,
+  "campaign_entry_resources": [
+    1,
+    2,
+    11,
+    2,
+    45,
+    7,
+    4321,
+    3000
+  ],
+  "credit_loss_survives_reset": true,
+  "separate_replay_retry_preserves_campaign": true,
+  "distinct_native_splash_screens": 5,
+  "dialogue_pages_reveal_hold_and_advance": 17,
+  "direct_final_defeat_routing": true,
+  "ROM_SHA256": "62b5962f58e04fd22f249ce4e40cb16945dd1683c52e7b98c73da762976f6dee"
+}

@@ -1,1 +1,1 @@
-Reconstruction in progress. Source and native art checkpoint; not a completed or tested release.
+Reconstructed release completed. All four focused check groups passed on ROM SHA256 62b5962f58e04fd22f249ce4e40cb16945dd1683c52e7b98c73da762976f6dee. ROM and verified source ZIP are uploaded on main. No full campaign or hardware certification.

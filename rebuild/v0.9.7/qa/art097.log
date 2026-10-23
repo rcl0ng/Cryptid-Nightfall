@@ -1,0 +1,9 @@
+{
+  "native_actor_frames_masks_bounds": 288,
+  "highway_native_masks": 16,
+  "UFO_hover_identity": true,
+  "opaque_warning_anchors": 24,
+  "unique_dialogue_pages": 17,
+  "ROM_SHA256": "62b5962f58e04fd22f249ce4e40cb16945dd1683c52e7b98c73da762976f6dee"
+}
+PASS art097

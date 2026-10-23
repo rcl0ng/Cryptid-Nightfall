@@ -1,29 +1,22 @@
-CRYPTID: NIGHTFALL v0.9.63 — FOCUSED RELEASE VALIDATION
-ROM SHA256: 4e869d6985c8c2c480675bc489fef59c4e7d2cc59aba5e03c39565f3b7efa709
+v0.9.7 RECONSTRUCTED RELEASE — FOCUSED VALIDATION
+ROM SHA256: 62b5962f58e04fd22f249ce4e40cb16945dd1683c52e7b98c73da762976f6dee
 
-Native art: eight field/boss weapon atlases and three road reward atlases use
-exact HUD gun pixels; UI colors match in native gameplay. Native ring colors,
-foam, droplet clusters and29scene/route/sky HUD backing caches are checked.
+PASS art097: 288 actor masks/bounds, 16 highway masks, opaque body anchors,
+UFO hover identity, 17 distinct panel-fitting dialogue pages.
+PASS field097: actual displayed walking/flying six-pose order and holds,
+foreground enlarged badge, supply expiry, removed health box, P2 trigger join
+with one credit grant, two Agent/three Veteran simultaneous ranged attackers.
+PASS boss097: two-hit targets and ordinary damage, cancellation, solo/co-op
+25% punishment and 75% clock, conditional healing, native highlight publication,
+rocket damage to multiple targets, UFO beam sweeping both agents, road stop at
+fully revealed entrance before old600frame timer.
+PASS saves_endings097: real v7 SRAM migration, campaign boss loadout/scores,
+credit debit after real reset, separate replay retry preserving campaign save,
+all five final-defeat routes, distinct native ending graphics, all17 pages,
+early reveal, held-trigger protection and one-second fresh-press advance.
 
-Field: all four gun types were collected at their visible centers. A laser shot
-has no traveling balls. Rocket splash killed two nearby fixture enemies while
-a distant target retained its HP. Native impact/six-drop organic/wave effects
-were visible. The second-section healing box was absent; first-section retained.
-
-Highway: native HUD-matching pickup colors, visible rocket impact, readable
-pause text, paused road freeze/resume, restored pale ring palette, higher UFO.
-
-Bosses: all seven initial boss HP pools match solo/co-op initialization. Real
-pistol shots reduce HP in all four combat phases and in non-UFO lunges. The
-second Vesper form uses its larger co-op HP pool and takes damage in all four
-combat phases. Native field/boss weapon sprites match HUD pixels and palette.
-For every boss, including Vesperoth, actual frame-start OAM/VRAM reconstruction
-matches its casting pose before the first launch. Projectiles render ahead of
-boss bodies. Only one boss healing drop is allowed. No late DMA, road VBlank
-overrun, sprite range overflow or sprite time overflow in these focused runs.
-
-QA uses the Linux Snes9x IR Gun debug core and simulated lightgun input with
-short numerical fixtures to isolate these reported issues. It is not a human
-playthrough or Windows/Wiimote hardware certification. Full campaigns and older
-unreported bugs were not rerun. Boss balance and effect appearance still need
-Ron's playtesting. ZIP CRC and all extracted file bytes are verified.
+Uses Linux Snes9x IR Gun debug core, simulated input and bounded numerical
+fixtures. Not a full human campaign or Windows/Wiimote hardware certification.
+Older unreported bugs were not rerun. Exact late-boss target pacing and art feel
+need playtesting. This recreation is not byte-identical to the lost build.
+ZIP CRC and every extracted file byte are verified during packaging.

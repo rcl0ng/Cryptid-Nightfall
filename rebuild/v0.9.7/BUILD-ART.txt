@@ -1,25 +1,19 @@
-v0.9.63 native source and art pipeline
+v0.9.7 BUILD AND NATIVE ART
+PVSnesLib revision 1fab4b2a9d31a265805be58bb45c5a46480ea211 (4.6.0), Python3,
+Pillow, NumPy, GCC/G++, GNU Make and CMake. Initialize SDK submodules recursively.
+Build SDK with PVSNESLIB_HOME set: make -j4 compiler tools pvsneslib.
+Build game: PVSNESLIB_HOME=/path/to/pvsneslib make
+Native art: python3 tools/art097.py; python3 tools/compress096.py
+Source integration: python3 tools/implement097.py (included reference097 inputs).
+Do not run historical art generators afterward; they overwrite newer assets.
 
-Python3 + Pillow + NumPy; PVSnesLib4.6.0.
-python3 tools/art063.py
-PVSNESLIB_HOME=/path/to/pvsneslib make
+art097.py edits indexed sprite pixels and updates matching native masks/bounds.
+The new Rookie/Partial ending compositions reuse the game's original illustrated
+backgrounds with new framing/color treatment and radio artwork. Best/Trainer
+retain their existing separate screens. Existing music and sound assets remain.
 
-art063.py edits native indexed sprites and exports HUD-identical pickups,
-compact fire/organic/wave effects, pale rings and three-row scene/route backing.
-It uses the included assets/reference063 snapshots, HUD tile sources and
-palette files; no external image service or earlier checkout is needed.
-assets/art-v063.png is an enlarged editing preview of the changed cells.
-
-Historical art062.py and v0.9.6 prop/morph/music editors are included as source
-history. Do not run full historical rebuilds after art063.py: they overwrite
-newer assets. The darker Chapter1 track remains the preserved v0.9.5 module;
-music096.py recreates a different forest arrangement, so restore the included
-assets/reference062/forest-v095.it afterward if experimenting with that editor.
-Make regenerates/patches the soundbank and module-to-effect sample mapping.
-
-qa/art063.py checks exported native art. qa/field063.py, qa/road063.py and
-qa/boss063.py exercise only this release's reported issues using the Linux
-Snes9x IR Gun debug core supplied through CORE_PATH. Set RUN_NAME to the
-script basename to group its screenshots. QA.txt records exact ROM checksums
-and the scope/limits of validation. tools/package063.py checks matching report
-hashes and validates ZIP CRC plus every extracted file before delivery.
+Focused tests: qa/art097.py, field097.py, boss097.py, saves_endings097.py.
+Use CORE_PATH for the Linux Snes9x IR Gun core. Native display auditing requires
+nightfall_qa_frame_oam/vram/cgram debug exports; core source patch is documented
+in qa/CORE-DEBUG.txt. These exports are QA-only, not needed to play the ROM.
+Package with python3 tools/package097.py after matching reports pass.

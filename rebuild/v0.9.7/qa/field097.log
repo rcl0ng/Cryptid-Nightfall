@@ -1,0 +1,11 @@
+{
+  "displayed_six_pose_cycles_no_skips": true,
+  "foreground_large_badge": true,
+  "Agent_supply_expiry": true,
+  "trigger_join_grants_three_once": true,
+  "simultaneous_ranged_1": 2,
+  "simultaneous_ranged_2": 3,
+  "ROM_SHA256": "62b5962f58e04fd22f249ce4e40cb16945dd1683c52e7b98c73da762976f6dee"
+}
+PASS field097
+Map_LoROMMap
