@@ -1,5 +1,32 @@
 # Cryptid: Nightfall
 
+[Download v0.9.7 ROM](https://github.com/rcl0ng/Cryptid-Nightfall/raw/refs/heads/main/Cryptid_Nightfall_v0.9.7.sfc)
+
+[Download v0.9.7 project ZIP](https://github.com/rcl0ng/Cryptid-Nightfall/raw/refs/heads/main/Cryptid_Nightfall_v0.9.7.zip)
+
+Reconstructed from v0.9.63 after the earlier build environment became unavailable.
+This is a new build with recreated code/art, not a byte-identical recovery.
+
+- Stronger walking/flying animation with displayed pose holds; larger CBI badges,
+  white empty slots, gray boss smoke, foreground charging and consistent crab poses.
+- Two-hit boss targets: two early, three later. Co-op has 75% of solo time;
+  failed challenges cost 25% maximum HP. The UFO's lunge slot uses a sweeping beam.
+- Boss-entry campaign saves, separate replay retries, trigger-to-join, tougher
+  overlapping attacks, fewer supplies and conditional last-chance boss healing.
+- Five distinct ending screens and 17 original dialogue pages, consistent panels,
+  early reveal and a one-second release/press cooldown. Earlier highway stop.
+
+All four focused check groups passed on this ROM. ZIP CRC and extracted bytes
+were verified. Full campaigns and old unreported issues were not rerun; balance
+and Windows/Wiimote hardware need playtesting. See QA.txt inside the ZIP.
+Back up your .srm and rename a copy to the ROM basename. v7 SRAM migrates to v8;
+older ROM emulator save states are incompatible. The ZIP retains the project
+folder layout and includes source, native/editable assets, tools and QA evidence.
+
+---
+
+Earlier release notes follow.
+
 [Download v0.9.63 ZIP](https://raw.githubusercontent.com/rcl0ng/Cryptid-Nightfall/8cc70cff1eedb7f234a7ccb5d04f459ac110f8c3/Cryptid_Nightfall_v0.9.63.zip)
 
 - Boss casting poses appear before fireballs/rings launch; projectiles draw in
