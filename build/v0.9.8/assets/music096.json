@@ -1,0 +1,182 @@
+[
+  {
+    "track": "forest",
+    "tempo": 98,
+    "speed": 5,
+    "patterns": 4,
+    "rows": 256,
+    "instruments": 6,
+    "sample_bytes": 52260,
+    "event_count": 192,
+    "melody": [
+      0,
+      7,
+      10,
+      14,
+      12,
+      7,
+      3,
+      2
+    ]
+  },
+  {
+    "track": "bridge",
+    "tempo": 128,
+    "speed": 4,
+    "patterns": 4,
+    "rows": 256,
+    "instruments": 6,
+    "sample_bytes": 52009,
+    "event_count": 272,
+    "melody": [
+      0,
+      0,
+      7,
+      10,
+      12,
+      10,
+      7,
+      3
+    ]
+  },
+  {
+    "track": "swamp",
+    "tempo": 90,
+    "speed": 6,
+    "patterns": 4,
+    "rows": 256,
+    "instruments": 6,
+    "sample_bytes": 52009,
+    "event_count": 144,
+    "melody": [
+      0,
+      1,
+      7,
+      6,
+      12,
+      10,
+      6,
+      1
+    ]
+  },
+  {
+    "track": "desert",
+    "tempo": 114,
+    "speed": 5,
+    "patterns": 4,
+    "rows": 256,
+    "instruments": 6,
+    "sample_bytes": 51591,
+    "event_count": 208,
+    "melody": [
+      0,
+      1,
+      4,
+      7,
+      8,
+      7,
+      4,
+      1
+    ]
+  },
+  {
+    "track": "conspiracy",
+    "tempo": 120,
+    "speed": 4,
+    "patterns": 4,
+    "rows": 256,
+    "instruments": 6,
+    "sample_bytes": 51173,
+    "event_count": 240,
+    "melody": [
+      0,
+      7,
+      3,
+      10,
+      1,
+      8,
+      5,
+      7
+    ]
+  },
+  {
+    "track": "chase",
+    "tempo": 148,
+    "speed": 3,
+    "patterns": 4,
+    "rows": 256,
+    "instruments": 6,
+    "sample_bytes": 50755,
+    "event_count": 352,
+    "melody": [
+      0,
+      12,
+      7,
+      15,
+      12,
+      19,
+      10,
+      7
+    ]
+  },
+  {
+    "track": "lab",
+    "tempo": 102,
+    "speed": 5,
+    "patterns": 4,
+    "rows": 256,
+    "instruments": 6,
+    "sample_bytes": 51173,
+    "event_count": 128,
+    "melody": [
+      0,
+      1,
+      6,
+      7,
+      12,
+      13,
+      6,
+      3
+    ]
+  },
+  {
+    "track": "boss",
+    "tempo": 138,
+    "speed": 3,
+    "patterns": 4,
+    "rows": 256,
+    "instruments": 6,
+    "sample_bytes": 52009,
+    "event_count": 288,
+    "melody": [
+      0,
+      7,
+      0,
+      10,
+      1,
+      8,
+      3,
+      11
+    ]
+  },
+  {
+    "track": "finalboss",
+    "tempo": 168,
+    "speed": 3,
+    "patterns": 4,
+    "rows": 256,
+    "instruments": 6,
+    "sample_bytes": 52073,
+    "event_count": 352,
+    "melody": [
+      0,
+      0,
+      12,
+      1,
+      0,
+      7,
+      6,
+      3
+    ]
+  }
+]

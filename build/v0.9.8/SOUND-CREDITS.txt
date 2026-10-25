@@ -1,0 +1,77 @@
+CRYPTID: NIGHTFALL v0.8.6 - supplied sound adaptations
+Prepared 19 October 2026 from Ron's two sound batches.
+Edits: mono conversion, 8363 Hz resampling, attack/tail trimming, level balance,
+short fades and SNES BRR conversion. Additional layered/pitched substitutes
+are identified below. See assets/audio/sfx-edits.json for exact edit lengths.
+
+CC0 1.0 (https://creativecommons.org/publicdomain/zero/1.0/):
+Gun (Pistol) Shot - synth2
+https://freesound.org/people/synth2/sounds/844540/
+BigGun.wav - Willary1 (single report extracted from burst)
+https://freesound.org/people/Willary1/sounds/342184/
+Oof (original) - unfa
+https://freesound.org/people/unfa/sounds/719053/
+Cartoon - Bat / Mouse Squeak - Breviceps
+https://freesound.org/people/Breviceps/sounds/445958/
+Retro video game sfx - Explode - Ashe Kirk / Owlish Media (OwlStorm)
+https://freesound.org/people/OwlStorm/sounds/404754/
+hiss2.wav - Reitanna
+https://freesound.org/people/Reitanna/sounds/343927/
+Metal_02.wav - Q.K. (pickup, short impact and reload component)
+https://freesound.org/people/Q.K./sounds/56252/
+Projectile Shoot - unfa
+https://freesound.org/people/unfa/sounds/193427/
+Soft Subtle Sci-Fi Hovercraft Engine Humm - qubodup
+https://freesound.org/people/qubodup/sounds/861960/
+Voices Short.wav - RutgerMuller
+https://freesound.org/people/RutgerMuller/sounds/50928/
+Waboba Moon Ball Water Splash 3 - qubodup
+https://freesound.org/people/qubodup/sounds/867458/
+
+Monster.wav - anwul (trimmed death roar)
+https://freesound.org/people/anwul/sounds/185366/
+cannon_boom7.wav - ReadeOnly (trimmed large explosion)
+https://freesound.org/people/ReadeOnly/sounds/186951/
+
+CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/):
+Pistol Dry Fire (Bersa BP9CC 9x19) - Sophia_C
+https://freesound.org/people/Sophia_C/sounds/467183/
+Used for empty click and edited reload (with Q.K. metal sound).
+Wolf & Dog Angry Bark - EminYILDIRIM
+https://freesound.org/people/EminYILDIRIM/sounds/547369/
+Used for forest voice and pitched growl.
+SFX_Explosion_14.wav - jalastram
+https://freesound.org/people/jalastram/sounds/317767/
+Used for medium explosion.
+
+Not included: CGEffex Huge Explosion6.flac and Debsound Monster 072.wav
+(noncommercial licenses); replaced with the above edited sounds.
+The original deep growl and reload files are substituted because their
+source licensing could not be independently confirmed during this build.
+Original raw archives are not bundled. These licenses apply to their sound
+adaptations, not to unrelated code or artwork. No author endorsement implied.
+
+shotgun shoot - MrGungus - CC0 1.0 (trimmed early-chapter shotgun)
+https://freesound.org/people/MrGungus/sounds/773873/
+Laser shot - AlaskaRobotics (trimmed later-chapter laser)
+https://freesound.org/people/AlaskaRobotics/sounds/221560/
+Source audio and link supplied by Ron; this page was unavailable at build
+time, so its specific license has not been independently verified.
+
+HERO DAMAGE VOICES - v0.8.6
+Mercer: "Oof (original)" by unfa, CC0.
+https://freesound.org/people/unfa/sounds/719053/
+Vale: "HomemadeOof.wav" by LucyTheDev, CC0.
+https://freesound.org/people/LucyTheDev/sounds/438912/
+Supplied by Ron. Adaptations: mono conversion, silence/tail trim, normalization,
+short edge fades, 8363Hz / 8-bit preparation and SNES BRR encoding.
+These replace the generic hero hurt/impact slots. Regular monster deaths use
+our existing monster death roar. Both sources listed CC0 on 2026-10-19.
+
+v0.9.6 music: original procedural tracker compositions and synthesized looped
+instruments authored for this project. Seven distinct chapter arrangements plus
+an industrial final-boss track; no third-party game music samples or melodies.
+Existing supplied sound-effect credits above remain applicable and unchanged.
+
+V0.9.63: native HUD pickup exports, compact effects, foamy waves, pale rings
+and three-row backing edited with tools/art063.py; existing music retained.

@@ -1,0 +1,22 @@
+v0.9.7 RECONSTRUCTED RELEASE — FOCUSED VALIDATION
+ROM SHA256: 62b5962f58e04fd22f249ce4e40cb16945dd1683c52e7b98c73da762976f6dee
+
+PASS art097: 288 actor masks/bounds, 16 highway masks, opaque body anchors,
+UFO hover identity, 17 distinct panel-fitting dialogue pages.
+PASS field097: actual displayed walking/flying six-pose order and holds,
+foreground enlarged badge, supply expiry, removed health box, P2 trigger join
+with one credit grant, two Agent/three Veteran simultaneous ranged attackers.
+PASS boss097: two-hit targets and ordinary damage, cancellation, solo/co-op
+25% punishment and 75% clock, conditional healing, native highlight publication,
+rocket damage to multiple targets, UFO beam sweeping both agents, road stop at
+fully revealed entrance before old600frame timer.
+PASS saves_endings097: real v7 SRAM migration, campaign boss loadout/scores,
+credit debit after real reset, separate replay retry preserving campaign save,
+all five final-defeat routes, distinct native ending graphics, all17 pages,
+early reveal, held-trigger protection and one-second fresh-press advance.
+
+Uses Linux Snes9x IR Gun debug core, simulated input and bounded numerical
+fixtures. Not a full human campaign or Windows/Wiimote hardware certification.
+Older unreported bugs were not rerun. Exact late-boss target pacing and art feel
+need playtesting. This recreation is not byte-identical to the lost build.
+ZIP CRC and every extracted file byte are verified during packaging.

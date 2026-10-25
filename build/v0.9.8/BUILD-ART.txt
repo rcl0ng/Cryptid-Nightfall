@@ -1,0 +1,19 @@
+v0.9.7 BUILD AND NATIVE ART
+PVSnesLib revision 1fab4b2a9d31a265805be58bb45c5a46480ea211 (4.6.0), Python3,
+Pillow, NumPy, GCC/G++, GNU Make and CMake. Initialize SDK submodules recursively.
+Build SDK with PVSNESLIB_HOME set: make -j4 compiler tools pvsneslib.
+Build game: PVSNESLIB_HOME=/path/to/pvsneslib make
+Native art: python3 tools/art097.py; python3 tools/compress096.py
+Source integration: python3 tools/implement097.py (included reference097 inputs).
+Do not run historical art generators afterward; they overwrite newer assets.
+
+art097.py edits indexed sprite pixels and updates matching native masks/bounds.
+The new Rookie/Partial ending compositions reuse the game's original illustrated
+backgrounds with new framing/color treatment and radio artwork. Best/Trainer
+retain their existing separate screens. Existing music and sound assets remain.
+
+Focused tests: qa/art097.py, field097.py, boss097.py, saves_endings097.py.
+Use CORE_PATH for the Linux Snes9x IR Gun core. Native display auditing requires
+nightfall_qa_frame_oam/vram/cgram debug exports; core source patch is documented
+in qa/CORE-DEBUG.txt. These exports are QA-only, not needed to play the ROM.
+Package with python3 tools/package097.py after matching reports pass.

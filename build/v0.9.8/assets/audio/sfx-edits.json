@@ -1,0 +1,149 @@
+[
+  {
+    "effect": "pistol",
+    "source": "pistol shot.mp3",
+    "seconds": 0.23,
+    "trimmed_from": 0.721,
+    "samples": 1923
+  },
+  {
+    "effect": "hurt",
+    "source": "Pain Grunt.flac",
+    "seconds": 0.251,
+    "trimmed_from": 0.263,
+    "samples": 2100
+  },
+  {
+    "effect": "reload",
+    "source": "empty gun click.wav",
+    "seconds": 0.195,
+    "trimmed_from": 0.378,
+    "samples": 1630
+  },
+  {
+    "effect": "growl",
+    "source": "Angry Wolf.wav",
+    "seconds": 0.45,
+    "trimmed_from": 1.154,
+    "samples": 3763
+  },
+  {
+    "effect": "shotgun",
+    "source": "shotgun blast.wav",
+    "seconds": 0.3,
+    "trimmed_from": 1.176,
+    "samples": 2508
+  },
+  {
+    "effect": "machinegun",
+    "source": "machine gun burst.wav",
+    "seconds": 0.075,
+    "trimmed_from": 0.881,
+    "samples": 627
+  },
+  {
+    "effect": "rocket",
+    "source": "rocket launcher.wav",
+    "seconds": 0.4,
+    "trimmed_from": 0.908,
+    "samples": 3345
+  },
+  {
+    "effect": "pickup",
+    "source": "pickup.wav",
+    "seconds": 0.14,
+    "trimmed_from": 0.142,
+    "samples": 1170
+  },
+  {
+    "effect": "empty",
+    "source": "empty gun click.wav",
+    "seconds": 0.08,
+    "trimmed_from": 0.378,
+    "samples": 669
+  },
+  {
+    "effect": "impact",
+    "source": "pickup.wav",
+    "seconds": 0.12,
+    "trimmed_from": 0.142,
+    "samples": 1003
+  },
+  {
+    "effect": "bat",
+    "source": "Bat Screech.wav",
+    "seconds": 0.32,
+    "trimmed_from": 0.444,
+    "samples": 2676
+  },
+  {
+    "effect": "spit",
+    "source": "Energy Shot.flac",
+    "seconds": 0.261,
+    "trimmed_from": 0.598,
+    "samples": 2184
+  },
+  {
+    "effect": "explosion",
+    "source": "Explosion Med.wav",
+    "seconds": 0.65,
+    "trimmed_from": 3.448,
+    "samples": 5435
+  },
+  {
+    "effect": "huge",
+    "source": "Alt Explosion.wav",
+    "seconds": 0.95,
+    "trimmed_from": 1.758,
+    "samples": 7944
+  },
+  {
+    "effect": "deathroar",
+    "source": "New Monster Death Roar.wav",
+    "seconds": 0.75,
+    "trimmed_from": 2.271,
+    "samples": 6272
+  },
+  {
+    "effect": "splash",
+    "source": "Water Splash.flac",
+    "seconds": 0.55,
+    "trimmed_from": 1.119,
+    "samples": 4599
+  },
+  {
+    "effect": "wolf",
+    "source": "Angry Wolf.wav",
+    "seconds": 0.48,
+    "trimmed_from": 1.154,
+    "samples": 4014
+  },
+  {
+    "effect": "hiss",
+    "source": "Reptile Hiss.wav",
+    "seconds": 0.45,
+    "trimmed_from": 0.606,
+    "samples": 3763
+  },
+  {
+    "effect": "alien",
+    "source": "alien voice.wav",
+    "seconds": 0.4,
+    "trimmed_from": 0.4,
+    "samples": 3345
+  },
+  {
+    "effect": "ufo",
+    "source": "UFO Hum- Engine Level 6.flac",
+    "seconds": 0.35,
+    "trimmed_from": 2.392,
+    "samples": 2927
+  },
+  {
+    "effect": "laser",
+    "source": "laser shot.wav",
+    "seconds": 0.25,
+    "trimmed_from": 0.281,
+    "samples": 2090
+  }
+]
