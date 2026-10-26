@@ -1,5 +1,36 @@
 # Cryptid: Nightfall
 
+[Download v0.9.8 ROM](https://github.com/rcl0ng/Cryptid-Nightfall/raw/refs/heads/main/Cryptid_Nightfall_v0.9.8.sfc)
+
+[Download v0.9.8 complete project ZIP](https://github.com/rcl0ng/Cryptid-Nightfall/raw/refs/heads/main/Cryptid_Nightfall_v0.9.8.zip)
+
+- Six distinct walking/flying frames with actual displayed holds, slower travel,
+  and a complete movement cycle before the first attack.
+- Boss casting, lunge and recovery bridges; approved claw-free sand-crab poses
+  with mouth-fired projectiles. Foreground 5 HP targets shield the boss body.
+- Target deadlines include pistol misses/reloads. Chapters 1-2 limit overlapping
+  attackers; later chapters increase pressure. Co-op retains 75% target time.
+- Confined shrinking smoke and stationary boss remnants until trigger. Vesper
+  collapses into the exact start of his pulsing Vesperoth transformation.
+- Highway edge/horizon entries, a higher smoothly arriving UFO, detailed central
+  beam, and longer Damaged feedback. Matching CBI HUD shield minis.
+- Full HP checkpoint retries, correct replay Next Chapter, campaign pickup order
+  with Shotgun before Rocket Launcher, full weapon label and 10% shorter pickups.
+
+Focused native animation/combat/pacing/save checks passed. The timing model is
+not a campaign win-rate estimate; difficulty still needs human playtesting.
+Full campaigns and older unreported bugs were not swept again. ZIP CRC and
+all extracted bytes passed, and report hashes match the uploaded ROM.
+
+Back up your `.srm`, then copy/rename it to match the new ROM basename.
+Battery-save formats v7/v8 migrate to v9; use SRAM when upgrading instead of an
+older ROM emulator save state. Source, art tools, balance table and QA evidence
+are included in the established project folder structure.
+
+---
+
+Previous release notes follow.
+
 [Download v0.9.7 ROM](https://github.com/rcl0ng/Cryptid-Nightfall/raw/refs/heads/main/Cryptid_Nightfall_v0.9.7.sfc)
 
 [Download v0.9.7 project ZIP](https://github.com/rcl0ng/Cryptid-Nightfall/raw/refs/heads/main/Cryptid_Nightfall_v0.9.7.zip)
