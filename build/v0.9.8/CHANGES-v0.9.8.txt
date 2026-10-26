@@ -1,0 +1,41 @@
+v0.9.8 — ANIMATION, BOSS CONTINUITY AND PACING
+
+- Replace ordinary movement with six distinct limb/wing poses per size bank.
+  Hold each pose at least 10 published video frames; gate first attacks on a
+  complete visible cycle. Slow ordinary travel 20% with fractional accumulation.
+- Add two intermediate frames for boss windup/casting and enlarged lunges,
+  plus reverse recovery sequences. Clocks wait for the published attack pose.
+- Import the approved sand crab: no sea-crab pincers; fanged-mouth gather/spit,
+  crouched windup and body-thrust lunge. Add a mouth-release intermediate pose.
+- Targets: 5HP each, every other attack cycle after an ordinary first cycle.
+  Two in Chapters 1-3, three later. Body immune only during active targets.
+  Foreground OAM order and scanline priority protect target markers. Delay the
+  target clock until after the windup and actual complete marker publication.
+- Keep 25% punishment and 75% co-op clock. Account for a twelve-shot pistol,
+  misses, aim switches and reloads. Staged simultaneous-attacker limits make
+  the opening chapters easier and progressively increase campaign pressure.
+- Confine gray smoke to current boss bounds. Shrink through six held poses;
+  remain fixed and smoking at defeat prompts. Preserve UFO wreck sequence.
+- Vesper now falls through a dedicated collapse animation and stays lying down
+  at the fake victory prompt. Trigger starts a 16-frame pulsing morph at the
+  exact collapsed pixels, palette and location; no tiny starter sprite.
+  Vesperoth's final smolder stays stationary instead of drifting or wrapping.
+- Chapter replay results offer Next Chapter and File Menu. Advancing a replay
+  keeps campaign data intact. Boss retries heal active agents fully while
+  preserving loadout, ammunition, scores and remaining credits.
+- Persist campaign weapon progression, Shotgun before Rocket Launcher. Give
+  Laser its own ID and preserve the late-chapter Shotgun's sound and artwork.
+  Show Rocket Launcher in full in the compact bottom HUD.
+- Add eight horizon-growth poses and offscreen side entries on the highway,
+  retain their own hit masks, and finish a movement cycle before attacking.
+- Move The Strange Saucer continuously from its highway marker into a higher
+  battle position; use a detailed electric beam from its central underside.
+  Extend highway Damaged graphic visibility to 90 frames.
+- Match HUD minis to the CBI shield, preserving the three-row center layout.
+- Shorten badge/supply pickup windows 10%, retaining expiry warning. Enemy loot
+  has 24 extra frames for emergence; boss drops retain 60 extra falling frames.
+- Losslessly compress new entry graphics. Reserve CPU WRAM mirror banks so
+  added graphics cannot push executable ROM into invalid LoROM addresses.
+
+No change to ending eligibility or soundtrack in this build. Existing controls,
+held Machine Gun fire, laser beam, material effects and later music remain.

@@ -90,7 +90,7 @@ extern char scene11,scene11_end,map11,pal11;
 
 typedef struct {u16 magic,version,created[3],diff[3],cheat[3],next[3],clear[3],badges[3],best[3],checkpoint[3],badgesHi[3],scoreReserved;u32 runTotal[6],chapterStart[6];u16 scoreReservedEnd,check;} V7Save;
 typedef struct {u16 magic,version,created[3],diff[3],cheat[3],next[3],clear[3],badges[3],best[3],checkpoint[3],badgesHi[3],scoreReserved;u32 runTotal[6],chapterStart[6];u16 scoreReservedEnd,bossGate[3],gatePlayers[3],gateCredits[3],gateHP[6],gateWeapon[6],gateRounds[6],gateAmmo[6],gateHealthUsed[3],check;} V8Save;
-typedef struct {u16 magic,version,created[3],diff[3],cheat[3],next[3],clear[3],badges[3],best[3],checkpoint[3],badgesHi[3],scoreReserved;u32 runTotal[6],chapterStart[6];u16 scoreReservedEnd,bossGate[3],gatePlayers[3],gateCredits[3],gateHP[6],gateWeapon[6],gateRounds[6],gateAmmo[6],gateHealthUsed[3],weaponStep[3],check;} Save;
+typedef struct {u16 magic,version,created[3],diff[3],cheat[3],next[3],clear[3],badges[3],best[3],checkpoint[3],badgesHi[3],scoreReserved;u32 runTotal[6],chapterStart[6];u16 scoreReservedEnd,bossGate[3],gatePlayers[3],gateCredits[3],gateHP[6],gateWeapon[6],gateRounds[6],gateAmmo[6],gateHealthUsed[3],weaponStep[3],weaponReserved098,check;} Save;
 typedef struct {u16 magic,version,created[3],diff[3],cheat[3],next[3],clear[3],badges[3],best[3],checkpoint[3],check;} V5Save;
 typedef struct {u16 magic,version,created[3],diff[3],cheat[3],next[3],clear[3],badges[3],best[3],check;} OldSave;
 typedef struct {u16 magic,version,clear[3],badges[3],cheated[3],best[3],check;} Legacy;
@@ -220,7 +220,7 @@ u16 bphase=0,btimer=0,bcycle=0,weak=0,weakHP=0,guardHP=0,bdefended=0,exposure=0,
 s16 bx=112,by=128,partx=112,party=98;
 volatile u16 framePending=0,frameWanted=0,scrollPending=0,columnPending=0,columnWanted=32,cameraWanted=0;u16 frameShown=NO_FRAME;volatile u16 bossDrawReady063=0,bossDrawPose063=NO_FRAME,bossVisiblePose063=NO_FRAME,bossVisibleSince063=0;volatile u16 bossChunk=0;
 u16 rosterSeen[14]={0,0,0,0,0,0,0,0,0,0,0,0,0,0};
-u16 ranged_attacks=0,lunge_projectiles=0,lastSound=0,soundCounts[16]={0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0},bgJobs=0,actorJobs=0;
+u16 ranged_attacks=0,lunge_projectiles=0,lastSound=0,soundCounts[17]={0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0},bgJobs=0,actorJobs=0;
 u16 projectiles_spawned=0,projectiles_destroyed=0,parts_destroyed=0,weapons_taken=0,weapon_pickup_mask=0,enemy_lunges=0,boss_cycles=0,intro_shots_blocked=0;
 static const char *shortnames[7]={"FOREST","BRIDGE","SWAMP","OUTPOST","CBI","CHASE","LAB"};
 static const char *names[7]={"BLACKWOOD FOREST","MOTHMAN CROSSING","BLACKWATER SWAMP","DESERT RESEARCH OUTPOST","THE CBI CONSPIRACY","HIGHWAY TO THE UNKNOWN","PROJECT NIGHTFALL"};
@@ -251,7 +251,7 @@ consoleLoadSram((u8 *)&v8save,sizeof(V8Save));p=(u16 *)&v8save;for(i=0;i<91;i++)
 if(v8save.magic==0x4e46&&v8save.version==8&&v8save.check==c){memset(&save,0,sizeof(Save));memcpy(&save,&v8save,182);migrateWeapons098();writeSave();return;}c=0x71a3;
 consoleLoadSram((u8 *)&v7save,sizeof(V7Save));p=(u16 *)&v7save;for(i=0;i<55;i++)c^=p[i]+i*31;
 if(v7save.magic==0x4e46&&v7save.version==7&&v7save.check==c){memset(&save,0,sizeof(Save));memcpy(&save,&v7save,110);migrateWeapons098();writeSave();return;}c=0x71a3;
-if(save.magic==0x4e46&&save.version==6){p=(u16 *)&save;for(i=0;i<29;i++)c^=p[i]+i*31;if(p[29]==c){memset(save.bossGate,0,78);memset(save.runTotal,0,48);save.scoreReserved=save.scoreReservedEnd=0;writeSave();return;}c=0x71a3;}
+if(save.magic==0x4e46&&save.version==6){p=(u16 *)&save;for(i=0;i<29;i++)c^=p[i]+i*31;if(p[29]==c){memset(save.bossGate,0,80);memset(save.runTotal,0,48);save.scoreReserved=save.scoreReservedEnd=0;writeSave();return;}c=0x71a3;}
 consoleLoadSram((u8 *)&v5save,sizeof(V5Save));p=(u16 *)&v5save;for(i=0;i<26;i++)c^=p[i]+i*31;
 if(v5save.magic==0x4e46&&v5save.version==5&&v5save.check==c){memset(&save,0,sizeof(Save));memcpy(&save,&v5save,52);writeSave();return;}c=0x71a3;
 consoleLoadSram((u8 *)&oldsave,sizeof(OldSave));p=(u16 *)&oldsave;for(i=0;i<23;i++)c^=p[i]+i*31;
@@ -291,7 +291,7 @@ if(state==PLAY||state==REVEAL||state==BOSSDEATH){if(status&64)ppuRangeOver++;if(
 if(chaseActive){REG_HDMAEN=0;roadVblank();}
 if(scr_txt_dirty){if(!defer){textBusy=1;if(vblank_flag&&scr_txt_dirty==1){job=1;consoleVblank();textJobs062++;}}}
 videoFrames++;
-publish098();flashPhase097++;if(flashPhase097==3)flashPhase097=0;flashPalette097=bossFlash&&!flashPhase097?512:0;flashPublish097();
+flashPhase097++;if(flashPhase097==3)flashPhase097=0;flashPalette097=bossFlash&&!flashPhase097?512:0;flashPublish097();
 if(!textBusy&&iconPending098){if(iconPending098==2){dmaCopyVram(roadAtlas098(),0x5800,2048);iconPending098=1;}else{dmaCopyVram(boss?bossAtlas063():fieldAtlas062(),0x5c00,2048);iconPending098=0;}}
 else if(!textBusy&&columnPending){job=2;p=routeData();p+=(columnWanted-32)*896;dmaCopyVram(p,(columnWanted%36)*448,896);if(!(REG(0x4212)&128)){dmaLate++;dmaLateKind[2]++;}columnPending=0;bgJobs++;}
 else if(!textBusy&&entrancePending096&&(s16)(videoFrames-entranceReady096)>=0){p=entranceSource096+entranceChunk096*1024;dmaCopyVram(p,(entranceBank096?0x5000:0x4000)+entranceChunk096*512,1024);if(!entranceChunk096)dmaCopyCGram(&entrancePal096,128,32);if(!(REG(0x4212)&128)){dmaLate++;dmaLateKind[3]++;}entranceChunk096++;if(entranceChunk096==entranceChunks096){entranceShown096=entranceWanted096;entranceBuffer096=entranceBank096;entrancePending096=0;entranceHold096=0;}}
@@ -304,7 +304,7 @@ else if(!textBusy&&actorJobReady){job=5;if(!uploadActor64(actorSource,actorTarge
 
 
 if(job>=2)gfxJobs062++;
-if(vblank_flag&&scrollPending&&!columnPending){if(!chaseActive)bgSetScroll(1,cameraWanted&~7,-1);scrollPending=0;}if(chaseActive)roadTick092();pollGun();}
+if(vblank_flag&&scrollPending&&!columnPending){if(!chaseActive)bgSetScroll(1,cameraWanted&~7,-1);scrollPending=0;}if(chaseActive)roadTick092();publish098();pollGun();}
 extern char packedForm0,packedForm1,packedForm2,packedForm3,packedMorph0,packedMorph1,packedMorph2,packedMorph3;
 u8 bossStage096[6144];void unpackBoss096(u8 *source,u8 *dest);
 void setBossFrame(u16 f){u8 *p;u16 visual=stage,n,off;
@@ -325,8 +325,8 @@ else if(stage==5)p=f<4?(u8 *)&boss5:f<8?(u8 *)&bossB5:f<12?(u8 *)&bossDead5:(u8 
 else if(stage==6)p=f<4?(u8 *)&boss6:f<8?(u8 *)&bossB6:f<12?(u8 *)&bossDead6:(u8 *)&bossDeadB6;
 off=((u16 *)p)[f>=16&&visual!=8?f-16:f%4];unpackBoss096(p+off,bossStage096);bossSource=bossStage096;framePending=1;}
 
-void sound(u16 kind){if(!sfxOn)return;if(kind>15)kind=3;if(kind==4&&(u8)(spc_fwrite-spc_fread)>6){soundDropped++;return;}lastSound=kind;soundCounts[kind]++;if((u8)(spc_fwrite-spc_fread)>24){soundDropped++;return;}spcEffect(2,kind,0xb8);soundQueued++;}
-void song(u16 n){u16 i;if(track==n)return;spcStop();spcLoad(n);for(i=1;i<=16;i++)spcLoadEffect(i==5&&stage>=3?laserSample:sfxMap[n*16+i-1]);if(musicOn)spcPlay(0);track=n;}
+void sound(u16 kind){if(!sfxOn)return;if(kind>16)kind=3;if(kind==4&&(u8)(spc_fwrite-spc_fread)>6){soundDropped++;return;}lastSound=kind;soundCounts[kind]++;if((u8)(spc_fwrite-spc_fread)>24){soundDropped++;return;}spcEffect(2,kind,0xb8);soundQueued++;}
+void song(u16 n){u16 i;if(track==n)return;spcStop();spcLoad(n);for(i=1;i<=16;i++)spcLoadEffect(i==5&&stage>=3?laserSample:sfxMap[n*16+i-1]);if(stage>=3)spcLoadEffect(sfxMap[n*16+4]);if(musicOn)spcPlay(0);track=n;}
 void scene(u16 s){u16 z;rocketAge062[0]=rocketAge062[1]=99;for(z=0;z<5;z++){barX[z]=barY[z]=99;barW[z]=0;}memset(coverMap,0,sizeof(coverMap));coverStamp=999;largePending=0;largeChunk=0;giantSlot=99;REG_HDMAEN=0;chaseActive=0;actorPart=0;actorPending=0;actorJobReady=0;bossChunk=0;framePending=0;columnPending=0;scrollPending=0;frameShown=NO_FRAME;bossDrawReady063=0;bossVisiblePose063=NO_FRAME;setScreenOff();hideAll();
 oamInitGfxSet(&sprites,&sprites_end-&sprites,&spal,128,0,0x4000,OBJ_SIZE16_L32);dmaCopyVram(fieldAtlas062(),0x5c00,2048);dmaCopyCGram(&redBurst062,144,32);dmaCopyCGram(&effects090,240,32);dmaCopyCGram(&uiPal,160,32);
 if(s==0){bgInitTileSet(1,&scene0,&pal0,0,&scene0_end-&scene0,224,BG_16COLORS,0);bgInitMapSet(1,&map0,4096,SC_64x32,0x7800);}
@@ -417,7 +417,7 @@ void inputs(void){
  REG(0x4201)=0xff;
 }
 
-void prepareActor(void){u16 i,j;if(actorJobReady)return;for(j=0;j<3;j++){i=actorCursor062+j;if(i>=3)i-=3;if(actorPending&(1<<i)){actorCursor062=i+1;if(actorCursor062==3)actorCursor062=0;jobSlot=i;jobFrame=actorWanted[i];actorSource=actorData(jobFrame/16)+(jobFrame%16)*2048;if(stage==5&&jobFrame/16==1)actorSource=(u8 *)&highwayMoth+(jobFrame%16)*2048;if(entryActive098[jobSlot]&&entryStyle098[jobSlot]==2)actorSource=entryData098(foes[jobSlot].kind,0)+(jobFrame%8)*2048;actorPalette=(u8 *)&actorPals+(jobFrame/16)*32;if(stage==5&&jobFrame/16==14){actorSource=(u8 *)&highwaySaucer+(jobFrame%16)*2048;actorPalette=(u8 *)&highwaySaucerPal;}actorTarget=0x5000+i*1024;actorJobReady=1;return;}}}
+void prepareActor(void){u16 i,j;if(actorJobReady)return;for(j=0;j<3;j++){i=actorCursor062+j;if(i>=3)i-=3;if(actorPending&(1<<i)){actorCursor062=i+1;if(actorCursor062==3)actorCursor062=0;jobSlot=i;jobFrame=actorWanted[i];actorSource=actorData(jobFrame/16)+(jobFrame%16)*2048;if(stage==5&&jobFrame/16==1)actorSource=(u8 *)&highwayMoth+(jobFrame%16)*2048;actorPalette=(u8 *)&actorPals+(jobFrame/16)*32;if(stage==5&&jobFrame/16==14){actorSource=(u8 *)&highwaySaucer+(jobFrame%16)*2048;actorPalette=(u8 *)&highwaySaucerPal;}if(entryActive098[jobSlot]&&entryStyle098[jobSlot]==2){u8 *src=entryData098(foes[jobSlot].kind,0);u16 offset=((u16 *)src)[jobFrame%8];unpackEntry098(src+offset);actorSource=entryStage098;}actorTarget=0x5000+i*1024;actorJobReady=1;return;}}}
 void cursors(void){u16 i;if(state==TITLE)return;for(i=0;i<2;i++){if(i<players&&!off[i])sprite(24+i,ax[i]-16,ay[i]-16,i?12:6,0);else mappedVisible((24+i)*4,OBJ_HIDE);}}
 u16 buttonX(u16 n,u16 count){return count>3?8+(n%2)*124:8;}
 u16 buttonY(u16 n,u16 count){return 152+(count>3?n/2:n)*24;}
@@ -535,7 +535,7 @@ void shoot(u16 p){u16 i,dmg=1,w; s16 dx,dy,x;
 if(!hp[p]||respawnTimer[p]||continueWait[p])return;actingPlayer=p;if(fire[p]==2){doReload(p);return;}if(ay[p]<HUD_BOTTOM)return;if(off[p]||(reloadUntil[p]&&(s16)(reloadUntil[p]-videoFrames)>0))return;if(cool[p])return;
 if(weapon[p]&&!rounds[p]){weapon[p]=0;ammo[p]=12;laserFlash[p]=0;}w=weapon[p];if(!w&&!ammo[p]){flashshot[p]=0;sound(8);return;}
 if(!w)ammo[p]--;else {if(rounds[p])rounds[p]--;if(!rounds[p]){weapon[p]=0;ammo[p]=12;}}
-if(w==2&&burstLeft[p])burstLeft[p]--;if(w==2&&!rounds[p])burstLeft[p]=0;cool[p]=w==2?4:w==1?15:w==4?6:w==3?22:3;dmg=w==1?3:w==4?2:w==3?6:1;shotX[p]=ax[p];shotY[p]=ay[p];flashshot[p]=4;shots[p]++;if(w==4)laserEvents[p]++;sound(w==0?0:w==1||w==4?4:w==2?5:6);textdirty=1;
+if(w==2&&burstLeft[p])burstLeft[p]--;if(w==2&&!rounds[p])burstLeft[p]=0;cool[p]=w==2?4:w==1?15:w==4?6:w==3?22:3;dmg=w==1?3:w==4?2:w==3?6:1;shotX[p]=ax[p];shotY[p]=ay[p];flashshot[p]=4;shots[p]++;if(w==4)laserEvents[p]++;sound(w==0?0:w==1?(stage>=3?16:4):w==4?4:w==2?5:6);textdirty=1;
 if(boss&&bossDropActive&&bossDropAge>=60){dx=ax[p]-bossDropX;dy=ay[p]-bossDropY;if(dx<0)dx=-dx;if(dy<0)dy=-dy;if(dx<15&&dy<15){bossDropActive=0;bossDropsTaken++;grantSupply(bossDropType,p);return;}}
 if(w==3){rocketImpact062(p);if(!boss){if(!hitLoot096(p))hitPickup(p);return;}}
 if(!boss&&hitLoot096(p))return;if(!boss&&hitPickup(p))return;
@@ -577,10 +577,10 @@ void bossStep(void){u16 t,attack=bossLunge(),expected;if(targetState097){targetS
 if(stage==6&&!vesperChanged&&bossHP<=bossMaxHP/2){vesperChanged=1;sound(3);}
 /* Start warning/attack time only after the pose has reached hardware OAM. */
 expected=bphase==2?(attack?4:5):attack?(btimer<32?6:7):5;
-if((bphase!=2&&bphase!=3)||(bossVisiblePose063!=NO_FRAME&&bossVisiblePose063/32==(vesperForm&&stage==6?7:stage)&&bossVisiblePose063%32==expected&&(u16)(videoFrames-bossVisibleSince063)>=2))btimer+=logicStep;
+if(bphase>1&&bphase<4){if(bossVisiblePose063!=NO_FRAME&&bossVisiblePose063/32==(vesperForm&&stage==6?7:stage)&&bossVisiblePose063%32==expected&&(u16)(videoFrames-bossVisibleSince063)>=2)btimer+=logicStep;}else if(!poseLength098&&bossVisiblePose063!=NO_FRAME&&bossVisiblePose063%32<4)btimer+=logicStep;
 t=clockn%240;bx=64+(t<120?t:240-t);by=stage==5?64+((clockn/32)%5):132+((clockn/24)%7)*3;
-if(bphase==1&&btimer>110-difficulty*20-(bossHP<=bossMaxHP/2?18:0)){bphase=2;btimer=0;}
-if(bphase==2&&btimer>(difficulty==0?40:difficulty==1?24:20)-(vesperForm?6:0)){bphase=3;btimer=0;guardHP=2+difficulty;bdefended=0;bossShotSent=0;bossTarget=activeTarget(bcycle%players);bossLungeX=bx+16;bossLungeY=by+8;if(attack){enemy_lunges++;sound(3);}}
+if(bphase==1&&btimer>(stage==0?150:stage==1?140:stage==2?125:stage==3?112:stage==4?100:stage==5?90:80)-difficulty*20-(bossHP<=bossMaxHP/2?12:0)){bphase=2;btimer=0;}
+if(bphase==2&&btimer>(difficulty==0?40:difficulty==1?24:20)+(stage<2?16:stage==2?8:0)-(vesperForm?4:0)){bphase=3;btimer=0;guardHP=2+difficulty;bdefended=0;bossShotSent=0;bossTarget=activeTarget(bcycle%players);bossLungeX=bx+16;bossLungeY=by+8;if(attack){enemy_lunges++;sound(3);}}
 if(bphase==3&&bdefended&&!attack&&stage!=5){bphase=4;btimer=0;exposure=0;}
 if(bphase==3){
 if(!attack){if((bossVisiblePose063%32==5||(stage==3&&bossVisiblePose063%32==14))&&(u16)(videoFrames-bossVisibleSince063)>=2&&btimer>=12&&!bossShotSent){launch(handX096(0)-16,handY096(0)-16,1);bossShotSent=1;}if((bossVisiblePose063%32==5||(stage==3&&bossVisiblePose063%32==14))&&(u16)(videoFrames-bossVisibleSince063)>=2&&stage!=5&&(stage==6||bossHP<=bossMaxHP/2)&&btimer>=26&&bossShotSent==1){launch(handX096(1)-16,handY096(1)-16,1);bossShotSent=2;}if(btimer>=52&&bossShotSent==2&&stage>=3&&bossHP<=bossMaxHP/2){launch(handX096(0)-16,handY096(0)-16,1);bossShotSent=3;}if(stage==5&&btimer>=52&&bossShotSent==1){launch(handX096(0)-16,handY096(0)-16,1);bossShotSent=3;}if(btimer>(stage==5?144:100)){bphase=4;btimer=0;exposure=0;}}
@@ -716,7 +716,7 @@ void gameOverStep(void){u16 j,key=fire[0]==2||fire[1]==2,edge=key&&!gameOverRelo
 u16 bossLunge(void){if(stage==5)return 0;if(bcycle%3==0)return 1;if(bossHP>bossMaxHP/2)return 0;if(bcycle%3==2)return 1;return 0;}
 
 void dropLoot096(u16 i){u16 n=lootNext096,threshold[4]={4,9,15,22};lootKills096++;if(n>=4)return;if(lootKills096<threshold[n])return;lootNext096++;lootActive096[n]=1;lootAge096[n]=0;lootType096[n]=supplyType[n*2+1];lootStarted097[n]=0;if(lootType096[n]==2){lootActive096[n]=0;return;}lootWX096[n]=deathCenterX[i]+camera;lootY096[n]=deathCenterY[i];if(lootY096[n]<64)lootY096[n]=64;if(lootY096[n]>158)lootY096[n]=158;}
-void drawLoot096(void){u16 i,n; s16 x,y;for(i=0;i<4;i++)if(lootActive096[i]){if(lootWX096[i]-(s16)camera>=0&&lootWX096[i]-(s16)camera<=240)lootStarted097[i]=1;if(lootStarted097[i])lootAge096[i]+=logicStep;if(lootAge096[i]>(difficulty==0?384:difficulty==1?264:204)){lootActive096[i]=0;continue;}if(lootAge096[i]>(difficulty==0?324:difficulty==1?204:144)&&((clockn/8)&1))continue;x=lootWX096[i]-camera;y=lootY096[i]+(lootAge096[i]<60?lootAge096[i]/5:12);if(lootType096[i]==0)weaponPickup063(90+i,40+i,x,y);else{n=lootType096[i]==1?15:13;sprite(90+i,x-16,y-16,n,0);}}}
+void drawLoot096(void){u16 i,n; s16 x,y;for(i=0;i<4;i++)if(lootActive096[i]){if(lootWX096[i]-(s16)camera>=0&&lootWX096[i]-(s16)camera<=240)lootStarted097[i]=1;if(lootStarted097[i])lootAge096[i]+=logicStep;if(lootAge096[i]>(difficulty==0?348:difficulty==1?240:186)){lootActive096[i]=0;continue;}if(lootAge096[i]>(difficulty==0?288:difficulty==1?180:126)&&((clockn/8)&1))continue;x=lootWX096[i]-camera;y=lootY096[i]+(lootAge096[i]<60?lootAge096[i]/5:12);if(lootType096[i]==0)weaponPickup063(90+i,40+i,x,y);else{n=lootType096[i]==1?15:13;sprite(90+i,x-16,y-16,n,0);}}}
 u16 hitLoot096(u16 p){u16 i;s16 dx,dy;for(i=0;i<4;i++)if(lootActive096[i]&&lootAge096[i]>=24){dx=ax[p]-(lootWX096[i]-camera);dy=ay[p]-(lootY096[i]+(lootAge096[i]<60?lootAge096[i]/5:12));if(dx<0)dx=-dx;if(dy<0)dy=-dy;if(dx<13&&dy<13){lootActive096[i]=0;grantSupply(lootType096[i],p);return 1;}}return 0;}
 
 static const u16 weaponPieces096[30]={128,129,130,131,132,133,134,135,136,137,138,139,140,141,142,143,232,233,234,235,236,237,238,239,249,250,251,252,240,254};
@@ -742,7 +742,7 @@ damage=enemyHit(i,ax[p],ay[p])?6:4;hits[p]++;rocketVictims062++;foes[i].flash=8;
 }}
 void drawRocket062(void){u16 p,j,a; s16 r;for(p=0;p<players;p++){a=rocketAge062[p];if(a>=30)continue;r=2+a/2;if(r>14)r=14;for(j=0;j<4;j++){u16 id=120+p*4+j;s16 x=rocketX062[p]-8+(j&1?r:-r),y=rocketY062[p]-8+(j&2?r:-r);if(x<=-16||x>=256||y<HUD_BOTTOM||y>=224)continue;mappedEx(id*4,OBJ_SMALL,OBJ_SHOW);setObject(id*4,x,y,3,j&1,0,456,7);}rocketAge062[p]+=logicStep;}}
 
-u16 pickupArt063(void){u16 w=nextWeapon098();return w==4?3:w==3?0:w;}
+u16 pickupArt063(void){u16 w=nextWeapon098();return w-1;}
 u8 *fieldAtlas062(void){u16 n=pickupArt063();if(!n)return (u8 *)&fieldIcons063_0;if(n==1)return (u8 *)&fieldIcons063_1;if(n==2)return (u8 *)&fieldIcons063_2;return (u8 *)&fieldIcons063_3;}
 u8 *bossAtlas063(void){u16 n=pickupArt063();if(!n)return (u8 *)&bossIcons063_0;if(n==1)return (u8 *)&bossIcons063_1;if(n==2)return (u8 *)&bossIcons063_2;return (u8 *)&bossIcons063_3;}
 void weaponPickup063(u16 left,u16 right,s16 x,s16 y){u16 j,id; s16 xx,yy=y-8;for(j=0;j<2;j++){xx=x-12+j*16;id=j?right:left;if(xx<=-16||xx>=256||yy<HUD_BOTTOM||yy>=224)continue;mappedEx(id*4,OBJ_SMALL,OBJ_SHOW);setObject(id*4,xx,yy,3,0,0,480+j*2,chaseActive?6:2);}}

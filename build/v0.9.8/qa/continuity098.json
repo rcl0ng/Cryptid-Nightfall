@@ -1,0 +1,9 @@
+{
+  "checkpoint_retry_full_HP_preserves_resources": true,
+  "replay_next_chapter_preserves_campaign": true,
+  "collapse_to_morph_exact_native_position_pixels": true,
+  "all_sixteen_native_morph_frames": true,
+  "Vesperoth_cast_transitions": true,
+  "Vesperoth_no_drift_or_wrap_700frames": true,
+  "ROM_SHA256": "cc7411f4d87df76ced0c6bc2fa35e64f34b5190c040807643b98bddd1fb94115"
+}

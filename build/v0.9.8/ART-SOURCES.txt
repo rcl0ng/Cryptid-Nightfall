@@ -95,3 +95,8 @@ V0.9.63: native HUD pickup exports, compact effects, foamy waves, pale rings
 and three-row backing edited with tools/art063.py; existing music retained.
 
 Reconstructed v0.9.7: tools/art097.py edits indexed game artwork using Pillow/NumPy; reference097 preserves inputs. New Rookie/Partial splash compositions derive from existing illustrated game backgrounds, with original radio overlay artwork. No new music was generated.
+
+V0.9.8: approved claw-free sand-crab reference (sand-crab-approved-v098.png),
+indexed into the native palette by tools/art098.py. Movement cycles and boss
+bridges are native indexed edits of existing game art. Vesper collapse/morph
+uses a shared palette and exact endpoints. No additional music changes.

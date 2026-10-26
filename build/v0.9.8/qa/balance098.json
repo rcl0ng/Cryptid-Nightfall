@@ -1,0 +1,139 @@
+{
+  "native_pistol_misses_reload_trials": [
+    {
+      "chapter": 1,
+      "shot_interval_frames": 22,
+      "complete": true,
+      "attempts": 12,
+      "frames_after_reaction": 264
+    },
+    {
+      "chapter": 2,
+      "shot_interval_frames": 22,
+      "complete": true,
+      "attempts": 12,
+      "frames_after_reaction": 264
+    },
+    {
+      "chapter": 4,
+      "shot_interval_frames": 18,
+      "complete": true,
+      "attempts": 18,
+      "frames_after_reaction": 364
+    },
+    {
+      "chapter": 7,
+      "shot_interval_frames": 18,
+      "complete": true,
+      "attempts": 18,
+      "frames_after_reaction": 364
+    },
+    {
+      "chapter": "Vesperoth",
+      "shot_interval_frames": 18,
+      "complete": true,
+      "attempts": 18,
+      "frames_after_reaction": 364
+    }
+  ],
+  "pacing_table": [
+    {
+      "chapter": 1,
+      "targets": 2,
+      "HP_each": 5,
+      "Agent_solo_seconds": 6.5,
+      "Agent_coop_seconds": 4.87,
+      "Agent_attacker_cap": 1,
+      "Agent_spawn_gap_frames": 100,
+      "deliberate_pistol_model": 0.743,
+      "practiced_pistol_model": 0.998,
+      "experienced_pistol_model": 1.0
+    },
+    {
+      "chapter": 2,
+      "targets": 2,
+      "HP_each": 5,
+      "Agent_solo_seconds": 6.3,
+      "Agent_coop_seconds": 4.72,
+      "Agent_attacker_cap": 1,
+      "Agent_spawn_gap_frames": 93,
+      "deliberate_pistol_model": 0.66,
+      "practiced_pistol_model": 0.995,
+      "experienced_pistol_model": 1.0
+    },
+    {
+      "chapter": 3,
+      "targets": 2,
+      "HP_each": 5,
+      "Agent_solo_seconds": 6.0,
+      "Agent_coop_seconds": 4.5,
+      "Agent_attacker_cap": 2,
+      "Agent_spawn_gap_frames": 86,
+      "deliberate_pistol_model": 0.555,
+      "practiced_pistol_model": 0.989,
+      "experienced_pistol_model": 1.0
+    },
+    {
+      "chapter": 4,
+      "targets": 3,
+      "HP_each": 5,
+      "Agent_solo_seconds": 9.0,
+      "Agent_coop_seconds": 6.75,
+      "Agent_attacker_cap": 2,
+      "Agent_spawn_gap_frames": 79,
+      "deliberate_pistol_model": 0.671,
+      "practiced_pistol_model": 0.999,
+      "experienced_pistol_model": 1.0
+    },
+    {
+      "chapter": 5,
+      "targets": 3,
+      "HP_each": 5,
+      "Agent_solo_seconds": 8.5,
+      "Agent_coop_seconds": 6.37,
+      "Agent_attacker_cap": 3,
+      "Agent_spawn_gap_frames": 72,
+      "deliberate_pistol_model": 0.465,
+      "practiced_pistol_model": 0.997,
+      "experienced_pistol_model": 1.0
+    },
+    {
+      "chapter": 6,
+      "targets": 3,
+      "HP_each": 5,
+      "Agent_solo_seconds": 8.0,
+      "Agent_coop_seconds": 6.0,
+      "Agent_attacker_cap": 3,
+      "Agent_spawn_gap_frames": 65,
+      "deliberate_pistol_model": 0.239,
+      "practiced_pistol_model": 0.982,
+      "experienced_pistol_model": 1.0
+    },
+    {
+      "chapter": 7,
+      "targets": 3,
+      "HP_each": 5,
+      "Agent_solo_seconds": 7.5,
+      "Agent_coop_seconds": 5.62,
+      "Agent_attacker_cap": 3,
+      "Agent_spawn_gap_frames": 58,
+      "deliberate_pistol_model": 0.052,
+      "practiced_pistol_model": 0.929,
+      "experienced_pistol_model": 1.0
+    },
+    {
+      "chapter": "Vesperoth",
+      "targets": 3,
+      "HP_each": 5,
+      "Agent_solo_seconds": 7.0,
+      "Agent_coop_seconds": 5.25,
+      "Agent_attacker_cap": 0,
+      "Agent_spawn_gap_frames": 0,
+      "deliberate_pistol_model": 0.002,
+      "practiced_pistol_model": 0.776,
+      "experienced_pistol_model": 0.999
+    }
+  ],
+  "model_limit": "Model estimates concern target timing only; not campaign clear probabilities or human fun.",
+  "ROM_SHA256": "cc7411f4d87df76ced0c6bc2fa35e64f34b5190c040807643b98bddd1fb94115"
+}

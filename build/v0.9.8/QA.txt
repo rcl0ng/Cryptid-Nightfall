@@ -1,22 +1,31 @@
-v0.9.7 RECONSTRUCTED RELEASE — FOCUSED VALIDATION
-ROM SHA256: 62b5962f58e04fd22f249ce4e40cb16945dd1683c52e7b98c73da762976f6dee
+v0.9.8 FOCUSED VALIDATION
+ROM SHA256: cc7411f4d87df76ced0c6bc2fa35e64f34b5190c040807643b98bddd1fb94115
 
-PASS art097: 288 actor masks/bounds, 16 highway masks, opaque body anchors,
-UFO hover identity, 17 distinct panel-fitting dialogue pages.
-PASS field097: actual displayed walking/flying six-pose order and holds,
-foreground enlarged badge, supply expiry, removed health box, P2 trigger join
-with one credit grant, two Agent/three Veteran simultaneous ranged attackers.
-PASS boss097: two-hit targets and ordinary damage, cancellation, solo/co-op
-25% punishment and 75% clock, conditional healing, native highlight publication,
-rocket damage to multiple targets, UFO beam sweeping both agents, road stop at
-fully revealed entrance before old600frame timer.
-PASS saves_endings097: real v7 SRAM migration, campaign boss loadout/scores,
-credit debit after real reset, separate replay retry preserving campaign save,
-all five final-defeat routes, distinct native ending graphics, all17 pages,
-early reveal, held-trigger protection and one-second fresh-press advance.
+PASS art098: 36distinct six-pose actor cycles, 288matching masks/bounds,
+256 boss pose slots/bounds, 32 horizon-entry frames, exact Vesper collapse/morph
+and Vesperoth morph endpoints with shared palette. All RLE roundtrips verified
+by the art exporter.
+PASS field098: actual native complete walk/flight cycles, minimum pose holds,
+first-attack cycle gate, Shotgun/Machine Gun/Rocket Launcher pickup sequence,
+Agent supply expiry, offscreen/horizon entry, real highway hit with Damaged
+visible 86 of 90 sampled frames.
+PASS boss098: five-hit foreground markers, body shield and normal damage after
+cancel, one rocket clearing multiple targets without body damage, all seven
+cast/lunge/recovery sequences, co-op UFO beam and 25% penalty to both players,
+all six pre-final bosses stationary and actively smoking until trigger.
+PASS continuity098: full HP checkpoint retry retaining resources, Next Chapter
+replay action retaining campaign data, every Vesper collapse pose, exact native
+collapse-to-morph pixels/position, all 16 morph frames, Vesperoth cast bridges,
+final smolder stays fixed 700 frames after prompt.
+PASS balance098: measured target windows, native solo pistol challenges with
+misses and an actual reload, seeded 3000-trial timing models per chapter/profile.
+PASS saves098: complete v8-prefix migration except explicit legacy Laser ID,
+v9 save survives reset, v7 progress/scores migrate. New save size 192 bytes,
+aligned with checksum in its final word.
 
-Uses Linux Snes9x IR Gun debug core, simulated input and bounded numerical
-fixtures. Not a full human campaign or Windows/Wiimote hardware certification.
-Older unreported bugs were not rerun. Exact late-boss target pacing and art feel
-need playtesting. This recreation is not byte-identical to the lost build.
+Native runs assert zero late DMA/road NMI and zero PPU sprite range/time overflows.
+Uses the Linux Snes9x IR Gun debug core, simulated input and bounded fixtures.
+This is not a full human campaign or Windows/Wiimote hardware certification.
+Difficulty estimates concern target timing, not campaign win rates. Existing
+unreported issues/endings/music were not swept again. Please playtest feel.
 ZIP CRC and every extracted file byte are verified during packaging.

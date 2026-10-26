@@ -1,0 +1,8 @@
+Map_LoROMMap
+{
+  "v8_to_v9_preserves_all_old_fields_and_migrates_legacy_laser": true,
+  "v9_reset_roundtrip": true,
+  "v7_to_v9_preserves_progress_scores": true,
+  "ROM_SHA256": "cc7411f4d87df76ced0c6bc2fa35e64f34b5190c040807643b98bddd1fb94115"
+}
+PASS saves098

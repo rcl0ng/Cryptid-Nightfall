@@ -1603,7 +1603,7 @@ bossBridge7: .incbin "assets/bossBridge7.rle"
 .ends
 
 .section "entry098_1" superfree
-entry098_1: .incbin "assets/entry098_1.pic"
+entry098_1: .incbin "assets/entry098_1.rle"
 .ends
 
 .section "entryMask098_1" superfree
@@ -1615,7 +1615,7 @@ entryBounds098_1: .incbin "assets/entryBounds098_1.bin"
 .ends
 
 .section "entry098_3" superfree
-entry098_3: .incbin "assets/entry098_3.pic"
+entry098_3: .incbin "assets/entry098_3.rle"
 .ends
 
 .section "entryMask098_3" superfree
@@ -1627,7 +1627,7 @@ entryBounds098_3: .incbin "assets/entryBounds098_3.bin"
 .ends
 
 .section "entry098_14" superfree
-entry098_14: .incbin "assets/entry098_14.pic"
+entry098_14: .incbin "assets/entry098_14.rle"
 .ends
 
 .section "entryMask098_14" superfree
@@ -1639,7 +1639,7 @@ entryBounds098_14: .incbin "assets/entryBounds098_14.bin"
 .ends
 
 .section "entry098_16" superfree
-entry098_16: .incbin "assets/entry098_16.pic"
+entry098_16: .incbin "assets/entry098_16.rle"
 .ends
 
 .section "entryMask098_16" superfree
@@ -1652,4 +1652,18 @@ entryBounds098_16: .incbin "assets/entryBounds098_16.bin"
 
 .section "roadRewards098laser" superfree
 roadRewards3: .incbin "assets/roadRewards3.pic"
+.ends
+
+; LoROM banks7e/7f are CPU WRAM mirrors; never place code/data there.
+
+.bank 126 slot 0
+.org 0
+.section "reserved_cpu_wram_126" force
+.dsb 32768,0
+.ends
+
+.bank 127 slot 0
+.org 0
+.section "reserved_cpu_wram_127" force
+.dsb 32768,0
 .ends

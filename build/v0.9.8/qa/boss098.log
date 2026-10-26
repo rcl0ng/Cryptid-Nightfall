@@ -1,0 +1,131 @@
+Map_LoROMMap
+{
+  "five_HP_foreground_targets_and_body_shield": true,
+  "normal_body_damage_resumes": true,
+  "rocket_splash_clears_multiple_five_HP_targets_without_body_damage": true,
+  "all_boss_cast_and_lunge_transitions": [
+    {
+      "chapter": 1,
+      "visible_frames": [
+        0,
+        2,
+        4,
+        5,
+        6,
+        7,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21
+      ]
+    },
+    {
+      "chapter": 2,
+      "visible_frames": [
+        0,
+        2,
+        4,
+        5,
+        6,
+        7,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21
+      ]
+    },
+    {
+      "chapter": 3,
+      "visible_frames": [
+        0,
+        2,
+        4,
+        5,
+        6,
+        7,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21
+      ]
+    },
+    {
+      "chapter": 4,
+      "visible_frames": [
+        2,
+        4,
+        5,
+        6,
+        7,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21
+      ]
+    },
+    {
+      "chapter": 5,
+      "visible_frames": [
+        0,
+        2,
+        4,
+        5,
+        6,
+        7,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21
+      ]
+    },
+    {
+      "chapter": 6,
+      "visible_frames": [
+        2,
+        5,
+        18,
+        19
+      ]
+    },
+    {
+      "chapter": 7,
+      "visible_frames": [
+        0,
+        3,
+        4,
+        5,
+        6,
+        7,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21
+      ]
+    }
+  ],
+  "centered_UFO_beam_sweep_25percent_both": true,
+  "fixed_smolder_until_trigger_all_six_bosses": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6
+  ],
+  "ROM_SHA256": "cc7411f4d87df76ced0c6bc2fa35e64f34b5190c040807643b98bddd1fb94115"
+}
+PASS boss098

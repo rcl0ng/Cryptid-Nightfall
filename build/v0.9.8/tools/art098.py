@@ -40,7 +40,7 @@ ab=bytearray(orig('actorBounds.bin'));sheet=Image.new('RGB',(384,18*64),(5,9,12)
 for k in range(18):
  raw=orig(f'actor{k}.pic');fs=[fi(raw[i*2048:(i+1)*2048]) for i in range(16)]
  for bank in [0,8]:
-  for f in range(6):fs[bank+f]=gait(fi(raw[bank*2048:(bank+1)*2048]),f,k in [1,3,15,16,17],k in [8,10,14])
+  for f in range(6):fs[bank+f]=gait(fi(raw[bank*2048:(bank+1)*2048]),f,k in [1,3,15,16,17],k==14)
  (A/f'actor{k}.pic').write_bytes(b''.join(map(fb,fs)));(A/f'mask{k}.bin').write_bytes(b''.join(np.packbits(np.asarray(q)!=0,axis=1).tobytes() for q in fs))
  for f,q in enumerate(fs):ab[(k*16+f)*4:(k*16+f+1)*4]=bound(q)
  for f,q in enumerate(fs[8:14]):sheet.paste(rgb(np.asarray(q),orig('actorPals.pal')[k*32:(k+1)*32]),(f*64,k*64))
@@ -54,7 +54,7 @@ for name in ['highwayMoth','highwaySaucer']:
 for k in [1,3,14,16]:
  raw=(A/'highwayMoth.pic').read_bytes() if k==1 else (A/'highwaySaucer.pic').read_bytes() if k==14 else (A/f'actor{k}.pic').read_bytes();frames=[]
  for f,size in enumerate([8,14,20,26,32,40,48,56]):
-  im=fi(raw[(8+f%6)*2048:(9+f%6)*2048]);b=bound(im);q=im.crop((b[0],b[1],b[2]+1,b[3]+1));q.thumbnail((size,size),Image.Resampling.NEAREST);out=Image.new('P',(64,64));paste(out,q,((64-q.width)//2,60-q.height));frames.append(out)
+  im=fi(raw[8*2048:9*2048]);b=bound(im);q=im.crop((b[0],b[1],b[2]+1,b[3]+1));extent=8+round((max(q.size)-8)*f/7);ratio=extent/max(q.size);q=q.resize((max(1,round(q.width*ratio)),max(1,round(q.height*ratio))),Image.Resampling.NEAREST);out=Image.new('P',(64,64));paste(out,q,((b[0]+b[2]+1)//2-q.width//2,b[3]+1-q.height));frames.append(im.copy() if f==7 else out)
  (A/f'entry098_{k}.pic').write_bytes(b''.join(map(fb,frames)));(A/f'entry098_{k}.bin').write_bytes(b''.join(np.packbits(np.asarray(q)!=0,axis=1).tobytes() for q in frames));(A/f'entryBounds098_{k}.bin').write_bytes(b''.join(map(bound,frames)))
 
 def native_rgb(im,pal):return rgb(np.asarray(im),pal)
@@ -94,6 +94,18 @@ families[3].extend([release,morph(crab[5],release,.5)])
 vp=orig('bossPals.pal')[192:224];fp=orig('form.pal');a=native_rgb(families[6][0],vp);b=native_rgb(families[7][0],fp);mix=Image.new('RGB',(256,96));mix.paste(a,(0,0));mix.paste(b,(128,0));q=mix.quantize(colors=15,method=Image.Quantize.MEDIANCUT);cc=np.array(q.getpalette()[:45],np.uint8).reshape(15,3);cc=cc[np.argsort(cc@np.array([.21,.72,.07]))];shared=b'\0\0'+b''.join(struct.pack('<H',(int(r)>>3)|((int(g)>>3)<<5)|((int(b)>>3)<<10)) for r,g,b in cc)
 for k,old in [(6,vp),(7,fp)]:families[k]=[nearest(native_rgb(im,old),shared,np.asarray(im)!=0) for im in families[k]]
 bp[192:224]=shared;(A/'form.pal').write_bytes(shared)
+# First-form Vesper attacks retain his exact human head/coat, rather than the
+# legacy alternate head/limb renderings. Articulate arms around the same torso.
+base=families[6][0];bb=bound(base);xx0,yy0,xx1,yy1=bb;cx=(xx0+xx1)//2;head=yy0+(yy1-yy0)*3//10;hip=yy0+(yy1-yy0)*3//5;half=max(8,(xx1-xx0)//5)
+for f,angle in [(4,45),(5,80)]:
+ out=Image.new('P',(128,96));paste(out,base.crop((xx0,yy0,xx1+1,head)),(xx0,yy0));paste(out,base.crop((cx-half,head,cx+half,yy1+1)),(cx-half,head))
+ for side,(left,right) in enumerate([(xx0,cx-half),(cx+half,xx1+1)]):
+  arm=base.crop((left,head,right,hip+8));arm=arm.rotate(angle if side else -angle,Image.Resampling.NEAREST,expand=True);paste(out,arm,(left-(arm.width-(right-left))//2+(-3 if not side else 3),max(2,head-10)))
+ families[6][f]=out
+part=base.crop((xx0,yy0,xx1+1,yy1+1))
+for f,w,h in [(6,min(112,part.width+14),min(88,part.height)),(7,min(124,part.width+28),92)]:
+ out=Image.new('P',(128,96));q=part.resize((w,h),Image.Resampling.NEAREST);paste(out,q,((128-w)//2,94-h));families[6][f]=out
+
 for k,fs in enumerate(families):
  if k!=3 and k!=5:
   base=fs[0]
@@ -145,11 +157,13 @@ for k in range(4):
 mini=Image.new('P',(8,8));d=ImageDraw.Draw(mini);d.polygon([(1,0),(6,0),(7,2),(6,5),(3,7),(1,5),(0,2)],fill=15,outline=4);d.line([(4,2),(2,2),(2,4),(4,4)],fill=1)
 raw=bytearray(orig('healthbars.pic'));raw[10*32:11*32]=bytes(packed(mini));(A/'healthbars.pic').write_bytes(raw)
 # Road atlas for the explicit laser weapon id4.
-im=Image.fromarray(unpack(orig('roadRewards1.pic'),128,32),'P');gun=Image.new('P',(24,16));pieces=[249,250,251,252,240,254]
+im=Image.fromarray(unpack(orig('roadRewards1.pic'),128,32),'P');gun=Image.new('P',(24,16));pieces=[134,135,136,137,138,139]
 for i,n in enumerate(pieces):
- b=orig('hudTail096.pic') if n==254 else orig('rewardTiles.pic')[(n-232)*32:(n-231)*32];gun.paste(Image.fromarray(unpack(b,8,8),'P'),(i%3*8,i//3*8))
+ b=orig('hudWeapons.pic')[(n-128)*32:(n-127)*32];gun.paste(Image.fromarray(unpack(b,8,8),'P'),(i%3*8,i//3*8))
 im.paste(0,(32,0,64,32));im.paste(gun,(36,8));(A/'roadRewards3.pic').write_bytes(bytes(packed(im)))
 from compress096 import group
+for k in [1,3,14,16]:
+ raw=(A/f'entry098_{k}.pic').read_bytes();group(f'entry098_{k}',[raw[i:i+2048] for i in range(0,len(raw),2048)])
 for k in range(8):raw=(A/f'bossBridge{k}.pic').read_bytes();group(f'bossBridge{k}',[raw[i:i+6144] for i in range(0,len(raw),6144)])
 preview=Image.new('RGB',(128*8,96*8),(6,9,13))
 for k,fs in enumerate(families):

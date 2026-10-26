@@ -14,3 +14,5 @@ void resetPose098(void);u16 poseReady098(u16 key,u16 hold);void smolder098(void)
 void spawnEntry098(u16 i);u16 moveEntry098(u16 i);u8 *entryData098(u16 kind,u16 mask);u8 *entryBounds098(u16 kind);
 u16 nextWeapon098(void);void giveWeapon098(void);u8 *roadAtlas098(void);void migrateWeapons098(void);
 void weaponLabel098(u16 p);void bossBadgeHud098(void);void ufoMark098(void);
+
+u8 entryStage098[2048];void unpackEntry098(u8 *src);

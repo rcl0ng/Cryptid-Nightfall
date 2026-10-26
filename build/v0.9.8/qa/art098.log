@@ -1,0 +1,9 @@
+{
+  "distinct_native_actor_cycles": 36,
+  "matching_actor_masks_bounds": 288,
+  "boss_frames_and_bridges_checked": 256,
+  "exact_collapsed_Vesper_and_Vesperoth_morph_endpoints": true,
+  "authored_horizon_entry_frames": 32,
+  "ROM_SHA256": "cc7411f4d87df76ced0c6bc2fa35e64f34b5190c040807643b98bddd1fb94115"
+}
+PASS art098

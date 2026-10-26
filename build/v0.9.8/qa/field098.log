@@ -1,0 +1,15 @@
+Map_LoROMMap
+{
+  "actual_native_complete_walking_and_flight_cycles": true,
+  "first_attack_waits_for_full_visible_cycle": true,
+  "saved_campaign_pickup_order": [
+    1,
+    2,
+    3
+  ],
+  "Agent_window": 216,
+  "offscreen_and_all_eight_horizon_growth_frames": true,
+  "highway_damaged_graphic_visible_frames": 86,
+  "ROM_SHA256": "cc7411f4d87df76ced0c6bc2fa35e64f34b5190c040807643b98bddd1fb94115"
+}
+PASS field098

@@ -1,39 +1,38 @@
-CRYPTID: NIGHTFALL v0.9.7 — RECONSTRUCTED RELEASE
+CRYPTID: NIGHTFALL v0.9.8
 
-Open Cryptid_Nightfall_v0.9.7.sfc in the Snes9x IR Gun setup.
-Back up your battery save (.srm), then rename a copy to the new ROM basename.
-Version 7 battery saves migrate to version 8. Use SRAM when upgrading; older
-ROM emulator save states are incompatible.
+Open Cryptid_Nightfall_v0.9.8.sfc in your Snes9x IR Gun setup.
+Back up your .srm, then copy/rename it to match the new ROM basename.
+Battery saves v7/v8 migrate to v9. Older ROM emulator save states are incompatible.
 
-This release was recreated from v0.9.63 after the earlier v0.9.7 workspace
-became unavailable. It is a new ROM with newly reconstructed code and native
-art; it is not a byte-identical recovery of the unavailable build.
+Six distinct walking/flying poses are held after actual screen publication.
+Ordinary enemies travel more slowly and finish a visible cycle before attacking.
+Bosses use new intermediate poses for casting, lunging and recovery. The sand
+crab uses the approved claw-free body and fanged-mouth projectile attack.
 
-Two-hit body targets occasionally challenge you before a boss special attack.
-Chapters 1–3 have two targets; later bosses have three. Rockets can hit multiple
-targets. Clearing all targets cancels the attack. Co-op gets 75% of solo time.
-Failure costs 25% of maximum HP: a committed lunge threatens both agents; The
-Strange Saucer instead sweeps a beam left-to-right in its lunge attack slot.
-Normal boss body damage and projectile shooting remain available.
+Five-hit body targets appear every other boss cycle, after a visible windup.
+Chapters 1-3 have two targets; later bosses have three. While markers are up,
+shoot the targets: the rest of the boss is shielded. Rockets can hit several.
+The solo clock accounts for pistol misses and a reload; co-op gets 75% time.
+Failure still costs 25% maximum HP. The Strange Saucer uses its sweeping beam.
+Early chapters limit overlapping attackers; pressure increases through the game.
 
-Boss entrances save before dialogue, preserving players, health, loadout,
-credits and scores. Credit losses persist after reset. Chapter replay uses a
-separate RAM retry checkpoint and preserves the campaign checkpoint.
+Boss smoke surrounds the shrinking body; defeated bosses stay still and smolder
+until a fresh trigger press. Vesper collapses before the fake victory prompt.
+The transformation begins at that exact fallen sprite and grows into Vesperoth.
 
-Walking/flying poses have stronger limb/wing movement and displayed pose holds.
-Large pulsing CBI shields, white empty badge outlines, gray boss-death smoke,
-foreground charging, consistent sand-crab poses and hover-only UFO silhouettes.
-The highway stops as the base entrance becomes fully visible.
+Highway enemies enter from the edges or grow from the horizon. The Strange
+Saucer travels from its last highway location to its higher combat position.
+Its beam has an electric core; highway damage feedback stays visible longer.
 
-More overlapping fire and faster boss follow-ups increase pressure. Extra-credit
-collectibles are removed; ordinary Agent/Veteran health supplies are reduced.
-Boss healing only drops when a living agent is at 25% HP or lower, once per form.
-Supplies use the badge windows: Rookie 6s, Agent 4s, Veteran 3s, with expiry blink.
-P2 can Pull Trigger To Join, adding 3 shared credits or 5 on Rookie once.
+Weapons progress across the campaign: Shotgun, Machine Gun, Rocket Launcher,
+then the repeating special-weapon sequence. Laser is a separate weapon identity,
+so carrying a Shotgun into a later chapter no longer changes it into a laser.
+The full Rocket Launcher name appears in the lower weapon HUD.
 
-Five distinct ending splash screens and 17 original dialogue pages use the same
-bottom panel. Final victory goes directly to the selected ending. Pull trigger
-to reveal text; release and press again after one second to advance.
+Next Chapter works after chapter-select replays without replacing campaign saves.
+Boss-checkpoint retries restore full HP while retaining scores, loadout and credits.
+HUD mini badges match the CBI shield. Pickup windows are 10% shorter: Rookie 5.4s,
+Agent 3.6s,Veteran 2.7s. Five endings and chapter-specific music are retained.
 
-See QA.txt for focused validation and limits. Source, native assets and tools
-are included in the established folder structure. Balance needs playtesting.
+Source, indexed assets, art tools and focused native QA are included in the same
+project folder structure. See CHANGES-v0.9.8.txt, BALANCE-v0.9.8.txt and QA.txt.

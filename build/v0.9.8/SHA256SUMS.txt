@@ -1,1 +1,1 @@
-62b5962f58e04fd22f249ce4e40cb16945dd1683c52e7b98c73da762976f6dee  Cryptid_Nightfall_v0.9.7.sfc
+cc7411f4d87df76ced0c6bc2fa35e64f34b5190c040807643b98bddd1fb94115  Cryptid_Nightfall_v0.9.8.sfc

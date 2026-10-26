@@ -1,1 +1,4 @@
-Work in progress: native animation, approved sand crab, target/saving/UI changes. Not yet compiled or release-tested. Main release remains v0.9.7.
+v0.9.8 COMPLETE. Final source/assets/tools and focused native QA are in build/v0.9.8.
+ROM and verified full project ZIP are uploaded on main.
+ROM SHA256: cc7411f4d87df76ced0c6bc2fa35e64f34b5190c040807643b98bddd1fb94115
+ZIP SHA256: b55e6eff69d389bcb048bdcdf0204d467165943a8c53aa7d9b7a0bfac7f40b96

@@ -24,7 +24,7 @@ def replacefn(s,sig,new):a,b,_=fun(s,sig);return s[:a]+new+s[b:]
 def editfn(s,sig,edit):a,b,old=fun(s,sig);return s[:a]+edit(old)+s[b:]
 c=(R/'nightfall.c').read_text().replace('v0.9.7','v0.9.8');v=(R/'v085.inc').read_text();q=(R/'v097.inc').read_text()
 save=re.search(r'typedef struct \{[^\n]+\} Save;',c).group(0)
-c=sub(c,save,save.replace('} Save;','} V8Save;')+'\n'+save.replace('gateHealthUsed[3],check','gateHealthUsed[3],weaponStep[3],check'))
+c=sub(c,save,save.replace('} Save;','} V8Save;')+'\n'+save.replace('gateHealthUsed[3],check','gateHealthUsed[3],weaponStep[3],weaponReserved098,check'))
 c=sub(c,'Save save;V7Save','Save save;V8Save v8save;V7Save')
 c=sub(c,'#include "v097.h"','#include "v097.h"\n#include "v098.h"')
 c=sub(c,'save.version=8;','save.version=9;');c=sub(c,'save.version==8&&save.check==checksum()','save.version==9&&save.check==checksum()')
@@ -33,13 +33,14 @@ c=c[:at]+'''consoleLoadSram((u8 *)&v8save,sizeof(V8Save));p=(u16 *)&v8save;for(i
 if(v8save.magic==0x4e46&&v8save.version==8&&v8save.check==c){memset(&save,0,sizeof(Save));memcpy(&save,&v8save,182);migrateWeapons098();writeSave();return;}c=0x71a3;
 '''+c[at:]
 c=sub(c,'memcpy(&save,&v7save,110);writeSave();','memcpy(&save,&v7save,110);migrateWeapons098();writeSave();')
-c=sub(c,'memset(save.bossGate,0,72);','memset(save.bossGate,0,78);')
+c=sub(c,'memset(save.bossGate,0,72);','memset(save.bossGate,0,80);')
 c=sub(c,'save.bossGate[slot]=0;save.badgesHi','save.bossGate[slot]=0;save.weaponStep[slot]=0;save.badgesHi')
 c=sub(c,'if(!n)gateClear097();','if(!n){gateClear097();if(replayRun)replayWeapon098=save.weaponStep[slot];}')
 c=sub(c,'void continueSection(void){u16 i;','void continueSection(void){u16 i;resetPose098();ufoEntryValid098=0;iconPending098=0;')
 c=sub(c,'actorShown[i]=NO_FRAME;waterEntry[i]=0;','actorShown[i]=actorVisible098[i]=NO_FRAME;actorDraw098[i]=0;entryActive098[i]=walkLoops098[i]=travelRemainder098[i]=0;waterEntry[i]=0;')
-c=sub(c,'if(vblank_flag&&targetState097==1&&targetDraw097)targetReady097=1;','publish098();')
+c=sub(c,'if(vblank_flag&&targetState097==1&&targetDraw097)targetReady097=1;','')
 c=sub(c,'if(!textBusy&&columnPending){','if(!textBusy&&iconPending098){if(iconPending098==2){dmaCopyVram(roadAtlas098(),0x5800,2048);iconPending098=1;}else{dmaCopyVram(boss?bossAtlas063():fieldAtlas062(),0x5c00,2048);iconPending098=0;}}\nelse if(!textBusy&&columnPending){')
+c=sub(c,'pollGun();}', 'publish098();pollGun();}')
 c=sub(c,'columnPending||entrancePending096||framePending||largePending||actorJobReady','iconPending098||columnPending||entrancePending096||framePending||largePending||actorJobReady')
 c=sub(c,'targetDraw097=0;if(counterFlash096)','targetDraw097=0;memset(actorDraw098,0,sizeof(actorDraw098));if(counterFlash096)')
 sig='void setBossFrame(u16 f)'
@@ -73,7 +74,7 @@ c=sub(c,'cool[p]=w==2?4:w==1?(stage>=3?6:15):w==3?22:3;dmg=w==1?(stage>=3?2:3):w
 c=sub(c,'sound(w==0?0:w==1?4:w==2?5:6)','sound(w==0?0:w==1||w==4?4:w==2?5:6)')
 c=c.replace('(weapon[i]==1&&stage>=3)','weapon[i]==4')
 c=sub(c,'u16 weaponPiece096(u16 w,u16 i){if(w==1&&stage>=3)return weaponPieces096[24+i];return weaponPieces096[w*6+i];}','u16 weaponPiece096(u16 w,u16 i){return weaponPieces096[(w>4?0:w)*6+i];}')
-c=replacefn(c,'u16 pickupArt063(void)','u16 pickupArt063(void){u16 w=nextWeapon098();return w==4?3:w==3?0:w;}')
+c=replacefn(c,'u16 pickupArt063(void)','u16 pickupArt063(void){u16 w=nextWeapon098();return w-1;}')
 start='text062(p?20:0,27,weapon[p]==0?"PISTOL":weapon[p]==1?(stage>=3?"LASER":"SHOTGUN"):weapon[p]==2?"Machine Gun":"ROCKET",12);'
 c=sub(c,start,'weaponLabel098(p);')
 c=sub(c,'for(j=0;j<3;j++)putMap(14+j,2,0x3c00+153+(badgeCollected(j)?1:0));','bossBadgeHud098();')
@@ -97,8 +98,8 @@ c=sub(c,'actorSource=','actorSource=')
 sig='void prepareActor(void)';a,b,body=fun(c,sig)
 body=body.replace('((jobFrame%16>=8?4:0)+jobFrame%4)*2048','(jobFrame%16)*2048')
 body=body.replace('actorSource=','actorSource=')
-pos=body.index('actorPalette=')
-body=body[:pos]+'if(entryActive098[jobSlot]&&entryStyle098[jobSlot]==2)actorSource=entryData098(foes[jobSlot].kind,0)+(jobFrame%8)*2048;'+body[pos:]
+pos=body.index('actorTarget=')
+body=body[:pos]+'if(entryActive098[jobSlot]&&entryStyle098[jobSlot]==2){u8 *src=entryData098(foes[jobSlot].kind,0);u16 offset=((u16 *)src)[jobFrame%8];unpackEntry098(src+offset);actorSource=entryStage098;}'+body[pos:]
 c=c[:a]+body+c[b:]
 c=sub(c,'if(stage==6&&!vesperForm){state=FAKEOUT;','deathFrame098=8;deathSince098=NO_FRAME;deathPoseTicks098=0;collapseReady098=0;deathX098=bx;deathY098=by;collapseStartY098=by;if(stage==6&&!vesperForm){state=FAKEOUT;')
 c=replacefn(c,'void fakeoutStep(void)','void fakeoutStep(void){collapse098();}')
@@ -119,7 +120,7 @@ v=sub(v,'void spawnEnemy(u16 i){','void spawnEnemy(u16 i){')
 v=sub(v,'walkStamp097[i]=videoFrames;','walkStamp097[i]=videoFrames;actorVisible098[i]=NO_FRAME;actorDraw098[i]=0;walkLoops098[i]=travelRemainder098[i]=entryActive098[i]=0;')
 v=sub(v,'e->active=1;wave++;','if(chaseActive)spawnEntry098(i);e->active=1;wave++;')
 v=sub(v,'s16 sx,step;','s16 sx,step;if(chaseActive&&moveEntry098(i))return;')
-v=sub(v,'if(giantSlot!=i&&e->age>=wait&&!attackVisible062(i))','if(giantSlot!=i&&e->age>=wait&&(!attackVisible062(i)||!walkLoops098[i]))')
+v=sub(v,'if(giantSlot!=i&&e->age>=wait&&!attackVisible062(i)){e->age=wait-1;attackSent[i]=0;}','if(giantSlot!=i&&e->age>=wait){if(!walkLoops098[i]){e->age=wait-1;attackSent[i]=0;}else if(!attackVisible062(i)){e->age=wait-1;attackSent[i]=0;}}')
 v=sub(v,'step=(difficulty==0?1:2)*logicStep;','travelRemainder098[i]+=(difficulty==0?1:2)*logicStep*4;step=travelRemainder098[i]/5;travelRemainder098[i]%=5;')
 v=sub(v,'t=(entryAge[i]+i*29)%120;','t=(entryAge[i]*4/5+i*29)%120;')
 a,b,grant=fun(v,'void grantSupply(u16 t,u16 p)');start=grant.index('else{for(w=0;');end=grant.index('}actingPlayer=2;',start)
@@ -127,6 +128,7 @@ grant=grant[:start]+'else{giveWeapon098();'+grant[end:];v=v[:a]+grant+v[b:]
 v=sub(v,'itemY+8,1+(stage+section)%3','itemY+8,nextWeapon098()')
 v=replacefn(v,'void roadRewardsLoad(void)','void roadRewardsLoad(void){setScreenOff();dmaCopyVram(roadAtlas098(),0x5800,2048);dmaCopyCGram((u8 *)&uiPal,224,32);setScreenOn();}')
 v=sub(v,'u16 weaponTile(u16 w){return w==1&&stage>=3?249:128+w*4;}','u16 weaponTile(u16 w){return w==4?249:128+w*4;}')
+q=replacefn(q,'u16 attackPermit097(u16 i)','u16 attackPermit097(u16 i){u16 j,n=0,cap=difficulty==0?(stage>=5?2:1):1+(stage>=2)+(stage>=4)+(difficulty==2&&stage>=1);if(cap>3)cap=3;for(j=0;j<3;j++)if(j!=i&&foes[j].active==1&&foes[j].age>=attackAt[j])n++;return n<cap;}')
 q=replacefn(q,'u16 walkPose097(u16 i)','u16 walkPose097(u16 i){u16 shown=actorVisible098[i];if(shown!=NO_FRAME&&shown%8==walkWanted097[i]){if(walkSeen097[i]!=shown){walkSeen097[i]=shown;walkStamp097[i]=actorVisibleSince098[i];}else if((u16)(videoFrames-walkStamp097[i])>=10){walkWanted097[i]=(walkWanted097[i]+1)%6;if(!walkWanted097[i]){walkLoops098[i]++;completedWalks098++;}walkSeen097[i]=NO_FRAME;}}return walkWanted097[i];}')
 q=sub(q,'targetHP097[i]=2;targetState097=1;','targetHP097[i]=5;targetState097=4;')
 q=sub(q,'{180,168,156,192,182,172,162}','{240,230,220,280,265,250,235}');q=sub(q,'vesperForm?150:','vesperForm?220:')
@@ -156,15 +158,29 @@ for name in ['c','v','q']:
  if name=='c':c=text
  elif name=='v':v=text
  else:q=text
+v=sub(v,'damageUntil[p]=videoFrames+60;','damageUntil[p]=videoFrames+(chaseActive?90:60);')
+c=sub(c,'if((bphase!=2&&bphase!=3)||(bossVisiblePose063!=NO_FRAME&&bossVisiblePose063/32==(vesperForm&&stage==6?7:stage)&&bossVisiblePose063%32==expected&&(u16)(videoFrames-bossVisibleSince063)>=2))btimer+=logicStep;','if(bphase>1&&bphase<4){if(bossVisiblePose063!=NO_FRAME&&bossVisiblePose063/32==(vesperForm&&stage==6?7:stage)&&bossVisiblePose063%32==expected&&(u16)(videoFrames-bossVisibleSince063)>=2)btimer+=logicStep;}else if(!poseLength098&&bossVisiblePose063!=NO_FRAME&&bossVisiblePose063%32<4)btimer+=logicStep;')
+q=sub(q,'{240,230,220,280,265,250,235}','{390,378,360,540,510,480,450}');q=sub(q,'vesperForm?220:','vesperForm?420:');q=sub(q,'if(!difficulty)targetLimit097+=30;else if(difficulty==2)targetLimit097-=12;','if(!difficulty)targetLimit097=targetLimit097*6/5;else if(difficulty==2)targetLimit097=targetLimit097*9/10;')
+v=sub(v,'wave++;nextSpawn=clockn+(difficulty==0?105:difficulty==1?48:36);','wave++;nextSpawn=clockn+(difficulty==0?140-stage*5:difficulty==1?100-stage*7:80-stage*6);')
+v=sub(v,'if(attackAt[i]<120)attackAt[i]=120;','if(attackAt[i]<120)attackAt[i]=120;attackAt[i]+=stage==0?60:stage==1?45:stage==2?25:stage==3?10:0;')
+v=sub(v,'wind=difficulty==0?42:difficulty==1?32:28,','wind=(difficulty==0?42:difficulty==1?32:28)+(stage<2?16:stage==2?8:0),')
+c=sub(c,'btimer>110-difficulty*20-(bossHP<=bossMaxHP/2?18:0)','btimer>(stage==0?150:stage==1?140:stage==2?125:stage==3?112:stage==4?100:stage==5?90:80)-difficulty*20-(bossHP<=bossMaxHP/2?12:0)')
+c=sub(c,'(difficulty==0?40:difficulty==1?24:20)-(vesperForm?6:0)','(difficulty==0?40:difficulty==1?24:20)+(stage<2?16:stage==2?8:0)-(vesperForm?4:0)')
+c=sub(c,'soundCounts[16]','soundCounts[17]') if 'soundCounts[16]' in c else c
+c=sub(c,'if(kind>15)kind=3;','if(kind>16)kind=3;')
+c=sub(c,'if(musicOn)spcPlay(0);track=n;','if(stage>=3)spcLoadEffect(sfxMap[n*16+4]);if(musicOn)spcPlay(0);track=n;')
+c=sub(c,'sound(w==0?0:w==1||w==4?4:w==2?5:6)','sound(w==0?0:w==1?(stage>=3?16:4):w==4?4:w==2?5:6)')
 c+='\n#include "v098.inc"\n'
 (P/'src/nightfall.c').write_text(c);(P/'src/v085.inc').write_text(v);(P/'src/v097.inc').write_text(q)
 d=(R/'data.asm').read_text()
 for k in range(8):d+=f'\n.section "bossBridge098_{k}" superfree\nbossBridge{k}: .incbin "assets/bossBridge{k}.rle"\n.ends\n'
 for k in [1,3,14,16]:
- for label,suffix in [('entry098','.pic'),('entryMask098','.bin'),('entryBounds098','.bin')]:
+ for label,suffix in [('entry098','.rle'),('entryMask098','.bin'),('entryBounds098','.bin')]:
   filename=f'entry098_{k}' if label!='entryBounds098' else f'entryBounds098_{k}'
   d+=f'\n.section "{label}_{k}" superfree\n{label}_{k}: .incbin "assets/{filename}{suffix}"\n.ends\n'
 d+='\n.section "roadRewards098laser" superfree\nroadRewards3: .incbin "assets/roadRewards3.pic"\n.ends\n'
+d+='\n; LoROM banks7e/7f are CPU WRAM mirrors; never place code/data there.\n'
+for bank in [126,127]:d+=f'\n.bank {bank} slot 0\n.org 0\n.section "reserved_cpu_wram_{bank}" force\n.dsb 32768,0\n.ends\n'
 (P/'src/data.asm').write_text(d)
 m=(P/'Makefile').read_text()
 if 'src/v098.h' not in m:m+='\nsrc/nightfall.obj src/nightfall.ps: src/v098.h src/v098.inc\n'

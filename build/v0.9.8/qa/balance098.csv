@@ -1,0 +1,9 @@
+chapter,targets,HP_each,Agent_solo_seconds,Agent_coop_seconds,Agent_attacker_cap,Agent_spawn_gap_frames,deliberate_pistol_model,practiced_pistol_model,experienced_pistol_model
+1,2,5,6.5,4.87,1,100,0.743,0.998,1.0
+2,2,5,6.3,4.72,1,93,0.66,0.995,1.0
+3,2,5,6.0,4.5,2,86,0.555,0.989,1.0
+4,3,5,9.0,6.75,2,79,0.671,0.999,1.0
+5,3,5,8.5,6.37,3,72,0.465,0.997,1.0
+6,3,5,8.0,6.0,3,65,0.239,0.982,1.0
+7,3,5,7.5,5.62,3,58,0.052,0.929,1.0
+Vesperoth,3,5,7.0,5.25,0,0,0.002,0.776,0.999
