@@ -1,0 +1,41 @@
+v0.9.82 PERFORMANCE — 60 Hz TARGET NOT YET MET
+
+ROM SHA-256: 52ec9478fd02997a4f35b5b8512046f5ad734c547f4107f69b53f63c4d47f4ba
+
+Display refresh target: approximately 60.10 Hz NTSC.
+Gameplay target: one completed main-loop update per refresh.
+Tests use the Linux build of the supplied Snes9x IR Gun source, default CPU
+timing, simulated inputs, and ROM/SDK gameplay and lag counters. No overclock.
+
+Case                          updates/sec  lag refreshes / measured refreshes
+chapter 1_field                    21.94       381/600
+chapter 7_field                    20.03       400/600
+chapter 7_boss                     27.95       321/600
+chapter 1_coop_machinegun          19.88       803/1200
+highway_coop_machinegun           13.97       921/1200
+final_boss_coop_machinegun        25.14       698/1200
+
+Baseline v0.9.8 fixtures: Chapter 1 9.72, Chapter 7 8.71, final boss 10.62
+updates/sec over 600 refreshes each. Fixture order, trainer/co-op setup and
+stationary inputs are preserved. The revised engine changes encounter timing,
+so these are bounded gameplay fixtures, not identical input/video replays.
+
+During sustained firing, both players hold the Machine Gun trigger with
+moving aim. Invulnerability and ammo refill keep that stress fixture alive.
+Zero detected late DMA, road NMI lateness and PPU sprite range/time overflows
+in these bounded checks. Passing this regression is not a 60 Hz performance pass.
+
+Cause: main-loop work still crosses VBlank deadlines. The SDK repeats the
+previous sprite list during lag frames; elapsed-frame logic catches timers up.
+Road scrolling runs in VBlank, which can conceal missed gameplay updates.
+Whole-image duplicate counts are not a reliable gameplay-fps measurement.
+
+Changes: native sprite/OAM and tile-map paths, four-piece actor drawing,
+native sprite budgeting/body reservation and gun serial reads, FastROM code,
+cached health bars/HUD/scenery/depth, guarded hardware division, faster boss
+pose uploads. Remaining actor/gameplay/rendering cost needs further work.
+
+The next performance milestone is a stable per-refresh workload in all scenes.
+This release deliberately retains sprite overflow protection, artwork, enemy
+counts and combat rules rather than disabling them to report a higher number.
+Human campaign difficulty and Windows/Wiimote timing still require playtesting.

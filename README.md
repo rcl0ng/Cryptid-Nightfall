@@ -1,5 +1,53 @@
 # Cryptid: Nightfall
 
+[Download v0.9.82 ROM](https://github.com/rcl0ng/Cryptid-Nightfall/raw/refs/heads/main/Cryptid_Nightfall_v0.9.82.sfc)
+
+[Download v0.9.82 complete project ZIP](https://github.com/rcl0ng/Cryptid-Nightfall/raw/refs/heads/main/Cryptid_Nightfall_v0.9.82.zip)
+
+- Fix P2's crosshair being overwritten by boss beam graphics.
+- Faster displayed boss movement cycles and more frequent attacks, retaining
+  readable windups and foreground target challenges.
+- Fill splash/ending artwork viewports with corrected proportions; keep all
+  ending dialogue within a single panel. New investigation-room GAME OVER screen.
+- Native rendering, sprite-budget and input paths; cached HUD/health bars/scenery;
+  FastROM execution and guarded hardware division. Sprite overflow protection stays.
+
+**Performance improved; steady 60 gameplay updates/sec is not achieved.**
+Default CPU-timing fixtures measure about 22 updates/sec in Chapter 1, 20 in
+Chapter 7 and 28 in the final boss, versus about 10/9/11 in v0.9.8. Sustained
+co-op Machine Gun firing measures about 20/14/25 in field/highway/final boss.
+See [performance measurements and limits](PERFORMANCE-v0.9.82.txt).
+
+Seven focused check groups passed on this exact ROM, including native cursor
+pixels, all eight boss movement forms, attack/transformation continuity, all
+five endings and 17 dialogue pages, saves and sustained co-op firing. No detected
+late DMA or hardware sprite overflow in these bounded runs. Clean rebuild is
+byte-identical; ZIP CRC and every extracted byte passed. Full human campaigns,
+Windows/Wiimote feel and difficulty still need playtesting. [QA scope](QA-v0.9.82.txt).
+
+Back up your `.srm`, then copy/rename it to match the new ROM basename.
+SRAM remains v9 with existing v7/v8 migrations. Use SRAM when upgrading;
+older-ROM emulator save states are incompatible.
+
+The ZIP preserves the established project tree:
+
+```text
+Cryptid_Nightfall_v0.9.82/
+  src/       C gameplay and native 65816 routines
+  assets/    native art, editable sources and preserved references
+  tools/     art/build/package helpers
+  qa/        tests, matching reports/logs/screenshots and core debug patch
+  Makefile
+  BUILD-ART.txt
+  QA.txt
+  PERFORMANCE-v0.9.82.txt
+  Cryptid_Nightfall_v0.9.82.sfc
+```
+
+---
+
+Previous release notes follow.
+
 [Download v0.9.8 ROM](https://github.com/rcl0ng/Cryptid-Nightfall/raw/refs/heads/main/Cryptid_Nightfall_v0.9.8.sfc)
 
 [Download v0.9.8 complete project ZIP](https://github.com/rcl0ng/Cryptid-Nightfall/raw/refs/heads/main/Cryptid_Nightfall_v0.9.8.zip)

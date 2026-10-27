@@ -1,0 +1,32 @@
+v0.9.82 FOCUSED QA
+
+ROM SHA-256: 52ec9478fd02997a4f35b5b8512046f5ad734c547f4107f69b53f63c4d47f4ba
+
+PASS art082: all 288 enemy frames/masks/bounds,256 boss frames/bridges/bounds,
+32 horizon frames and exact Vesper collapse/morph endpoints; distinct native
+boss movement art; P2 cursor pixels preserved in all four boss atlases.
+PASS field082: actual displayed complete movement cycles before attack, weapon
+pickup order, supply expiration, all highway entry styles/frames and damage UI.
+PASS boss082: five-HP foreground markers/body shielding, rocket marker splash,
+all seven bosses' cast/lunge bridges, UFO beam damage/sweep and fixed smolders.
+PASS continuity082: full-HP checkpoint retry, replay Next Chapter/save isolation,
+collapse/morph pixel continuity, all 16 morph frames observed at every refresh,
+second-form four moving poses/cast bridges and 700-frame stationary smolder.
+PASS features082: displayed P2 cursor survives all seven boss chapters, all four
+movement poses appear, real game-over/reload-to-retry transition, all five
+ending-selection branches and exact glyphs for all 17 pages within the panel.
+PASS saves082: v7/v8 migration and v9 reset roundtrip.
+PASS performance082 regression: frame-budget measurements and sustained co-op
+Machine Gun runs in field/highway/final boss; no detected late DMA/road NMI or
+PPU sprite range/time overflow. The steady 60 Hz target explicitly remains FALSE.
+
+Clean source rebuild is byte-identical to the tested image. ZIP CRC and every
+extracted byte are verified by tools/package082.py. Current reports under qa/
+contain this exact ROM hash. Historical test scripts are retained as reference,
+not represented as checks rerun for this release.
+
+Scope limits: bounded native-core fixtures and simulated inputs, not a full
+human campaign, hardware certification or the user's exact Windows frontend.
+Boss difficulty/win rates need playtesting. Default CPU timing, no overclock.
+Music/sound assets are unchanged; no dedicated audio listening sweep was run.
+Older-ROM emulator save states are incompatible; battery SRAM formatv9 remains.
