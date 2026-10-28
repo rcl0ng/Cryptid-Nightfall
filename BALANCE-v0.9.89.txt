@@ -1,0 +1,7 @@
+Chapter 6 normal pickups: Shotgun, Rocket Launcher, Laser. Replace MG candidates
+with alternating Laser / Rocket rewards; keep saved/replay progression steps.
+Normal ammo: Shotgun18, Laser40, Rocket6. Other chapters keep the v0.9.88 rules.
+Old Chapter 6 MG gate: convert to Laser, remaining ammo ceil(MG/2), max40.
+Loaded-special protection applies to shared rewards; trainer remains rockets.
+Enemy weighted spawn cycles, damage, gun cooldowns and five-shot MG elsewhere
+are unchanged. No30Hz gameplay cap has been added.

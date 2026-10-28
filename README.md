@@ -1,5 +1,90 @@
 # Cryptid: Nightfall
 
+[Download v0.9.89 Chapter 6 weapon test ROM](https://github.com/rcl0ng/Cryptid-Nightfall/raw/refs/heads/main/Cryptid_Nightfall_v0.9.89.sfc)
+
+[Download v0.9.89 complete project ZIP](https://github.com/rcl0ng/Cryptid-Nightfall/raw/refs/heads/main/Cryptid_Nightfall_v0.9.89.zip)
+
+Chapter 6 MG candidates now alternate **Laser / Rocket Launcher** replacements.
+Shotgun remains allowed. Other chapter weapons and enemy rosters are unchanged;
+Chapter 6 stays flying-only, and trainer stays rocket-only. Old Chapter 6 MG boss
+checkpoints become Laser with proportional ammo: 80 MG rounds correspond to
+40 Laser rounds, rounded up for partial magazines and capped at 40.
+
+[Updated 41-page sprite/level guide, including performance tables](SPRITE-AND-LEVEL-GUIDE-v0.9.89.pdf) ·
+[Performance tables/chart PDF](PERFORMANCE-TABLES-v0.9.89.pdf) ·
+[Chapter weapon/enemy rules](CHAPTER-RULES-v0.9.89.md) ·
+[Enemy portraits](enemy-roster-v0.9.89.png)
+
+Completed gameplay updates/sec, normal supplied-core timing, no overclock:
+
+| Version | Chapter 1 field | Chapter 7 field | Boss, no sustained fire | Field, co-op MG | Highway, co-op MG | Final boss, co-op MG |
+|---|---:|---:|---:|---:|---:|---:|
+| 0.9.8 | 9.72 | 8.71 | 10.62 | — | — | — |
+| 0.9.82 | 21.94 | 20.03 | 27.95 | 19.88 | 13.97 | 25.14 |
+| 0.9.85 | 30.95 | 29.75 | 52.39 | 26.79 | 22.24 | 30.55 |
+| 0.9.87 | 31.55 | 29.85 | 51.48 | 25.34 | 24.49 | 31.15 |
+| 0.9.88 | 31.05 | 29.95 | 51.28 | 28.65 | 25.04 | 33.10 |
+| 0.9.89 | 31.05 | 29.95 | 51.28 | 28.65 | Not allowed | 32.85 |
+
+Chapter 6 controlled loadout tests:
+
+| Chapter 6 loadout | 0.9.88 control | 0.9.89 |
+|---|---:|---:|
+| No firing | 28.25 | 28.25 |
+| Two lasers | 25.14 | 25.14 |
+| Two rocket launchers | 27.70 | 27.70 |
+| Laser + rocket launcher | 27.09 | 27.09 |
+| Two MGs (parent control only) | 24.99 | Not allowed |
+
+Each loadout restores the same section-start snapshot within its ROM. Laser
+triggers are held; rocket triggers pulse 3 refreshes on / 7 off, using the same
+moving aim. Invulnerability and large test magazines sustain the bounded test.
+The allowed loadouts measure the same on both ROMs: this changes pickup
+availability, while rockets do less firing work per second. The historical MG
+column retains its original fixture values; it is not filled with laser numbers.
+
+**Steady 30 gameplay updates/sec is not yet achieved across these fixtures.**
+No 30 Hz cap is imposed. Display refresh is about 60.10 Hz; gameplay must fit
+within two refreshes consistently before a steady-30 target can be met.
+
+![Measured gameplay update history](updates-history.png)
+
+[Full data/method notes](UPDATES-HISTORY.md) · [Chapter 6 CSV](chapter6-loadouts-v0.9.89.csv) ·
+[Changes](CHANGES-v0.9.89.txt) · [QA scope](QA-v0.9.89.txt) · [Checksums](SHA256SUMS.txt)
+
+Seventeen current-ROM report groups pass, including 896 selector cases, actual
+shared pickup grants and a real two-player old-MG checkpoint reload. A separate
+v0.9.88 control uses the same new Chapter 6 benchmark script. The clean rebuild,
+including the SPC driver from source, is byte-identical to the tested ROM.
+A fresh-checkout build fix keeps SPC700 source out of the SDK's 65816 source scan.
+ZIP CRC and every extracted byte are verified (1,259 files).
+
+The ZIP preserves the complete project tree:
+
+```text
+Cryptid_Nightfall_v0.9.89/
+  src/       gameplay, native renderers, sound driver (.asm/.spc)
+  assets/    native art, music and grouped MG cues
+  tools/     build, packaging, rule/PDF and chart generators
+  qa/        matching tests, reports, historical controls and core patch
+  Makefile
+  README.txt
+  QA.txt
+  CHAPTER-RULES-v0.9.89.md
+  PERFORMANCE-HISTORY-v0.9.89.md
+  PERFORMANCE-TABLES-v0.9.89.pdf
+  SPRITE-AND-LEVEL-GUIDE-v0.9.89.pdf
+  Cryptid_Nightfall_v0.9.89.sfc
+```
+
+Back up and rename battery `.srm` to the new ROM basename. SRAM remains v9;
+older-ROM savestates are incompatible. Human campaign play, Windows/Wiimote
+feel and hardware testing remain outside the automated scope.
+
+---
+
+Previous progress build notes follow.
+
 [Download v0.9.88 five-shot MG test ROM](https://github.com/rcl0ng/Cryptid-Nightfall/raw/refs/heads/main/Cryptid_Nightfall_v0.9.88.sfc)
 
 [Download v0.9.88 complete project ZIP](https://github.com/rcl0ng/Cryptid-Nightfall/raw/refs/heads/main/Cryptid_Nightfall_v0.9.88.zip)

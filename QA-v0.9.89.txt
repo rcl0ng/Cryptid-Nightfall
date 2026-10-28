@@ -1,0 +1,35 @@
+v0.9.89 automated verification
+ROM SHA256: f3b7fd257ba8f9f7ddea128ae16a1203ad72ad3e70b883735b8db026082bef8d
+
+Passed exact-ROM report groups:
+- art082
+- field082
+- boss082
+- continuity082
+- features082
+- saves082
+- native087
+- native088
+- water087
+- roster087
+- pickups088
+- mg088
+- audio088
+- beam087
+- beamStress087
+- highway089
+- performance089
+
+The parent control uses the separate v0.9.88 ROM/hash recorded in
+performance089_parent.json. Every Chapter6 loadout restores the same snapshot
+within its ROM. MG parent control is not treated as an allowed v0.9.89 loadout.
+
+highway089 checks896 normal selector cases across seven chapters, campaign and
+replay; actual co-op Laser/Rocket grants; trainer rockets; conversion boundaries;
+and a real two-player old-MG boss-checkpoint reload through the file menu.
+Pickup, MG/HUD/audio, geometry/masks, boss/ending continuity, saves, water,
+UFO beam and chapter enemy rosters pass on the current ROM. Beam stress may
+inject an MG as a diagnostic; normal Chapter6 play cannot obtain that weapon.
+A clean rebuild including the SPC source matches the tested ROM byte-for-byte.
+The PDF has41 pages including3 new performance pages; text fits page bounds.
+Full human campaign, Wiimote feel and hardware validation are not included.

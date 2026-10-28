@@ -1,0 +1,6 @@
+Chapter 6 loadout,0.9.88 control,0.9.89,0.9.89 shots/sec P1,0.9.89 shots/sec P2
+No firing,28.25,28.25,0.0,0.0
+Two lasers,25.14,25.14,9.32,9.32
+Two rocket launchers,27.7,27.7,2.0,2.0
+Laser + rocket launcher,27.09,27.09,9.22,1.85
+Two MGs (parent control only),24.99,not allowed,,

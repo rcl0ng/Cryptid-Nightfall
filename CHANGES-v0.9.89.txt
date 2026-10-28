@@ -1,0 +1,21 @@
+v0.9.89 - Chapter 6 weapon distribution experiment
+
+- Chapter 6 cannot award an MG. Successive MG candidates become Laser, Rocket,
+  Laser, Rocket using the saved/replay progression step. Icons and awards use
+  the same selector, including boxes, kill drops and boss supplies.
+- Chapter 6 Shotgun/Rocket/Laser eligibility and the flying-only roster remain.
+  All other chapter weapon/roster rules are unchanged; trainer remains rockets.
+- Old Chapter 6 MG boss checkpoints become Laser with half remaining MG ammo,
+  rounded up and capped at40. Normal pickups grant40 laser shots or6 rockets.
+- Five-shot MG, sound grouping, ammo HUD batching, pickup variety and loaded
+  special protection from v0.9.88 remain in the other chapters.
+- Fresh-checkout build fix: SPC700 source uses .spc so the SDK does not try to
+  assemble it as65816 code. The project-local SPC driver itself is unchanged.
+- Updated chapter rules,41-page sprite guide, benchmark tables and chart.
+
+Measured Chapter 6 co-op: two lasers25.14, two rockets27.70, mixed27.09,
+no fire28.25 completed gameplay updates/sec. Fresh v0.9.88 same-loadout controls
+have identical rates; this changes availability, not the rendering engine.
+A matched v0.9.88 MG control is24.99. The older published highway MG value
+25.04 uses the original historical fixture; it is retained in the history table.
+Steady30 is not achieved in these cases and no new frame cap is imposed.
