@@ -23,5 +23,11 @@
   "display_refresh_hz": 60.0988,
   "steady30_or60": false,
   "extracted_project_clean_build_identical": true,
-  "core_binary_SHA256": "a7995f01a20fd7a54ded76cb653e9490fb32d5a0288b9642f832e978c03e6d27"
+  "core_binary_SHA256": "a7995f01a20fd7a54ded76cb653e9490fb32d5a0288b9642f832e978c03e6d27",
+  "additional_overclock_profiles": [
+    "light",
+    "compatible",
+    "max"
+  ],
+  "additional_overclock_cases": 33
 }

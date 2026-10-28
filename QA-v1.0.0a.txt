@@ -50,6 +50,13 @@ Build from the bundled native assets; see BUILD-ART.txt and DEVELOPMENT-v1.0.0a.
 The complete ZIP was extracted into a separate folder and built cleanly;
 its source reproduced the same tested ROM byte for byte.
 
-Complete ZIP: 1793 files, 57238068 bytes.
-ZIP SHA256: ff1248c69e99a1d9f4d588f6eb95583cece579ecf25591429dda35b79d74ab71
+Separate CPU overclock experiment: Light, Compatible and Max each completed
+11 scenarios. The core requested and received the selected overclock option;
+all33 added cases passed late-DMA, PPU-overflow and highway timing checks.
+Normal-timing reports above remain unchanged. These experiments are not
+full-campaign overclock compatibility certification. See
+OVERCLOCK-BENCHMARKS-v1.0.0a.pdf and qa/overclock100.json.
+
+Complete ZIP: 1813 files, 57558580 bytes.
+ZIP SHA256: c6e7c2c75f4f616dd9852a35d3b5a982505d04960ae444ccd75ccf7c4ebec417
 CRC and every extracted byte: PASS.

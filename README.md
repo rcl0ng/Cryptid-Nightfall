@@ -56,6 +56,28 @@ Chapter6 controlled results: no fire **26.94**, co-op Laser **23.74**, Rocket
 
 ![Measured update history](updates-history.png)
 
+Separate CPU overclock comparison on the **same v1.0.0a ROM**:
+
+| Scenario | Normal | Light | Compatible | Max |
+|---|---:|---:|---:|---:|
+| Chapter1 field | 28.05 | 30.15 | 39.67 | 55.99 |
+| Chapter7 field | 26.64 | 27.65 | 30.35 | 53.79 |
+| Boss, no sustained fire | 55.69 | 56.49 | 58.20 | 58.30 |
+| Field, co-op MG | 26.44 | 29.75 | 43.22 | 55.89 |
+| Final boss, co-op MG | 36.21 | 44.77 | 57.69 | 58.20 |
+| Chapter6 control, co-op Laser | 23.74 | 26.04 | 32.05 | 54.39 |
+
+[All overclock scenarios and chart PDF](OVERCLOCK-BENCHMARKS-v1.0.0a.pdf) ·
+[Data/methodology](OVERCLOCK-BENCHMARKS-v1.0.0a.md) ·
+[CSV](overclock-benchmarks-v1.0.0a.csv)
+
+Select **Core Options > Reduce Slowdown > Light / Compatible / Max**. Default
+is disabled. These settings increase the emulated CPU budget; they do not replace
+the normal-SNES baseline. All33 added overclock cases pass the benchmark DMA,
+sprite and highway timing checks. Max approaches60 but does not achieve steady60;
+rates are averages and are not full-campaign compatibility certification.
+
+
 Sixteen current-ROM QA groups pass, including eight-pose enemy/boss animation,
 all sixteen morph poses, native art/mask checks, MG/audio/HUD, pickup/save rules,
 and depth ordering. The visible overlap test matched119 complete lunge draws
@@ -74,6 +96,8 @@ Cryptid_Nightfall_v1.0.0a.sfc
 Cryptid_Nightfall_v1.0.0a.zip
 SPRITE-AND-LEVEL-GUIDE-v1.0.0a.pdf
 PERFORMANCE-TABLES-v1.0.0a.pdf
+OVERCLOCK-BENCHMARKS-v1.0.0a.pdf
+overclock-benchmarks-v1.0.0a.csv
 CHAPTER-RULES-v1.0.0a.md
 CHANGES-v1.0.0a.txt
 QA-v1.0.0a.txt
