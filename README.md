@@ -1,5 +1,69 @@
 # Cryptid: Nightfall
 
+[Download v0.9.87 progress ROM](https://github.com/rcl0ng/Cryptid-Nightfall/raw/refs/heads/main/Cryptid_Nightfall_v0.9.87.sfc)
+
+[Download v0.9.87 complete project ZIP](https://github.com/rcl0ng/Cryptid-Nightfall/raw/refs/heads/main/Cryptid_Nightfall_v0.9.87.zip)
+
+- Cheaper native roadside drawing, pickup geometry, shot broad-phase checks,
+  highway walking and actor dispatch, including entry/water bounds and timing.
+- Six detailed water-effect frames using the existing palette and sprite count.
+- Smooth UFO beam on every visible display refresh, including co-op firing.
+  Only the beam's OAM records are refreshed; both crosshairs stay intact and
+  its damage/timing remain unchanged. This is visual animation at ~60 Hz,
+  **not 60 completed gameplay updates/sec**.
+- All chapter placements retained; Chapter 6 remains flying-only.
+
+**Steady 40/60 gameplay updates/sec remains unmet. Results are mixed.**
+Measurements use default supplied-core CPU timing, no overclock:
+
+| Version | Chapter 1 | Chapter 7 | Boss, no sustained fire | Field, co-op MG | Highway, co-op MG | Final boss, co-op MG |
+|---|---:|---:|---:|---:|---:|---:|
+| v0.9.8 | 9.72 | 8.71 | 10.62 | — | — | — |
+| v0.9.82 | 21.94 | 20.03 | 27.95 | 19.88 | 13.97 | 25.14 |
+| v0.9.85 | 30.95 | 29.75 | 52.39 | 26.79 | 22.24 | 30.55 |
+| v0.9.87 | 31.55 | 29.85 | 51.48 | 25.34 | 24.49 | 31.15 |
+
+![Measured gameplay update history](updates-history.png)
+
+Same scenario scripts, including moving aim for sustained firing, but encounter
+trajectories differ. Missing historical fixtures are not estimated. Compared
+with v0.9.85, highway co-op MG improves ~10%; field co-op MG is ~5% slower in
+this fixture. [Complete table/data notes](UPDATES-HISTORY.md) ·
+[Performance details](PERFORMANCE-v0.9.87.txt) · [QA scope](QA-v0.9.87.txt) ·
+[Checksums](SHA256SUMS.txt)
+
+Twelve check groups pass on the exact clean-rebuilt ROM, including 2,930 native
+fixtures/comparisons, 960 pixel-mask checks, all water frames/emerging species,
+beam cadence under normal/co-op fire, both cursors, boss/ending continuity and
+save migrations. No detected late DMA or sprite overflow in bounded tests.
+ZIP CRC and every extracted byte are verified. Human campaign/difficulty,
+Windows/Wiimote feel and hardware testing remain outside this automated scope.
+
+[In-game water preview](swamp-water-v0.9.87.png) ·
+[In-game UFO beam preview](UFO-beam-v0.9.87.png)
+
+Back up and copy/rename battery `.srm` to the new ROM basename. SRAM remains v9
+with v7/v8 migration; prior-ROM savestates are incompatible.
+
+The complete ZIP preserves the established tree:
+
+```text
+Cryptid_Nightfall_v0.9.87/
+  src/       gameplay and native 65816 renderers
+  assets/    native art, generated water reference, editable sources
+  tools/     build, art/projection generators and packaging helpers
+  qa/        matching tests/reports, charts and core inspection patch
+  Makefile
+  README.txt
+  QA.txt
+  PERFORMANCE-v0.9.87.txt
+  Cryptid_Nightfall_v0.9.87.sfc
+```
+
+---
+
+Previous release notes follow.
+
 [Download v0.9.85 progress ROM](https://github.com/rcl0ng/Cryptid-Nightfall/raw/refs/heads/main/Cryptid_Nightfall_v0.9.85.sfc)
 
 [Download v0.9.85 complete project ZIP](https://github.com/rcl0ng/Cryptid-Nightfall/raw/refs/heads/main/Cryptid_Nightfall_v0.9.85.zip)
@@ -47,8 +111,7 @@ Cryptid_Nightfall_v0.9.85/
   Cryptid_Nightfall_v0.9.85.sfc
 ```
 
-Next development target: **v0.9.87**, focusing on cheaper roadside tree rendering,
-weapon processing and enemy updates. v0.9.85 remains the downloadable checkpoint.
+Historical note: v0.9.85 was the baseline for the v0.9.87 engine and animation work.
 
 ---
 

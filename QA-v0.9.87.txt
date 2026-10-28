@@ -1,0 +1,30 @@
+v0.9.87 FOCUSED QA — PROGRESS BUILD
+
+ROM SHA256: 7a1300e9b82b905e8310e1b5fd3c0798d533efc8fc2a8ea11303f7568451af25
+
+PASS art082: exact-ROM report and log in qa/.
+PASS field082: exact-ROM report and log in qa/.
+PASS boss082: exact-ROM report and log in qa/.
+PASS continuity082: exact-ROM report and log in qa/.
+PASS features082: exact-ROM report and log in qa/.
+PASS performance082: exact-ROM report and log in qa/.
+PASS saves082: exact-ROM report and log in qa/.
+PASS native087: exact-ROM report and log in qa/.
+PASS water087: exact-ROM report and log in qa/.
+PASS roster087: exact-ROM report and log in qa/.
+PASS beam087: exact-ROM report and log in qa/.
+PASS beamStress087: exact-ROM report and log in qa/.
+
+Clean rebuild is byte-identical to the tested ROM. Native validation includes
+2930 fixtures/comparisons and 960 pixel-mask checks. Water tests observe all
+six actual VRAM frames, all three emerging species and intact P1/P2 cursors.
+Beam tests capture every refresh, both lanes, both cursor atlases, all 16 beam
+segments, exact 25% damage and normal/co-op-fire cadence. No detected late DMA,
+road NMI lateness or sprite overflow in these bounded scenarios.
+
+Some script names retain 082 for continuity; every included report above names
+this exact ROM hash. Core inspection/isolated routine hooks remain opt-in.
+ZIP CRC and extracted bytes are verified by tools/package087.py. These are
+bounded automated tests, not a full human campaign, Windows/Wiimote or hardware
+certification. No dedicated audio listening sweep. SRAM v9/migrations retained;
+old-ROM emulator savestates are incompatible. Steady 40/60 gameplay is unmet.

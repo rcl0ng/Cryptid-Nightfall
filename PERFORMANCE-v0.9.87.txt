@@ -1,0 +1,34 @@
+v0.9.87 PROGRESS BUILD — STEADY 40/60 GAMEPLAY UPDATES NOT ACHIEVED
+
+ROM SHA256: 7a1300e9b82b905e8310e1b5fd3c0798d533efc8fc2a8ea11303f7568451af25
+
+Default supplied-core CPU timing, no overclock. Completed gameplay updates/sec:
+
+chapter1_field                    31.55
+chapter7_field                    29.85
+chapter7_boss                     51.48
+chapter1_coop_machinegun          25.34
+highway_coop_machinegun           24.49
+final_boss_coop_machinegun        31.15
+
+The beam now advances on every visible display refresh in normal and co-op
+Machine Gun fixtures: 84 distinct visible draws in 84 consecutive refreshes,
+with one initial publication refresh in the 85-refresh sample. Previously it
+produced ~42 draws and holds up to three refreshes. This is visual animation,
+NOT 60 completed gameplay updates/sec. Damage remains one 25% hit per player.
+
+The original moving-aim scenarios match v0.9.82/v0.9.85 test scripts, but faster
+processing alters encounter trajectories; they are not identical replays.
+Compared with v0.9.85, highway MG improved 22.24 -> 24.49 (+10.1%); Chapter 1 MG
+fell 26.79 -> 25.34 (-5.4%). Results are mixed; no across-the-board speedup claim.
+Baseline v0.9.8: field1 9.72, field7 8.71, boss7 without firing 10.62.
+Missing historical fixtures are not estimated. See qa/charts for the table/plot.
+
+Work: combined roadside writer, native pickup distance, conservative shot broad
+phase with existing pixel masks, highway walking, all actor dispatch (including
+horizon/side entries and water visibility), animated native water effect, native
+beam projection and a VBlank beam-only overlay using completed high-OAM bits.
+Only 96 beam OAM bytes are transferred per refresh; incomplete main OAM is never
+copied. Other sprites/cursors remain as published by the regular engine.
+Queued bounded graphics uploads, sprite protections, rosters and attack timing
+remain. Chapter 6 remains flying-only. Whole gameplay still needs further work.
