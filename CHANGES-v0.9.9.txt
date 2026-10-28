@@ -1,0 +1,16 @@
+v0.9.9 - shotgun buckshot update; parent v0.9.89
+
+- Shotgun:16-pixel nearby damage radius (rocket remains32).
+- Direct shotgun damage3; nearby damage1. At most four regular enemies,
+  once each per shell. Retains normal kill/score/loot processing.
+- New smaller/shorter impact uses the existing four fire tiles and player
+  impact slots: expansion1..6, lifetime12 nominal refreshes versus rocket
+  expansion2..14 and lifetime30. No added actors, OAM slots or per-frame DMA.
+- Cover, hidden actors and submerged entry protected. Boss and projectile
+  direct-hit handling preserved. Pickup interaction remains available.
+- No chapter allowance, enemy roster, trainer, MG, ammo/timing or save-format
+  changes. Chapter6 remains no-MG and flying-only.
+- Updated full sprite/rule PDF, performance tables and complete source ZIP.
+
+Scene timing still varies under load. Nominal effect duration is measured
+in display-time logic steps, with presentation at completed gameplay updates.

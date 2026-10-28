@@ -1,5 +1,74 @@
 # Cryptid: Nightfall
 
+[Download v0.9.9 shotgun buckshot ROM](https://github.com/rcl0ng/Cryptid-Nightfall/raw/refs/heads/main/Cryptid_Nightfall_v0.9.9.sfc)
+
+[Download v0.9.9 complete project ZIP](https://github.com/rcl0ng/Cryptid-Nightfall/raw/refs/heads/main/Cryptid_Nightfall_v0.9.9.zip)
+
+The shotgun now has a **16-pixel buckshot splash**, half the rocket's 32-pixel
+radius. Direct hits deal 3 damage; nearby enemies take 1, once per shell each.
+A tighter, shorter impact reuses the existing player effect slots and fire tiles.
+Cover and submerged entry remain protected. Bosses and shootable projectiles
+keep their existing direct-hit rules. One shell is consumed per shot.
+
+Weapon allowances and enemy rosters remain unchanged: Chapter 6 has Shotgun,
+Rocket and Laser, with flying enemies only. Trainer weapon pickups give rockets.
+
+[Updated 42-page sprite/level guide](SPRITE-AND-LEVEL-GUIDE-v0.9.9.pdf) ·
+[Performance tables/chart PDF](PERFORMANCE-TABLES-v0.9.9.pdf) ·
+[Chapter weapon/enemy rules](CHAPTER-RULES-v0.9.9.md) ·
+[Changes](CHANGES-v0.9.9.txt) · [QA scope](QA-v0.9.9.txt)
+
+![Co-op shotgun buckshot (left) and rocket impact (right)](buckshot-v0.9.9.png)
+
+Completed gameplay updates/sec, supplied-core default CPU timing, no overclock:
+
+| Version | Chapter 1 field | Chapter 7 field | Boss, no sustained fire | Field, co-op MG | Highway, co-op MG | Final boss, co-op MG |
+|---|---:|---:|---:|---:|---:|---:|
+| 0.9.8 | 9.72 | 8.71 | 10.62 | — | — | — |
+| 0.9.82 | 21.94 | 20.03 | 27.95 | 19.88 | 13.97 | 25.14 |
+| 0.9.85 | 30.95 | 29.75 | 52.39 | 26.79 | 22.24 | 30.55 |
+| 0.9.87 | 31.55 | 29.85 | 51.48 | 25.34 | 24.49 | 31.15 |
+| 0.9.88 | 31.05 | 29.95 | 51.28 | 28.65 | 25.04 | 33.10 |
+| 0.9.89 | 31.05 | 29.95 | 51.28 | 28.65 | Not allowed | 32.85 |
+| 0.9.9 | 31.05 | 29.95 | 51.28 | 28.65 | Not allowed | 33.10 |
+
+Chapter 6 controlled co-op shotgun test: **27.40 updates/sec**, compared with
+**27.34** on the published v0.9.89 parent. Encounter timing can vary; these
+are scenario measurements, not guaranteed minimums. This is a gameplay change,
+not a performance optimization. Steady 30 remains unachieved across all scenes.
+Display refresh is about 60.10 Hz; this build adds no 30 Hz cap.
+
+[Full measurement notes](UPDATES-HISTORY.md) · [Chapter 6 loadout CSV](chapter6-loadouts-v0.9.9.csv) ·
+[Checksums](SHA256SUMS.txt)
+
+Nineteen current-ROM report groups pass. A clean rebuild, including the SPC
+source, matches the tested ROM byte-for-byte. ZIP CRC and every extracted file
+are verified (1,270 files). The ZIP preserves the complete project tree:
+
+```text
+Cryptid_Nightfall_v0.9.9/
+  src/       gameplay, native renderers, sound driver (.asm/.spc)
+  assets/    native art, music and grouped MG cues
+  tools/     build, packaging, rule/PDF and chart generators
+  qa/        matching tests, reports, historical controls and core patch
+  Makefile
+  README.txt
+  QA.txt
+  CHAPTER-RULES-v0.9.9.md
+  PERFORMANCE-HISTORY-v0.9.9.md
+  PERFORMANCE-TABLES-v0.9.9.pdf
+  SPRITE-AND-LEVEL-GUIDE-v0.9.9.pdf
+  Cryptid_Nightfall_v0.9.9.sfc
+```
+
+Back up and rename battery `.srm` to the new ROM basename. SRAM remains v9;
+older-ROM savestates are incompatible. Human campaign, Wiimote feel and hardware
+tests remain outside automated scope.
+
+---
+
+Previous build notes follow.
+
 [Download v0.9.89 Chapter 6 weapon test ROM](https://github.com/rcl0ng/Cryptid-Nightfall/raw/refs/heads/main/Cryptid_Nightfall_v0.9.89.sfc)
 
 [Download v0.9.89 complete project ZIP](https://github.com/rcl0ng/Cryptid-Nightfall/raw/refs/heads/main/Cryptid_Nightfall_v0.9.89.zip)

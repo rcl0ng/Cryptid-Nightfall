@@ -1,0 +1,12 @@
+SHOTGUN
+18 shells, existing15 nominal-refresh cooldown, one shell per shot.
+3 damage on pixel-mask direct hit;1 nearby damage using a16-pixel circle
+against each displayed regular enemy's pose bounds. Nearby checks respect
+cover and submerged entry; the edge uses pose bounds, not individual pellets
+or a pixel-perfect circular mask. No damage stacking on one foe per shot.
+The radius is screen-space and does not scale with target depth.
+Boss body/weakpoint and projectile checks remain centered direct hits.
+
+ROCKET unchanged:6 direct /4 nearby;32-pixel radius.
+Weapon and enemy allowances: see CHAPTER-RULES-v0.9.9.md.
+No30Hz cap or guaranteed30 updates/sec is introduced.

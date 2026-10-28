@@ -1,0 +1,41 @@
+v0.9.9 automated verification
+ROM SHA256: b1d61085e83caec4e9c073a4632d6c68decb18ac9f59c0d422eab3a2b080d827
+
+Passed exact-ROM report groups (19):
+- art082
+- field082
+- boss082
+- continuity082
+- features082
+- saves082
+- native087
+- native088
+- water087
+- roster087
+- pickups088
+- mg088
+- audio088
+- beam087
+- beamStress087
+- highway089
+- buckshot099
+- impact099
+- performance099
+
+New checks: real trigger and last-shell ammo behavior,16-pixel circle boundaries,
+direct/edge damage, four targets without double hits, both players, hidden and
+submerged actors, boss protection, unchanged rocket reach/damage, shared OAM
+positions and shorter lifespan. Forty visible co-op refreshes checked for DMA
+and PPU overflow. Existing renderer, collision masks, MG/audio/HUD, saves,
+chapter progression/rosters, pickups, water and UFO beam checks pass.
+Beam stress injects MG diagnostically; normal Chapter6 cannot obtain it.
+
+Separate v0.9.89 parent controls use the same Chapter6 loadout script; each
+loadout restores the same snapshot within that ROM. Encounters vary between
+versions. No steady30/40/60 claim. See PERFORMANCE-TABLES-v0.9.9.pdf.
+
+Clean rebuild including SPC source is byte-identical to the tested ROM.
+Updated sprite guide:42 pages including3 performance pages and buckshot page.
+Both PDFs checked for text outside page bounds; selected pages viewed.
+ZIP CRC and every extracted file byte checked during packaging.
+Full human campaign, Wiimote feel and hardware tests are not included.

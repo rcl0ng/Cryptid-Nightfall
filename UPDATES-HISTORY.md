@@ -1,6 +1,6 @@
-# Gameplay update history - v0.9.89
+# Gameplay update history - v0.9.9
 
-Completed gameplay updates/sec; default supplied-core CPU timing, no overclock.
+Completed gameplay updates/sec, supplied core default CPU timing, no overclock.
 
 | Version | Chapter 1 field | Chapter 7 field | Boss, no sustained fire | Field, co-op MG | Highway, co-op MG | Final boss, co-op MG |
 |---|---:|---:|---:|---:|---:|---:|
@@ -10,32 +10,25 @@ Completed gameplay updates/sec; default supplied-core CPU timing, no overclock.
 | 0.9.87 | 31.55 | 29.85 | 51.48 | 25.34 | 24.49 | 31.15 |
 | 0.9.88 | 31.05 | 29.95 | 51.28 | 28.65 | 25.04 | 33.10 |
 | 0.9.89 | 31.05 | 29.95 | 51.28 | 28.65 | Not allowed | 32.85 |
+| 0.9.9 | 31.05 | 29.95 | 51.28 | 28.65 | Not allowed | 33.10 |
 
-## Chapter 6 controlled weapon tests
+## Chapter 6 controlled loadouts
 
-Each loadout restores the same section-start snapshot within that ROM. Same moving aim.
-Lasers are held; rocket triggers pulse 3 refreshes on / 7 off. Invulnerability and large test
-magazines keep the stress case active. These are loadout scenarios, not an identical weapon comparison.
-
-| Chapter 6 loadout | 0.9.88 control | 0.9.89 |
+| Loadout | 0.9.89 control | 0.9.9 |
 |---|---:|---:|
-| No firing | 28.25 | 28.25 |
-| Two lasers | 25.14 | 25.14 |
-| Two rocket launchers | 27.70 | 27.70 |
-| Laser + rocket launcher | 27.09 | 27.09 |
-| Two MGs (parent control only) | 24.99 | Not allowed |
+| No firing | 28.25 | 28.35 |
+| Two lasers | 25.14 | 25.24 |
+| Two rocket launchers | 27.70 | 27.45 |
+| Laser + rocket launcher | 27.09 | 27.55 |
+| Two shotguns | 27.34 | 27.40 |
 
-The allowed loadouts have the same measured rates on both ROMs. This build changes
-which weapons are available; it does not optimize the renderer. Rockets fire less often,
-so they do less per-shot work per second. No firing still falls below steady 30.
+Each loadout restores the same section-start snapshot within that ROM. Aim movement is the same.
+Laser/MG held; shotgun/rocket trigger3 refreshes on,7 off. Large test magazines and invulnerability
+sustain the fixture. Sprite timing and encounter trajectories vary between versions. These are
+scenario measurements, not identical instruction-by-instruction replays or guaranteed minimums.
+Buckshot adds bounded work only on shotgun shots plus its existing-slot impact rendering.
+This is a gameplay update, not a performance optimization. Steady30 is not achieved in all scenes.
+Display refresh remains about60.10 Hz. There is no new30 Hz cap.
+Chapter6 weapon/enemy rules remain unchanged from0.9.89: no MG, flying enemies only.
 
-Normal Chapter 6 MG candidates alternate Laser/Rocket replacements. Shotgun remains allowed.
-An old Chapter 6 MG boss checkpoint becomes a Laser with proportional ammo (80 MG ->40 Laser).
-Trainer remains rocket-only and Chapter 6 remains flying-only.
-
-Historical fixtures share scenario scripts, but encounter timing varies. Missing measurements
-are not estimated. The Chapter 6 MG column is not replaced with a laser number.
-Steady30/40/60 gameplay updates/sec is not achieved across all cases.
-Display refresh remains about 60.10 Hz; this build does not impose a 30 Hz cap.
-
-Current ROM SHA256: f3b7fd257ba8f9f7ddea128ae16a1203ad72ad3e70b883735b8db026082bef8d.
+Current ROM SHA256: b1d61085e83caec4e9c073a4632d6c68decb18ac9f59c0d422eab3a2b080d827
