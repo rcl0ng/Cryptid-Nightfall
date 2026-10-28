@@ -1,0 +1,55 @@
+v1.0.0a automated verification
+ROM SHA256: b326612c67a48780cc34c95daf65f1356366927c492446d5384cf475715bf15f
+
+Passed current-ROM report groups (16):
+- art100
+- order100
+- overlap100
+- animation100
+- performance100
+- roster100
+- mg088
+- pickups088
+- highway089
+- audio088
+- beam087
+- beamStress087
+- buckshot099
+- impact099
+- saves082
+- water087
+
+The clean rebuild reproduces the tested ROM byte for byte. All benchmarks
+require zero late DMA, PPU range/time overflow and late highway commits.
+Native art tests validate984 actor/boss/growth poses, masks and117 linked
+art payloads, transparent per-frame margins and exact preserved UFO crash art.
+Depth-order tests cover30 normal/lunge permutations and unchanged foreground
+slots, full OAM restoration,119 complete displayed lunge poses, and actual
+behind-to-front crossing. All8 lunge poses match the native frame data.
+
+Boss checks cover all seven chapters, eight idle/cast poses, failed-target
+sweeps, fixed-ground vertical melt, sideways UFO crash/entrance, human Vesper
+collapse/held defeat/trigger/dialogue and all16 rise/transformation poses.
+Beam stress:84 distinct native draws on consecutive refreshes; both cursors
+unchanged; exact25% penalty once per player. Diagnostic MG is injected for
+that stress test only; normal Chapter6 pickups do not offer MG.
+
+MG five-shot queuing/ammo/audio/HUD, pickup eligibility/trainer rules,
+Chapter6 roster and weapon restrictions, buckshot/rocket behavior, water
+and save handling pass their current-ROM tests. Tests run on the supplied
+instrumented Linux snes9x_ir_gun core with default CPU timing, no overclock.
+Full campaigns and physical Wiimote/Windows hardware were not retested.
+
+See PERFORMANCE-TABLES-v1.0.0a.pdf for the complete measured history and
+Chapter6 controls. Bounded scenarios are not guaranteed minimum rates or
+identical replay traces across versions. No steady30/40/60 claim.
+
+Older numbered QA reports are historical and do not verify this ROM.
+Build from the bundled native assets; see BUILD-ART.txt and DEVELOPMENT-v1.0.0a.md.
+
+The complete ZIP was extracted into a separate folder and built cleanly;
+its source reproduced the same tested ROM byte for byte.
+
+Complete ZIP: 1793 files, 57238068 bytes.
+ZIP SHA256: ff1248c69e99a1d9f4d588f6eb95583cece579ecf25591429dda35b79d74ab71
+CRC and every extracted byte: PASS.

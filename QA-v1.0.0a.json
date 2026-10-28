@@ -1,0 +1,27 @@
+{
+  "version": "1.0.0a",
+  "ROM_SHA256": "b326612c67a48780cc34c95daf65f1356366927c492446d5384cf475715bf15f",
+  "passed_reports": [
+    "art100",
+    "order100",
+    "overlap100",
+    "animation100",
+    "performance100",
+    "roster100",
+    "mg088",
+    "pickups088",
+    "highway089",
+    "audio088",
+    "beam087",
+    "beamStress087",
+    "buckshot099",
+    "impact099",
+    "saves082",
+    "water087"
+  ],
+  "clean_rebuild_byte_identical": true,
+  "display_refresh_hz": 60.0988,
+  "steady30_or60": false,
+  "extracted_project_clean_build_identical": true,
+  "core_binary_SHA256": "a7995f01a20fd7a54ded76cb653e9490fb32d5a0288b9642f832e978c03e6d27"
+}

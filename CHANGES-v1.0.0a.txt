@@ -1,0 +1,31 @@
+CRYPTID: NIGHTFALL v1.0.0a
+
+- Implements the approved v1.0 Revision B enemy/boss artwork in the playable ROM.
+- Isolates each pose, clears adjacent-row fragments and preserves transparent margins.
+- Eight full gait poses and eight turn/setup/frontal-fire/recovery poses per distance.
+- Eight ferocious large lunge poses for melee/mixed kinds; shooter-only kinds omit them.
+- Keeps normal enemy red/green splats and mechanical explosion deaths.
+- Bosses move facing the camera; frontal projectile casts replace ordinary lunges.
+- Failed target challenges invoke screen-wide anatomical sweeps. Sandstrider keeps
+  its crab form with a rotating frontal projectile fan and one hit budget per player.
+- UFO beam remains refreshed natively every display refresh; its sideways crash,
+  wreck smoke and secret-entrance sequence remain. No UFO melting death.
+- Vesper collapses through8 poses and lies down for the defeat/trigger screen.
+  Reveal dialogue precedes16 rise/transformation poses and the Vesperoth second fight.
+  Exact native pixels/palette/position bridge the collapse and morph endpoints.
+- Other boss deaths melt vertically at fixed width/ground with shared rising smoke.
+- Sorts complete enemy bodies by ground depth; lunges advance from their original
+  depth toward the foreground. Projectiles and crosshairs stay ahead of bodies.
+- Native OAM save/sort/restore preserves complete body pieces and retained caches.
+  Growth-buffer safety follows the giant's current physical slot after sorting.
+- Stores near actors/highway poses directly; compresses other large art to fit4MiB.
+- Preserves five-shot MG, grouped audio/ammo HUD, smaller shotgun buckshot, trainer
+  rockets, pickup eligibility, chapter weapon/enemy allowances and SRAM format9.
+- Includes a new82-page native sprite/level guide and3-page benchmark/history PDF.
+
+Performance: expanded artwork and depth sorting add field work. The measured
+boss scenarios improve, but field scenes are slower than v0.9.9. This is an
+art/animation build, not a steady30 or60 gameplay-update build. No30Hz cap.
+Full measured history: PERFORMANCE-HISTORY-v1.0.0a.md.
+
+ROM SHA256: b326612c67a48780cc34c95daf65f1356366927c492446d5384cf475715bf15f

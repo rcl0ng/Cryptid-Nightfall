@@ -1,5 +1,109 @@
 # Cryptid: Nightfall
 
+**Latest playable build: v1.0.0a — approved enemy/boss artwork and sprite depth ordering.**
+
+[Download the ROM](https://github.com/rcl0ng/Cryptid-Nightfall/raw/refs/heads/main/Cryptid_Nightfall_v1.0.0a.sfc) ·
+[Download the complete project ZIP](https://github.com/rcl0ng/Cryptid-Nightfall/raw/refs/heads/main/Cryptid_Nightfall_v1.0.0a.zip)
+
+The new graphics are now in-game: eight-frame movement, turn/setup/frontal-fire
+cycles, ferocious large lunges for melee types, boss projectile casts and
+failed-target sweeps. Each native pose is isolated from neighboring review-sheet
+fragments. Ordinary enemies retain splats/explosions. Sandstrider keeps its crab
+form and frontal fan; the UFO keeps its smooth beam, sideways crash and secret
+entrance. Vesper collapses and lies down for the defeat/trigger prompt, then
+rises and transforms after dialogue. Other bosses melt vertically at fixed width.
+
+Complete enemy bodies now sort by ground depth. Enemies nearer the bottom draw
+in front of those farther back; lunges approach from their original depth toward
+the foreground. Projectiles and crosshairs remain ahead of enemy bodies. Native
+OAM save/sort/restore preserves complete body pieces and retained rendering.
+
+[82-page native sprite, animation and level guide](SPRITE-AND-LEVEL-GUIDE-v1.0.0a.pdf) ·
+[Full performance tables/chart PDF](PERFORMANCE-TABLES-v1.0.0a.pdf) ·
+[Chapter weapon/enemy rules](CHAPTER-RULES-v1.0.0a.md) ·
+[Changes](CHANGES-v1.0.0a.txt) · [QA scope](QA-v1.0.0a.txt)
+
+Chapter6 remains flying-only and allows Shotgun, Rocket and Laser; no normal MG
+pickups. Trainer weapon pickups give rockets. Five-shot MG, grouped audio/ammo
+HUD and the smaller shotgun buckshot effect remain in place.
+
+![Human Vesper lies down before the defeat prompt](Vesper-collapse-v1.0.0a.png)
+
+Completed gameplay updates/sec on the supplied core, default CPU timing, no overclock:
+
+| Version | Chapter1 field | Chapter7 field | Boss no fire | Field co-op MG | Highway co-op MG | Final co-op MG |
+|---|---:|---:|---:|---:|---:|---:|
+| 0.9.8 | 9.72 | 8.71 | 10.62 | - | - | - |
+| 0.9.82 | 21.94 | 20.03 | 27.95 | 19.88 | 13.97 | 25.14 |
+| 0.9.85 | 30.95 | 29.75 | 52.39 | 26.79 | 22.24 | 30.55 |
+| 0.9.87 | 31.55 | 29.85 | 51.48 | 25.34 | 24.49 | 31.15 |
+| 0.9.88 | 31.05 | 29.95 | 51.28 | 28.65 | 25.04 | 33.10 |
+| 0.9.89 | 31.05 | 29.95 | 51.28 | 28.65 | Not allowed | 32.85 |
+| 0.9.9 | 31.05 | 29.95 | 51.28 | 28.65 | Not allowed | 33.10 |
+| 1.0.0a | 28.05 | 26.64 | 55.69 | 26.44 | Not allowed | 36.21 |
+
+
+The new art and depth sorting add field work: this build is slower in the field
+than v0.9.9, while the measured boss scenarios improve. It does **not** achieve
+steady30 or60 gameplay updates/sec. Display refresh remains about60.10Hz; no30Hz
+cap was added. These are bounded scenario measurements, not guaranteed minimums
+or identical replay traces across versions. Missing versions are not estimated.
+
+Chapter6 controlled results: no fire **26.94**, co-op Laser **23.74**, Rocket
+**27.50**, Laser/Rocket **27.14**, Shotgun **26.24** updates/sec.
+[History and methodology](PERFORMANCE-HISTORY-v1.0.0a.md) ·
+[Chapter6 CSV](chapter6-loadouts-v1.0.0a.csv)
+
+![Measured update history](updates-history.png)
+
+Sixteen current-ROM QA groups pass, including eight-pose enemy/boss animation,
+all sixteen morph poses, native art/mask checks, MG/audio/HUD, pickup/save rules,
+and depth ordering. The visible overlap test matched119 complete lunge draws
+across all eight poses as the enemy crossed from behind to foreground. The UFO
+beam produced84 distinct draws on consecutive display refreshes, including the
+co-op firing stress case. Benchmarks have zero late DMA and PPU overflows.
+The clean source rebuild is byte-identical. See the linked QA scope for limits.
+
+Back up your `.srm`, then copy/rename it to match the new ROM basename. Battery
+save format remains v9. Earlier-ROM emulator savestates are incompatible.
+
+Files in the repository root:
+
+```text
+Cryptid_Nightfall_v1.0.0a.sfc
+Cryptid_Nightfall_v1.0.0a.zip
+SPRITE-AND-LEVEL-GUIDE-v1.0.0a.pdf
+PERFORMANCE-TABLES-v1.0.0a.pdf
+CHAPTER-RULES-v1.0.0a.md
+CHANGES-v1.0.0a.txt
+QA-v1.0.0a.txt
+PERFORMANCE-HISTORY-v1.0.0a.md
+chapter6-loadouts-v1.0.0a.csv
+```
+
+The ZIP preserves the complete project tree:
+
+```text
+Cryptid_Nightfall_v1.0.0a/
+  Cryptid_Nightfall_v1.0.0a.sfc
+  Cryptid_Nightfall_v1.0.0a.sym
+  Makefile, hdr.asm, README.txt, QA.txt, SHA256SUMS.txt
+  src/                  C, native renderer/ordering and audio source
+  assets/
+    approved100/        Isolated indexed sprites and import provenance
+    ...                 Native graphics, palettes, masks, backgrounds and music
+  tools/                Native conversion, documentation and packaging tools
+  qa/                   Current reports, tests, instrumentation and screenshots
+  ...                   Sprite guide, rules, performance history and prior docs
+```
+
+[Checksums](SHA256SUMS.txt) ·
+[Archived high-resolution art approval, Revision B](Cryptid-Nightfall-v1.0-Enemy-and-Boss-Art-Approval-Revision-B.pdf)
+
+<details>
+<summary>Archived release notes and artwork review</summary>
+
+
 **v1.0 artwork review, Revision B:** [Download the revised 67-page PDF](Cryptid-Nightfall-v1.0-Enemy-and-Boss-Art-Approval-Revision-B.pdf) ·
 [Changes and page index](ART-REVIEW-v1.0-Revision-B.md)
 
@@ -577,3 +681,5 @@ Use SRAM to upgrade rather than an older ROM's emulator save state.
 [Previous v0.9.0 ZIP](https://github.com/rcl0ng/Cryptid-Nightfall/raw/refs/heads/main/Cryptid_Nightfall_v0.9.0.zip)
 
 ZIP checksums: [SHA256SUMS.txt](SHA256SUMS.txt).
+
+</details>
