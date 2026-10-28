@@ -1,0 +1,3531 @@
+{
+  "document": "Cryptid-Nightfall-v1.0-Enemy-and-Boss-Art-Approval-Revision-B.pdf",
+  "revision": "B",
+  "pages": 67,
+  "baseline_pdf_sha256": "47ed27da575c7255c2b4960d7aa910753d446b4a6083627c7d7631a7f2d522ec",
+  "pdf_sha256": "6952f3a14227f9a37d6487ef77292a776834fcaec8611bd22b0449f8e48a147b",
+  "bytes": 102183773,
+  "status": "ARTWORK_ONLY_NO_V1_ROM",
+  "changes": {
+    "1": [
+      {
+        "rect": [
+          40.0,
+          105.0,
+          1112.0,
+          788.0
+        ],
+        "reason": "updated revision rules/text"
+      },
+      {
+        "rect": [
+          40.0,
+          59.7,
+          1112.0,
+          79.5
+        ],
+        "reason": "revision label"
+      }
+    ],
+    "3": [
+      {
+        "rect": [
+          40.0,
+          105.0,
+          1112.0,
+          788.0
+        ],
+        "reason": "updated revision rules/text"
+      }
+    ],
+    "7": [
+      {
+        "rect": [
+          44.0,
+          596.0,
+          1108.0,
+          729.0
+        ],
+        "reason": "replace only requested lunge poses"
+      },
+      {
+        "rect": [
+          44.0,
+          596.0,
+          1108.0,
+          729.0
+        ],
+        "reason": "new targeted enemy00-lunge"
+      }
+    ],
+    "8": [
+      {
+        "rect": [
+          44.0,
+          465.0,
+          1108.0,
+          597.0
+        ],
+        "reason": "ferocious raised-hand lunge detail"
+      },
+      {
+        "rect": [
+          44.0,
+          465.0,
+          1108.0,
+          597.0
+        ],
+        "reason": "new targeted enemy00-lunge"
+      },
+      {
+        "rect": [
+          44.0,
+          630.0,
+          1108.0,
+          762.0
+        ],
+        "reason": "ferocious raised-hand lunge detail"
+      },
+      {
+        "rect": [
+          44.0,
+          630.0,
+          1108.0,
+          762.0
+        ],
+        "reason": "new targeted enemy00-lunge"
+      },
+      {
+        "rect": [
+          40.0,
+          435.0,
+          1112.0,
+          456.0
+        ],
+        "reason": "corrected detail caption"
+      },
+      {
+        "rect": [
+          40.0,
+          600.0,
+          1112.0,
+          621.0
+        ],
+        "reason": "corrected detail caption"
+      }
+    ],
+    "9": [
+      {
+        "rect": [
+          44.0,
+          463.0,
+          1108.0,
+          596.0
+        ],
+        "reason": "remove side-on firing row"
+      },
+      {
+        "rect": [
+          44.0,
+          463.0,
+          1108.0,
+          596.0
+        ],
+        "reason": "new targeted enemy01-fire"
+      },
+      {
+        "rect": [
+          44.0,
+          596.0,
+          1108.0,
+          729.0
+        ],
+        "reason": "replace only requested lunge poses"
+      },
+      {
+        "rect": [
+          44.0,
+          596.0,
+          1108.0,
+          729.0
+        ],
+        "reason": "new targeted enemy01-lunge"
+      }
+    ],
+    "10": [
+      {
+        "rect": [
+          44.0,
+          135.0,
+          1108.0,
+          267.0
+        ],
+        "reason": "replace old firing detail"
+      },
+      {
+        "rect": [
+          44.0,
+          135.0,
+          1108.0,
+          267.0
+        ],
+        "reason": "new targeted enemy01-fire"
+      },
+      {
+        "rect": [
+          44.0,
+          300.0,
+          1108.0,
+          432.0
+        ],
+        "reason": "replace old firing detail"
+      },
+      {
+        "rect": [
+          44.0,
+          300.0,
+          1108.0,
+          432.0
+        ],
+        "reason": "new targeted enemy01-fire"
+      },
+      {
+        "rect": [
+          40.0,
+          105.0,
+          1112.0,
+          126.0
+        ],
+        "reason": "corrected detail caption"
+      },
+      {
+        "rect": [
+          40.0,
+          270.0,
+          1112.0,
+          291.0
+        ],
+        "reason": "corrected detail caption"
+      },
+      {
+        "rect": [
+          44.0,
+          465.0,
+          1108.0,
+          597.0
+        ],
+        "reason": "ferocious raised-hand lunge detail"
+      },
+      {
+        "rect": [
+          44.0,
+          465.0,
+          1108.0,
+          597.0
+        ],
+        "reason": "new targeted enemy01-lunge"
+      },
+      {
+        "rect": [
+          44.0,
+          630.0,
+          1108.0,
+          762.0
+        ],
+        "reason": "ferocious raised-hand lunge detail"
+      },
+      {
+        "rect": [
+          44.0,
+          630.0,
+          1108.0,
+          762.0
+        ],
+        "reason": "new targeted enemy01-lunge"
+      },
+      {
+        "rect": [
+          40.0,
+          435.0,
+          1112.0,
+          456.0
+        ],
+        "reason": "corrected detail caption"
+      },
+      {
+        "rect": [
+          40.0,
+          600.0,
+          1112.0,
+          621.0
+        ],
+        "reason": "corrected detail caption"
+      }
+    ],
+    "11": [
+      {
+        "rect": [
+          44.0,
+          596.0,
+          1108.0,
+          729.0
+        ],
+        "reason": "replace only requested lunge poses"
+      },
+      {
+        "rect": [
+          44.0,
+          596.0,
+          1108.0,
+          729.0
+        ],
+        "reason": "new targeted enemy02-lunge"
+      }
+    ],
+    "12": [
+      {
+        "rect": [
+          44.0,
+          465.0,
+          1108.0,
+          597.0
+        ],
+        "reason": "ferocious raised-hand lunge detail"
+      },
+      {
+        "rect": [
+          44.0,
+          465.0,
+          1108.0,
+          597.0
+        ],
+        "reason": "new targeted enemy02-lunge"
+      },
+      {
+        "rect": [
+          44.0,
+          630.0,
+          1108.0,
+          762.0
+        ],
+        "reason": "ferocious raised-hand lunge detail"
+      },
+      {
+        "rect": [
+          44.0,
+          630.0,
+          1108.0,
+          762.0
+        ],
+        "reason": "new targeted enemy02-lunge"
+      },
+      {
+        "rect": [
+          40.0,
+          435.0,
+          1112.0,
+          456.0
+        ],
+        "reason": "corrected detail caption"
+      },
+      {
+        "rect": [
+          40.0,
+          600.0,
+          1112.0,
+          621.0
+        ],
+        "reason": "corrected detail caption"
+      }
+    ],
+    "13": [
+      {
+        "rect": [
+          44.0,
+          463.0,
+          1108.0,
+          596.0
+        ],
+        "reason": "remove side-on firing row"
+      },
+      {
+        "rect": [
+          44.0,
+          463.0,
+          1108.0,
+          596.0
+        ],
+        "reason": "new targeted enemy03-fire"
+      },
+      {
+        "rect": [
+          44.0,
+          596.0,
+          1108.0,
+          729.0
+        ],
+        "reason": "replace only requested lunge poses"
+      },
+      {
+        "rect": [
+          44.0,
+          596.0,
+          1108.0,
+          729.0
+        ],
+        "reason": "new targeted enemy03-lunge"
+      }
+    ],
+    "14": [
+      {
+        "rect": [
+          44.0,
+          135.0,
+          1108.0,
+          267.0
+        ],
+        "reason": "replace old firing detail"
+      },
+      {
+        "rect": [
+          44.0,
+          135.0,
+          1108.0,
+          267.0
+        ],
+        "reason": "new targeted enemy03-fire"
+      },
+      {
+        "rect": [
+          44.0,
+          300.0,
+          1108.0,
+          432.0
+        ],
+        "reason": "replace old firing detail"
+      },
+      {
+        "rect": [
+          44.0,
+          300.0,
+          1108.0,
+          432.0
+        ],
+        "reason": "new targeted enemy03-fire"
+      },
+      {
+        "rect": [
+          40.0,
+          105.0,
+          1112.0,
+          126.0
+        ],
+        "reason": "corrected detail caption"
+      },
+      {
+        "rect": [
+          40.0,
+          270.0,
+          1112.0,
+          291.0
+        ],
+        "reason": "corrected detail caption"
+      },
+      {
+        "rect": [
+          44.0,
+          465.0,
+          1108.0,
+          597.0
+        ],
+        "reason": "ferocious raised-hand lunge detail"
+      },
+      {
+        "rect": [
+          44.0,
+          465.0,
+          1108.0,
+          597.0
+        ],
+        "reason": "new targeted enemy03-lunge"
+      },
+      {
+        "rect": [
+          44.0,
+          630.0,
+          1108.0,
+          762.0
+        ],
+        "reason": "ferocious raised-hand lunge detail"
+      },
+      {
+        "rect": [
+          44.0,
+          630.0,
+          1108.0,
+          762.0
+        ],
+        "reason": "new targeted enemy03-lunge"
+      },
+      {
+        "rect": [
+          40.0,
+          435.0,
+          1112.0,
+          456.0
+        ],
+        "reason": "corrected detail caption"
+      },
+      {
+        "rect": [
+          40.0,
+          600.0,
+          1112.0,
+          621.0
+        ],
+        "reason": "corrected detail caption"
+      }
+    ],
+    "15": [
+      {
+        "rect": [
+          44.0,
+          596.0,
+          1108.0,
+          729.0
+        ],
+        "reason": "replace only requested lunge poses"
+      },
+      {
+        "rect": [
+          44.0,
+          596.0,
+          1108.0,
+          729.0
+        ],
+        "reason": "new targeted enemy04-lunge"
+      }
+    ],
+    "16": [
+      {
+        "rect": [
+          44.0,
+          465.0,
+          1108.0,
+          597.0
+        ],
+        "reason": "ferocious raised-hand lunge detail"
+      },
+      {
+        "rect": [
+          44.0,
+          465.0,
+          1108.0,
+          597.0
+        ],
+        "reason": "new targeted enemy04-lunge"
+      },
+      {
+        "rect": [
+          44.0,
+          630.0,
+          1108.0,
+          762.0
+        ],
+        "reason": "ferocious raised-hand lunge detail"
+      },
+      {
+        "rect": [
+          44.0,
+          630.0,
+          1108.0,
+          762.0
+        ],
+        "reason": "new targeted enemy04-lunge"
+      },
+      {
+        "rect": [
+          40.0,
+          435.0,
+          1112.0,
+          456.0
+        ],
+        "reason": "corrected detail caption"
+      },
+      {
+        "rect": [
+          40.0,
+          600.0,
+          1112.0,
+          621.0
+        ],
+        "reason": "corrected detail caption"
+      }
+    ],
+    "17": [
+      {
+        "rect": [
+          44.0,
+          463.0,
+          1108.0,
+          596.0
+        ],
+        "reason": "remove side-on firing row"
+      },
+      {
+        "rect": [
+          44.0,
+          463.0,
+          1108.0,
+          596.0
+        ],
+        "reason": "new targeted enemy05-fire"
+      },
+      {
+        "rect": [
+          44.0,
+          596.0,
+          1108.0,
+          729.0
+        ],
+        "reason": "replace only requested lunge poses"
+      },
+      {
+        "rect": [
+          44.0,
+          596.0,
+          1108.0,
+          729.0
+        ],
+        "reason": "new targeted enemy05-lunge"
+      }
+    ],
+    "18": [
+      {
+        "rect": [
+          44.0,
+          135.0,
+          1108.0,
+          267.0
+        ],
+        "reason": "replace old firing detail"
+      },
+      {
+        "rect": [
+          44.0,
+          135.0,
+          1108.0,
+          267.0
+        ],
+        "reason": "new targeted enemy05-fire"
+      },
+      {
+        "rect": [
+          44.0,
+          300.0,
+          1108.0,
+          432.0
+        ],
+        "reason": "replace old firing detail"
+      },
+      {
+        "rect": [
+          44.0,
+          300.0,
+          1108.0,
+          432.0
+        ],
+        "reason": "new targeted enemy05-fire"
+      },
+      {
+        "rect": [
+          40.0,
+          105.0,
+          1112.0,
+          126.0
+        ],
+        "reason": "corrected detail caption"
+      },
+      {
+        "rect": [
+          40.0,
+          270.0,
+          1112.0,
+          291.0
+        ],
+        "reason": "corrected detail caption"
+      },
+      {
+        "rect": [
+          44.0,
+          465.0,
+          1108.0,
+          597.0
+        ],
+        "reason": "ferocious raised-hand lunge detail"
+      },
+      {
+        "rect": [
+          44.0,
+          465.0,
+          1108.0,
+          597.0
+        ],
+        "reason": "new targeted enemy05-lunge"
+      },
+      {
+        "rect": [
+          44.0,
+          630.0,
+          1108.0,
+          762.0
+        ],
+        "reason": "ferocious raised-hand lunge detail"
+      },
+      {
+        "rect": [
+          44.0,
+          630.0,
+          1108.0,
+          762.0
+        ],
+        "reason": "new targeted enemy05-lunge"
+      },
+      {
+        "rect": [
+          40.0,
+          435.0,
+          1112.0,
+          456.0
+        ],
+        "reason": "corrected detail caption"
+      },
+      {
+        "rect": [
+          40.0,
+          600.0,
+          1112.0,
+          621.0
+        ],
+        "reason": "corrected detail caption"
+      }
+    ],
+    "19": [
+      {
+        "rect": [
+          44.0,
+          463.0,
+          1108.0,
+          596.0
+        ],
+        "reason": "remove side-on firing row"
+      },
+      {
+        "rect": [
+          44.0,
+          463.0,
+          1108.0,
+          596.0
+        ],
+        "reason": "new targeted enemy06-fire"
+      },
+      {
+        "rect": [
+          44.0,
+          596.0,
+          1108.0,
+          729.0
+        ],
+        "reason": "replace only requested lunge poses"
+      },
+      {
+        "rect": [
+          44.0,
+          596.0,
+          1108.0,
+          729.0
+        ],
+        "reason": "new targeted enemy06-lunge"
+      }
+    ],
+    "20": [
+      {
+        "rect": [
+          44.0,
+          135.0,
+          1108.0,
+          267.0
+        ],
+        "reason": "replace old firing detail"
+      },
+      {
+        "rect": [
+          44.0,
+          135.0,
+          1108.0,
+          267.0
+        ],
+        "reason": "new targeted enemy06-fire"
+      },
+      {
+        "rect": [
+          44.0,
+          300.0,
+          1108.0,
+          432.0
+        ],
+        "reason": "replace old firing detail"
+      },
+      {
+        "rect": [
+          44.0,
+          300.0,
+          1108.0,
+          432.0
+        ],
+        "reason": "new targeted enemy06-fire"
+      },
+      {
+        "rect": [
+          40.0,
+          105.0,
+          1112.0,
+          126.0
+        ],
+        "reason": "corrected detail caption"
+      },
+      {
+        "rect": [
+          40.0,
+          270.0,
+          1112.0,
+          291.0
+        ],
+        "reason": "corrected detail caption"
+      },
+      {
+        "rect": [
+          44.0,
+          465.0,
+          1108.0,
+          597.0
+        ],
+        "reason": "ferocious raised-hand lunge detail"
+      },
+      {
+        "rect": [
+          44.0,
+          465.0,
+          1108.0,
+          597.0
+        ],
+        "reason": "new targeted enemy06-lunge"
+      },
+      {
+        "rect": [
+          44.0,
+          630.0,
+          1108.0,
+          762.0
+        ],
+        "reason": "ferocious raised-hand lunge detail"
+      },
+      {
+        "rect": [
+          44.0,
+          630.0,
+          1108.0,
+          762.0
+        ],
+        "reason": "new targeted enemy06-lunge"
+      },
+      {
+        "rect": [
+          40.0,
+          435.0,
+          1112.0,
+          456.0
+        ],
+        "reason": "corrected detail caption"
+      },
+      {
+        "rect": [
+          40.0,
+          600.0,
+          1112.0,
+          621.0
+        ],
+        "reason": "corrected detail caption"
+      }
+    ],
+    "21": [
+      {
+        "rect": [
+          44.0,
+          463.0,
+          1108.0,
+          596.0
+        ],
+        "reason": "remove side-on firing row"
+      },
+      {
+        "rect": [
+          44.0,
+          463.0,
+          1108.0,
+          596.0
+        ],
+        "reason": "new targeted enemy07-fire"
+      },
+      {
+        "rect": [
+          554.72,
+          596.0,
+          1108.0,
+          729.0
+        ],
+        "reason": "remove unused regular body deaths"
+      },
+      {
+        "rect": [
+          40.0,
+          103.7,
+          1112.0,
+          123.5
+        ],
+        "reason": "revision label"
+      }
+    ],
+    "22": [
+      {
+        "rect": [
+          44.0,
+          135.0,
+          1108.0,
+          267.0
+        ],
+        "reason": "replace old firing detail"
+      },
+      {
+        "rect": [
+          44.0,
+          135.0,
+          1108.0,
+          267.0
+        ],
+        "reason": "new targeted enemy07-fire"
+      },
+      {
+        "rect": [
+          44.0,
+          300.0,
+          1108.0,
+          432.0
+        ],
+        "reason": "replace old firing detail"
+      },
+      {
+        "rect": [
+          44.0,
+          300.0,
+          1108.0,
+          432.0
+        ],
+        "reason": "new targeted enemy07-fire"
+      },
+      {
+        "rect": [
+          40.0,
+          105.0,
+          1112.0,
+          126.0
+        ],
+        "reason": "corrected detail caption"
+      },
+      {
+        "rect": [
+          40.0,
+          270.0,
+          1112.0,
+          291.0
+        ],
+        "reason": "corrected detail caption"
+      },
+      {
+        "rect": [
+          818.88,
+          465.0,
+          840.0,
+          597.0
+        ],
+        "reason": "remove first-death-pose spill from arrival panel"
+      },
+      {
+        "rect": [
+          44.0,
+          630.0,
+          1108.0,
+          762.0
+        ],
+        "reason": "remove regular death detail"
+      },
+      {
+        "rect": [
+          40.0,
+          600.0,
+          1112.0,
+          621.0
+        ],
+        "reason": "corrected detail caption"
+      }
+    ],
+    "23": [
+      {
+        "rect": [
+          44.0,
+          463.0,
+          1108.0,
+          596.0
+        ],
+        "reason": "remove side-on firing row"
+      },
+      {
+        "rect": [
+          44.0,
+          463.0,
+          1108.0,
+          596.0
+        ],
+        "reason": "new targeted enemy08-fire"
+      },
+      {
+        "rect": [
+          554.72,
+          596.0,
+          1108.0,
+          729.0
+        ],
+        "reason": "remove unused regular body deaths"
+      },
+      {
+        "rect": [
+          40.0,
+          103.7,
+          1112.0,
+          123.5
+        ],
+        "reason": "revision label"
+      }
+    ],
+    "24": [
+      {
+        "rect": [
+          44.0,
+          135.0,
+          1108.0,
+          267.0
+        ],
+        "reason": "replace old firing detail"
+      },
+      {
+        "rect": [
+          44.0,
+          135.0,
+          1108.0,
+          267.0
+        ],
+        "reason": "new targeted enemy08-fire"
+      },
+      {
+        "rect": [
+          44.0,
+          300.0,
+          1108.0,
+          432.0
+        ],
+        "reason": "replace old firing detail"
+      },
+      {
+        "rect": [
+          44.0,
+          300.0,
+          1108.0,
+          432.0
+        ],
+        "reason": "new targeted enemy08-fire"
+      },
+      {
+        "rect": [
+          40.0,
+          105.0,
+          1112.0,
+          126.0
+        ],
+        "reason": "corrected detail caption"
+      },
+      {
+        "rect": [
+          40.0,
+          270.0,
+          1112.0,
+          291.0
+        ],
+        "reason": "corrected detail caption"
+      },
+      {
+        "rect": [
+          818.88,
+          465.0,
+          840.0,
+          597.0
+        ],
+        "reason": "remove first-death-pose spill from arrival panel"
+      },
+      {
+        "rect": [
+          44.0,
+          630.0,
+          1108.0,
+          762.0
+        ],
+        "reason": "remove regular death detail"
+      },
+      {
+        "rect": [
+          40.0,
+          600.0,
+          1112.0,
+          621.0
+        ],
+        "reason": "corrected detail caption"
+      }
+    ],
+    "25": [
+      {
+        "rect": [
+          44.0,
+          463.0,
+          1108.0,
+          596.0
+        ],
+        "reason": "remove side-on firing row"
+      },
+      {
+        "rect": [
+          44.0,
+          463.0,
+          1108.0,
+          596.0
+        ],
+        "reason": "new targeted enemy09-fire"
+      },
+      {
+        "rect": [
+          554.72,
+          596.0,
+          1108.0,
+          729.0
+        ],
+        "reason": "remove unused regular body deaths"
+      },
+      {
+        "rect": [
+          40.0,
+          103.7,
+          1112.0,
+          123.5
+        ],
+        "reason": "revision label"
+      }
+    ],
+    "26": [
+      {
+        "rect": [
+          44.0,
+          135.0,
+          1108.0,
+          267.0
+        ],
+        "reason": "replace old firing detail"
+      },
+      {
+        "rect": [
+          44.0,
+          135.0,
+          1108.0,
+          267.0
+        ],
+        "reason": "new targeted enemy09-fire"
+      },
+      {
+        "rect": [
+          44.0,
+          300.0,
+          1108.0,
+          432.0
+        ],
+        "reason": "replace old firing detail"
+      },
+      {
+        "rect": [
+          44.0,
+          300.0,
+          1108.0,
+          432.0
+        ],
+        "reason": "new targeted enemy09-fire"
+      },
+      {
+        "rect": [
+          40.0,
+          105.0,
+          1112.0,
+          126.0
+        ],
+        "reason": "corrected detail caption"
+      },
+      {
+        "rect": [
+          40.0,
+          270.0,
+          1112.0,
+          291.0
+        ],
+        "reason": "corrected detail caption"
+      },
+      {
+        "rect": [
+          818.88,
+          465.0,
+          840.0,
+          597.0
+        ],
+        "reason": "remove first-death-pose spill from arrival panel"
+      },
+      {
+        "rect": [
+          44.0,
+          630.0,
+          1108.0,
+          762.0
+        ],
+        "reason": "remove regular death detail"
+      },
+      {
+        "rect": [
+          40.0,
+          600.0,
+          1112.0,
+          621.0
+        ],
+        "reason": "corrected detail caption"
+      }
+    ],
+    "27": [
+      {
+        "rect": [
+          44.0,
+          463.0,
+          1108.0,
+          596.0
+        ],
+        "reason": "remove side-on firing row"
+      },
+      {
+        "rect": [
+          44.0,
+          463.0,
+          1108.0,
+          596.0
+        ],
+        "reason": "new targeted enemy10-fire"
+      },
+      {
+        "rect": [
+          554.72,
+          596.0,
+          1108.0,
+          729.0
+        ],
+        "reason": "remove unused regular body deaths"
+      },
+      {
+        "rect": [
+          40.0,
+          103.7,
+          1112.0,
+          123.5
+        ],
+        "reason": "revision label"
+      }
+    ],
+    "28": [
+      {
+        "rect": [
+          44.0,
+          135.0,
+          1108.0,
+          267.0
+        ],
+        "reason": "replace old firing detail"
+      },
+      {
+        "rect": [
+          44.0,
+          135.0,
+          1108.0,
+          267.0
+        ],
+        "reason": "new targeted enemy10-fire"
+      },
+      {
+        "rect": [
+          44.0,
+          300.0,
+          1108.0,
+          432.0
+        ],
+        "reason": "replace old firing detail"
+      },
+      {
+        "rect": [
+          44.0,
+          300.0,
+          1108.0,
+          432.0
+        ],
+        "reason": "new targeted enemy10-fire"
+      },
+      {
+        "rect": [
+          40.0,
+          105.0,
+          1112.0,
+          126.0
+        ],
+        "reason": "corrected detail caption"
+      },
+      {
+        "rect": [
+          40.0,
+          270.0,
+          1112.0,
+          291.0
+        ],
+        "reason": "corrected detail caption"
+      },
+      {
+        "rect": [
+          818.88,
+          465.0,
+          840.0,
+          597.0
+        ],
+        "reason": "remove first-death-pose spill from arrival panel"
+      },
+      {
+        "rect": [
+          44.0,
+          630.0,
+          1108.0,
+          762.0
+        ],
+        "reason": "remove regular death detail"
+      },
+      {
+        "rect": [
+          40.0,
+          600.0,
+          1112.0,
+          621.0
+        ],
+        "reason": "corrected detail caption"
+      }
+    ],
+    "29": [
+      {
+        "rect": [
+          44.0,
+          463.0,
+          1108.0,
+          596.0
+        ],
+        "reason": "remove side-on firing row"
+      },
+      {
+        "rect": [
+          44.0,
+          463.0,
+          1108.0,
+          596.0
+        ],
+        "reason": "new targeted enemy11-fire"
+      },
+      {
+        "rect": [
+          44.0,
+          596.0,
+          1108.0,
+          729.0
+        ],
+        "reason": "replace only requested lunge poses"
+      },
+      {
+        "rect": [
+          44.0,
+          596.0,
+          1108.0,
+          729.0
+        ],
+        "reason": "new targeted enemy11-lunge"
+      }
+    ],
+    "30": [
+      {
+        "rect": [
+          44.0,
+          135.0,
+          1108.0,
+          267.0
+        ],
+        "reason": "replace old firing detail"
+      },
+      {
+        "rect": [
+          44.0,
+          135.0,
+          1108.0,
+          267.0
+        ],
+        "reason": "new targeted enemy11-fire"
+      },
+      {
+        "rect": [
+          44.0,
+          300.0,
+          1108.0,
+          432.0
+        ],
+        "reason": "replace old firing detail"
+      },
+      {
+        "rect": [
+          44.0,
+          300.0,
+          1108.0,
+          432.0
+        ],
+        "reason": "new targeted enemy11-fire"
+      },
+      {
+        "rect": [
+          40.0,
+          105.0,
+          1112.0,
+          126.0
+        ],
+        "reason": "corrected detail caption"
+      },
+      {
+        "rect": [
+          40.0,
+          270.0,
+          1112.0,
+          291.0
+        ],
+        "reason": "corrected detail caption"
+      },
+      {
+        "rect": [
+          44.0,
+          465.0,
+          1108.0,
+          597.0
+        ],
+        "reason": "ferocious raised-hand lunge detail"
+      },
+      {
+        "rect": [
+          44.0,
+          465.0,
+          1108.0,
+          597.0
+        ],
+        "reason": "new targeted enemy11-lunge"
+      },
+      {
+        "rect": [
+          44.0,
+          630.0,
+          1108.0,
+          762.0
+        ],
+        "reason": "ferocious raised-hand lunge detail"
+      },
+      {
+        "rect": [
+          44.0,
+          630.0,
+          1108.0,
+          762.0
+        ],
+        "reason": "new targeted enemy11-lunge"
+      },
+      {
+        "rect": [
+          40.0,
+          435.0,
+          1112.0,
+          456.0
+        ],
+        "reason": "corrected detail caption"
+      },
+      {
+        "rect": [
+          40.0,
+          600.0,
+          1112.0,
+          621.0
+        ],
+        "reason": "corrected detail caption"
+      }
+    ],
+    "31": [
+      {
+        "rect": [
+          44.0,
+          596.0,
+          1108.0,
+          729.0
+        ],
+        "reason": "replace only requested lunge poses"
+      },
+      {
+        "rect": [
+          44.0,
+          596.0,
+          1108.0,
+          729.0
+        ],
+        "reason": "new targeted enemy12-lunge"
+      },
+      {
+        "rect": [
+          842.0,
+          463.0,
+          1108.0,
+          596.0
+        ],
+        "reason": "remove unused reaction/death-like body slots"
+      },
+      {
+        "rect": [
+          40.0,
+          103.7,
+          1112.0,
+          123.5
+        ],
+        "reason": "revision label"
+      }
+    ],
+    "32": [
+      {
+        "rect": [
+          44.0,
+          465.0,
+          1108.0,
+          597.0
+        ],
+        "reason": "ferocious raised-hand lunge detail"
+      },
+      {
+        "rect": [
+          44.0,
+          465.0,
+          1108.0,
+          597.0
+        ],
+        "reason": "new targeted enemy12-lunge"
+      },
+      {
+        "rect": [
+          44.0,
+          630.0,
+          1108.0,
+          762.0
+        ],
+        "reason": "ferocious raised-hand lunge detail"
+      },
+      {
+        "rect": [
+          44.0,
+          630.0,
+          1108.0,
+          762.0
+        ],
+        "reason": "new targeted enemy12-lunge"
+      },
+      {
+        "rect": [
+          40.0,
+          435.0,
+          1112.0,
+          456.0
+        ],
+        "reason": "corrected detail caption"
+      },
+      {
+        "rect": [
+          40.0,
+          600.0,
+          1112.0,
+          621.0
+        ],
+        "reason": "corrected detail caption"
+      },
+      {
+        "rect": [
+          576.0,
+          300.0,
+          840.0,
+          432.0
+        ],
+        "reason": "remove unused reaction/death-like detail"
+      },
+      {
+        "rect": [
+          40.0,
+          270.0,
+          1112.0,
+          291.0
+        ],
+        "reason": "corrected detail caption"
+      }
+    ],
+    "33": [
+      {
+        "rect": [
+          44.0,
+          463.0,
+          1108.0,
+          596.0
+        ],
+        "reason": "remove side-on firing row"
+      },
+      {
+        "rect": [
+          44.0,
+          463.0,
+          1108.0,
+          596.0
+        ],
+        "reason": "new targeted enemy13-fire"
+      },
+      {
+        "rect": [
+          554.72,
+          596.0,
+          1108.0,
+          729.0
+        ],
+        "reason": "remove unused regular body deaths"
+      },
+      {
+        "rect": [
+          40.0,
+          103.7,
+          1112.0,
+          123.5
+        ],
+        "reason": "revision label"
+      }
+    ],
+    "34": [
+      {
+        "rect": [
+          44.0,
+          135.0,
+          1108.0,
+          267.0
+        ],
+        "reason": "replace old firing detail"
+      },
+      {
+        "rect": [
+          44.0,
+          135.0,
+          1108.0,
+          267.0
+        ],
+        "reason": "new targeted enemy13-fire"
+      },
+      {
+        "rect": [
+          44.0,
+          300.0,
+          1108.0,
+          432.0
+        ],
+        "reason": "replace old firing detail"
+      },
+      {
+        "rect": [
+          44.0,
+          300.0,
+          1108.0,
+          432.0
+        ],
+        "reason": "new targeted enemy13-fire"
+      },
+      {
+        "rect": [
+          40.0,
+          105.0,
+          1112.0,
+          126.0
+        ],
+        "reason": "corrected detail caption"
+      },
+      {
+        "rect": [
+          40.0,
+          270.0,
+          1112.0,
+          291.0
+        ],
+        "reason": "corrected detail caption"
+      },
+      {
+        "rect": [
+          818.88,
+          465.0,
+          840.0,
+          597.0
+        ],
+        "reason": "remove first-death-pose spill from arrival panel"
+      },
+      {
+        "rect": [
+          44.0,
+          630.0,
+          1108.0,
+          762.0
+        ],
+        "reason": "remove regular death detail"
+      },
+      {
+        "rect": [
+          40.0,
+          600.0,
+          1112.0,
+          621.0
+        ],
+        "reason": "corrected detail caption"
+      }
+    ],
+    "35": [
+      {
+        "rect": [
+          44.0,
+          463.0,
+          1108.0,
+          596.0
+        ],
+        "reason": "remove side-on firing row"
+      },
+      {
+        "rect": [
+          44.0,
+          463.0,
+          1108.0,
+          596.0
+        ],
+        "reason": "new targeted enemy14-fire"
+      },
+      {
+        "rect": [
+          554.72,
+          596.0,
+          1108.0,
+          729.0
+        ],
+        "reason": "remove unused regular body deaths"
+      },
+      {
+        "rect": [
+          40.0,
+          103.7,
+          1112.0,
+          123.5
+        ],
+        "reason": "revision label"
+      }
+    ],
+    "36": [
+      {
+        "rect": [
+          44.0,
+          135.0,
+          1108.0,
+          267.0
+        ],
+        "reason": "replace old firing detail"
+      },
+      {
+        "rect": [
+          44.0,
+          135.0,
+          1108.0,
+          267.0
+        ],
+        "reason": "new targeted enemy14-fire"
+      },
+      {
+        "rect": [
+          44.0,
+          300.0,
+          1108.0,
+          432.0
+        ],
+        "reason": "replace old firing detail"
+      },
+      {
+        "rect": [
+          44.0,
+          300.0,
+          1108.0,
+          432.0
+        ],
+        "reason": "new targeted enemy14-fire"
+      },
+      {
+        "rect": [
+          40.0,
+          105.0,
+          1112.0,
+          126.0
+        ],
+        "reason": "corrected detail caption"
+      },
+      {
+        "rect": [
+          40.0,
+          270.0,
+          1112.0,
+          291.0
+        ],
+        "reason": "corrected detail caption"
+      },
+      {
+        "rect": [
+          818.88,
+          465.0,
+          840.0,
+          597.0
+        ],
+        "reason": "remove first-death-pose spill from arrival panel"
+      },
+      {
+        "rect": [
+          44.0,
+          630.0,
+          1108.0,
+          762.0
+        ],
+        "reason": "remove regular death detail"
+      },
+      {
+        "rect": [
+          40.0,
+          600.0,
+          1112.0,
+          621.0
+        ],
+        "reason": "corrected detail caption"
+      }
+    ],
+    "37": [
+      {
+        "rect": [
+          44.0,
+          596.0,
+          1108.0,
+          729.0
+        ],
+        "reason": "replace only requested lunge poses"
+      },
+      {
+        "rect": [
+          44.0,
+          596.0,
+          1108.0,
+          729.0
+        ],
+        "reason": "new targeted enemy15-lunge"
+      }
+    ],
+    "38": [
+      {
+        "rect": [
+          44.0,
+          465.0,
+          1108.0,
+          597.0
+        ],
+        "reason": "ferocious raised-hand lunge detail"
+      },
+      {
+        "rect": [
+          44.0,
+          465.0,
+          1108.0,
+          597.0
+        ],
+        "reason": "new targeted enemy15-lunge"
+      },
+      {
+        "rect": [
+          44.0,
+          630.0,
+          1108.0,
+          762.0
+        ],
+        "reason": "ferocious raised-hand lunge detail"
+      },
+      {
+        "rect": [
+          44.0,
+          630.0,
+          1108.0,
+          762.0
+        ],
+        "reason": "new targeted enemy15-lunge"
+      },
+      {
+        "rect": [
+          40.0,
+          435.0,
+          1112.0,
+          456.0
+        ],
+        "reason": "corrected detail caption"
+      },
+      {
+        "rect": [
+          40.0,
+          600.0,
+          1112.0,
+          621.0
+        ],
+        "reason": "corrected detail caption"
+      }
+    ],
+    "39": [
+      {
+        "rect": [
+          44.0,
+          463.0,
+          1108.0,
+          596.0
+        ],
+        "reason": "remove side-on firing row"
+      },
+      {
+        "rect": [
+          44.0,
+          463.0,
+          1108.0,
+          596.0
+        ],
+        "reason": "new targeted enemy16-fire"
+      },
+      {
+        "rect": [
+          554.72,
+          596.0,
+          1108.0,
+          729.0
+        ],
+        "reason": "remove unused regular body deaths"
+      },
+      {
+        "rect": [
+          40.0,
+          103.7,
+          1112.0,
+          123.5
+        ],
+        "reason": "revision label"
+      }
+    ],
+    "40": [
+      {
+        "rect": [
+          44.0,
+          135.0,
+          1108.0,
+          267.0
+        ],
+        "reason": "replace old firing detail"
+      },
+      {
+        "rect": [
+          44.0,
+          135.0,
+          1108.0,
+          267.0
+        ],
+        "reason": "new targeted enemy16-fire"
+      },
+      {
+        "rect": [
+          44.0,
+          300.0,
+          1108.0,
+          432.0
+        ],
+        "reason": "replace old firing detail"
+      },
+      {
+        "rect": [
+          44.0,
+          300.0,
+          1108.0,
+          432.0
+        ],
+        "reason": "new targeted enemy16-fire"
+      },
+      {
+        "rect": [
+          40.0,
+          105.0,
+          1112.0,
+          126.0
+        ],
+        "reason": "corrected detail caption"
+      },
+      {
+        "rect": [
+          40.0,
+          270.0,
+          1112.0,
+          291.0
+        ],
+        "reason": "corrected detail caption"
+      },
+      {
+        "rect": [
+          818.88,
+          465.0,
+          840.0,
+          597.0
+        ],
+        "reason": "remove first-death-pose spill from arrival panel"
+      },
+      {
+        "rect": [
+          44.0,
+          630.0,
+          1108.0,
+          762.0
+        ],
+        "reason": "remove regular death detail"
+      },
+      {
+        "rect": [
+          40.0,
+          600.0,
+          1112.0,
+          621.0
+        ],
+        "reason": "corrected detail caption"
+      }
+    ],
+    "41": [
+      {
+        "rect": [
+          44.0,
+          596.0,
+          1108.0,
+          729.0
+        ],
+        "reason": "replace only requested lunge poses"
+      },
+      {
+        "rect": [
+          44.0,
+          596.0,
+          1108.0,
+          729.0
+        ],
+        "reason": "new targeted enemy17-lunge"
+      }
+    ],
+    "42": [
+      {
+        "rect": [
+          44.0,
+          465.0,
+          1108.0,
+          597.0
+        ],
+        "reason": "ferocious raised-hand lunge detail"
+      },
+      {
+        "rect": [
+          44.0,
+          465.0,
+          1108.0,
+          597.0
+        ],
+        "reason": "new targeted enemy17-lunge"
+      },
+      {
+        "rect": [
+          44.0,
+          630.0,
+          1108.0,
+          762.0
+        ],
+        "reason": "ferocious raised-hand lunge detail"
+      },
+      {
+        "rect": [
+          44.0,
+          630.0,
+          1108.0,
+          762.0
+        ],
+        "reason": "new targeted enemy17-lunge"
+      },
+      {
+        "rect": [
+          40.0,
+          435.0,
+          1112.0,
+          456.0
+        ],
+        "reason": "corrected detail caption"
+      },
+      {
+        "rect": [
+          40.0,
+          600.0,
+          1112.0,
+          621.0
+        ],
+        "reason": "corrected detail caption"
+      }
+    ],
+    "43": [
+      {
+        "rect": [
+          88.5,
+          463.0,
+          1063.5,
+          625.5
+        ],
+        "reason": "remove side-on firing row"
+      },
+      {
+        "rect": [
+          88.5,
+          463.0,
+          1063.5,
+          625.5
+        ],
+        "reason": "new targeted highway-moth-fire"
+      },
+      {
+        "rect": [
+          556.5,
+          625.5,
+          1063.5,
+          788.0
+        ],
+        "reason": "remove unused regular body deaths"
+      },
+      {
+        "rect": [
+          40.0,
+          103.7,
+          1112.0,
+          123.5
+        ],
+        "reason": "revision label"
+      }
+    ],
+    "44": [
+      {
+        "rect": [
+          44.0,
+          135.0,
+          1108.0,
+          267.0
+        ],
+        "reason": "replace old firing detail"
+      },
+      {
+        "rect": [
+          44.0,
+          135.0,
+          1108.0,
+          267.0
+        ],
+        "reason": "new targeted highway-moth-fire"
+      },
+      {
+        "rect": [
+          44.0,
+          300.0,
+          1108.0,
+          432.0
+        ],
+        "reason": "replace old firing detail"
+      },
+      {
+        "rect": [
+          44.0,
+          300.0,
+          1108.0,
+          432.0
+        ],
+        "reason": "new targeted highway-moth-fire"
+      },
+      {
+        "rect": [
+          40.0,
+          105.0,
+          1112.0,
+          126.0
+        ],
+        "reason": "corrected detail caption"
+      },
+      {
+        "rect": [
+          40.0,
+          270.0,
+          1112.0,
+          291.0
+        ],
+        "reason": "corrected detail caption"
+      },
+      {
+        "rect": [
+          758.16,
+          465.0,
+          774.0,
+          597.0
+        ],
+        "reason": "remove first-death-pose spill from arrival panel"
+      },
+      {
+        "rect": [
+          44.0,
+          630.0,
+          1108.0,
+          762.0
+        ],
+        "reason": "remove regular death detail"
+      },
+      {
+        "rect": [
+          40.0,
+          600.0,
+          1112.0,
+          621.0
+        ],
+        "reason": "corrected detail caption"
+      }
+    ],
+    "45": [
+      {
+        "rect": [
+          88.5,
+          463.0,
+          1063.5,
+          625.5
+        ],
+        "reason": "remove side-on firing row"
+      },
+      {
+        "rect": [
+          88.5,
+          463.0,
+          1063.5,
+          625.5
+        ],
+        "reason": "new targeted highway-saucer-fire"
+      },
+      {
+        "rect": [
+          556.5,
+          625.5,
+          1063.5,
+          788.0
+        ],
+        "reason": "remove unused regular body deaths"
+      },
+      {
+        "rect": [
+          40.0,
+          103.7,
+          1112.0,
+          123.5
+        ],
+        "reason": "revision label"
+      }
+    ],
+    "46": [
+      {
+        "rect": [
+          44.0,
+          135.0,
+          1108.0,
+          267.0
+        ],
+        "reason": "replace old firing detail"
+      },
+      {
+        "rect": [
+          44.0,
+          135.0,
+          1108.0,
+          267.0
+        ],
+        "reason": "new targeted highway-saucer-fire"
+      },
+      {
+        "rect": [
+          44.0,
+          300.0,
+          1108.0,
+          432.0
+        ],
+        "reason": "replace old firing detail"
+      },
+      {
+        "rect": [
+          44.0,
+          300.0,
+          1108.0,
+          432.0
+        ],
+        "reason": "new targeted highway-saucer-fire"
+      },
+      {
+        "rect": [
+          40.0,
+          105.0,
+          1112.0,
+          126.0
+        ],
+        "reason": "corrected detail caption"
+      },
+      {
+        "rect": [
+          40.0,
+          270.0,
+          1112.0,
+          291.0
+        ],
+        "reason": "corrected detail caption"
+      },
+      {
+        "rect": [
+          758.16,
+          465.0,
+          774.0,
+          597.0
+        ],
+        "reason": "remove first-death-pose spill from arrival panel"
+      },
+      {
+        "rect": [
+          44.0,
+          630.0,
+          1108.0,
+          762.0
+        ],
+        "reason": "remove regular death detail"
+      },
+      {
+        "rect": [
+          40.0,
+          600.0,
+          1112.0,
+          621.0
+        ],
+        "reason": "corrected detail caption"
+      }
+    ],
+    "47": [
+      {
+        "rect": [
+          56.39314516129025,
+          268.0,
+          1095.6068548387098,
+          398.0
+        ],
+        "reason": "remove side-on firing row"
+      },
+      {
+        "rect": [
+          56.39314516129025,
+          268.0,
+          1095.6068548387098,
+          398.0
+        ],
+        "reason": "new targeted boss00-fire"
+      },
+      {
+        "rect": [
+          40.0,
+          103.7,
+          1112.0,
+          123.5
+        ],
+        "reason": "revision label"
+      }
+    ],
+    "49": [
+      {
+        "rect": [
+          56.39314516129025,
+          268.0,
+          1095.6068548387098,
+          398.0
+        ],
+        "reason": "remove side-on firing row"
+      },
+      {
+        "rect": [
+          56.39314516129025,
+          268.0,
+          1095.6068548387098,
+          398.0
+        ],
+        "reason": "new targeted boss01-fire"
+      },
+      {
+        "rect": [
+          40.0,
+          103.7,
+          1112.0,
+          123.5
+        ],
+        "reason": "revision label"
+      }
+    ],
+    "51": [
+      {
+        "rect": [
+          56.39314516129025,
+          268.0,
+          1095.6068548387098,
+          398.0
+        ],
+        "reason": "remove side-on firing row"
+      },
+      {
+        "rect": [
+          56.39314516129025,
+          268.0,
+          1095.6068548387098,
+          398.0
+        ],
+        "reason": "new targeted boss02-fire"
+      },
+      {
+        "rect": [
+          40.0,
+          103.7,
+          1112.0,
+          123.5
+        ],
+        "reason": "revision label"
+      }
+    ],
+    "53": [
+      {
+        "rect": [
+          56.39314516129025,
+          268.0,
+          1095.6068548387098,
+          398.0
+        ],
+        "reason": "remove side-on firing row"
+      },
+      {
+        "rect": [
+          56.39314516129025,
+          268.0,
+          1095.6068548387098,
+          398.0
+        ],
+        "reason": "new targeted boss03-fire"
+      },
+      {
+        "rect": [
+          40.0,
+          103.7,
+          1112.0,
+          123.5
+        ],
+        "reason": "revision label"
+      },
+      {
+        "rect": [
+          56.39314516129025,
+          528.0,
+          1095.6068548387098,
+          658.0
+        ],
+        "reason": "forward-perspective crab projectile fan"
+      },
+      {
+        "rect": [
+          56.39314516129025,
+          528.0,
+          1095.6068548387098,
+          658.0
+        ],
+        "reason": "new targeted boss03-fan"
+      }
+    ],
+    "54": [
+      {
+        "rect": [
+          44.0,
+          135.0,
+          1108.0,
+          267.0
+        ],
+        "reason": "crab forward-perspective fan detail"
+      },
+      {
+        "rect": [
+          44.0,
+          135.0,
+          1108.0,
+          267.0
+        ],
+        "reason": "new targeted boss03-fan"
+      },
+      {
+        "rect": [
+          44.0,
+          300.0,
+          1108.0,
+          432.0
+        ],
+        "reason": "crab forward-perspective fan detail"
+      },
+      {
+        "rect": [
+          44.0,
+          300.0,
+          1108.0,
+          432.0
+        ],
+        "reason": "new targeted boss03-fan"
+      },
+      {
+        "rect": [
+          40.0,
+          803.0,
+          1112.0,
+          821.0
+        ],
+        "reason": "revision label"
+      }
+    ],
+    "55": [
+      {
+        "rect": [
+          56.39314516129025,
+          268.0,
+          1095.6068548387098,
+          398.0
+        ],
+        "reason": "remove side-on firing row"
+      },
+      {
+        "rect": [
+          56.39314516129025,
+          268.0,
+          1095.6068548387098,
+          398.0
+        ],
+        "reason": "new targeted boss04-fire"
+      },
+      {
+        "rect": [
+          40.0,
+          103.7,
+          1112.0,
+          123.5
+        ],
+        "reason": "revision label"
+      }
+    ],
+    "57": [
+      {
+        "rect": [
+          56.39314516129025,
+          268.0,
+          1095.6068548387098,
+          398.0
+        ],
+        "reason": "remove side-on firing row"
+      },
+      {
+        "rect": [
+          56.39314516129025,
+          268.0,
+          1095.6068548387098,
+          398.0
+        ],
+        "reason": "new targeted boss05-fire"
+      },
+      {
+        "rect": [
+          56.39314516129025,
+          658.0,
+          1095.6068548387098,
+          788.0
+        ],
+        "reason": "remove UFO melt; retain existing crash/entrance"
+      },
+      {
+        "rect": [
+          40.0,
+          103.7,
+          1112.0,
+          123.5
+        ],
+        "reason": "revision label"
+      },
+      {
+        "rect": [
+          40.0,
+          798.0,
+          1112.0,
+          816.0
+        ],
+        "reason": "revision label"
+      }
+    ],
+    "58": [
+      {
+        "rect": [
+          44.0,
+          465.0,
+          1108.0,
+          597.0
+        ],
+        "reason": "existing UFO crash/entrance captures"
+      },
+      {
+        "rect": [
+          44.0,
+          630.0,
+          1108.0,
+          762.0
+        ],
+        "reason": "existing UFO crash/entrance captures"
+      },
+      {
+        "rect": [
+          40.0,
+          15.799999999999997,
+          1112.0,
+          59.0
+        ],
+        "reason": "revision label"
+      },
+      {
+        "rect": [
+          40.0,
+          435.0,
+          1112.0,
+          456.0
+        ],
+        "reason": "corrected detail caption"
+      },
+      {
+        "rect": [
+          40.0,
+          600.0,
+          1112.0,
+          621.0
+        ],
+        "reason": "corrected detail caption"
+      }
+    ],
+    "59": [
+      {
+        "rect": [
+          56.39314516129025,
+          268.0,
+          1095.6068548387098,
+          398.0
+        ],
+        "reason": "remove side-on firing row"
+      },
+      {
+        "rect": [
+          56.39314516129025,
+          268.0,
+          1095.6068548387098,
+          398.0
+        ],
+        "reason": "new targeted boss06-fire"
+      },
+      {
+        "rect": [
+          56.39314516129025,
+          658.0,
+          1095.6068548387098,
+          788.0
+        ],
+        "reason": "remove incorrect human melting death"
+      },
+      {
+        "rect": [
+          56.39314516129025,
+          658.0,
+          1095.6068548387098,
+          788.0
+        ],
+        "reason": "new targeted vesper-collapse"
+      },
+      {
+        "rect": [
+          40.0,
+          103.7,
+          1112.0,
+          123.5
+        ],
+        "reason": "revision label"
+      },
+      {
+        "rect": [
+          40.0,
+          798.0,
+          1112.0,
+          816.0
+        ],
+        "reason": "revision label"
+      }
+    ],
+    "60": [
+      {
+        "rect": [
+          44.0,
+          465.0,
+          1108.0,
+          597.0
+        ],
+        "reason": "human collapse and lying pose"
+      },
+      {
+        "rect": [
+          44.0,
+          465.0,
+          1108.0,
+          597.0
+        ],
+        "reason": "new targeted vesper-collapse"
+      },
+      {
+        "rect": [
+          44.0,
+          630.0,
+          1108.0,
+          762.0
+        ],
+        "reason": "human collapse and lying pose"
+      },
+      {
+        "rect": [
+          44.0,
+          630.0,
+          1108.0,
+          762.0
+        ],
+        "reason": "new targeted vesper-collapse"
+      },
+      {
+        "rect": [
+          40.0,
+          15.799999999999997,
+          1112.0,
+          59.0
+        ],
+        "reason": "revision label"
+      },
+      {
+        "rect": [
+          40.0,
+          435.0,
+          1112.0,
+          456.0
+        ],
+        "reason": "corrected detail caption"
+      },
+      {
+        "rect": [
+          40.0,
+          600.0,
+          1112.0,
+          621.0
+        ],
+        "reason": "corrected detail caption"
+      },
+      {
+        "rect": [
+          40.0,
+          803.0,
+          1112.0,
+          821.0
+        ],
+        "reason": "revision label"
+      }
+    ],
+    "61": [
+      {
+        "rect": [
+          56.39314516129025,
+          268.0,
+          1095.6068548387098,
+          398.0
+        ],
+        "reason": "remove side-on firing row"
+      },
+      {
+        "rect": [
+          56.39314516129025,
+          268.0,
+          1095.6068548387098,
+          398.0
+        ],
+        "reason": "new targeted boss07-fire"
+      },
+      {
+        "rect": [
+          40.0,
+          103.7,
+          1112.0,
+          123.5
+        ],
+        "reason": "revision label"
+      }
+    ],
+    "63": [
+      {
+        "rect": [
+          36.0,
+          100.0,
+          1116.0,
+          809.0
+        ],
+        "reason": "revised lying-to-rise transformation art and labels"
+      },
+      {
+        "rect": [
+          36.0,
+          100.0,
+          1116.0,
+          809.0
+        ],
+        "reason": "replace standing-start transform"
+      },
+      {
+        "rect": [
+          40.0,
+          59.7,
+          1112.0,
+          79.5
+        ],
+        "reason": "revision label"
+      },
+      {
+        "rect": [
+          40.0,
+          801.7,
+          1112.0,
+          821.5
+        ],
+        "reason": "revision label"
+      }
+    ],
+    "64": [
+      {
+        "rect": [
+          36.0,
+          100.0,
+          1116.0,
+          809.0
+        ],
+        "reason": "revised lying-to-rise transformation art and labels"
+      },
+      {
+        "rect": [
+          36.0,
+          100.0,
+          1116.0,
+          809.0
+        ],
+        "reason": "replace standing-start transform"
+      },
+      {
+        "rect": [
+          40.0,
+          59.7,
+          1112.0,
+          79.5
+        ],
+        "reason": "revision label"
+      },
+      {
+        "rect": [
+          40.0,
+          791.7,
+          1112.0,
+          811.5
+        ],
+        "reason": "revision label"
+      }
+    ],
+    "65": [
+      {
+        "rect": [
+          36.0,
+          100.0,
+          1116.0,
+          809.0
+        ],
+        "reason": "revised lying-to-rise transformation art and labels"
+      },
+      {
+        "rect": [
+          36.0,
+          100.0,
+          1116.0,
+          809.0
+        ],
+        "reason": "replace standing-start transform"
+      },
+      {
+        "rect": [
+          40.0,
+          59.7,
+          1112.0,
+          79.5
+        ],
+        "reason": "revision label"
+      },
+      {
+        "rect": [
+          40.0,
+          791.7,
+          1112.0,
+          811.5
+        ],
+        "reason": "revision label"
+      }
+    ],
+    "66": [
+      {
+        "rect": [
+          36.0,
+          337.0,
+          1116.0,
+          806.0
+        ],
+        "reason": "corrected retained-effect and death rules"
+      }
+    ],
+    "67": [
+      {
+        "rect": [
+          40.0,
+          755.0,
+          1112.0,
+          789.0
+        ],
+        "reason": "brief revision-B exceptions reminder"
+      }
+    ]
+  },
+  "source_windows": {
+    "enemy00-lunge": {
+      "pixels": [
+        2172,
+        724
+      ],
+      "crop": [
+        0,
+        98,
+        2172,
+        600
+      ]
+    },
+    "enemy01-fire": {
+      "pixels": [
+        2172,
+        724
+      ],
+      "crop": [
+        0,
+        227,
+        2172,
+        510
+      ]
+    },
+    "enemy01-lunge": {
+      "pixels": [
+        2115,
+        743
+      ],
+      "crop": [
+        0,
+        166,
+        2115,
+        581
+      ]
+    },
+    "enemy02-lunge": {
+      "pixels": [
+        2172,
+        724
+      ],
+      "crop": [
+        0,
+        128,
+        2172,
+        607
+      ]
+    },
+    "enemy03-fire": {
+      "pixels": [
+        2172,
+        724
+      ],
+      "crop": [
+        0,
+        228,
+        2172,
+        490
+      ]
+    },
+    "enemy03-lunge": {
+      "pixels": [
+        2172,
+        724
+      ],
+      "crop": [
+        0,
+        214,
+        2172,
+        589
+      ]
+    },
+    "enemy04-lunge": {
+      "pixels": [
+        2172,
+        724
+      ],
+      "crop": [
+        0,
+        182,
+        2172,
+        576
+      ]
+    },
+    "enemy05-fire": {
+      "pixels": [
+        1983,
+        793
+      ],
+      "crop": [
+        0,
+        243,
+        1983,
+        532
+      ]
+    },
+    "enemy05-lunge": {
+      "pixels": [
+        2172,
+        724
+      ],
+      "crop": [
+        0,
+        137,
+        2172,
+        619
+      ]
+    },
+    "enemy06-fire": {
+      "pixels": [
+        2172,
+        724
+      ],
+      "crop": [
+        0,
+        266,
+        2172,
+        467
+      ]
+    },
+    "enemy06-lunge": {
+      "pixels": [
+        2172,
+        724
+      ],
+      "crop": [
+        0,
+        174,
+        2172,
+        549
+      ]
+    },
+    "enemy07-fire": {
+      "pixels": [
+        2172,
+        724
+      ],
+      "crop": [
+        0,
+        255,
+        2172,
+        488
+      ]
+    },
+    "enemy08-fire": {
+      "pixels": [
+        2048,
+        768
+      ],
+      "crop": [
+        0,
+        220,
+        2048,
+        545
+      ]
+    },
+    "enemy09-fire": {
+      "pixels": [
+        2172,
+        724
+      ],
+      "crop": [
+        0,
+        194,
+        2172,
+        531
+      ]
+    },
+    "enemy10-fire": {
+      "pixels": [
+        2172,
+        724
+      ],
+      "crop": [
+        0,
+        203,
+        2172,
+        475
+      ]
+    },
+    "enemy11-fire": {
+      "pixels": [
+        2048,
+        768
+      ],
+      "crop": [
+        0,
+        235,
+        2048,
+        542
+      ]
+    },
+    "enemy11-lunge": {
+      "pixels": [
+        2172,
+        724
+      ],
+      "crop": [
+        0,
+        136,
+        2172,
+        606
+      ]
+    },
+    "enemy12-lunge": {
+      "pixels": [
+        2172,
+        724
+      ],
+      "crop": [
+        0,
+        175,
+        2172,
+        580
+      ]
+    },
+    "enemy13-fire": {
+      "pixels": [
+        2172,
+        724
+      ],
+      "crop": [
+        0,
+        204,
+        2172,
+        536
+      ]
+    },
+    "enemy14-fire": {
+      "pixels": [
+        2172,
+        724
+      ],
+      "crop": [
+        0,
+        219,
+        2172,
+        486
+      ]
+    },
+    "enemy15-lunge": {
+      "pixels": [
+        2172,
+        724
+      ],
+      "crop": [
+        0,
+        221,
+        2172,
+        591
+      ]
+    },
+    "enemy16-fire": {
+      "pixels": [
+        2243,
+        701
+      ],
+      "crop": [
+        0,
+        185,
+        2243,
+        533
+      ]
+    },
+    "enemy17-lunge": {
+      "pixels": [
+        2079,
+        756
+      ],
+      "crop": [
+        0,
+        198,
+        2079,
+        590
+      ]
+    },
+    "highway-moth-fire": {
+      "pixels": [
+        1983,
+        793
+      ],
+      "crop": [
+        0,
+        256,
+        1983,
+        522
+      ]
+    },
+    "highway-saucer-fire": {
+      "pixels": [
+        1983,
+        793
+      ],
+      "crop": [
+        0,
+        253,
+        1983,
+        492
+      ]
+    },
+    "boss00-fire": {
+      "pixels": [
+        2079,
+        756
+      ],
+      "crop": [
+        0,
+        202,
+        2079,
+        493
+      ]
+    },
+    "boss01-fire": {
+      "pixels": [
+        2241,
+        702
+      ],
+      "crop": [
+        0,
+        184,
+        2241,
+        519
+      ]
+    },
+    "boss02-fire": {
+      "pixels": [
+        1983,
+        793
+      ],
+      "crop": [
+        0,
+        242,
+        1983,
+        553
+      ]
+    },
+    "boss03-fire": {
+      "pixels": [
+        2172,
+        724
+      ],
+      "crop": [
+        0,
+        221,
+        2172,
+        442
+      ]
+    },
+    "boss03-fan": {
+      "pixels": [
+        2172,
+        724
+      ],
+      "crop": [
+        0,
+        245,
+        2172,
+        459
+      ]
+    },
+    "boss04-fire": {
+      "pixels": [
+        2135,
+        736
+      ],
+      "crop": [
+        0,
+        209,
+        2135,
+        529
+      ]
+    },
+    "boss05-fire": {
+      "pixels": [
+        2172,
+        724
+      ],
+      "crop": [
+        0,
+        237,
+        2172,
+        435
+      ]
+    },
+    "boss06-fire": {
+      "pixels": [
+        2020,
+        779
+      ],
+      "crop": [
+        0,
+        230,
+        2020,
+        575
+      ]
+    },
+    "vesper-collapse": {
+      "pixels": [
+        2167,
+        726
+      ],
+      "crop": [
+        0,
+        225,
+        2167,
+        524
+      ]
+    },
+    "boss07-fire": {
+      "pixels": [
+        2172,
+        724
+      ],
+      "crop": [
+        0,
+        203,
+        2172,
+        520
+      ]
+    }
+  },
+  "original_movement_reused": true,
+  "source_images": [
+    {
+      "file": "boss00-fire.png",
+      "sha256": "5a8f9669c6cc4600595cc5da23009d471927cce8f422a839d8ba33988a8002aa"
+    },
+    {
+      "file": "boss01-fire.png",
+      "sha256": "b45b022a6cc1aa387995a836a53779d6f319df2109e78af145f86c5b44343b5b"
+    },
+    {
+      "file": "boss02-fire.png",
+      "sha256": "2307dbbb86b359ab9aab31ea1034c028a8ff17ae3db64239af3c209245e81b91"
+    },
+    {
+      "file": "boss03-fan.png",
+      "sha256": "3c41490129385ec09cbebb784dd4457fe3b00b64f15d08a4bc62df9d93d9bfa2"
+    },
+    {
+      "file": "boss03-fire.png",
+      "sha256": "7ede88656936f7561be68c31595fa86c14031c40c1349210ee92ed01693b0a51"
+    },
+    {
+      "file": "boss04-fire.png",
+      "sha256": "99715992921638937ba661b8a164656d0ec732ca1b179485bc0b3c55dc1a115c"
+    },
+    {
+      "file": "boss05-fire.png",
+      "sha256": "cfefb0f29d1e2119ae267fa6fee54f4fd8ff77165db021f2a7f9b20e49e5e44c"
+    },
+    {
+      "file": "boss06-fire.png",
+      "sha256": "d0a07d1c0e3e2b6c4d89e780d24adae365364badf7ceced53d995b6a9692307f"
+    },
+    {
+      "file": "boss07-fire.png",
+      "sha256": "d93ac8c18cd59aea3e3ee309f966b581b78c25a0b4e45657dfe6e0d949910a97"
+    },
+    {
+      "file": "enemy00-lunge.png",
+      "sha256": "0e82a63bd7dab6794c3ebe3f1636a9189e61590536061409e6e812ccacaf6694"
+    },
+    {
+      "file": "enemy01-fire.png",
+      "sha256": "677b2bb25d8768f06cb7f151a5fb0551bd86a5196c36b41aa428d6213e054be9"
+    },
+    {
+      "file": "enemy01-lunge.png",
+      "sha256": "cf68dc221f7bec3a24dabb7fb6855a744af61612a4942a344a74920118dc26ba"
+    },
+    {
+      "file": "enemy02-lunge.png",
+      "sha256": "db3255925071c5c813c85058d8c7607cc3e8ad8017e56aa4e641abcbcfcae4d0"
+    },
+    {
+      "file": "enemy03-fire.png",
+      "sha256": "782773fc64e2fcdff9529fafe1b87d837c7df2a18a82a1c7c194039693bb34e3"
+    },
+    {
+      "file": "enemy03-lunge.png",
+      "sha256": "51166062e5b67ea6beb5d4b99048dbd3d423cbc9e2aa2b6c4f95e7d9b4f82c91"
+    },
+    {
+      "file": "enemy04-lunge.png",
+      "sha256": "55228697f62742964d11938cadb78e101400c9b1b5864018902f4f5f0a444d9e"
+    },
+    {
+      "file": "enemy05-fire.png",
+      "sha256": "903b5f8f93245777731c858ad775e62c9e474a5117893bcba6eeeab9abe005e1"
+    },
+    {
+      "file": "enemy05-lunge.png",
+      "sha256": "32c9141b2fe8a84442b2a4781adbdf533ff46d66b135533522b81decff8e90dc"
+    },
+    {
+      "file": "enemy06-fire.png",
+      "sha256": "4e3e6f9c9207111eec71ec30b7069994ac9c9718ab9d77576df32276677b504c"
+    },
+    {
+      "file": "enemy06-lunge.png",
+      "sha256": "6fd7637ff5fe503242b9b5d3a3de36c580beb6d2ae6ab083c081be2148ea4265"
+    },
+    {
+      "file": "enemy07-fire.png",
+      "sha256": "a981fa6011d41020bbaf6a89cd9856fb8156293de69ccd3fd84b29071c257c4e"
+    },
+    {
+      "file": "enemy08-fire.png",
+      "sha256": "c4b5d980b62dd2e1eb2d86bb4ad2fde87880762dc2ba15bc06bb0502aa006587"
+    },
+    {
+      "file": "enemy09-fire.png",
+      "sha256": "84c00d0390a56ea11c90c2d34ded14706866f063414f4e1b786640f376e4c972"
+    },
+    {
+      "file": "enemy10-fire.png",
+      "sha256": "cecacb4a3810c1b02984a9ce4c8fb5fc8621121c28f3c09ec955dbbd9fcf5871"
+    },
+    {
+      "file": "enemy11-fire.png",
+      "sha256": "37874aeaf95e3d185aae4173d5e31137f1db299ce4737cccca2b4d10e00b1e4e"
+    },
+    {
+      "file": "enemy11-lunge.png",
+      "sha256": "778365a04bb330e6d8c721e059292bb228e43cd266791b06af7c6383fbb4f2de"
+    },
+    {
+      "file": "enemy12-lunge.png",
+      "sha256": "07684e806418fc289fd451a6bb03267f07c629c7714d3d30838345606ee9fba9"
+    },
+    {
+      "file": "enemy13-fire.png",
+      "sha256": "63b96d5e9f69f7cd8dc55a4afdbbbdd7b07cb720cef09c2a4890a3c8192426c5"
+    },
+    {
+      "file": "enemy14-fire.png",
+      "sha256": "8d59dca6993bb133b451f93a05058fdbfe6c21a000d842e1debd3646269459e8"
+    },
+    {
+      "file": "enemy15-lunge.png",
+      "sha256": "ccd0ec007550987a193acd99b45c88d2cea6fa3e8fa5655d397e738fd597552e"
+    },
+    {
+      "file": "enemy16-fire.png",
+      "sha256": "ae9bef4d358eae4a649e0ab3e64f410fbf62a05d87562bac3e60763363dd40c0"
+    },
+    {
+      "file": "enemy17-lunge.png",
+      "sha256": "a3dea023d58d94d285a413219f627503e940a1c26b6afe84e12f85a86a281a07"
+    },
+    {
+      "file": "highway-moth-fire.png",
+      "sha256": "dd0685043c8ee7ab5e63382d0dce7e6e9529c32274297665ac2329fd2ec1c5fa"
+    },
+    {
+      "file": "highway-saucer-fire.png",
+      "sha256": "b1fe16d139e2a39f00e37165880064653e7eebcbff8bd95f6dc12782a58dd509"
+    },
+    {
+      "file": "vesper-collapse.png",
+      "sha256": "6ed945369112d11d773227acb70ba72109ed63abbb2032e9e39c74ba7dadde65"
+    },
+    {
+      "file": "vesper-transformation.png",
+      "sha256": "b36606628507e452f3a633838762e48cfb6e2f07c674d419edbc1a0ae83262db"
+    }
+  ]
+}

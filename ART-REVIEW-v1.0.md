@@ -1,3 +1,12 @@
+**Latest: [Revision B PDF](Cryptid-Nightfall-v1.0-Enemy-and-Boss-Art-Approval-Revision-B.pdf)** ·
+[Revision B changes and page index](ART-REVIEW-v1.0-Revision-B.md)
+
+Revision B keeps the original v1.0 movement artwork and page order, with only
+the requested firing/lunge/death/Vesper-sequence corrections. The edition A
+notes below are archived and include the superseded melting/death proposals.
+
+---
+
 # v1.0 enemy and boss artwork - approval edition A
 
 [Download the complete 67-page PDF](Cryptid-Nightfall-v1.0-Enemy-and-Boss-Art-Approval.pdf)

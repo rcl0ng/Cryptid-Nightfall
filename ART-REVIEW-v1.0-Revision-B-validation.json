@@ -1,0 +1,18 @@
+{
+  "status": "PASS",
+  "revision": "B",
+  "pages": 67,
+  "same_page_order_and_bookmarks": true,
+  "contents_links": 31,
+  "fully_unchanged_pages_checked": [
+    2,
+    4,
+    5,
+    6
+  ],
+  "original_v1_movement_regions_pixel_identical": 48,
+  "out_of_bounds_text": 0,
+  "baseline_v099_ROM_SHA256_unchanged": "b1d61085e83caec4e9c073a4632d6c68decb18ac9f59c0d422eab3a2b080d827",
+  "bytes": 102183773,
+  "pdf_sha256": "6952f3a14227f9a37d6487ef77292a776834fcaec8611bd22b0449f8e48a147b"
+}
