@@ -1,0 +1,10 @@
+{
+  "status": "PASS",
+  "pages": 67,
+  "all_proposed_sheets_losslessly_embedded": 29,
+  "toc_entries": 67,
+  "contents_links": 31,
+  "out_of_bounds_text": 0,
+  "baseline_ROM_unchanged": true,
+  "pdf_sha256": "47ed27da575c7255c2b4960d7aa910753d446b4a6083627c7d7631a7f2d522ec"
+}

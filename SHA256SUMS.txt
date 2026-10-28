@@ -22,3 +22,5 @@ b58fafcce75c348787b912c831a89fc04cf90b60c25e0fa7a3bd2d541c37bb8d  Cryptid_Nightf
 
 b1d61085e83caec4e9c073a4632d6c68decb18ac9f59c0d422eab3a2b080d827  Cryptid_Nightfall_v0.9.9.sfc
 e3f96588aea90e5f31c16cb2c0bddb159173d51cc726270645dd01123d35483a  Cryptid_Nightfall_v0.9.9.zip
+
+47ed27da575c7255c2b4960d7aa910753d446b4a6083627c7d7631a7f2d522ec  Cryptid-Nightfall-v1.0-Enemy-and-Boss-Art-Approval.pdf

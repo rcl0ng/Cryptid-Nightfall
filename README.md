@@ -1,5 +1,13 @@
 # Cryptid: Nightfall
 
+**v1.0 artwork review:** [Download the complete 67-page enemy/boss PDF](Cryptid-Nightfall-v1.0-Enemy-and-Boss-Art-Approval.pdf) ·
+[Review notes and page index](ART-REVIEW-v1.0.md)
+
+Includes the new 16-frame **Vesper-to-Vesperoth transformation** on pages 63-65,
+the sand crab's rotating projectile fan, the UFO beam, and vertical melting
+deaths. This is an artwork approval draft. **v0.9.9 remains the playable build;
+v1.0 will be built after artwork approval.**
+
 [Download v0.9.9 shotgun buckshot ROM](https://github.com/rcl0ng/Cryptid-Nightfall/raw/refs/heads/main/Cryptid_Nightfall_v0.9.9.sfc)
 
 [Download v0.9.9 complete project ZIP](https://github.com/rcl0ng/Cryptid-Nightfall/raw/refs/heads/main/Cryptid_Nightfall_v0.9.9.zip)

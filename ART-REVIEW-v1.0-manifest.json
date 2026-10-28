@@ -1,0 +1,420 @@
+{
+  "document": "Cryptid-Nightfall-v1.0-Enemy-and-Boss-Art-Approval.pdf",
+  "baseline_version": "0.9.9",
+  "baseline_ROM_SHA256": "b1d61085e83caec4e9c073a4632d6c68decb18ac9f59c0d422eab3a2b080d827",
+  "status": "ARTWORK_APPROVAL_ONLY_NO_V1_ROM",
+  "pages": 67,
+  "regular_designs": 18,
+  "highway_variants": 2,
+  "boss_forms": 8,
+  "new_transformation_frames": 16,
+  "sources": [
+    {
+      "key": "enemy00",
+      "name": "Bigfoot stalker",
+      "kind": "enemy",
+      "dimensions": [
+        1774,
+        887
+      ],
+      "sha256": "01e4f912d1666c3bb7edf101b6b011b652250608b3ac5a25549d5062f1f336eb",
+      "requested_grid": [
+        8,
+        4
+      ]
+    },
+    {
+      "key": "enemy01",
+      "name": "Winged moth creature",
+      "kind": "enemy",
+      "dimensions": [
+        1774,
+        887
+      ],
+      "sha256": "53427d35514cbc563116a6391047e364cc8ea62d773db6b3eb7b65c561d864f8",
+      "requested_grid": [
+        8,
+        4
+      ]
+    },
+    {
+      "key": "enemy02",
+      "name": "Swamp reptilian",
+      "kind": "enemy",
+      "dimensions": [
+        1774,
+        887
+      ],
+      "sha256": "3d92ff47e41917d9ee4aef6714ededb29ef5983a33884da6b73c4c87d65c43fb",
+      "requested_grid": [
+        8,
+        4
+      ]
+    },
+    {
+      "key": "enemy03",
+      "name": "Bat",
+      "kind": "enemy",
+      "dimensions": [
+        1774,
+        887
+      ],
+      "sha256": "f76abd8d162d1d5b7e30091ed3c5e8452266c03e580aab8b3906d46769d26eda",
+      "requested_grid": [
+        8,
+        4
+      ]
+    },
+    {
+      "key": "enemy04",
+      "name": "Feral hound",
+      "kind": "enemy",
+      "dimensions": [
+        1774,
+        887
+      ],
+      "sha256": "2fc289afce18e4537401d622dfffde72475bb731e2b6795fe047c7ef084b677c",
+      "requested_grid": [
+        8,
+        4
+      ]
+    },
+    {
+      "key": "enemy05",
+      "name": "Moss stalker",
+      "kind": "enemy",
+      "dimensions": [
+        1774,
+        887
+      ],
+      "sha256": "bfd03f45ffd6a06787ef8d15a172f30930cca89c1bdb8689c34a24f10f77f976",
+      "requested_grid": [
+        8,
+        4
+      ]
+    },
+    {
+      "key": "enemy06",
+      "name": "Armored crawler",
+      "kind": "enemy",
+      "dimensions": [
+        1774,
+        887
+      ],
+      "sha256": "cc8f6475cee24e0d00860bea4959ed96f64a82e396f7f2ec05e1d2cc6a4d14b0",
+      "requested_grid": [
+        8,
+        4
+      ]
+    },
+    {
+      "key": "enemy07",
+      "name": "Spitting amphibian",
+      "kind": "enemy",
+      "dimensions": [
+        1774,
+        887
+      ],
+      "sha256": "eb19bb4cbd3a3c735740322c4a647ef80ee0aa8a792fb3916baff84aae0fbb04",
+      "requested_grid": [
+        8,
+        4
+      ]
+    },
+    {
+      "key": "enemy08",
+      "name": "Armored containment gunner",
+      "kind": "enemy",
+      "dimensions": [
+        1774,
+        887
+      ],
+      "sha256": "16548546421cebed84821d93c0dbd42a9d63a80e155d829c13d24d8369cca70f",
+      "requested_grid": [
+        8,
+        4
+      ]
+    },
+    {
+      "key": "enemy09",
+      "name": "Exposed-brain alien",
+      "kind": "enemy",
+      "dimensions": [
+        1774,
+        887
+      ],
+      "sha256": "d8bc9709cdf630be391d6947f02b5598f19ceb4ed73313aea1ada924880fb4d2",
+      "requested_grid": [
+        8,
+        4
+      ]
+    },
+    {
+      "key": "enemy10",
+      "name": "Security quadruped",
+      "kind": "enemy",
+      "dimensions": [
+        1774,
+        887
+      ],
+      "sha256": "c5241e5543ec6c8842662aba6fa36f23caf28e28173e40ff6d1ff0613305ff2a",
+      "requested_grid": [
+        8,
+        4
+      ]
+    },
+    {
+      "key": "enemy11",
+      "name": "Tentacled mutant",
+      "kind": "enemy",
+      "dimensions": [
+        1774,
+        887
+      ],
+      "sha256": "c12fbc45eb8ba6aa8928d5c66d05cdaa84e8b4be5b960940d57015f9e6fd9338",
+      "requested_grid": [
+        8,
+        4
+      ]
+    },
+    {
+      "key": "enemy12",
+      "name": "Desert scorpion",
+      "kind": "enemy",
+      "dimensions": [
+        1774,
+        887
+      ],
+      "sha256": "7a7a43adec13e16894290a7cc13dde4eb6322e9bd6bfb3c470589bf3b67d2b79",
+      "requested_grid": [
+        8,
+        4
+      ]
+    },
+    {
+      "key": "enemy13",
+      "name": "Containment guard",
+      "kind": "enemy",
+      "dimensions": [
+        1774,
+        887
+      ],
+      "sha256": "4121c1bf47c7f27a47d43d5ac6c65d5b164558243c778adf227f6df1060ca0e8",
+      "requested_grid": [
+        8,
+        4
+      ]
+    },
+    {
+      "key": "enemy14",
+      "name": "Hovering hunter drone",
+      "kind": "enemy",
+      "dimensions": [
+        1774,
+        887
+      ],
+      "sha256": "1959fe4008d4cd6944f3a4628331eaed036960d4f78f0eabe5d67c877ff3ad12",
+      "requested_grid": [
+        8,
+        4
+      ]
+    },
+    {
+      "key": "enemy15",
+      "name": "Winged serpent (retained)",
+      "kind": "enemy",
+      "dimensions": [
+        1774,
+        887
+      ],
+      "sha256": "5a72e0a75c3fbb9ed27694b66b6feaf47adb6a99f175e0b3c652d55f7cd16390",
+      "requested_grid": [
+        8,
+        4
+      ]
+    },
+    {
+      "key": "enemy16",
+      "name": "Cyan storm wraith",
+      "kind": "enemy",
+      "dimensions": [
+        1774,
+        887
+      ],
+      "sha256": "efb8d48c4a9e2e99d27d45f8538035564588112ff282a150f5d4f70d625deb6e",
+      "requested_grid": [
+        8,
+        4
+      ]
+    },
+    {
+      "key": "enemy17",
+      "name": "Pale spectral flock (retained)",
+      "kind": "enemy",
+      "dimensions": [
+        1774,
+        887
+      ],
+      "sha256": "b1486cd03771e6fcb8731f6f4f10de8a1123c5a551cb75aa1e62abfcb536226a",
+      "requested_grid": [
+        8,
+        4
+      ]
+    },
+    {
+      "key": "highway-moth",
+      "name": "Highway winged moth variant",
+      "kind": "variant",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "sha256": "d60f884f1b6ca96cccdfddfdf61f4d225f0aef64fbb245b61e7d9fc9992de053",
+      "requested_grid": [
+        8,
+        4
+      ]
+    },
+    {
+      "key": "highway-saucer",
+      "name": "Highway saucer drone variant",
+      "kind": "variant",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "sha256": "5b5c9443e6189c0b2cc6c6f1bd0dd25ca85a60e7c3567b19789b83b94d38e94a",
+      "requested_grid": [
+        8,
+        4
+      ]
+    },
+    {
+      "key": "boss00",
+      "name": "Blackwood Brute",
+      "kind": "boss",
+      "dimensions": [
+        1586,
+        992
+      ],
+      "sha256": "e63e6b95e7ee36bae6358ad02e53d47b3992f920e2c03cfd7338d8d6cb97173c",
+      "requested_grid": [
+        8,
+        5
+      ]
+    },
+    {
+      "key": "boss01",
+      "name": "Mothman",
+      "kind": "boss",
+      "dimensions": [
+        1586,
+        992
+      ],
+      "sha256": "a5909c809522e033138da231e53e18aba184b515b281fe4efab930cb7cb85e99",
+      "requested_grid": [
+        8,
+        5
+      ]
+    },
+    {
+      "key": "boss02",
+      "name": "River Monster",
+      "kind": "boss",
+      "dimensions": [
+        1586,
+        992
+      ],
+      "sha256": "3ece758f5deeb33a9ee8a5a319d1bc975e2255103d303d7b7cbbd126fcd6eaa1",
+      "requested_grid": [
+        8,
+        5
+      ]
+    },
+    {
+      "key": "boss03",
+      "name": "Sandstrider sand crab",
+      "kind": "boss",
+      "dimensions": [
+        1586,
+        992
+      ],
+      "sha256": "38431ab9fc4084e30fbca0907598da8adf519559a9a9c709147fbda6ac609046",
+      "requested_grid": [
+        8,
+        5
+      ]
+    },
+    {
+      "key": "boss04",
+      "name": "Containment Warden",
+      "kind": "boss",
+      "dimensions": [
+        1586,
+        992
+      ],
+      "sha256": "4372473df3d5a1f4270af9ec80b330d9e14d8a30d049e454b8504c3f76e8472b",
+      "requested_grid": [
+        8,
+        5
+      ]
+    },
+    {
+      "key": "boss05",
+      "name": "Strange Saucer",
+      "kind": "boss",
+      "dimensions": [
+        1586,
+        992
+      ],
+      "sha256": "18c356ab815713a7b63c5a504077677cae899ef15f42c1eb75d65fba119359c7",
+      "requested_grid": [
+        8,
+        5
+      ]
+    },
+    {
+      "key": "boss06",
+      "name": "Dr Vesper",
+      "kind": "boss",
+      "dimensions": [
+        1586,
+        992
+      ],
+      "sha256": "bccc3e1689baefca01b07bae5f9ebb19bef01184303a09724758f45e830f2822",
+      "requested_grid": [
+        8,
+        5
+      ]
+    },
+    {
+      "key": "boss07",
+      "name": "Vesperoth",
+      "kind": "boss",
+      "dimensions": [
+        1586,
+        992
+      ],
+      "sha256": "d07162d2b21375fe63f36420c7add28ee07e0e98d80d43a4fd780d4891046b27",
+      "requested_grid": [
+        8,
+        5
+      ]
+    },
+    {
+      "key": "vesper-transformation",
+      "name": "Dr Vesper to Vesperoth",
+      "kind": "transformation",
+      "dimensions": [
+        1448,
+        1086
+      ],
+      "sha256": "9201db627d0f0c91a975c747cdeef6228a64e3a1851a98a6c6e7ca74da99dbb2",
+      "requested_grid": [
+        4,
+        4
+      ]
+    }
+  ],
+  "pdf_sha256": "47ed27da575c7255c2b4960d7aa910753d446b4a6083627c7d7631a7f2d522ec"
+}
