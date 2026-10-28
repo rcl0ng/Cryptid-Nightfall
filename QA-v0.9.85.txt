@@ -1,0 +1,20 @@
+v0.9.85 PROGRESS BUILD QA
+
+ROM SHA256: 031cb7b97b4b60a7abe399d6aa535a969b83c0da250e201ea67fbd49faec8564
+
+PASS art082: exact-ROM report and log in qa/.
+PASS field082: exact-ROM report and log in qa/.
+PASS boss082: exact-ROM report and log in qa/.
+PASS continuity082: exact-ROM report and log in qa/.
+PASS features082: exact-ROM report and log in qa/.
+PASS performance082: exact-ROM report and log in qa/.
+PASS saves082: exact-ROM report and log in qa/.
+PASS native085: exact-ROM report and log in qa/.
+
+Clean rebuild matches tested ROM byte for byte. Native tests include 250 exact
+projection comparisons, 120 projectile fixtures, 160 loot fixtures and 40 exact
+feedback tile comparisons. Continuity fixture re-aims real shots at moving art;
+it does not force death or bypass collision. No steady-40/60 claim.
+Source package CRC and every extracted byte are verified by tools/package085.py.
+QA uses the supplied core plus opt-in inspection/test hooks in qa/core085.patch.
+Human campaign, difficulty, audio listening and Windows/Wiimote testing remain.

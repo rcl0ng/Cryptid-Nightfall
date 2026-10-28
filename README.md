@@ -1,5 +1,59 @@
 # Cryptid: Nightfall
 
+[Download v0.9.85 progress ROM](https://github.com/rcl0ng/Cryptid-Nightfall/raw/refs/heads/main/Cryptid_Nightfall_v0.9.85.sfc)
+
+[Download v0.9.85 complete project ZIP](https://github.com/rcl0ng/Cryptid-Nightfall/raw/refs/heads/main/Cryptid_Nightfall_v0.9.85.zip)
+
+v0.9.85 is a measured engine optimization checkpoint. Native actor/boss drawing,
+walking/visibility, sprite budgeting, projection, projectile/loot hit scans and
+HUD/feedback paths reduce repeated work. It retains the v0.9.82 visual fixes.
+
+**Steady 40/60 gameplay updates per second is not achieved.** Normal core timing,
+no overclock:
+
+| Gameplay updates/sec | v0.9.8 | v0.9.82 | v0.9.85 |
+|---|---:|---:|---:|
+| Chapter 1 | 9.72 | 21.94 | 30.95 |
+| Chapter 7 | 8.71 | 20.03 | 29.75 |
+| Chapter 7 boss, without sustained fire | 10.62 | 27.95 | 52.39 |
+| Chapter 1, co-op Machine Gun | — | 19.88 | 26.79 |
+| Highway, co-op Machine Gun | — | 13.97 | 22.24 |
+| Final boss, co-op Machine Gun | — | 25.14 | 30.55 |
+
+![Measured gameplay update history](updates-history.png)
+
+Same bounded scenarios; encounter timing differs between builds. These are
+completed gameplay updates, not display refresh or duplicate-image counts.
+[Performance details](PERFORMANCE-v0.9.85.txt) · [QA scope](QA-v0.9.85.txt) ·
+[Chart data](updates-history.csv) · [Checksums](SHA256SUMS.txt)
+
+Clean rebuild is byte-identical to the tested ROM. Eight focused check groups
+passed on this image. ZIP CRC and every extracted byte were verified.
+Back up and copy/rename battery `.srm` to the new ROM basename. SRAM remains v9
+with v7/v8 migration; prior-ROM savestates are incompatible.
+
+The complete ZIP preserves the file tree:
+
+```text
+Cryptid_Nightfall_v0.9.85/
+  src/       gameplay and native 65816 routines
+  assets/    native art, editable sources and references
+  tools/     build, art and packaging helpers
+  qa/        matching tests/reports, charts and core inspection patch
+  Makefile
+  README.txt
+  QA.txt
+  PERFORMANCE-v0.9.85.txt
+  Cryptid_Nightfall_v0.9.85.sfc
+```
+
+Next development target: **v0.9.87**, focusing on cheaper roadside tree rendering,
+weapon processing and enemy updates. v0.9.85 remains the downloadable checkpoint.
+
+---
+
+Previous release notes follow.
+
 [Download v0.9.82 ROM](https://github.com/rcl0ng/Cryptid-Nightfall/raw/refs/heads/main/Cryptid_Nightfall_v0.9.82.sfc)
 
 [Download v0.9.82 complete project ZIP](https://github.com/rcl0ng/Cryptid-Nightfall/raw/refs/heads/main/Cryptid_Nightfall_v0.9.82.zip)

@@ -1,0 +1,30 @@
+v0.9.85 PROGRESS BUILD — STEADY 40/60 UPDATES NOT ACHIEVED
+
+ROM SHA256: 031cb7b97b4b60a7abe399d6aa535a969b83c0da250e201ea67fbd49faec8564
+
+Normal supplied-core CPU timing, no overclock. Completed gameplay updates/sec:
+
+chapter1_field                    30.95
+chapter7_field                    29.75
+chapter7_boss                     52.39
+chapter1_coop_machinegun          26.79
+highway_coop_machinegun           22.24
+final_boss_coop_machinegun        30.55
+
+Same original scenarios as v0.9.82, with moving aim in sustained co-op Machine
+Gun tests. Gameplay/encounter timing differs between builds; not identical replay.
+The ~52 result is a boss fixture without sustained fire. Final boss co-op fire
+is ~31; these must not be conflated. The display refresh remains ~60.10 Hz.
+
+Baseline v0.9.8: Chapter 1 9.72, Chapter 7 8.71, chapter 7 boss 10.62.
+See qa/charts/updates-history.png and .csv for the measured history.
+
+Native retained actor/boss OAM, exact pickup projection, walking/visibility,
+projectile/loot candidate scans and HUD/feedback writers reduce CPU work.
+Sprite budgeting and queued bounded VBlank uploads/publication fences remain.
+Road curves are precomputed; road scrolling remains 60 Hz. Further work targets
+highway weapon processing, actor updates and scenery/budget costs in v0.9.87.
+
+No detected late DMA or hardware sprite overflow in bounded checks. Full human
+campaign, Windows frontend/controller feel and hardware testing remain outside
+this automated QA scope. Prior-version savestates are incompatible; use SRAM.
