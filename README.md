@@ -1,5 +1,91 @@
 # Cryptid: Nightfall
 
+[Download v0.9.88 five-shot MG test ROM](https://github.com/rcl0ng/Cryptid-Nightfall/raw/refs/heads/main/Cryptid_Nightfall_v0.9.88.sfc)
+
+[Download v0.9.88 complete project ZIP](https://github.com/rcl0ng/Cryptid-Nightfall/raw/refs/heads/main/Cryptid_Nightfall_v0.9.88.zip)
+
+- Five independently aimed MG shots per burst; at most one queued follow-up tap.
+  Holding the trigger still repeats bursts. Ammo is charged only for actual shots.
+- One cancellable sound request per burst, with one-to-five-shot cues for low
+  ammo and protected co-op MG audio. Ammo text updates at burst completion or
+  cancellation; HP/weapon HUD updates remain independent.
+- Native shot preparation, sound request handling and ammo formatting.
+- Four varied pickup layouts/mixes. A loaded special blocks a replacement
+  weapon reward; empty specials allow another immediately. No four-second
+  cooldown, one-box quota or forced kill-drop alternation.
+- Trainer weapon pickups always give rockets; health stays health.
+- Retains v0.9.87 water/entry rendering, detailed water, smooth UFO beam,
+  sprite/cursor protections and unchanged chapter enemy rosters.
+
+[Chapter weapon/enemy rules and trainer exception](CHAPTER-RULES-v0.9.88.md) ·
+[Enemy ID portrait reference](enemy-roster-v0.9.88.png) ·
+[38-page sprite and level guide PDF](SPRITE-AND-LEVEL-GUIDE-v0.9.88.pdf)
+
+Normal new pickups: Chapters 1–3 allow Shotgun, Machine Gun and Rocket Launcher;
+Chapters 4–7 add Laser. The first three successful weapon rewards retain the
+Shotgun → Machine Gun → Rocket Launcher order. Chapter 6 is flying-only.
+The linked rules include every chapter roster, boss and exact weighted cycle.
+The 38-page PDF contains all 18 enemy kinds, 8 boss forms, 5 weapons, live/growth/
+entry/transition frames and chapter allowances. Static weapon icons and runtime
+effects are labeled separately. The PDF is also included in the project ZIP.
+
+**Steady 30 gameplay updates/sec is still not reached across all fixtures.**
+Completed gameplay updates/sec, default supplied-core timing, no overclock:
+
+| Version | Chapter 1 field | Chapter 7 field | Boss, no sustained fire | Field, co-op MG | Highway, co-op MG | Final boss, co-op MG |
+|---|---:|---:|---:|---:|---:|---:|
+| 0.9.8 | 9.72 | 8.71 | 10.62 | — | — | — |
+| 0.9.82 | 21.94 | 20.03 | 27.95 | 19.88 | 13.97 | 25.14 |
+| 0.9.85 | 30.95 | 29.75 | 52.39 | 26.79 | 22.24 | 30.55 |
+| 0.9.87 | 31.55 | 29.85 | 51.48 | 25.34 | 24.49 | 31.15 |
+| 0.9.88 MG5 | 31.05 | 29.95 | 51.28 | 28.65 | 25.04 | 33.10 |
+
+![Measured gameplay update history](updates-history.png)
+
+The v0.9.88 row includes the completed five-shot gameplay/audio work. Original
+held-trigger scenarios are retained for the historical comparison. A separate
+rapid-tap run measures 28.55 field, 25.24 highway and 34.56 final-boss co-op MG
+updates/sec. Encounter trajectories differ between versions; unmeasured
+versions/fixtures are not estimated. The display refresh is about 60.10 Hz and
+is distinct from gameplay throughput. Grouped audio uses nominal four-refresh
+spacing; heavy gameplay stalls may cause some audio/hit timing drift.
+
+[Full table/data notes](UPDATES-HISTORY.md) · [PDF chart](updates-history.pdf) ·
+[Changes](CHANGES-v0.9.88.txt) · [Performance](PERFORMANCE-v0.9.88.txt) ·
+[QA](QA-v0.9.88.txt) · [Checksums](SHA256SUMS.txt)
+
+Seventeen matching report groups pass, including real PCM attack counts,
+co-op audio protection, burst queue/ammo/HUD behavior, pickup/chapter rules,
+renderer/collision comparisons, saves, bosses/endings, water and UFO beam.
+A clean rebuild is byte-identical to the tested ROM; ZIP CRC and all 1,251
+extracted files are verified. Human campaign play, Windows/Wiimote feel and
+hardware testing remain outside these automated checks.
+
+Back up battery `.srm` and copy/rename it to the new ROM basename. SRAM remains
+v9 with v7/v8 migration; prior-ROM savestates are incompatible.
+
+The complete ZIP retains the established tree:
+
+```text
+Cryptid_Nightfall_v0.9.88/
+  src/       gameplay, native renderers and modified sound driver source
+  assets/    native assets, original music sources and grouped MG cues
+  tools/     generators, build/packaging helpers and rule/chart exports
+  qa/        matching tests, reports, charts and core inspection patch
+  Makefile
+  README.txt
+  QA.txt
+  CHAPTER-RULES-v0.9.88.md
+  SPRITE-AND-LEVEL-GUIDE-v0.9.88.pdf
+  CHANGES-v0.9.88.txt
+  PERFORMANCE-HISTORY-v0.9.88.md
+  Cryptid_Nightfall_v0.9.88.sfc
+```
+
+---
+
+Previous progress build notes follow.
+
 [Download v0.9.87 progress ROM](https://github.com/rcl0ng/Cryptid-Nightfall/raw/refs/heads/main/Cryptid_Nightfall_v0.9.87.sfc)
 
 [Download v0.9.87 complete project ZIP](https://github.com/rcl0ng/Cryptid-Nightfall/raw/refs/heads/main/Cryptid_Nightfall_v0.9.87.zip)

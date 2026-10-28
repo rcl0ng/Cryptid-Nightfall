@@ -1,0 +1,25 @@
+CRYPTID: NIGHTFALL v0.9.88 FIVE-SHOT MG TEST BUILD
+
+- Five bullets per MG burst with a maximum of one queued follow-up tap.
+  Holding still repeats bursts. Extra taps cannot restart or stack the burst.
+- Each actual bullet keeps its own aim, collision, damage and ammo decrement.
+  Low magazines fire only available bullets; interruption cancels the remainder.
+- One sound request per burst plays five attacks; one-to-four-shot cues serve
+  partial magazines. Cues can be cancelled on pause, death or state changes.
+- Two co-op MG voices are protected from other sound effects. Generic effects
+  use idle effects voices, including the spare sixth voice when both MGs play.
+- Ammo text refreshes at burst completion and cancellation rather than per shot.
+  HP, weapon-change and other HUD updates remain independent.
+- Native shot preparation, sound request handling and ammo text formatting.
+- Four varied pickup layouts/mixes; no one-weapon-box quota, forced drop
+  alternation or weapon reward timer. Loaded specials block replacement rewards.
+  Shared co-op rewards protect either living player's loaded special weapon.
+- Normal chapter weapon eligibility/order is retained. Trainer weapon pickups
+  always give the rocket launcher (six rockets each); health stays health.
+- Inherits v0.9.87 water/entry rendering, detailed six-frame water, 60Hz UFO beam
+  animation, native actors/roads, cursor protections and chapter enemy rosters.
+
+Steady 30 gameplay updates/sec is not achieved across all fixtures. This is
+not a 60 gameplay updates/sec build. See PERFORMANCE-HISTORY-v0.9.88.md.
+The grouped cue uses nominal four-refresh audio spacing; heavy gameplay stalls
+can cause some audio/hit timing drift. Bullet counts and ammo remain actual.

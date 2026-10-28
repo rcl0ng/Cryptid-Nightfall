@@ -1,0 +1,9 @@
+MG: five shots per burst, nominal four-refresh spacing retained, one queued
+follow-up, and independent aim/hit/damage/ammo accounting per actual bullet.
+No pre-charged or duplicated burst ammo. Short magazines use matching cues.
+Normal pickup eligibility/order remains the published chapter rule. A loaded
+special held by either living, non-retired agent prevents replacement by a
+shared weapon reward; that reward becomes team health. Empty specials do not
+block eligibility. There is no timed replacement cooldown or one-box quota.
+Trainer weapon candidates always give six rockets per living player; health
+remains health. Chapter enemy rosters, boss damage and water/beam rules remain.

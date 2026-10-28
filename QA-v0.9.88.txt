@@ -1,0 +1,37 @@
+v0.9.88 five-shot MG test build
+ROM SHA256: 56faefad3d4ccd0a2b26f382934533ab6dffe8e6eab2ee9f4006a645b006bc7c
+
+All matching report groups passed:
+- art082
+- field082
+- boss082
+- continuity082
+- features082
+- saves082
+- native087
+- native088
+- water087
+- roster087
+- pickups088
+- mg088
+- audio088
+- performance088_mg5
+- performance088_mg5_tap
+- beam087
+- beamStress087
+
+Audio tests count actual rendered PCM attacks for one-to-five-shot cues and P2.
+Two concurrent MG cues survive an injected silent generic effect with audio
+energy ratio1.0; pause cancellation stops both players' audio.
+MG tests cover taps, one bounded follow-up, short magazines, ammo accounting,
+HUD batching and cancellation. Native exact comparisons cover collision/art,
+520 HUD cases,240 sound cases,160 audio-group cases and360 shot preparations.
+Pickup tests cover168 layouts plus loaded/empty/dead/retired eligibility,
+co-op awards, trainer rockets and chapter weapon selection/order.
+Beam tests retain84 visible positions across84 active consecutive refreshes.
+Performance includes original held-trigger fixtures and a separate rapid-tap
+run. Neither display refresh nor beam smoothness implies60 gameplay updates.
+
+The38-page PDF sprite catalog is exported from native art and indexed palettes.
+All text bounding boxes fit their pages; selected weapon/enemy/boss pages were
+visually inspected. Its asset counts and ROM hash are in qa/sprite-catalog088.json.
