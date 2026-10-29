@@ -1,5 +1,97 @@
 # Cryptid: Nightfall
 
+**Latest playable build: v1.0.0b — fixes from the v1.0.0a Max-overclock playtest.**
+
+[Download ROM](https://github.com/rcl0ng/Cryptid-Nightfall/raw/refs/heads/main/Cryptid_Nightfall_v1.0.0b.sfc) ·
+[Download complete project ZIP](https://github.com/rcl0ng/Cryptid-Nightfall/raw/refs/heads/main/Cryptid_Nightfall_v1.0.0b.zip)
+
+- Fixes stale ammo HUD updates. Ordinary shots spend one unit; MG shows five per
+  full burst, with partial/interrupted bursts charging only real bullets.
+- Clears old firing/reload/offscreen state on weapon pickup and simplifies burst
+  scheduling. Real MG pickup-to-next-trigger tests pass without pausing.
+- Gives boxes and enemies consistent ground-depth layering, including boss
+  columns and highway boxes. Projectiles/crosshairs retain foreground slots.
+- Preserves remaining field boxes and open rewards into the boss fight. They
+  remain openable/collectible; dialogue pauses expiry and play resumes its timer.
+- Avoids box/scenery footprints for water entrances, relocates to clear pool
+  positions and shows native pools/ripples before and briefly after emergence.
+- Repairs dark armor/clothing transparency in the approved sprites. Native
+  graphics, masks and bounds rebuild together; original character designs remain.
+
+The five-shot MG feel, grouped sound, shotgun buckshot, Vesper collapse/rise,
+UFO crash/beam, chapter weapon/enemy rules and trainer rockets remain in place.
+Chapter6 stays flying-only with Shotgun/Rocket/Laser pickups and no normal MG.
+
+[Changes](CHANGES-v1.0.0b.txt) · [QA scope](QA-v1.0.0b.txt) ·
+[82-page sprite/animation/level guide](SPRITE-AND-LEVEL-GUIDE-v1.0.0b.pdf) ·
+[Chapter rules](CHAPTER-RULES-v1.0.0b.md)
+
+![Repaired dark guard artwork and box layering](sprite-repair-v1.0.0b.png)
+
+Gameplay updates/sec, same supplied core and ROM:
+
+| Scenario | Normal timing | Max overclock |
+|---|---:|---:|
+| Chapter1 field | 26.14 | 55.19 |
+| Chapter7 field | 23.94 | 52.39 |
+| Boss, no firing | 41.47 | 58.30 |
+| Field, co-op MG | 25.14 | 54.59 |
+| Final boss, co-op MG | 28.70 | 58.20 |
+| Chapter6 control, co-op Laser | 22.44 | 49.63 |
+
+The depth corrections add work at normal CPU timing. Max remains about50–58 in
+these scenarios, but this is not steady60 or a guaranteed minimum. Overclock
+results stay separate from the normal-SNES baseline; no30Hz cap was added.
+
+[Full version history and chart PDF](PERFORMANCE-TABLES-v1.0.0b.pdf) ·
+[Normal methodology](PERFORMANCE-HISTORY-v1.0.0b.md) ·
+[Light/Compatible/Max comparison PDF](OVERCLOCK-BENCHMARKS-v1.0.0b.pdf) ·
+[Overclock CSV](overclock-benchmarks-v1.0.0b.csv)
+
+Nineteen current-ROM report groups pass, with separate Max regression reports.
+Checks include actual displayed ammo digits, real MG pickup/trigger bursts,
+box carryover/open/collect during a boss fight, natural water placement, native
+sprite payloads, layer priorities and existing save/weapon/audio behavior.
+All44 benchmark cases pass late-DMA, PPU-overflow and road timing checks.
+The independent clean rebuild is byte-identical;1143 packaged build inputs
+match that rebuilt source. Full campaigns/physical gun hardware were not rerun.
+
+Back up your `.srm` and copy/rename it to the new ROM basename. SRAM format9 is
+unchanged; older-ROM savestates are incompatible.
+
+Files in the repository root:
+
+```text
+Cryptid_Nightfall_v1.0.0b.sfc
+Cryptid_Nightfall_v1.0.0b.zip
+CHANGES-v1.0.0b.txt
+QA-v1.0.0b.txt
+CHAPTER-RULES-v1.0.0b.md
+SPRITE-AND-LEVEL-GUIDE-v1.0.0b.pdf
+PERFORMANCE-TABLES-v1.0.0b.pdf
+OVERCLOCK-BENCHMARKS-v1.0.0b.pdf
+```
+
+The complete project ZIP retains:
+
+```text
+Cryptid_Nightfall_v1.0.0b/
+  Cryptid_Nightfall_v1.0.0b.sfc, Cryptid_Nightfall_v1.0.0b.sym
+  Makefile, hdr.asm, README.txt, QA.txt, SHA256SUMS.txt
+  src/                  Full game, native rendering/depth and audio source
+  assets/approved100/   Repaired isolated native sheets and provenance
+  assets/               Graphics, palettes, masks, backgrounds and music
+  tools/                Conversion, documentation and packaging tools
+  qa/                   Current reports, Max checks, scripts and screenshots
+  ...                   Guides, chapter rules, measured history and prior docs
+```
+
+[Checksums](SHA256SUMS.txt)
+
+<details>
+<summary>Previous builds and archived release notes</summary>
+
+
 **Latest playable build: v1.0.0a — approved enemy/boss artwork and sprite depth ordering.**
 
 [Download the ROM](https://github.com/rcl0ng/Cryptid-Nightfall/raw/refs/heads/main/Cryptid_Nightfall_v1.0.0a.sfc) ·
@@ -705,5 +797,7 @@ Use SRAM to upgrade rather than an older ROM's emulator save state.
 [Previous v0.9.0 ZIP](https://github.com/rcl0ng/Cryptid-Nightfall/raw/refs/heads/main/Cryptid_Nightfall_v0.9.0.zip)
 
 ZIP checksums: [SHA256SUMS.txt](SHA256SUMS.txt).
+
+</details>
 
 </details>

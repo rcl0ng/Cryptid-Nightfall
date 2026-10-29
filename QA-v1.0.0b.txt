@@ -1,0 +1,51 @@
+v1.0.0b automated verification
+ROM SHA256: cb756317f4243d5b174672e4872c63efff61bdd01eb99d263d1b7de4ace3390d
+
+Passed current-ROM report groups:
+- art100
+- order100
+- overlap100
+- animation100
+- performance100
+- mg088
+- pickups088
+- highway089
+- audio088
+- beam087
+- beamStress087
+- buckshot099
+- impact099
+- saves082
+- roster100
+- layers101
+- transitions101_disabled
+- water101_disabled
+- roadlayers101
+
+Separate Max regression reports:
+- max/transitions101_max
+- max/water101_max
+- max/layers101
+- max/mg088
+- max/animation100
+- max/beam087
+
+Real pickup/input and actual PPU text-digit checks cover the reported MG/HUD
+issues. Natural water entry checks visible pools and no box-footprint overlap.
+Field layer tests inspect real OAM priorities; road boxes enter native depth
+sorting. Actual boss intro carries an unopened box, then opens/collects it.
+Both normal and Max pass burst, animation and beam regression checks.
+Native sprite payloads/masks, existing weapon/pickup/save rules, grouped audio,
+buckshot/rocket behavior and sprite-order restoration pass current-ROM tests.
+
+All44 normal/overclock benchmark cases have zero late DMA, PPU range/time
+overflow and late road commits. Rates are scenario averages, not guaranteed
+minimums or identical encounter traces. Overclocking is optional and is not
+normal-SNES performance. Full campaigns and physical gun hardware were not
+retested. The independent clean source rebuild is byte-identical.
+
+Earlier numbered reports are historical unless listed above with this ROM hash.
+
+ZIP: 1994 files; 66211148 bytes.
+ZIP SHA256: e67108801fcef9fad3e48d65015dc65d0330de8b9b3871f272319783a3d41322
+CRC and all extracted bytes: PASS.

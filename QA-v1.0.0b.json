@@ -1,0 +1,40 @@
+{
+  "version": "1.0.0b",
+  "ROM_SHA256": "cb756317f4243d5b174672e4872c63efff61bdd01eb99d263d1b7de4ace3390d",
+  "passed_reports": [
+    "art100",
+    "order100",
+    "overlap100",
+    "animation100",
+    "performance100",
+    "mg088",
+    "pickups088",
+    "highway089",
+    "audio088",
+    "beam087",
+    "beamStress087",
+    "buckshot099",
+    "impact099",
+    "saves082",
+    "roster100",
+    "layers101",
+    "transitions101_disabled",
+    "water101_disabled",
+    "roadlayers101"
+  ],
+  "Max_additional_reports": [
+    "transitions101_max",
+    "water101_max",
+    "layers101",
+    "mg088",
+    "animation100",
+    "beam087"
+  ],
+  "overclock_profiles": [
+    "light",
+    "compatible",
+    "max"
+  ],
+  "clean_rebuild_byte_identical": true,
+  "steady30_or60": false
+}

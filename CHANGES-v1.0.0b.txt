@@ -1,0 +1,28 @@
+CRYPTID: NIGHTFALL v1.0.0b - PLAYTEST FIXES
+
+- Fixes stale visible ammo counts with flat, compiler-safe HUD conditions.
+  Pistol/specials spend one unit per discharge. MG shows five rounds per full
+  five-bullet burst; partial/interrupted bursts spend only actual fired bullets.
+- Resets old weapon pending/reload/offscreen/audio state on pickup and flattens
+  the MG burst scheduler. The next trigger pull works without pause/unpause.
+- Field boxes/scenery and enemies share ground-depth occlusion. Boss depth uses
+  four native columns, keeping complete bodies. Road box sprites participate in
+  the native OAM sorter; projectiles/crosshairs retain foreground slots.
+- Keeps remaining field boxes/open rewards on the boss screen, preserving their
+  current positions, state and ordinary weapon eligibility. They remain openable
+  and collectible. Dialogue pauses their expiry clock; play resumes normal expiry.
+- Water spawns avoid box/scenery footprints, move to an adjacent clear pool spot,
+  show native pool/ripples before the body emerges, and retain ripples afterward.
+- Repairs dark armour/clothing transparency in the approved art conversion.
+  Native art, palettes, bounds and collision masks rebuild together. No character
+  redesign; neighboring-frame cleanup and original UFO crash are retained.
+- Prepares the UFO beam shadow before activation to avoid an initial duplicate draw.
+- Preserves chapter weapon/enemy rosters, trainer rockets, five-shot MG audio,
+  shotgun buckshot, Vesper collapse/rise, boss sweeps and SRAM format9.
+
+Default and Max timing have current-ROM regression reports. Light/Compatible/Max
+benchmarks use the same ROM and retain a separate normal-SNES baseline. World
+depth correction adds work at ordinary timing; these are not steady30/60 rates.
+See PERFORMANCE-TABLES-v1.0.0b.pdf and OVERCLOCK-BENCHMARKS-v1.0.0b.pdf.
+
+ROM SHA256: cb756317f4243d5b174672e4872c63efff61bdd01eb99d263d1b7de4ace3390d
