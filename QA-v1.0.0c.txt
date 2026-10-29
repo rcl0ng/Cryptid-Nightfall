@@ -1,0 +1,40 @@
+Cryptid: Nightfall v1.0.0c - automated verification
+ROM SHA256: 46cbf84d504c12bf420bf58748dfd22c5a02c8a29f8f8683b178e31af71bb5eb
+Core SHA256: a7995f01a20fd7a54ded76cb653e9490fb32d5a0288b9642f832e978c03e6d27
+
+45 current-ROM report groups pass. See qa/current102.json for exact report/log pairs.
+
+Coverage:
+- All8 boss forms, all24 published positions, normal and Max CPU timing.
+- Background atlas unchanged throughout every sweep and recovery.
+- All192 packed frames reconstruct exactly; linked payloads, prefix lengths,
+  cursor stencils, bounds, complete bodies and SNES scanline budgets checked.
+-45 groups include early/ordinary windows, real target success, pause/resume,
+  one damage event per player, solo/co-op and lethal recovery to game-over.
+- Completed incremental HUD shadows match the original CPU map; actual PPU
+  upload checked. HUD/damage retain high priority; boxes/scenery low priority.
+- Eight-pose regular/boss movement/casts, normal deaths, original UFO6-pose
+  crash and7-stage entrance, Vesper8-collapse/16-morph and held endpoints.
+- Real MG pickup->trigger, five bullets/grouped audio, visible ammo, carried
+  boss boxes open/collect, natural water placement/pools, depth sorting,
+  repaired native art/masks, weapon/enemy rosters, buckshot/rocket and saves.
+- All44 benchmark cases (Normal/Light/Compatible/Max) have zero late DMA,
+  PPU range/time overflow and late road commits.
+- All3 contiguous soundbank chunks are present in the linked executable.
+
+The independent clean build matches the ROM byte for byte. qa/rebuild102.json
+records every copied input hash; package verification also matches those inputs.
+
+Rates are bounded scenario averages, not guaranteed minimums. Boss benchmark
+fixtures disable target interruptions; historical/profile encounter traces are
+not identical. This build does not achieve steady30 or60 gameplay updates/sec.
+Display refresh remains60.0988Hz.24 poses is an animation count, not24FPS.
+Full sweep+recovery measurements: roughly5-6sec Normal,3.5-4.5sec Max.
+
+The supplied core is instrumented only for read-only frame/PC/profile snapshots
+and explicit isolated QA routine entry. The binary is not bundled. Set CORE_PATH
+to that instrumented core when rerunning qa scripts; gameplay uses the user core.
+Full manual campaigns and physical gun hardware were not rerun. Old-ROM
+savestates are incompatible; battery save format9 remains unchanged.
+
+Only reports enumerated by current102.json establish final-ROM verification.

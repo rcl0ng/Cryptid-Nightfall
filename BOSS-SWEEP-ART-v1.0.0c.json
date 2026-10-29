@@ -3787,5 +3787,14 @@
       "boss": 7,
       "sha256": "dbebf85ab76a70cfe27dfe03bc9c75e2f9b787718342b79f1d837e6162a269b8"
     }
-  ]
+  ],
+  "native_build": {
+    "version": "1.0.0c",
+    "status": "BUILT_AND_VERIFIED",
+    "ROM_SHA256": "46cbf84d504c12bf420bf58748dfd22c5a02c8a29f8f8683b178e31af71bb5eb",
+    "native_packet_frames": 192,
+    "native_positions_per_boss": 24,
+    "native_guide": "SPRITE-AND-LEVEL-GUIDE-v1.0.0c.pdf",
+    "qa_manifest": "QA-v1.0.0c.json"
+  }
 }

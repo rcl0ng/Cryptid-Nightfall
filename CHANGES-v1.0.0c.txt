@@ -1,0 +1,26 @@
+CRYPTID: NIGHTFALL v1.0.0c
+
+- Integrates approved24-position huge sweeps for all8 boss forms, including
+  corrected Mothman isolation, Vesperoth swoosh, Sandstrider rotating fan and
+  wide UFO beam. Native target stance grows into the attack and returns safely.
+- Retires the small failed-target punishments. Boss lunges remain disabled.
+- Adds one early harder target check per form with75% of the ordinary window
+  and an approximately10% maximum-HP miss penalty. Later failures retain25%.
+  Target success cancels punishment; each player takes at most one sweep hit.
+- Preserves visible arena terrain, puts damage/HUD above the boss, retains boxes
+  and uses double-buffered complete sprite publication with scanline budgets.
+- Adds compact highway-boss terrain/lane animation while retaining field Mode7.
+  Lane movement stops on pause and at the wreck/secret entrance.
+- Converts only changed HUD tiles during normal boss play, reducing the cost
+  of the background-preserving VRAM layout.
+- Retains all3 contiguous soundbank chunks; the final chunk had been discarded
+  as unreferenced despite indirect audio-driver access. Fixes final-boss loading.
+- Preserves B pickup/ammo/water/dark-pixel/depth fixes, MG5-shot behavior,
+  weapon/enemy chapter allowances, trainer rockets and battery-save format9.
+- Keeps UFO crash/entrance and Vesper collapse/defeat/dialogue/rise/morph flow.
+- Expands to6MiB extended LoROM for the new artwork. Old-ROM savestates cannot
+  be reused. Copy a backed-up battery save under the new ROM basename instead.
+
+Includes90-page native sprite/animation/weapon/level PDF, chapter rules, complete
+v0.9.8-current performance history, Normal/Light/Compatible/Max benchmark PDFs,
+current QA evidence and full rebuildable source/assets. No steady30/60 claim.
