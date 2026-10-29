@@ -1,5 +1,17 @@
 # Cryptid: Nightfall
 
+**v1.0.0c boss sweeps:24-frame art approved; native build in progress.**
+
+[Download the25-page boss-sweep approval PDF](Cryptid-Nightfall-v1.0.0c-Boss-Sweeps-24-Frame-Approval.pdf) ·
+[Artwork sources](Cryptid-Nightfall-v1.0.0c-Boss-Sweep-Art-Sources.zip) ·
+[Art provenance](BOSS-SWEEP-ART-v1.0.0c.json)
+
+All eight boss forms have24 sequence frames, including96 additional intermediate
+drawings, corrected Mothman isolation and Vesperoth's crimson/bone-white swoosh.
+The early-fight target challenge is harder and deals reduced damage if missed.
+These are approved art proposals; v1.0.0c is not yet a playable release.
+
+
 **Latest playable build: v1.0.0b — fixes from the v1.0.0a Max-overclock playtest.**
 
 [Download ROM](https://github.com/rcl0ng/Cryptid-Nightfall/raw/refs/heads/main/Cryptid_Nightfall_v1.0.0b.sfc) ·

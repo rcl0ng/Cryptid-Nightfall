@@ -65,3 +65,7 @@ ae2576deeb2982567bb60ba312657bf4506ac1d9ff12b3e5ce579ad1946ae41b  updates-histor
 7a9f3cf3ecc9fbdca36a70a5f698d788f1c6becc2bfccd2b6fbd4283cf543459  updates-history.pdf
 fae5302f6e0ab7dbd8eb2d56795c53d5f4698861ef0b7647aeec1e641c035cb3  updates-history.png
 902af0f7d1e70631a36abe8a7324dd2903a17c4f9841cdfc5e37326090a4bf5d  water-pool-v1.0.0b.png
+
+f394ff87c1eae9adc74c7116b766d91166d00597f3e9cd626df097ca08c85f38  Cryptid-Nightfall-v1.0.0c-Boss-Sweeps-24-Frame-Approval.pdf
+7ded14deca7b34b9e6460e2c333921ebcd6151bb2bf08f2daa19b5d558617f75  Cryptid-Nightfall-v1.0.0c-Boss-Sweep-Art-Sources.zip
+7cb49db3b79c1b25027bd8aa3df1535bd86185bee9bd15dbf178e6eeb34c813a  BOSS-SWEEP-ART-v1.0.0c.json

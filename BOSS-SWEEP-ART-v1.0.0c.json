@@ -1,0 +1,3791 @@
+{
+  "status": "PROPOSED_ART_APPROVAL_ONLY",
+  "baseline": "1.0.0b",
+  "boss_forms": 8,
+  "frames_per_boss": 24,
+  "sources": [
+    {
+      "boss": 0,
+      "file": "generated/boss00.png",
+      "sha256": "79924bfca92ef9e6c92ce4ec41627364014a7f5d6c9a5ba23acb2b75002345a1",
+      "size": [
+        1983,
+        793
+      ],
+      "panel_boxes": [
+        [
+          0,
+          0,
+          377,
+          394
+        ],
+        [
+          377,
+          0,
+          755,
+          394
+        ],
+        [
+          755,
+          0,
+          1148,
+          394
+        ],
+        [
+          1148,
+          0,
+          1562,
+          394
+        ],
+        [
+          1562,
+          0,
+          1983,
+          394
+        ],
+        [
+          0,
+          394,
+          412,
+          793
+        ],
+        [
+          412,
+          394,
+          840,
+          793
+        ],
+        [
+          840,
+          394,
+          1218,
+          793
+        ],
+        [
+          1218,
+          394,
+          1591,
+          793
+        ],
+        [
+          1591,
+          394,
+          1983,
+          793
+        ]
+      ]
+    },
+    {
+      "boss": 1,
+      "file": "generated/boss01-fixed.png",
+      "sha256": "18873330b37f0a89ad97d87747f35a6626d93b90dcfa92b115d80acc814bcaa9",
+      "size": [
+        1983,
+        793
+      ],
+      "panel_boxes": [
+        [
+          25,
+          77,
+          357,
+          368
+        ],
+        [
+          407,
+          77,
+          722,
+          368
+        ],
+        [
+          772,
+          77,
+          1044,
+          368
+        ],
+        [
+          1094,
+          77,
+          1575,
+          368
+        ],
+        [
+          1625,
+          77,
+          1958,
+          368
+        ],
+        [
+          25,
+          426,
+          396,
+          699
+        ],
+        [
+          447,
+          426,
+          822,
+          699
+        ],
+        [
+          873,
+          426,
+          1207,
+          699
+        ],
+        [
+          1259,
+          426,
+          1575,
+          699
+        ],
+        [
+          1625,
+          426,
+          1958,
+          699
+        ]
+      ]
+    },
+    {
+      "boss": 2,
+      "file": "generated/boss02.png",
+      "sha256": "063eb158d42c087d25a7ea4c651b1ec2f197ab6c077ef24339d776db8496fc91",
+      "size": [
+        2172,
+        724
+      ],
+      "panel_boxes": [
+        [
+          0,
+          0,
+          376,
+          362
+        ],
+        [
+          376,
+          0,
+          710,
+          362
+        ],
+        [
+          710,
+          0,
+          1070,
+          362
+        ],
+        [
+          1070,
+          0,
+          1600,
+          362
+        ],
+        [
+          1600,
+          0,
+          2172,
+          362
+        ],
+        [
+          0,
+          362,
+          565,
+          724
+        ],
+        [
+          565,
+          362,
+          1070,
+          724
+        ],
+        [
+          1070,
+          362,
+          1450,
+          724
+        ],
+        [
+          1450,
+          362,
+          1820,
+          724
+        ],
+        [
+          1820,
+          362,
+          2172,
+          724
+        ]
+      ]
+    },
+    {
+      "boss": 3,
+      "file": "generated/boss03.png",
+      "sha256": "a8002845ae68d3257e2ccd79166e4b72c2ef6675087fbb890b6fbbaff356a00e",
+      "size": [
+        2170,
+        725
+      ],
+      "panel_boxes": [
+        [
+          0,
+          0,
+          390,
+          362
+        ],
+        [
+          390,
+          0,
+          775,
+          362
+        ],
+        [
+          775,
+          0,
+          1200,
+          362
+        ],
+        [
+          1200,
+          0,
+          1720,
+          362
+        ],
+        [
+          1720,
+          0,
+          2170,
+          362
+        ],
+        [
+          0,
+          362,
+          500,
+          725
+        ],
+        [
+          500,
+          362,
+          1060,
+          725
+        ],
+        [
+          1060,
+          362,
+          1450,
+          725
+        ],
+        [
+          1450,
+          362,
+          1810,
+          725
+        ],
+        [
+          1810,
+          362,
+          2170,
+          725
+        ]
+      ]
+    },
+    {
+      "boss": 4,
+      "file": "generated/boss04.png",
+      "sha256": "18932573bb8abfe6a7fba56b75e9df4d3eee42fe1ffd19726b19275c32b20b59",
+      "size": [
+        1983,
+        793
+      ],
+      "panel_boxes": [
+        [
+          0,
+          0,
+          359,
+          401
+        ],
+        [
+          359,
+          0,
+          727,
+          401
+        ],
+        [
+          727,
+          0,
+          1088,
+          401
+        ],
+        [
+          1088,
+          0,
+          1572,
+          401
+        ],
+        [
+          1572,
+          0,
+          1983,
+          401
+        ],
+        [
+          0,
+          401,
+          444,
+          793
+        ],
+        [
+          444,
+          401,
+          858,
+          793
+        ],
+        [
+          858,
+          401,
+          1204,
+          793
+        ],
+        [
+          1204,
+          401,
+          1588,
+          793
+        ],
+        [
+          1588,
+          401,
+          1983,
+          793
+        ]
+      ]
+    },
+    {
+      "boss": 5,
+      "file": "generated/boss05-fixed.png",
+      "sha256": "3cd8024818f9b56143df2f61622394c0ac01ebcf4c0f49c87ba46d8a82b3a7f7",
+      "size": [
+        1983,
+        793
+      ],
+      "panel_boxes": [
+        [
+          29,
+          77,
+          366,
+          368
+        ],
+        [
+          401,
+          77,
+          747,
+          368
+        ],
+        [
+          781,
+          77,
+          1127,
+          368
+        ],
+        [
+          1162,
+          77,
+          1528,
+          368
+        ],
+        [
+          1562,
+          77,
+          1955,
+          368
+        ],
+        [
+          29,
+          424,
+          396,
+          705
+        ],
+        [
+          431,
+          424,
+          827,
+          705
+        ],
+        [
+          862,
+          424,
+          1226,
+          705
+        ],
+        [
+          1261,
+          424,
+          1595,
+          705
+        ],
+        [
+          1629,
+          424,
+          1956,
+          705
+        ]
+      ]
+    },
+    {
+      "boss": 6,
+      "file": "generated/boss06.png",
+      "sha256": "6c543c581725beacf58b0f8fd896eb89f757616e110467150669b4a255b46511",
+      "size": [
+        1774,
+        887
+      ],
+      "panel_boxes": [
+        [
+          0,
+          0,
+          292,
+          451
+        ],
+        [
+          292,
+          0,
+          609,
+          451
+        ],
+        [
+          609,
+          0,
+          945,
+          451
+        ],
+        [
+          945,
+          0,
+          1321,
+          451
+        ],
+        [
+          1321,
+          0,
+          1774,
+          451
+        ],
+        [
+          0,
+          451,
+          473,
+          887
+        ],
+        [
+          473,
+          451,
+          841,
+          887
+        ],
+        [
+          841,
+          451,
+          1163,
+          887
+        ],
+        [
+          1163,
+          451,
+          1481,
+          887
+        ],
+        [
+          1481,
+          451,
+          1774,
+          887
+        ]
+      ]
+    },
+    {
+      "boss": 7,
+      "file": "generated/boss07.png",
+      "sha256": "7eed6cdcc7a768fd1fa8f6def94617ab80b81df61a44bf3cc13b7397a7c6307d",
+      "size": [
+        1774,
+        887
+      ],
+      "panel_boxes": [
+        [
+          0,
+          0,
+          280,
+          443
+        ],
+        [
+          280,
+          0,
+          580,
+          443
+        ],
+        [
+          580,
+          0,
+          875,
+          443
+        ],
+        [
+          875,
+          0,
+          1370,
+          443
+        ],
+        [
+          1370,
+          0,
+          1774,
+          443
+        ],
+        [
+          0,
+          443,
+          500,
+          887
+        ],
+        [
+          500,
+          443,
+          945,
+          887
+        ],
+        [
+          945,
+          443,
+          1230,
+          887
+        ],
+        [
+          1230,
+          443,
+          1490,
+          887
+        ],
+        [
+          1490,
+          443,
+          1774,
+          887
+        ]
+      ]
+    }
+  ],
+  "pages": [
+    {
+      "page": 1,
+      "title": "Boss sweeps - 24-frame animation approval"
+    },
+    {
+      "page": 2,
+      "title": "Blackwood Brute - frames 01-12"
+    },
+    {
+      "page": 3,
+      "title": "Blackwood Brute - frames 13-24"
+    },
+    {
+      "page": 4,
+      "title": "Blackwood Brute - peak sweep / edge review"
+    },
+    {
+      "page": 5,
+      "title": "Mothman - frames 01-12"
+    },
+    {
+      "page": 6,
+      "title": "Mothman - frames 13-24"
+    },
+    {
+      "page": 7,
+      "title": "Mothman - peak sweep / edge review"
+    },
+    {
+      "page": 8,
+      "title": "River Monster - frames 01-12"
+    },
+    {
+      "page": 9,
+      "title": "River Monster - frames 13-24"
+    },
+    {
+      "page": 10,
+      "title": "River Monster - peak sweep / edge review"
+    },
+    {
+      "page": 11,
+      "title": "Sandstrider sand crab - frames 01-12"
+    },
+    {
+      "page": 12,
+      "title": "Sandstrider sand crab - frames 13-24"
+    },
+    {
+      "page": 13,
+      "title": "Sandstrider sand crab - peak sweep / edge review"
+    },
+    {
+      "page": 14,
+      "title": "Containment Warden - frames 01-12"
+    },
+    {
+      "page": 15,
+      "title": "Containment Warden - frames 13-24"
+    },
+    {
+      "page": 16,
+      "title": "Containment Warden - peak sweep / edge review"
+    },
+    {
+      "page": 17,
+      "title": "Strange Saucer - frames 01-12"
+    },
+    {
+      "page": 18,
+      "title": "Strange Saucer - frames 13-24"
+    },
+    {
+      "page": 19,
+      "title": "Strange Saucer - peak sweep / edge review"
+    },
+    {
+      "page": 20,
+      "title": "Dr Vesper - frames 01-12"
+    },
+    {
+      "page": 21,
+      "title": "Dr Vesper - frames 13-24"
+    },
+    {
+      "page": 22,
+      "title": "Dr Vesper - peak sweep / edge review"
+    },
+    {
+      "page": 23,
+      "title": "Vesperoth - frames 01-12"
+    },
+    {
+      "page": 24,
+      "title": "Vesperoth - frames 13-24"
+    },
+    {
+      "page": 25,
+      "title": "Vesperoth - peak sweep / edge review"
+    }
+  ],
+  "composition_checks": [
+    {
+      "boss": 0,
+      "frame": 1,
+      "box": [
+        84.0,
+        12,
+        172.0,
+        94
+      ],
+      "width_percent": 34.38,
+      "contained": true
+    },
+    {
+      "boss": 0,
+      "frame": 2,
+      "box": [
+        78.0,
+        12,
+        178.0,
+        104.21
+      ],
+      "width_percent": 39.06,
+      "contained": true
+    },
+    {
+      "boss": 0,
+      "frame": 3,
+      "box": [
+        74.0,
+        12,
+        182.0,
+        112.1
+      ],
+      "width_percent": 42.19,
+      "contained": true
+    },
+    {
+      "boss": 0,
+      "frame": 4,
+      "box": [
+        69.0,
+        12,
+        187.0,
+        104.68
+      ],
+      "width_percent": 46.09,
+      "contained": true
+    },
+    {
+      "boss": 0,
+      "frame": 5,
+      "box": [
+        64.0,
+        12,
+        192.0,
+        118.18
+      ],
+      "width_percent": 50.0,
+      "contained": true
+    },
+    {
+      "boss": 0,
+      "frame": 6,
+      "box": [
+        56.0,
+        12,
+        200.0,
+        144.96
+      ],
+      "width_percent": 56.25,
+      "contained": true
+    },
+    {
+      "boss": 0,
+      "frame": 7,
+      "box": [
+        49.69,
+        12,
+        206.31,
+        166
+      ],
+      "width_percent": 61.18,
+      "contained": true
+    },
+    {
+      "boss": 0,
+      "frame": 8,
+      "box": [
+        47.68,
+        12,
+        208.32,
+        166
+      ],
+      "width_percent": 62.75,
+      "contained": true
+    },
+    {
+      "boss": 0,
+      "frame": 9,
+      "box": [
+        40.46,
+        12,
+        215.54,
+        166
+      ],
+      "width_percent": 68.39,
+      "contained": true
+    },
+    {
+      "boss": 0,
+      "frame": 10,
+      "box": [
+        37.74,
+        12,
+        218.26,
+        166
+      ],
+      "width_percent": 70.51,
+      "contained": true
+    },
+    {
+      "boss": 0,
+      "frame": 11,
+      "box": [
+        16.0,
+        12,
+        240.0,
+        155.66
+      ],
+      "width_percent": 87.5,
+      "contained": true
+    },
+    {
+      "boss": 0,
+      "frame": 12,
+      "box": [
+        19.67,
+        12,
+        236.33,
+        166
+      ],
+      "width_percent": 84.64,
+      "contained": true
+    },
+    {
+      "boss": 0,
+      "frame": 13,
+      "box": [
+        16.0,
+        12,
+        240.0,
+        155.67
+      ],
+      "width_percent": 87.5,
+      "contained": true
+    },
+    {
+      "boss": 0,
+      "frame": 14,
+      "box": [
+        25.42,
+        12,
+        230.57,
+        166
+      ],
+      "width_percent": 80.14,
+      "contained": true
+    },
+    {
+      "boss": 0,
+      "frame": 15,
+      "box": [
+        16.0,
+        12,
+        240.0,
+        160.67
+      ],
+      "width_percent": 87.5,
+      "contained": true
+    },
+    {
+      "boss": 0,
+      "frame": 16,
+      "box": [
+        16.0,
+        12,
+        240.0,
+        164.21
+      ],
+      "width_percent": 87.5,
+      "contained": true
+    },
+    {
+      "boss": 0,
+      "frame": 17,
+      "box": [
+        16.0,
+        12,
+        240.0,
+        160.79
+      ],
+      "width_percent": 87.5,
+      "contained": true
+    },
+    {
+      "boss": 0,
+      "frame": 18,
+      "box": [
+        21.0,
+        12,
+        235.0,
+        159.61
+      ],
+      "width_percent": 83.59,
+      "contained": true
+    },
+    {
+      "boss": 0,
+      "frame": 19,
+      "box": [
+        29.08,
+        12,
+        226.92,
+        166
+      ],
+      "width_percent": 77.28,
+      "contained": true
+    },
+    {
+      "boss": 0,
+      "frame": 20,
+      "box": [
+        41.0,
+        12,
+        215.0,
+        146.07
+      ],
+      "width_percent": 67.97,
+      "contained": true
+    },
+    {
+      "boss": 0,
+      "frame": 21,
+      "box": [
+        55.5,
+        12,
+        200.5,
+        139.84
+      ],
+      "width_percent": 56.64,
+      "contained": true
+    },
+    {
+      "boss": 0,
+      "frame": 22,
+      "box": [
+        64.0,
+        12,
+        192.0,
+        133.65
+      ],
+      "width_percent": 50.0,
+      "contained": true
+    },
+    {
+      "boss": 0,
+      "frame": 23,
+      "box": [
+        74.0,
+        12,
+        182.0,
+        112.07
+      ],
+      "width_percent": 42.19,
+      "contained": true
+    },
+    {
+      "boss": 0,
+      "frame": 24,
+      "box": [
+        84.0,
+        12,
+        172.0,
+        94
+      ],
+      "width_percent": 34.38,
+      "contained": true
+    },
+    {
+      "boss": 0,
+      "frame": "peak",
+      "box": [
+        16.0,
+        12,
+        240.0,
+        160.67
+      ],
+      "width_percent": 87.5,
+      "contained": true
+    },
+    {
+      "boss": 1,
+      "frame": 1,
+      "box": [
+        77.5,
+        12,
+        178.5,
+        94
+      ],
+      "width_percent": 39.45,
+      "contained": true
+    },
+    {
+      "boss": 1,
+      "frame": 2,
+      "box": [
+        78.0,
+        12,
+        178.0,
+        96.29
+      ],
+      "width_percent": 39.06,
+      "contained": true
+    },
+    {
+      "boss": 1,
+      "frame": 3,
+      "box": [
+        74.0,
+        12,
+        182.0,
+        97.02
+      ],
+      "width_percent": 42.19,
+      "contained": true
+    },
+    {
+      "boss": 1,
+      "frame": 4,
+      "box": [
+        69.0,
+        12,
+        187.0,
+        125.76
+      ],
+      "width_percent": 46.09,
+      "contained": true
+    },
+    {
+      "boss": 1,
+      "frame": 5,
+      "box": [
+        64.0,
+        12,
+        192.0,
+        141.97
+      ],
+      "width_percent": 50.0,
+      "contained": true
+    },
+    {
+      "boss": 1,
+      "frame": 6,
+      "box": [
+        56.0,
+        12,
+        200.0,
+        155.51
+      ],
+      "width_percent": 56.25,
+      "contained": true
+    },
+    {
+      "boss": 1,
+      "frame": 7,
+      "box": [
+        58.12,
+        12,
+        197.88,
+        166
+      ],
+      "width_percent": 54.59,
+      "contained": true
+    },
+    {
+      "boss": 1,
+      "frame": 8,
+      "box": [
+        50.73,
+        12,
+        205.27,
+        166
+      ],
+      "width_percent": 60.36,
+      "contained": true
+    },
+    {
+      "boss": 1,
+      "frame": 9,
+      "box": [
+        25.5,
+        12,
+        230.5,
+        125.74
+      ],
+      "width_percent": 80.08,
+      "contained": true
+    },
+    {
+      "boss": 1,
+      "frame": 10,
+      "box": [
+        51.0,
+        12,
+        205.0,
+        166
+      ],
+      "width_percent": 60.16,
+      "contained": true
+    },
+    {
+      "boss": 1,
+      "frame": 11,
+      "box": [
+        21.43,
+        12,
+        234.57,
+        166
+      ],
+      "width_percent": 83.25,
+      "contained": true
+    },
+    {
+      "boss": 1,
+      "frame": 12,
+      "box": [
+        35.08,
+        12,
+        220.92,
+        166
+      ],
+      "width_percent": 72.59,
+      "contained": true
+    },
+    {
+      "boss": 1,
+      "frame": 13,
+      "box": [
+        31.75,
+        12,
+        224.25,
+        166
+      ],
+      "width_percent": 75.2,
+      "contained": true
+    },
+    {
+      "boss": 1,
+      "frame": 14,
+      "box": [
+        16.0,
+        12,
+        240.0,
+        150.93
+      ],
+      "width_percent": 87.5,
+      "contained": true
+    },
+    {
+      "boss": 1,
+      "frame": 15,
+      "box": [
+        33.79,
+        12,
+        222.21,
+        166
+      ],
+      "width_percent": 73.6,
+      "contained": true
+    },
+    {
+      "boss": 1,
+      "frame": 16,
+      "box": [
+        32.57,
+        12,
+        223.43,
+        166
+      ],
+      "width_percent": 74.56,
+      "contained": true
+    },
+    {
+      "boss": 1,
+      "frame": 17,
+      "box": [
+        16.0,
+        12,
+        240.0,
+        161.13
+      ],
+      "width_percent": 87.5,
+      "contained": true
+    },
+    {
+      "boss": 1,
+      "frame": 18,
+      "box": [
+        31.9,
+        12,
+        224.1,
+        166
+      ],
+      "width_percent": 75.08,
+      "contained": true
+    },
+    {
+      "boss": 1,
+      "frame": 19,
+      "box": [
+        29.89,
+        12,
+        226.11,
+        166
+      ],
+      "width_percent": 76.65,
+      "contained": true
+    },
+    {
+      "boss": 1,
+      "frame": 20,
+      "box": [
+        43.6,
+        12,
+        212.4,
+        166
+      ],
+      "width_percent": 65.94,
+      "contained": true
+    },
+    {
+      "boss": 1,
+      "frame": 21,
+      "box": [
+        55.5,
+        12,
+        200.5,
+        151.49
+      ],
+      "width_percent": 56.64,
+      "contained": true
+    },
+    {
+      "boss": 1,
+      "frame": 22,
+      "box": [
+        64.0,
+        12,
+        192.0,
+        115.05
+      ],
+      "width_percent": 50.0,
+      "contained": true
+    },
+    {
+      "boss": 1,
+      "frame": 23,
+      "box": [
+        74.0,
+        12,
+        182.0,
+        97.48
+      ],
+      "width_percent": 42.19,
+      "contained": true
+    },
+    {
+      "boss": 1,
+      "frame": 24,
+      "box": [
+        77.5,
+        12,
+        178.5,
+        94
+      ],
+      "width_percent": 39.45,
+      "contained": true
+    },
+    {
+      "boss": 1,
+      "frame": "peak",
+      "box": [
+        16.0,
+        12,
+        240.0,
+        150.93
+      ],
+      "width_percent": 87.5,
+      "contained": true
+    },
+    {
+      "boss": 2,
+      "frame": 1,
+      "box": [
+        85.0,
+        12,
+        171.0,
+        94
+      ],
+      "width_percent": 33.59,
+      "contained": true
+    },
+    {
+      "boss": 2,
+      "frame": 2,
+      "box": [
+        78.0,
+        12,
+        178.0,
+        85.93
+      ],
+      "width_percent": 39.06,
+      "contained": true
+    },
+    {
+      "boss": 2,
+      "frame": 3,
+      "box": [
+        74.0,
+        12,
+        182.0,
+        93.86
+      ],
+      "width_percent": 42.19,
+      "contained": true
+    },
+    {
+      "boss": 2,
+      "frame": 4,
+      "box": [
+        69.0,
+        12,
+        187.0,
+        105.6
+      ],
+      "width_percent": 46.09,
+      "contained": true
+    },
+    {
+      "boss": 2,
+      "frame": 5,
+      "box": [
+        64.0,
+        12,
+        192.0,
+        105.67
+      ],
+      "width_percent": 50.0,
+      "contained": true
+    },
+    {
+      "boss": 2,
+      "frame": 6,
+      "box": [
+        56.0,
+        12,
+        200.0,
+        140.45
+      ],
+      "width_percent": 56.25,
+      "contained": true
+    },
+    {
+      "boss": 2,
+      "frame": 7,
+      "box": [
+        48.0,
+        12,
+        208.0,
+        154.91
+      ],
+      "width_percent": 62.5,
+      "contained": true
+    },
+    {
+      "boss": 2,
+      "frame": 8,
+      "box": [
+        36.0,
+        12,
+        220.0,
+        162.6
+      ],
+      "width_percent": 71.88,
+      "contained": true
+    },
+    {
+      "boss": 2,
+      "frame": 9,
+      "box": [
+        25.5,
+        12,
+        230.5,
+        118.82
+      ],
+      "width_percent": 80.08,
+      "contained": true
+    },
+    {
+      "boss": 2,
+      "frame": 10,
+      "box": [
+        41.16,
+        12,
+        214.84,
+        166
+      ],
+      "width_percent": 67.85,
+      "contained": true
+    },
+    {
+      "boss": 2,
+      "frame": 11,
+      "box": [
+        16.0,
+        12,
+        240.0,
+        124.22
+      ],
+      "width_percent": 87.5,
+      "contained": true
+    },
+    {
+      "boss": 2,
+      "frame": 12,
+      "box": [
+        16.0,
+        12,
+        240.0,
+        149.44
+      ],
+      "width_percent": 87.5,
+      "contained": true
+    },
+    {
+      "boss": 2,
+      "frame": 13,
+      "box": [
+        16.0,
+        12,
+        240.0,
+        154.31
+      ],
+      "width_percent": 87.5,
+      "contained": true
+    },
+    {
+      "boss": 2,
+      "frame": 14,
+      "box": [
+        16.0,
+        12,
+        240.0,
+        112.76
+      ],
+      "width_percent": 87.5,
+      "contained": true
+    },
+    {
+      "boss": 2,
+      "frame": 15,
+      "box": [
+        16.0,
+        12,
+        240.0,
+        150.35
+      ],
+      "width_percent": 87.5,
+      "contained": true
+    },
+    {
+      "boss": 2,
+      "frame": 16,
+      "box": [
+        16.0,
+        12,
+        240.0,
+        147.46
+      ],
+      "width_percent": 87.5,
+      "contained": true
+    },
+    {
+      "boss": 2,
+      "frame": 17,
+      "box": [
+        16.0,
+        12,
+        240.0,
+        114.06
+      ],
+      "width_percent": 87.5,
+      "contained": true
+    },
+    {
+      "boss": 2,
+      "frame": 18,
+      "box": [
+        21.0,
+        12,
+        235.0,
+        141.81
+      ],
+      "width_percent": 83.59,
+      "contained": true
+    },
+    {
+      "boss": 2,
+      "frame": 19,
+      "box": [
+        25.5,
+        12,
+        230.5,
+        150.85
+      ],
+      "width_percent": 80.08,
+      "contained": true
+    },
+    {
+      "boss": 2,
+      "frame": 20,
+      "box": [
+        41.0,
+        12,
+        215.0,
+        136.03
+      ],
+      "width_percent": 67.97,
+      "contained": true
+    },
+    {
+      "boss": 2,
+      "frame": 21,
+      "box": [
+        55.5,
+        12,
+        200.5,
+        134.92
+      ],
+      "width_percent": 56.64,
+      "contained": true
+    },
+    {
+      "boss": 2,
+      "frame": 22,
+      "box": [
+        64.0,
+        12,
+        192.0,
+        102.98
+      ],
+      "width_percent": 50.0,
+      "contained": true
+    },
+    {
+      "boss": 2,
+      "frame": 23,
+      "box": [
+        74.0,
+        12,
+        182.0,
+        113.87
+      ],
+      "width_percent": 42.19,
+      "contained": true
+    },
+    {
+      "boss": 2,
+      "frame": 24,
+      "box": [
+        85.0,
+        12,
+        171.0,
+        94
+      ],
+      "width_percent": 33.59,
+      "contained": true
+    },
+    {
+      "boss": 2,
+      "frame": "peak",
+      "box": [
+        16.0,
+        12,
+        240.0,
+        112.76
+      ],
+      "width_percent": 87.5,
+      "contained": true
+    },
+    {
+      "boss": 3,
+      "frame": 1,
+      "box": [
+        67.0,
+        12,
+        189.0,
+        92
+      ],
+      "width_percent": 47.66,
+      "contained": true
+    },
+    {
+      "boss": 3,
+      "frame": 2,
+      "box": [
+        78.0,
+        12,
+        178.0,
+        72.66
+      ],
+      "width_percent": 39.06,
+      "contained": true
+    },
+    {
+      "boss": 3,
+      "frame": 3,
+      "box": [
+        74.0,
+        12,
+        182.0,
+        80.36
+      ],
+      "width_percent": 42.19,
+      "contained": true
+    },
+    {
+      "boss": 3,
+      "frame": 4,
+      "box": [
+        69.0,
+        12,
+        187.0,
+        87.44
+      ],
+      "width_percent": 46.09,
+      "contained": true
+    },
+    {
+      "boss": 3,
+      "frame": 5,
+      "box": [
+        64.0,
+        12,
+        192.0,
+        94.44
+      ],
+      "width_percent": 50.0,
+      "contained": true
+    },
+    {
+      "boss": 3,
+      "frame": 6,
+      "box": [
+        56.0,
+        12,
+        200.0,
+        100.41
+      ],
+      "width_percent": 56.25,
+      "contained": true
+    },
+    {
+      "boss": 3,
+      "frame": 7,
+      "box": [
+        48.0,
+        12,
+        208.0,
+        104.12
+      ],
+      "width_percent": 62.5,
+      "contained": true
+    },
+    {
+      "boss": 3,
+      "frame": 8,
+      "box": [
+        36.0,
+        12,
+        220.0,
+        132.05
+      ],
+      "width_percent": 71.88,
+      "contained": true
+    },
+    {
+      "boss": 3,
+      "frame": 9,
+      "box": [
+        25.5,
+        12,
+        230.5,
+        113.18
+      ],
+      "width_percent": 80.08,
+      "contained": true
+    },
+    {
+      "boss": 3,
+      "frame": 10,
+      "box": [
+        20.86,
+        12,
+        235.14,
+        166
+      ],
+      "width_percent": 83.71,
+      "contained": true
+    },
+    {
+      "boss": 3,
+      "frame": 11,
+      "box": [
+        16.0,
+        12,
+        240.0,
+        125.94
+      ],
+      "width_percent": 87.5,
+      "contained": true
+    },
+    {
+      "boss": 3,
+      "frame": 12,
+      "box": [
+        16.0,
+        12,
+        240.0,
+        151.66
+      ],
+      "width_percent": 87.5,
+      "contained": true
+    },
+    {
+      "boss": 3,
+      "frame": 13,
+      "box": [
+        16.0,
+        12,
+        240.0,
+        151.57
+      ],
+      "width_percent": 87.5,
+      "contained": true
+    },
+    {
+      "boss": 3,
+      "frame": 14,
+      "box": [
+        16.0,
+        12,
+        240.0,
+        112.73
+      ],
+      "width_percent": 87.5,
+      "contained": true
+    },
+    {
+      "boss": 3,
+      "frame": 15,
+      "box": [
+        16.0,
+        12,
+        240.0,
+        153.01
+      ],
+      "width_percent": 87.5,
+      "contained": true
+    },
+    {
+      "boss": 3,
+      "frame": 16,
+      "box": [
+        16.0,
+        12,
+        240.0,
+        146.27
+      ],
+      "width_percent": 87.5,
+      "contained": true
+    },
+    {
+      "boss": 3,
+      "frame": 17,
+      "box": [
+        16.0,
+        12,
+        240.0,
+        99.94
+      ],
+      "width_percent": 87.5,
+      "contained": true
+    },
+    {
+      "boss": 3,
+      "frame": 18,
+      "box": [
+        21.0,
+        12,
+        235.0,
+        139.63
+      ],
+      "width_percent": 83.59,
+      "contained": true
+    },
+    {
+      "boss": 3,
+      "frame": 19,
+      "box": [
+        25.5,
+        12,
+        230.5,
+        128.65
+      ],
+      "width_percent": 80.08,
+      "contained": true
+    },
+    {
+      "boss": 3,
+      "frame": 20,
+      "box": [
+        41.0,
+        12,
+        215.0,
+        113.76
+      ],
+      "width_percent": 67.97,
+      "contained": true
+    },
+    {
+      "boss": 3,
+      "frame": 21,
+      "box": [
+        55.5,
+        12,
+        200.5,
+        104.32
+      ],
+      "width_percent": 56.64,
+      "contained": true
+    },
+    {
+      "boss": 3,
+      "frame": 22,
+      "box": [
+        64.0,
+        12,
+        192.0,
+        88.8
+      ],
+      "width_percent": 50.0,
+      "contained": true
+    },
+    {
+      "boss": 3,
+      "frame": 23,
+      "box": [
+        74.0,
+        12,
+        182.0,
+        81.1
+      ],
+      "width_percent": 42.19,
+      "contained": true
+    },
+    {
+      "boss": 3,
+      "frame": 24,
+      "box": [
+        67.0,
+        12,
+        189.0,
+        92
+      ],
+      "width_percent": 47.66,
+      "contained": true
+    },
+    {
+      "boss": 3,
+      "frame": "peak",
+      "box": [
+        16.0,
+        12,
+        240.0,
+        112.73
+      ],
+      "width_percent": 87.5,
+      "contained": true
+    },
+    {
+      "boss": 4,
+      "frame": 1,
+      "box": [
+        83.5,
+        12,
+        172.5,
+        93
+      ],
+      "width_percent": 34.77,
+      "contained": true
+    },
+    {
+      "boss": 4,
+      "frame": 2,
+      "box": [
+        78.0,
+        12,
+        178.0,
+        108.1
+      ],
+      "width_percent": 39.06,
+      "contained": true
+    },
+    {
+      "boss": 4,
+      "frame": 3,
+      "box": [
+        74.0,
+        12,
+        182.0,
+        109.84
+      ],
+      "width_percent": 42.19,
+      "contained": true
+    },
+    {
+      "boss": 4,
+      "frame": 4,
+      "box": [
+        69.0,
+        12,
+        187.0,
+        115.42
+      ],
+      "width_percent": 46.09,
+      "contained": true
+    },
+    {
+      "boss": 4,
+      "frame": 5,
+      "box": [
+        64.0,
+        12,
+        192.0,
+        129.76
+      ],
+      "width_percent": 50.0,
+      "contained": true
+    },
+    {
+      "boss": 4,
+      "frame": 6,
+      "box": [
+        56.0,
+        12,
+        200.0,
+        151.13
+      ],
+      "width_percent": 56.25,
+      "contained": true
+    },
+    {
+      "boss": 4,
+      "frame": 7,
+      "box": [
+        55.28,
+        12,
+        200.72,
+        166
+      ],
+      "width_percent": 56.81,
+      "contained": true
+    },
+    {
+      "boss": 4,
+      "frame": 8,
+      "box": [
+        54.58,
+        12,
+        201.43,
+        166
+      ],
+      "width_percent": 57.36,
+      "contained": true
+    },
+    {
+      "boss": 4,
+      "frame": 9,
+      "box": [
+        25.5,
+        12,
+        230.5,
+        152.74
+      ],
+      "width_percent": 80.08,
+      "contained": true
+    },
+    {
+      "boss": 4,
+      "frame": 10,
+      "box": [
+        49.62,
+        12,
+        206.38,
+        166
+      ],
+      "width_percent": 61.23,
+      "contained": true
+    },
+    {
+      "boss": 4,
+      "frame": 11,
+      "box": [
+        16.0,
+        12,
+        240.0,
+        153.04
+      ],
+      "width_percent": 87.5,
+      "contained": true
+    },
+    {
+      "boss": 4,
+      "frame": 12,
+      "box": [
+        24.13,
+        12,
+        231.87,
+        166
+      ],
+      "width_percent": 81.15,
+      "contained": true
+    },
+    {
+      "boss": 4,
+      "frame": 13,
+      "box": [
+        25.99,
+        12,
+        230.01,
+        166
+      ],
+      "width_percent": 79.69,
+      "contained": true
+    },
+    {
+      "boss": 4,
+      "frame": 14,
+      "box": [
+        16.0,
+        12,
+        240.0,
+        153.24
+      ],
+      "width_percent": 87.5,
+      "contained": true
+    },
+    {
+      "boss": 4,
+      "frame": 15,
+      "box": [
+        19.86,
+        12,
+        236.14,
+        166
+      ],
+      "width_percent": 84.49,
+      "contained": true
+    },
+    {
+      "boss": 4,
+      "frame": 16,
+      "box": [
+        22.0,
+        12,
+        234.0,
+        166
+      ],
+      "width_percent": 82.82,
+      "contained": true
+    },
+    {
+      "boss": 4,
+      "frame": 17,
+      "box": [
+        16.0,
+        12,
+        240.0,
+        147.07
+      ],
+      "width_percent": 87.5,
+      "contained": true
+    },
+    {
+      "boss": 4,
+      "frame": 18,
+      "box": [
+        21.0,
+        12,
+        235.0,
+        161.46
+      ],
+      "width_percent": 83.59,
+      "contained": true
+    },
+    {
+      "boss": 4,
+      "frame": 19,
+      "box": [
+        25.5,
+        12,
+        230.5,
+        158.0
+      ],
+      "width_percent": 80.08,
+      "contained": true
+    },
+    {
+      "boss": 4,
+      "frame": 20,
+      "box": [
+        41.0,
+        12,
+        215.0,
+        145.66
+      ],
+      "width_percent": 67.97,
+      "contained": true
+    },
+    {
+      "boss": 4,
+      "frame": 21,
+      "box": [
+        55.5,
+        12,
+        200.5,
+        124.17
+      ],
+      "width_percent": 56.64,
+      "contained": true
+    },
+    {
+      "boss": 4,
+      "frame": 22,
+      "box": [
+        64.0,
+        12,
+        192.0,
+        131.65
+      ],
+      "width_percent": 50.0,
+      "contained": true
+    },
+    {
+      "boss": 4,
+      "frame": 23,
+      "box": [
+        74.0,
+        12,
+        182.0,
+        106.34
+      ],
+      "width_percent": 42.19,
+      "contained": true
+    },
+    {
+      "boss": 4,
+      "frame": 24,
+      "box": [
+        83.5,
+        12,
+        172.5,
+        93
+      ],
+      "width_percent": 34.77,
+      "contained": true
+    },
+    {
+      "boss": 4,
+      "frame": "peak",
+      "box": [
+        16.0,
+        12,
+        240.0,
+        153.24
+      ],
+      "width_percent": 87.5,
+      "contained": true
+    },
+    {
+      "boss": 5,
+      "frame": 1,
+      "box": [
+        68.0,
+        12,
+        188.0,
+        91
+      ],
+      "width_percent": 46.88,
+      "contained": true
+    },
+    {
+      "boss": 5,
+      "frame": 2,
+      "box": [
+        78.0,
+        12,
+        178.0,
+        77.35
+      ],
+      "width_percent": 39.06,
+      "contained": true
+    },
+    {
+      "boss": 5,
+      "frame": 3,
+      "box": [
+        74.0,
+        12,
+        182.0,
+        82.05
+      ],
+      "width_percent": 42.19,
+      "contained": true
+    },
+    {
+      "boss": 5,
+      "frame": 4,
+      "box": [
+        69.0,
+        12,
+        187.0,
+        84.84
+      ],
+      "width_percent": 46.09,
+      "contained": true
+    },
+    {
+      "boss": 5,
+      "frame": 5,
+      "box": [
+        64.0,
+        12,
+        192.0,
+        93.66
+      ],
+      "width_percent": 50.0,
+      "contained": true
+    },
+    {
+      "boss": 5,
+      "frame": 6,
+      "box": [
+        58.0,
+        12,
+        198.0,
+        100.74
+      ],
+      "width_percent": 54.69,
+      "contained": true
+    },
+    {
+      "boss": 5,
+      "frame": 7,
+      "box": [
+        52.0,
+        12,
+        204.0,
+        104.21
+      ],
+      "width_percent": 59.38,
+      "contained": true
+    },
+    {
+      "boss": 5,
+      "frame": 8,
+      "box": [
+        46.0,
+        12,
+        210.0,
+        123.0
+      ],
+      "width_percent": 64.06,
+      "contained": true
+    },
+    {
+      "boss": 5,
+      "frame": 9,
+      "box": [
+        40.0,
+        12,
+        216.0,
+        115.82
+      ],
+      "width_percent": 68.75,
+      "contained": true
+    },
+    {
+      "boss": 5,
+      "frame": 10,
+      "box": [
+        28.96,
+        12,
+        227.04,
+        166
+      ],
+      "width_percent": 77.38,
+      "contained": true
+    },
+    {
+      "boss": 5,
+      "frame": 11,
+      "box": [
+        18.12,
+        12,
+        237.88,
+        166
+      ],
+      "width_percent": 85.84,
+      "contained": true
+    },
+    {
+      "boss": 5,
+      "frame": 12,
+      "box": [
+        30.19,
+        12,
+        225.81,
+        166
+      ],
+      "width_percent": 76.41,
+      "contained": true
+    },
+    {
+      "boss": 5,
+      "frame": 13,
+      "box": [
+        19.27,
+        12,
+        236.73,
+        166
+      ],
+      "width_percent": 84.94,
+      "contained": true
+    },
+    {
+      "boss": 5,
+      "frame": 14,
+      "box": [
+        19.73,
+        12,
+        236.27,
+        166
+      ],
+      "width_percent": 84.59,
+      "contained": true
+    },
+    {
+      "boss": 5,
+      "frame": 15,
+      "box": [
+        31.75,
+        12,
+        224.25,
+        166
+      ],
+      "width_percent": 75.2,
+      "contained": true
+    },
+    {
+      "boss": 5,
+      "frame": 16,
+      "box": [
+        32.69,
+        12,
+        223.31,
+        166
+      ],
+      "width_percent": 74.46,
+      "contained": true
+    },
+    {
+      "boss": 5,
+      "frame": 17,
+      "box": [
+        16.0,
+        12,
+        240.0,
+        161.91
+      ],
+      "width_percent": 87.5,
+      "contained": true
+    },
+    {
+      "boss": 5,
+      "frame": 18,
+      "box": [
+        28.57,
+        12,
+        227.43,
+        166
+      ],
+      "width_percent": 77.68,
+      "contained": true
+    },
+    {
+      "boss": 5,
+      "frame": 19,
+      "box": [
+        26.23,
+        12,
+        229.77,
+        166
+      ],
+      "width_percent": 79.51,
+      "contained": true
+    },
+    {
+      "boss": 5,
+      "frame": 20,
+      "box": [
+        41.0,
+        12,
+        215.0,
+        157.0
+      ],
+      "width_percent": 67.97,
+      "contained": true
+    },
+    {
+      "boss": 5,
+      "frame": 21,
+      "box": [
+        55.5,
+        12,
+        200.5,
+        104.15
+      ],
+      "width_percent": 56.64,
+      "contained": true
+    },
+    {
+      "boss": 5,
+      "frame": 22,
+      "box": [
+        64.0,
+        12,
+        192.0,
+        95.2
+      ],
+      "width_percent": 50.0,
+      "contained": true
+    },
+    {
+      "boss": 5,
+      "frame": 23,
+      "box": [
+        74.0,
+        12,
+        182.0,
+        82.85
+      ],
+      "width_percent": 42.19,
+      "contained": true
+    },
+    {
+      "boss": 5,
+      "frame": 24,
+      "box": [
+        68.0,
+        12,
+        188.0,
+        91
+      ],
+      "width_percent": 46.88,
+      "contained": true
+    },
+    {
+      "boss": 5,
+      "frame": "peak",
+      "box": [
+        16.0,
+        12,
+        240.0,
+        161.91
+      ],
+      "width_percent": 87.5,
+      "contained": true
+    },
+    {
+      "boss": 6,
+      "frame": 1,
+      "box": [
+        91.5,
+        12,
+        164.5,
+        94
+      ],
+      "width_percent": 28.52,
+      "contained": true
+    },
+    {
+      "boss": 6,
+      "frame": 2,
+      "box": [
+        78.0,
+        12,
+        178.0,
+        107.8
+      ],
+      "width_percent": 39.06,
+      "contained": true
+    },
+    {
+      "boss": 6,
+      "frame": 3,
+      "box": [
+        74.0,
+        12,
+        182.0,
+        130.23
+      ],
+      "width_percent": 42.19,
+      "contained": true
+    },
+    {
+      "boss": 6,
+      "frame": 4,
+      "box": [
+        69.0,
+        12,
+        187.0,
+        116.84
+      ],
+      "width_percent": 46.09,
+      "contained": true
+    },
+    {
+      "boss": 6,
+      "frame": 5,
+      "box": [
+        64.0,
+        12,
+        192.0,
+        140.0
+      ],
+      "width_percent": 50.0,
+      "contained": true
+    },
+    {
+      "boss": 6,
+      "frame": 6,
+      "box": [
+        56.0,
+        12,
+        200.0,
+        144.12
+      ],
+      "width_percent": 56.25,
+      "contained": true
+    },
+    {
+      "boss": 6,
+      "frame": 7,
+      "box": [
+        54.21,
+        12,
+        201.79,
+        166
+      ],
+      "width_percent": 57.65,
+      "contained": true
+    },
+    {
+      "boss": 6,
+      "frame": 8,
+      "box": [
+        47.15,
+        12,
+        208.85,
+        166
+      ],
+      "width_percent": 63.16,
+      "contained": true
+    },
+    {
+      "boss": 6,
+      "frame": 9,
+      "box": [
+        41.14,
+        12,
+        214.86,
+        166
+      ],
+      "width_percent": 67.86,
+      "contained": true
+    },
+    {
+      "boss": 6,
+      "frame": 10,
+      "box": [
+        47.46,
+        12,
+        208.54,
+        166
+      ],
+      "width_percent": 62.92,
+      "contained": true
+    },
+    {
+      "boss": 6,
+      "frame": 11,
+      "box": [
+        16.0,
+        12,
+        240.0,
+        134.73
+      ],
+      "width_percent": 87.5,
+      "contained": true
+    },
+    {
+      "boss": 6,
+      "frame": 12,
+      "box": [
+        21.49,
+        12,
+        234.51,
+        166
+      ],
+      "width_percent": 83.21,
+      "contained": true
+    },
+    {
+      "boss": 6,
+      "frame": 13,
+      "box": [
+        16.0,
+        12,
+        240.0,
+        159.77
+      ],
+      "width_percent": 87.5,
+      "contained": true
+    },
+    {
+      "boss": 6,
+      "frame": 14,
+      "box": [
+        16.0,
+        12,
+        240.0,
+        126.71
+      ],
+      "width_percent": 87.5,
+      "contained": true
+    },
+    {
+      "boss": 6,
+      "frame": 15,
+      "box": [
+        16.0,
+        12,
+        240.0,
+        160.66
+      ],
+      "width_percent": 87.5,
+      "contained": true
+    },
+    {
+      "boss": 6,
+      "frame": 16,
+      "box": [
+        17.42,
+        12,
+        238.58,
+        166
+      ],
+      "width_percent": 86.39,
+      "contained": true
+    },
+    {
+      "boss": 6,
+      "frame": 17,
+      "box": [
+        16.0,
+        12,
+        240.0,
+        153.24
+      ],
+      "width_percent": 87.5,
+      "contained": true
+    },
+    {
+      "boss": 6,
+      "frame": 18,
+      "box": [
+        21.0,
+        12,
+        235.0,
+        160.15
+      ],
+      "width_percent": 83.59,
+      "contained": true
+    },
+    {
+      "boss": 6,
+      "frame": 19,
+      "box": [
+        28.51,
+        12,
+        227.49,
+        166
+      ],
+      "width_percent": 77.72,
+      "contained": true
+    },
+    {
+      "boss": 6,
+      "frame": 20,
+      "box": [
+        41.25,
+        12,
+        214.75,
+        166
+      ],
+      "width_percent": 67.77,
+      "contained": true
+    },
+    {
+      "boss": 6,
+      "frame": 21,
+      "box": [
+        55.5,
+        12,
+        200.5,
+        128.11
+      ],
+      "width_percent": 56.64,
+      "contained": true
+    },
+    {
+      "boss": 6,
+      "frame": 22,
+      "box": [
+        64.0,
+        12,
+        192.0,
+        135.14
+      ],
+      "width_percent": 50.0,
+      "contained": true
+    },
+    {
+      "boss": 6,
+      "frame": 23,
+      "box": [
+        74.0,
+        12,
+        182.0,
+        126.95
+      ],
+      "width_percent": 42.19,
+      "contained": true
+    },
+    {
+      "boss": 6,
+      "frame": 24,
+      "box": [
+        91.5,
+        12,
+        164.5,
+        94
+      ],
+      "width_percent": 28.52,
+      "contained": true
+    },
+    {
+      "boss": 6,
+      "frame": "peak",
+      "box": [
+        16.0,
+        12,
+        240.0,
+        126.71
+      ],
+      "width_percent": 87.5,
+      "contained": true
+    },
+    {
+      "boss": 7,
+      "frame": 1,
+      "box": [
+        87.0,
+        12,
+        169.0,
+        91
+      ],
+      "width_percent": 32.03,
+      "contained": true
+    },
+    {
+      "boss": 7,
+      "frame": 2,
+      "box": [
+        78.0,
+        12,
+        178.0,
+        100.98
+      ],
+      "width_percent": 39.06,
+      "contained": true
+    },
+    {
+      "boss": 7,
+      "frame": 3,
+      "box": [
+        74.0,
+        12,
+        182.0,
+        119.46
+      ],
+      "width_percent": 42.19,
+      "contained": true
+    },
+    {
+      "boss": 7,
+      "frame": 4,
+      "box": [
+        69.0,
+        12,
+        187.0,
+        100.6
+      ],
+      "width_percent": 46.09,
+      "contained": true
+    },
+    {
+      "boss": 7,
+      "frame": 5,
+      "box": [
+        64.0,
+        12,
+        192.0,
+        134.43
+      ],
+      "width_percent": 50.0,
+      "contained": true
+    },
+    {
+      "boss": 7,
+      "frame": 6,
+      "box": [
+        56.0,
+        12,
+        200.0,
+        127.29
+      ],
+      "width_percent": 56.25,
+      "contained": true
+    },
+    {
+      "boss": 7,
+      "frame": 7,
+      "box": [
+        51.59,
+        12,
+        204.41,
+        166
+      ],
+      "width_percent": 59.7,
+      "contained": true
+    },
+    {
+      "boss": 7,
+      "frame": 8,
+      "box": [
+        36.0,
+        12,
+        220.0,
+        158.27
+      ],
+      "width_percent": 71.88,
+      "contained": true
+    },
+    {
+      "boss": 7,
+      "frame": 9,
+      "box": [
+        25.5,
+        12,
+        230.5,
+        128.44
+      ],
+      "width_percent": 80.08,
+      "contained": true
+    },
+    {
+      "boss": 7,
+      "frame": 10,
+      "box": [
+        22.2,
+        12,
+        233.8,
+        166
+      ],
+      "width_percent": 82.65,
+      "contained": true
+    },
+    {
+      "boss": 7,
+      "frame": 11,
+      "box": [
+        16.0,
+        12,
+        240.0,
+        140.07
+      ],
+      "width_percent": 87.5,
+      "contained": true
+    },
+    {
+      "boss": 7,
+      "frame": 12,
+      "box": [
+        16.0,
+        12,
+        240.0,
+        155.54
+      ],
+      "width_percent": 87.5,
+      "contained": true
+    },
+    {
+      "boss": 7,
+      "frame": 13,
+      "box": [
+        16.0,
+        12,
+        240.0,
+        160.68
+      ],
+      "width_percent": 87.5,
+      "contained": true
+    },
+    {
+      "boss": 7,
+      "frame": 14,
+      "box": [
+        16.0,
+        12,
+        240.0,
+        129.95
+      ],
+      "width_percent": 87.5,
+      "contained": true
+    },
+    {
+      "boss": 7,
+      "frame": 15,
+      "box": [
+        16.0,
+        12,
+        240.0,
+        154.72
+      ],
+      "width_percent": 87.5,
+      "contained": true
+    },
+    {
+      "boss": 7,
+      "frame": 16,
+      "box": [
+        16.0,
+        12,
+        240.0,
+        154.06
+      ],
+      "width_percent": 87.5,
+      "contained": true
+    },
+    {
+      "boss": 7,
+      "frame": 17,
+      "box": [
+        16.0,
+        12,
+        240.0,
+        117.16
+      ],
+      "width_percent": 87.5,
+      "contained": true
+    },
+    {
+      "boss": 7,
+      "frame": 18,
+      "box": [
+        21.0,
+        12,
+        235.0,
+        153.81
+      ],
+      "width_percent": 83.59,
+      "contained": true
+    },
+    {
+      "boss": 7,
+      "frame": 19,
+      "box": [
+        25.5,
+        12,
+        230.5,
+        117.61
+      ],
+      "width_percent": 80.08,
+      "contained": true
+    },
+    {
+      "boss": 7,
+      "frame": 20,
+      "box": [
+        41.0,
+        12,
+        215.0,
+        151.54
+      ],
+      "width_percent": 67.97,
+      "contained": true
+    },
+    {
+      "boss": 7,
+      "frame": 21,
+      "box": [
+        56.5,
+        12,
+        199.5,
+        166
+      ],
+      "width_percent": 55.86,
+      "contained": true
+    },
+    {
+      "boss": 7,
+      "frame": 22,
+      "box": [
+        64.0,
+        12,
+        192.0,
+        123.74
+      ],
+      "width_percent": 50.0,
+      "contained": true
+    },
+    {
+      "boss": 7,
+      "frame": 23,
+      "box": [
+        74.0,
+        12,
+        182.0,
+        94.44
+      ],
+      "width_percent": 42.19,
+      "contained": true
+    },
+    {
+      "boss": 7,
+      "frame": 24,
+      "box": [
+        87.0,
+        12,
+        169.0,
+        91
+      ],
+      "width_percent": 32.03,
+      "contained": true
+    },
+    {
+      "boss": 7,
+      "frame": "peak",
+      "box": [
+        16.0,
+        12,
+        240.0,
+        129.95
+      ],
+      "width_percent": 87.5,
+      "contained": true
+    }
+  ],
+  "intermediate_sources": [
+    {
+      "boss": 0,
+      "file": "boss00-intermediates.png",
+      "sha256": "8e81e2ef7077e5780bd56d7ea6b8747f75a1ca88c218a264fce70cdc37d42461",
+      "panel_boxes": [
+        [
+          19,
+          20,
+          369,
+          332
+        ],
+        [
+          399,
+          20,
+          753,
+          332
+        ],
+        [
+          783,
+          20,
+          1136,
+          332
+        ],
+        [
+          1166,
+          20,
+          1519,
+          332
+        ],
+        [
+          19,
+          357,
+          369,
+          659
+        ],
+        [
+          399,
+          357,
+          753,
+          659
+        ],
+        [
+          783,
+          357,
+          1136,
+          659
+        ],
+        [
+          1166,
+          357,
+          1519,
+          659
+        ],
+        [
+          19,
+          684,
+          369,
+          981
+        ],
+        [
+          399,
+          684,
+          753,
+          981
+        ],
+        [
+          783,
+          684,
+          1136,
+          981
+        ],
+        [
+          1166,
+          684,
+          1519,
+          981
+        ]
+      ],
+      "count": 12
+    },
+    {
+      "boss": 1,
+      "file": "boss01-intermediates.png",
+      "sha256": "b746cea7d5fadb49816f3984aea6d8e1870de81800bb3f722f89156a4abcaaf7",
+      "panel_boxes": [
+        [
+          18,
+          58,
+          348,
+          358
+        ],
+        [
+          374,
+          58,
+          710,
+          358
+        ],
+        [
+          735,
+          58,
+          1069,
+          358
+        ],
+        [
+          1094,
+          58,
+          1429,
+          358
+        ],
+        [
+          19,
+          401,
+          348,
+          682
+        ],
+        [
+          373,
+          401,
+          710,
+          682
+        ],
+        [
+          735,
+          401,
+          1069,
+          682
+        ],
+        [
+          1094,
+          402,
+          1430,
+          682
+        ],
+        [
+          20,
+          731,
+          354,
+          1007
+        ],
+        [
+          378,
+          732,
+          709,
+          1007
+        ],
+        [
+          733,
+          732,
+          1068,
+          1007
+        ],
+        [
+          1093,
+          732,
+          1429,
+          1007
+        ]
+      ],
+      "count": 12
+    },
+    {
+      "boss": 2,
+      "file": "boss02-intermediates.png",
+      "sha256": "145545a6b4e09296259b2cafdcf0881039bf7d5fda0ffcd45a6ed6f6ce07eab4",
+      "panel_boxes": [
+        [
+          18,
+          33,
+          368,
+          322
+        ],
+        [
+          400,
+          33,
+          750,
+          323
+        ],
+        [
+          785,
+          33,
+          1136,
+          322
+        ],
+        [
+          1168,
+          33,
+          1518,
+          323
+        ],
+        [
+          18,
+          365,
+          368,
+          652
+        ],
+        [
+          401,
+          365,
+          750,
+          652
+        ],
+        [
+          785,
+          365,
+          1136,
+          652
+        ],
+        [
+          1168,
+          365,
+          1518,
+          652
+        ],
+        [
+          18,
+          691,
+          368,
+          976
+        ],
+        [
+          401,
+          691,
+          750,
+          976
+        ],
+        [
+          785,
+          691,
+          1136,
+          977
+        ],
+        [
+          1168,
+          691,
+          1518,
+          977
+        ]
+      ],
+      "count": 12
+    },
+    {
+      "boss": 3,
+      "file": "boss03-intermediates.png",
+      "sha256": "a1b871da33ea33ffbdaf1a0542184d9e588ca62cdcbc0dcf31e87b6611ceb795",
+      "panel_boxes": [
+        [
+          8,
+          52,
+          351,
+          348
+        ],
+        [
+          370,
+          52,
+          714,
+          348
+        ],
+        [
+          734,
+          52,
+          1077,
+          348
+        ],
+        [
+          1096,
+          52,
+          1440,
+          348
+        ],
+        [
+          8,
+          394,
+          351,
+          691
+        ],
+        [
+          370,
+          394,
+          713,
+          691
+        ],
+        [
+          734,
+          394,
+          1077,
+          691
+        ],
+        [
+          1096,
+          394,
+          1440,
+          691
+        ],
+        [
+          8,
+          738,
+          351,
+          1034
+        ],
+        [
+          370,
+          738,
+          714,
+          1034
+        ],
+        [
+          734,
+          738,
+          1077,
+          1034
+        ],
+        [
+          1096,
+          738,
+          1440,
+          1034
+        ]
+      ],
+      "count": 12
+    },
+    {
+      "boss": 4,
+      "file": "boss04-intermediates.png",
+      "sha256": "defdd1f111d85f620d39ba8aa0fe8658746678254783a99d8417e279ea377137",
+      "panel_boxes": [
+        [
+          18,
+          19,
+          345,
+          349
+        ],
+        [
+          374,
+          18,
+          709,
+          349
+        ],
+        [
+          737,
+          18,
+          1071,
+          349
+        ],
+        [
+          1102,
+          18,
+          1430,
+          349
+        ],
+        [
+          18,
+          378,
+          345,
+          707
+        ],
+        [
+          374,
+          378,
+          709,
+          707
+        ],
+        [
+          737,
+          378,
+          1071,
+          707
+        ],
+        [
+          1102,
+          378,
+          1430,
+          707
+        ],
+        [
+          18,
+          735,
+          345,
+          1059
+        ],
+        [
+          374,
+          735,
+          709,
+          1059
+        ],
+        [
+          737,
+          735,
+          1071,
+          1059
+        ],
+        [
+          1102,
+          735,
+          1430,
+          1059
+        ]
+      ],
+      "count": 12
+    },
+    {
+      "boss": 5,
+      "file": "boss05-intermediates.png",
+      "sha256": "17d8feb4fe3d13ff20f218fd1eb29f70e15090ee1b48ea98909e67235c60699c",
+      "panel_boxes": [
+        [
+          19,
+          54,
+          357,
+          359
+        ],
+        [
+          376,
+          54,
+          715,
+          359
+        ],
+        [
+          733,
+          54,
+          1072,
+          359
+        ],
+        [
+          1091,
+          54,
+          1429,
+          359
+        ],
+        [
+          19,
+          394,
+          357,
+          688
+        ],
+        [
+          376,
+          394,
+          715,
+          688
+        ],
+        [
+          733,
+          394,
+          1072,
+          649
+        ],
+        [
+          1091,
+          394,
+          1430,
+          688
+        ],
+        [
+          19,
+          728,
+          357,
+          1021
+        ],
+        [
+          376,
+          729,
+          715,
+          1021
+        ],
+        [
+          733,
+          729,
+          1072,
+          1021
+        ],
+        [
+          1092,
+          729,
+          1430,
+          1021
+        ]
+      ],
+      "count": 12
+    },
+    {
+      "boss": 6,
+      "file": "boss06-intermediates.png",
+      "sha256": "d525494a0354d95e132f03a0d108f5ebaeb0a100cbd083f677e51347ec04cac0",
+      "panel_boxes": [
+        [
+          11,
+          40,
+          355,
+          340
+        ],
+        [
+          371,
+          40,
+          716,
+          341
+        ],
+        [
+          732,
+          40,
+          1078,
+          341
+        ],
+        [
+          1093,
+          40,
+          1437,
+          341
+        ],
+        [
+          11,
+          382,
+          355,
+          683
+        ],
+        [
+          371,
+          382,
+          716,
+          683
+        ],
+        [
+          732,
+          382,
+          1078,
+          683
+        ],
+        [
+          1093,
+          382,
+          1437,
+          683
+        ],
+        [
+          11,
+          723,
+          355,
+          1023
+        ],
+        [
+          371,
+          724,
+          716,
+          1023
+        ],
+        [
+          732,
+          723,
+          1078,
+          1023
+        ],
+        [
+          1093,
+          723,
+          1437,
+          1023
+        ]
+      ],
+      "count": 12
+    },
+    {
+      "boss": 7,
+      "file": "boss07-intermediates.png",
+      "sha256": "d71a5c6b34bc5e0f0e4d9e1c409c4b907888038789dada5fef6669b87a190774",
+      "panel_boxes": [
+        [
+          16,
+          34,
+          376,
+          317
+        ],
+        [
+          396,
+          34,
+          756,
+          317
+        ],
+        [
+          780,
+          34,
+          1141,
+          317
+        ],
+        [
+          1160,
+          34,
+          1520,
+          317
+        ],
+        [
+          16,
+          367,
+          376,
+          633
+        ],
+        [
+          396,
+          367,
+          756,
+          633
+        ],
+        [
+          780,
+          367,
+          1141,
+          633
+        ],
+        [
+          1160,
+          367,
+          1520,
+          633
+        ],
+        [
+          16,
+          684,
+          376,
+          948
+        ],
+        [
+          396,
+          683,
+          756,
+          948
+        ],
+        [
+          780,
+          684,
+          1141,
+          948
+        ],
+        [
+          1160,
+          684,
+          1520,
+          948
+        ]
+      ],
+      "count": 12
+    }
+  ],
+  "swoosh_sources": [
+    {
+      "pose": 5,
+      "file": "vesperoth-swoosh-5.png",
+      "sha256": "9e76129b7b6984cfa48e2d269aae73f5d66ddd39617fc9c090599a9202196a3a"
+    },
+    {
+      "pose": 6,
+      "file": "vesperoth-swoosh-6.png",
+      "sha256": "3763d01656d2aafd001b9d278852c610681762b841464a45d43f25a072fcaacd"
+    },
+    {
+      "pose": 7,
+      "file": "vesperoth-swoosh-7.png",
+      "sha256": "f774963ea8c05cac4a135ea1120e31ca439ea45ba4906e36d7d2c7d35823021d"
+    },
+    {
+      "pose": 8,
+      "file": "vesperoth-swoosh-8.png",
+      "sha256": "b6c3cabe9009ad516ea2760df3fc36e02d5ad74fdf9dbab2ddb637ba721c9804"
+    }
+  ],
+  "page_count": 25,
+  "pdf_sha256": "f394ff87c1eae9adc74c7116b766d91166d00597f3e9cd626df097ca08c85f38",
+  "all_compositions_contained": true,
+  "total_sequence_frames": 192,
+  "new_intermediate_drawings": 96,
+  "early_challenge": {
+    "confirmed": "early in every boss fight, harder targets, reduced damage on failure",
+    "proposed_window_multiplier": 0.75,
+    "proposed_failed_sweep_max_health_fraction": 0.1,
+    "success_cancels_sweep": true,
+    "implemented": false
+  },
+  "user_art_approval": "Approved in chat; build v1.0.0c requested after24-frame review",
+  "native_anchor_sources": [
+    {
+      "boss": 0,
+      "sha256": "bd07d8fb3edca9148df3522a0cea75bec59f1abf107351ee31b646a432363ae0"
+    },
+    {
+      "boss": 1,
+      "sha256": "70e50d3db88566515fe462a5647764436664718bae00c55a43205b1957fe3f71"
+    },
+    {
+      "boss": 2,
+      "sha256": "72d2045c9149003e2111327f619f237878ab01cc51c43a057bf363b8b56be49a"
+    },
+    {
+      "boss": 3,
+      "sha256": "167d0d03a5b8a721f9dc3ce728128862538a40ecc7be337cf06f0f60a98c5afe"
+    },
+    {
+      "boss": 4,
+      "sha256": "c0f1f96531c1dacef87549952ed7a5a20290f58f16e28fd0eda0875764ecaf4a"
+    },
+    {
+      "boss": 5,
+      "sha256": "92f5ca706a37c22945380e9a6b7a9a50bffae66000f0bed6e5920cd8c9fa819b"
+    },
+    {
+      "boss": 6,
+      "sha256": "e4de3c46be0ecac08d2a5517953e9c034a616a535f78c9b8746baa28e365d6f4"
+    },
+    {
+      "boss": 7,
+      "sha256": "dbebf85ab76a70cfe27dfe03bc9c75e2f9b787718342b79f1d837e6162a269b8"
+    }
+  ]
+}
