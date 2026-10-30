@@ -1,0 +1,32 @@
+CRYPTID: NIGHTFALL v1.0.0d
+
+- Fixes MG depletion leaving the replacement pistol unable to fire. Both players
+  fire fresh pistol pulls after real partial/full magazine depletion, without pause.
+- Gives P2 the same per-player reload shortcut as P1. Both IR players also receive
+  first-sampled offscreen trigger reload, with edge latches to prevent held repeats.
+- Puts boss introduction text above the body, and dropped rewards/pistol flashes
+  above boxes. Flying enemies sort using projected floor depth, not hovering Y.
+- Corrects layer order so an enemy behind a box remains visible over the ground.
+  Ordinary fields/boss arenas use Mode2 with zero offset controls; the original
+  terrain pixels and palettes are retained. Highway field rendering stays Mode7.
+- Invalidates normal boss layout after huge sweeps, rebuilding actual tile/size
+  metadata on return. The24-position sweep art, timing and damage budgets remain.
+- Alternates actual committed enemy volleys/lunges between living agents. Failed
+  full-pool launches do not consume a turn. Shared sweeps still hit both once.
+- Restricts water emergence and pools to3-1. Section3-2 stays dry.
+- Moves UFO wreck smoke back to the crashed saucer, away from the secret entrance.
+- Adds top amber countdown / bottom green target-HP semicircles around each target.
+  Precomputed32px markers update on changed steps and publish to both buffers.
+- Target success now deals ceil(boss maximum HP/8) bonus damage exactly once,
+  and shows three new painful hit/recoil poses for every boss form. The sharp
+  impact leads into a buckled posture and recovery. A lethal bonus finishes the
+  recoil before the existing death sequence. Pause holds targets and recoil.
+- Preserves weapon/enemy chapter rosters, trainer rockets, five-shot MG/grouped
+  sound/ammo behavior, carried boss boxes, UFO crash and Vesper collapse/morph.
+
+Includes99-page native sprite/animation/weapon/level PDF, full benchmark history
+from v0.9.8, Normal/Light/Compatible/Max comparisons, rebuild and package evidence.
+This is a correctness/feedback update. Some normal-timing field scenarios are
+slower than v1.0.0c; this build does not reach steady30 or60 gameplay updates/sec.
+Battery save format9 remains. Back up/copy the .srm to the new ROM basename;
+old-ROM savestates cannot be reused.

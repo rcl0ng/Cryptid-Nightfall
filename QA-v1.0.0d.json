@@ -1,0 +1,334 @@
+{
+  "version": "1.0.0d",
+  "ROM_SHA256": "005c9ee48d4dfdfbf1edee1d23504e8fb8b72b0f5978e6c59a583f20f7f5d4a7",
+  "core_binary_SHA256": "a7995f01a20fd7a54ded76cb653e9490fb32d5a0288b9642f832e978c03e6d27",
+  "passed_reports": [
+    {
+      "report": "disabled103/sweeps102_stage0.json",
+      "log": "run103_sweeps_disabled_0_0.log"
+    },
+    {
+      "report": "disabled103/targets103_stage0.json",
+      "log": "run103_targets_disabled_0_0.log"
+    },
+    {
+      "report": "disabled103/sweeps102_stage1.json",
+      "log": "run103_sweeps_disabled_1_0.log"
+    },
+    {
+      "report": "disabled103/targets103_stage1.json",
+      "log": "run103_targets_disabled_1_0.log"
+    },
+    {
+      "report": "disabled103/sweeps102_stage2.json",
+      "log": "run103_sweeps_disabled_2_0.log"
+    },
+    {
+      "report": "disabled103/targets103_stage2.json",
+      "log": "run103_targets_disabled_2_0.log"
+    },
+    {
+      "report": "disabled103/sweeps102_stage3.json",
+      "log": "run103_sweeps_disabled_3_0.log"
+    },
+    {
+      "report": "disabled103/targets103_stage3.json",
+      "log": "run103_targets_disabled_3_0.log"
+    },
+    {
+      "report": "disabled103/sweeps102_stage4.json",
+      "log": "run103_sweeps_disabled_4_0.log"
+    },
+    {
+      "report": "disabled103/targets103_stage4.json",
+      "log": "run103_targets_disabled_4_0.log"
+    },
+    {
+      "report": "disabled103/sweeps102_stage5.json",
+      "log": "run103_sweeps_disabled_5_0.log"
+    },
+    {
+      "report": "disabled103/targets103_stage5.json",
+      "log": "run103_targets_disabled_5_0.log"
+    },
+    {
+      "report": "disabled103/sweeps102_stage6.json",
+      "log": "run103_sweeps_disabled_6_0.log"
+    },
+    {
+      "report": "disabled103/targets103_stage6.json",
+      "log": "run103_targets_disabled_6_0.log"
+    },
+    {
+      "report": "disabled103/sweeps102_stage6_form.json",
+      "log": "run103_sweeps_disabled_6_1.log"
+    },
+    {
+      "report": "disabled103/targets103_stage6_form.json",
+      "log": "run103_targets_disabled_6_1.log"
+    },
+    {
+      "report": "max103/sweeps102_stage0.json",
+      "log": "run103_sweeps_max_0_0.log"
+    },
+    {
+      "report": "max103/targets103_stage0.json",
+      "log": "run103_targets_max_0_0.log"
+    },
+    {
+      "report": "max103/sweeps102_stage1.json",
+      "log": "run103_sweeps_max_1_0.log"
+    },
+    {
+      "report": "max103/targets103_stage1.json",
+      "log": "run103_targets_max_1_0.log"
+    },
+    {
+      "report": "max103/sweeps102_stage2.json",
+      "log": "run103_sweeps_max_2_0.log"
+    },
+    {
+      "report": "max103/targets103_stage2.json",
+      "log": "run103_targets_max_2_0.log"
+    },
+    {
+      "report": "max103/sweeps102_stage3.json",
+      "log": "run103_sweeps_max_3_0.log"
+    },
+    {
+      "report": "max103/targets103_stage3.json",
+      "log": "run103_targets_max_3_0.log"
+    },
+    {
+      "report": "max103/sweeps102_stage4.json",
+      "log": "run103_sweeps_max_4_0.log"
+    },
+    {
+      "report": "max103/targets103_stage4.json",
+      "log": "run103_targets_max_4_0.log"
+    },
+    {
+      "report": "max103/sweeps102_stage5.json",
+      "log": "run103_sweeps_max_5_0.log"
+    },
+    {
+      "report": "max103/targets103_stage5.json",
+      "log": "run103_targets_max_5_0.log"
+    },
+    {
+      "report": "max103/sweeps102_stage6.json",
+      "log": "run103_sweeps_max_6_0.log"
+    },
+    {
+      "report": "max103/targets103_stage6.json",
+      "log": "run103_targets_max_6_0.log"
+    },
+    {
+      "report": "max103/sweeps102_stage6_form.json",
+      "log": "run103_sweeps_max_6_1.log"
+    },
+    {
+      "report": "max103/targets103_stage6_form.json",
+      "log": "run103_targets_max_6_1.log"
+    },
+    {
+      "report": "disabled103/animation100.json",
+      "log": "run103_animation100_disabled.log"
+    },
+    {
+      "report": "max103/animation100.json",
+      "log": "run103_animation100_max.log"
+    },
+    {
+      "report": "disabled103/exhaust103.json",
+      "log": "run103_exhaust103_disabled.log"
+    },
+    {
+      "report": "max103/exhaust103.json",
+      "log": "run103_exhaust103_max.log"
+    },
+    {
+      "report": "disabled103/reload103.json",
+      "log": "run103_reload103_disabled.log"
+    },
+    {
+      "report": "max103/reload103.json",
+      "log": "run103_reload103_max.log"
+    },
+    {
+      "report": "disabled103/foreground103.json",
+      "log": "run103_foreground103_disabled.log"
+    },
+    {
+      "report": "max103/foreground103.json",
+      "log": "run103_foreground103_max.log"
+    },
+    {
+      "report": "disabled103/flying103.json",
+      "log": "run103_flying103_disabled.log"
+    },
+    {
+      "report": "max103/flying103.json",
+      "log": "run103_flying103_max.log"
+    },
+    {
+      "report": "disabled103/water103.json",
+      "log": "run103_water103_disabled.log"
+    },
+    {
+      "report": "max103/water103.json",
+      "log": "run103_water103_max.log"
+    },
+    {
+      "report": "disabled103/wreck103.json",
+      "log": "run103_wreck103_disabled.log"
+    },
+    {
+      "report": "max103/wreck103.json",
+      "log": "run103_wreck103_max.log"
+    },
+    {
+      "report": "disabled103/hud102.json",
+      "log": "run103_hud102_disabled.log"
+    },
+    {
+      "report": "max103/hud102.json",
+      "log": "run103_hud102_max.log"
+    },
+    {
+      "report": "disabled103/mg088.json",
+      "log": "run103_mg088_disabled.log"
+    },
+    {
+      "report": "max103/mg088.json",
+      "log": "run103_mg088_max.log"
+    },
+    {
+      "report": "disabled103/transitions101_disabled.json",
+      "log": "run103_transitions101_disabled.log"
+    },
+    {
+      "report": "max103/transitions101_max.json",
+      "log": "run103_transitions101_max.log"
+    },
+    {
+      "report": "disabled103/water101_disabled.json",
+      "log": "run103_water101_disabled.log"
+    },
+    {
+      "report": "max103/water101_max.json",
+      "log": "run103_water101_max.log"
+    },
+    {
+      "report": "disabled103/balance103.json",
+      "log": "run103_balance103_disabled.log"
+    },
+    {
+      "report": "disabled103/layers101.json",
+      "log": "run103_layers101_disabled.log"
+    },
+    {
+      "report": "disabled103/roadlayers101.json",
+      "log": "run103_roadlayers101_disabled.log"
+    },
+    {
+      "report": "disabled103/audio088.json",
+      "log": "run103_audio088_disabled.log"
+    },
+    {
+      "report": "pickups088.json",
+      "log": "run103_pickups088_disabled.log"
+    },
+    {
+      "report": "roster100.json",
+      "log": "run103_roster100_disabled.log"
+    },
+    {
+      "report": "buckshot099.json",
+      "log": "run103_buckshot099_disabled.log"
+    },
+    {
+      "report": "disabled103/impact099.json",
+      "log": "run103_impact099_disabled.log"
+    },
+    {
+      "report": "disabled103/saves082.json",
+      "log": "run103_saves082_disabled.log"
+    },
+    {
+      "report": "disabled103/order100.json",
+      "log": "run103_order100_disabled.log"
+    },
+    {
+      "report": "disabled103/overlap100.json",
+      "log": "run103_overlap100_disabled.log"
+    },
+    {
+      "report": "art100.json",
+      "log": "run103_art100_disabled.log"
+    },
+    {
+      "report": "disabled103/performance100.json",
+      "log": "run103_bench_disabled.log"
+    },
+    {
+      "report": "light103/performance100_overclock_light.json",
+      "log": "run103_bench_light.log"
+    },
+    {
+      "report": "compatible103/performance100_overclock_compatible.json",
+      "log": "run103_bench_compatible.log"
+    },
+    {
+      "report": "max103/performance100_overclock_max.json",
+      "log": "run103_bench_max.log"
+    },
+    {
+      "report": "disabled103/reward103.json",
+      "log": "run103_reward103_disabled.log"
+    },
+    {
+      "report": "max103/reward103.json",
+      "log": "run103_reward103_max.log"
+    },
+    {
+      "report": "disabled103/terrain103.json",
+      "log": "run103_terrain103_disabled.log"
+    },
+    {
+      "report": "max103/terrain103.json",
+      "log": "run103_terrain103_max.log"
+    },
+    {
+      "report": "disabled103/lethal102.json",
+      "log": "run103_lethal102_disabled.log"
+    },
+    {
+      "report": "packing102.json",
+      "log": "run103_packing102.log"
+    },
+    {
+      "report": "art103.json",
+      "log": "run103_art103.log"
+    }
+  ],
+  "report_groups": 77,
+  "boss_sweep_forms": 8,
+  "published_positions_per_form": 24,
+  "painful_recoil_poses": 24,
+  "target_UI_states": 78,
+  "sweep_profiles": [
+    "disabled",
+    "max"
+  ],
+  "overclock_profiles": [
+    "disabled",
+    "light",
+    "compatible",
+    "max"
+  ],
+  "benchmark_cases": 44,
+  "steady30_or60": false,
+  "display_refresh_hz": 60.0988,
+  "scope": "Bounded emulator scenarios, native frame/actual PPU pixel checks, normal/Max regressions, real supplied-core IR reload sampling. Full manual campaigns and physical gun hardware not rerun."
+}

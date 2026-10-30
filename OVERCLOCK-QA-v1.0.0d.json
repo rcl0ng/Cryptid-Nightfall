@@ -1,0 +1,1131 @@
+{
+  "version": "1.0.0d",
+  "ROM_SHA256": "005c9ee48d4dfdfbf1edee1d23504e8fb8b72b0f5978e6c59a583f20f7f5d4a7",
+  "profiles": [
+    "disabled",
+    "light",
+    "compatible",
+    "max"
+  ],
+  "core_binary_SHA256": "a7995f01a20fd7a54ded76cb653e9490fb32d5a0288b9642f832e978c03e6d27",
+  "reports": [
+    {
+      "version": "1.0.0d",
+      "refresh_target_hz": 60.0988,
+      "cpu_overclock": "disabled/default",
+      "chapter6_MG_pickups": false,
+      "cases": [
+        {
+          "name": "chapter1_field",
+          "loadout": null,
+          "refreshes": 600,
+          "gameplay_updates": 229,
+          "updates_per_second": 22.94,
+          "no_update_refreshes": 371,
+          "shots_per_second_per_player": [
+            0.0,
+            0.0
+          ],
+          "logicStep_histogram": {
+            "12": 7,
+            "2": 353,
+            "1": 2,
+            "11": 13,
+            "3": 201,
+            "4": 24
+          },
+          "target_met": false,
+          "late_dma": 0,
+          "ppu_range_over": 0,
+          "ppu_time_over": 0,
+          "road_nmi_late": 0
+        },
+        {
+          "name": "chapter7_field",
+          "loadout": null,
+          "refreshes": 600,
+          "gameplay_updates": 216,
+          "updates_per_second": 21.64,
+          "no_update_refreshes": 384,
+          "shots_per_second_per_player": [
+            0.0,
+            0.0
+          ],
+          "logicStep_histogram": {
+            "2": 137,
+            "3": 454,
+            "4": 9
+          },
+          "target_met": false,
+          "late_dma": 0,
+          "ppu_range_over": 0,
+          "ppu_time_over": 0,
+          "road_nmi_late": 0
+        },
+        {
+          "name": "chapter7_boss",
+          "loadout": null,
+          "refreshes": 600,
+          "gameplay_updates": 270,
+          "updates_per_second": 27.04,
+          "no_update_refreshes": 330,
+          "shots_per_second_per_player": [
+            0.0,
+            0.0
+          ],
+          "logicStep_histogram": {
+            "2": 540,
+            "4": 60
+          },
+          "target_met": false,
+          "late_dma": 0,
+          "ppu_range_over": 0,
+          "ppu_time_over": 0,
+          "road_nmi_late": 0
+        },
+        {
+          "name": "chapter1_coop_machinegun",
+          "loadout": [
+            2,
+            2
+          ],
+          "refreshes": 1200,
+          "gameplay_updates": 495,
+          "updates_per_second": 24.79,
+          "no_update_refreshes": 705,
+          "shots_per_second_per_player": [
+            12.47,
+            12.47
+          ],
+          "logicStep_histogram": {
+            "2": 820,
+            "3": 317,
+            "11": 13,
+            "4": 18,
+            "12": 4,
+            "1": 14,
+            "10": 14
+          },
+          "target_met": false,
+          "late_dma": 0,
+          "ppu_range_over": 0,
+          "ppu_time_over": 0,
+          "road_nmi_late": 0
+        },
+        {
+          "name": "highway_coop_laser_main",
+          "loadout": [
+            4,
+            4
+          ],
+          "refreshes": 1200,
+          "gameplay_updates": 426,
+          "updates_per_second": 21.34,
+          "no_update_refreshes": 774,
+          "shots_per_second_per_player": [
+            9.06,
+            9.06
+          ],
+          "logicStep_histogram": {
+            "2": 329,
+            "4": 116,
+            "3": 752,
+            "5": 3
+          },
+          "target_met": false,
+          "late_dma": 0,
+          "ppu_range_over": 0,
+          "ppu_time_over": 0,
+          "road_nmi_late": 0
+        },
+        {
+          "name": "final_boss_coop_machinegun",
+          "loadout": [
+            2,
+            2
+          ],
+          "refreshes": 1200,
+          "gameplay_updates": 538,
+          "updates_per_second": 26.94,
+          "no_update_refreshes": 662,
+          "shots_per_second_per_player": [
+            13.77,
+            13.72
+          ],
+          "logicStep_histogram": {
+            "2": 1062,
+            "4": 120,
+            "3": 18
+          },
+          "target_met": false,
+          "late_dma": 0,
+          "ppu_range_over": 0,
+          "ppu_time_over": 0,
+          "road_nmi_late": 0
+        },
+        {
+          "name": "chapter6_no_fire",
+          "loadout": null,
+          "refreshes": 600,
+          "gameplay_updates": 234,
+          "updates_per_second": 23.44,
+          "no_update_refreshes": 366,
+          "shots_per_second_per_player": [
+            0.0,
+            0.0
+          ],
+          "logicStep_histogram": {
+            "2": 279,
+            "3": 273,
+            "4": 39,
+            "5": 9
+          },
+          "target_met": false,
+          "late_dma": 0,
+          "ppu_range_over": 0,
+          "ppu_time_over": 0,
+          "road_nmi_late": 0
+        },
+        {
+          "name": "chapter6_coop_laser",
+          "loadout": [
+            4,
+            4
+          ],
+          "refreshes": 1200,
+          "gameplay_updates": 413,
+          "updates_per_second": 20.68,
+          "no_update_refreshes": 787,
+          "shots_per_second_per_player": [
+            9.27,
+            9.27
+          ],
+          "logicStep_histogram": {
+            "2": 225,
+            "4": 122,
+            "3": 853
+          },
+          "target_met": false,
+          "late_dma": 0,
+          "ppu_range_over": 0,
+          "ppu_time_over": 0,
+          "road_nmi_late": 0
+        },
+        {
+          "name": "chapter6_coop_rockets",
+          "loadout": [
+            3,
+            3
+          ],
+          "refreshes": 1200,
+          "gameplay_updates": 526,
+          "updates_per_second": 26.34,
+          "no_update_refreshes": 674,
+          "shots_per_second_per_player": [
+            1.95,
+            2.0
+          ],
+          "logicStep_histogram": {
+            "2": 877,
+            "4": 25,
+            "3": 298
+          },
+          "target_met": false,
+          "late_dma": 0,
+          "ppu_range_over": 0,
+          "ppu_time_over": 0,
+          "road_nmi_late": 0
+        },
+        {
+          "name": "chapter6_coop_mixed",
+          "loadout": [
+            4,
+            3
+          ],
+          "refreshes": 1200,
+          "gameplay_updates": 469,
+          "updates_per_second": 23.49,
+          "no_update_refreshes": 731,
+          "shots_per_second_per_player": [
+            9.06,
+            1.9
+          ],
+          "logicStep_histogram": {
+            "2": 555,
+            "4": 68,
+            "3": 577
+          },
+          "target_met": false,
+          "late_dma": 0,
+          "ppu_range_over": 0,
+          "ppu_time_over": 0,
+          "road_nmi_late": 0
+        },
+        {
+          "name": "chapter6_coop_shotguns",
+          "loadout": [
+            1,
+            1
+          ],
+          "refreshes": 1200,
+          "gameplay_updates": 491,
+          "updates_per_second": 24.59,
+          "no_update_refreshes": 709,
+          "shots_per_second_per_player": [
+            2.65,
+            2.5
+          ],
+          "logicStep_histogram": {
+            "2": 714,
+            "4": 53,
+            "3": 431,
+            "5": 2
+          },
+          "target_met": false,
+          "late_dma": 0,
+          "ppu_range_over": 0,
+          "ppu_time_over": 0,
+          "road_nmi_late": 0
+        }
+      ],
+      "chapter6_controls": "All four Chapter6 cases restore the same section-start state. Laser held; rocket trigger3 refreshes on/7 off. Same moving aim. Invulnerability and large magazines keep the bounded stress fixture active.",
+      "steady_60_gameplay_updates_per_second": false,
+      "CPU_OVERCLOCK": "disabled",
+      "ROM_SHA256": "005c9ee48d4dfdfbf1edee1d23504e8fb8b72b0f5978e6c59a583f20f7f5d4a7"
+    },
+    {
+      "version": "1.0.0d",
+      "refresh_target_hz": 60.0988,
+      "cpu_overclock": "light",
+      "chapter6_MG_pickups": false,
+      "cases": [
+        {
+          "name": "chapter1_field",
+          "loadout": null,
+          "refreshes": 600,
+          "gameplay_updates": 271,
+          "updates_per_second": 27.14,
+          "no_update_refreshes": 329,
+          "shots_per_second_per_player": [
+            0.0,
+            0.0
+          ],
+          "logicStep_histogram": {
+            "12": 2,
+            "1": 53,
+            "2": 437,
+            "9": 2,
+            "10": 8,
+            "3": 80,
+            "4": 18
+          },
+          "target_met": false,
+          "late_dma": 0,
+          "ppu_range_over": 0,
+          "ppu_time_over": 0,
+          "road_nmi_late": 0
+        },
+        {
+          "name": "chapter7_field",
+          "loadout": null,
+          "refreshes": 600,
+          "gameplay_updates": 260,
+          "updates_per_second": 26.04,
+          "no_update_refreshes": 340,
+          "shots_per_second_per_player": [
+            0.0,
+            0.0
+          ],
+          "logicStep_histogram": {
+            "2": 420,
+            "3": 180
+          },
+          "target_met": false,
+          "late_dma": 0,
+          "ppu_range_over": 0,
+          "ppu_time_over": 0,
+          "road_nmi_late": 0
+        },
+        {
+          "name": "chapter7_boss",
+          "loadout": null,
+          "refreshes": 600,
+          "gameplay_updates": 306,
+          "updates_per_second": 30.65,
+          "no_update_refreshes": 294,
+          "shots_per_second_per_player": [
+            0.0,
+            0.0
+          ],
+          "logicStep_histogram": {
+            "2": 439,
+            "3": 49,
+            "1": 96,
+            "4": 16
+          },
+          "target_met": false,
+          "late_dma": 0,
+          "ppu_range_over": 0,
+          "ppu_time_over": 0,
+          "road_nmi_late": 0
+        },
+        {
+          "name": "chapter1_coop_machinegun",
+          "loadout": [
+            2,
+            2
+          ],
+          "refreshes": 1200,
+          "gameplay_updates": 516,
+          "updates_per_second": 25.84,
+          "no_update_refreshes": 684,
+          "shots_per_second_per_player": [
+            12.72,
+            12.67
+          ],
+          "logicStep_histogram": {
+            "2": 854,
+            "3": 278,
+            "10": 9,
+            "11": 5,
+            "4": 12,
+            "9": 12,
+            "1": 30
+          },
+          "target_met": false,
+          "late_dma": 0,
+          "ppu_range_over": 0,
+          "ppu_time_over": 0,
+          "road_nmi_late": 0
+        },
+        {
+          "name": "highway_coop_laser_main",
+          "loadout": [
+            4,
+            4
+          ],
+          "refreshes": 1200,
+          "gameplay_updates": 486,
+          "updates_per_second": 24.34,
+          "no_update_refreshes": 714,
+          "shots_per_second_per_player": [
+            9.01,
+            8.96
+          ],
+          "logicStep_histogram": {
+            "3": 508,
+            "2": 659,
+            "4": 33
+          },
+          "target_met": false,
+          "late_dma": 0,
+          "ppu_range_over": 0,
+          "ppu_time_over": 0,
+          "road_nmi_late": 0
+        },
+        {
+          "name": "final_boss_coop_machinegun",
+          "loadout": [
+            2,
+            2
+          ],
+          "refreshes": 1200,
+          "gameplay_updates": 543,
+          "updates_per_second": 27.19,
+          "no_update_refreshes": 657,
+          "shots_per_second_per_player": [
+            13.77,
+            13.82
+          ],
+          "logicStep_histogram": {
+            "2": 1079,
+            "4": 109,
+            "3": 12
+          },
+          "target_met": false,
+          "late_dma": 0,
+          "ppu_range_over": 0,
+          "ppu_time_over": 0,
+          "road_nmi_late": 0
+        },
+        {
+          "name": "chapter6_no_fire",
+          "loadout": null,
+          "refreshes": 600,
+          "gameplay_updates": 267,
+          "updates_per_second": 26.74,
+          "no_update_refreshes": 333,
+          "shots_per_second_per_player": [
+            0.0,
+            0.0
+          ],
+          "logicStep_histogram": {
+            "3": 123,
+            "2": 461,
+            "4": 16
+          },
+          "target_met": false,
+          "late_dma": 0,
+          "ppu_range_over": 0,
+          "ppu_time_over": 0,
+          "road_nmi_late": 0
+        },
+        {
+          "name": "chapter6_coop_laser",
+          "loadout": [
+            4,
+            4
+          ],
+          "refreshes": 1200,
+          "gameplay_updates": 483,
+          "updates_per_second": 24.19,
+          "no_update_refreshes": 717,
+          "shots_per_second_per_player": [
+            9.01,
+            8.96
+          ],
+          "logicStep_histogram": {
+            "3": 536,
+            "2": 634,
+            "4": 30
+          },
+          "target_met": false,
+          "late_dma": 0,
+          "ppu_range_over": 0,
+          "ppu_time_over": 0,
+          "road_nmi_late": 0
+        },
+        {
+          "name": "chapter6_coop_rockets",
+          "loadout": [
+            3,
+            3
+          ],
+          "refreshes": 1200,
+          "gameplay_updates": 537,
+          "updates_per_second": 26.89,
+          "no_update_refreshes": 663,
+          "shots_per_second_per_player": [
+            2.0,
+            2.05
+          ],
+          "logicStep_histogram": {
+            "3": 240,
+            "4": 24,
+            "2": 936
+          },
+          "target_met": false,
+          "late_dma": 0,
+          "ppu_range_over": 0,
+          "ppu_time_over": 0,
+          "road_nmi_late": 0
+        },
+        {
+          "name": "chapter6_coop_mixed",
+          "loadout": [
+            4,
+            3
+          ],
+          "refreshes": 1200,
+          "gameplay_updates": 536,
+          "updates_per_second": 26.84,
+          "no_update_refreshes": 664,
+          "shots_per_second_per_player": [
+            9.22,
+            2.0
+          ],
+          "logicStep_histogram": {
+            "3": 266,
+            "4": 11,
+            "2": 921,
+            "5": 2
+          },
+          "target_met": false,
+          "late_dma": 0,
+          "ppu_range_over": 0,
+          "ppu_time_over": 0,
+          "road_nmi_late": 0
+        },
+        {
+          "name": "chapter6_coop_shotguns",
+          "loadout": [
+            1,
+            1
+          ],
+          "refreshes": 1200,
+          "gameplay_updates": 530,
+          "updates_per_second": 26.54,
+          "no_update_refreshes": 670,
+          "shots_per_second_per_player": [
+            2.75,
+            2.85
+          ],
+          "logicStep_histogram": {
+            "3": 265,
+            "4": 30,
+            "2": 905
+          },
+          "target_met": false,
+          "late_dma": 0,
+          "ppu_range_over": 0,
+          "ppu_time_over": 0,
+          "road_nmi_late": 0
+        }
+      ],
+      "chapter6_controls": "All four Chapter6 cases restore the same section-start state. Laser held; rocket trigger3 refreshes on/7 off. Same moving aim. Invulnerability and large magazines keep the bounded stress fixture active.",
+      "steady_60_gameplay_updates_per_second": false,
+      "core_option_requested_and_supplied": "light",
+      "core_binary_SHA256": "a7995f01a20fd7a54ded76cb653e9490fb32d5a0288b9642f832e978c03e6d27",
+      "CPU_OVERCLOCK": "light",
+      "ROM_SHA256": "005c9ee48d4dfdfbf1edee1d23504e8fb8b72b0f5978e6c59a583f20f7f5d4a7"
+    },
+    {
+      "version": "1.0.0d",
+      "refresh_target_hz": 60.0988,
+      "cpu_overclock": "compatible",
+      "chapter6_MG_pickups": false,
+      "cases": [
+        {
+          "name": "chapter1_field",
+          "loadout": null,
+          "refreshes": 600,
+          "gameplay_updates": 347,
+          "updates_per_second": 34.76,
+          "no_update_refreshes": 253,
+          "shots_per_second_per_player": [
+            0.0,
+            0.0
+          ],
+          "logicStep_histogram": {
+            "1": 163,
+            "2": 418,
+            "7": 7,
+            "3": 12
+          },
+          "target_met": false,
+          "late_dma": 0,
+          "ppu_range_over": 0,
+          "ppu_time_over": 0,
+          "road_nmi_late": 0
+        },
+        {
+          "name": "chapter7_field",
+          "loadout": null,
+          "refreshes": 600,
+          "gameplay_updates": 300,
+          "updates_per_second": 30.05,
+          "no_update_refreshes": 300,
+          "shots_per_second_per_player": [
+            0.0,
+            0.0
+          ],
+          "logicStep_histogram": {
+            "2": 600
+          },
+          "target_met": false,
+          "late_dma": 0,
+          "ppu_range_over": 0,
+          "ppu_time_over": 0,
+          "road_nmi_late": 0
+        },
+        {
+          "name": "chapter7_boss",
+          "loadout": null,
+          "refreshes": 600,
+          "gameplay_updates": 511,
+          "updates_per_second": 51.18,
+          "no_update_refreshes": 89,
+          "shots_per_second_per_player": [
+            0.0,
+            0.0
+          ],
+          "logicStep_histogram": {
+            "1": 526,
+            "3": 29,
+            "2": 45
+          },
+          "target_met": false,
+          "late_dma": 0,
+          "ppu_range_over": 0,
+          "ppu_time_over": 0,
+          "road_nmi_late": 0
+        },
+        {
+          "name": "chapter1_coop_machinegun",
+          "loadout": [
+            2,
+            2
+          ],
+          "refreshes": 1200,
+          "gameplay_updates": 832,
+          "updates_per_second": 41.67,
+          "no_update_refreshes": 368,
+          "shots_per_second_per_player": [
+            14.27,
+            14.12
+          ],
+          "logicStep_histogram": {
+            "2": 534,
+            "7": 13,
+            "1": 628,
+            "8": 4,
+            "3": 10,
+            "6": 11
+          },
+          "target_met": false,
+          "late_dma": 0,
+          "ppu_range_over": 0,
+          "ppu_time_over": 0,
+          "road_nmi_late": 0
+        },
+        {
+          "name": "highway_coop_laser_main",
+          "loadout": [
+            4,
+            4
+          ],
+          "refreshes": 1200,
+          "gameplay_updates": 592,
+          "updates_per_second": 29.65,
+          "no_update_refreshes": 608,
+          "shots_per_second_per_player": [
+            9.87,
+            9.87
+          ],
+          "logicStep_histogram": {
+            "2": 1166,
+            "3": 34
+          },
+          "target_met": false,
+          "late_dma": 0,
+          "ppu_range_over": 0,
+          "ppu_time_over": 0,
+          "road_nmi_late": 0
+        },
+        {
+          "name": "final_boss_coop_machinegun",
+          "loadout": [
+            2,
+            2
+          ],
+          "refreshes": 1200,
+          "gameplay_updates": 791,
+          "updates_per_second": 39.62,
+          "no_update_refreshes": 409,
+          "shots_per_second_per_player": [
+            14.12,
+            14.12
+          ],
+          "logicStep_histogram": {
+            "1": 669,
+            "2": 416,
+            "3": 115
+          },
+          "target_met": false,
+          "late_dma": 0,
+          "ppu_range_over": 0,
+          "ppu_time_over": 0,
+          "road_nmi_late": 0
+        },
+        {
+          "name": "chapter6_no_fire",
+          "loadout": null,
+          "refreshes": 600,
+          "gameplay_updates": 295,
+          "updates_per_second": 29.55,
+          "no_update_refreshes": 305,
+          "shots_per_second_per_player": [
+            0.0,
+            0.0
+          ],
+          "logicStep_histogram": {
+            "2": 580,
+            "3": 20
+          },
+          "target_met": false,
+          "late_dma": 0,
+          "ppu_range_over": 0,
+          "ppu_time_over": 0,
+          "road_nmi_late": 0
+        },
+        {
+          "name": "chapter6_coop_laser",
+          "loadout": [
+            4,
+            4
+          ],
+          "refreshes": 1200,
+          "gameplay_updates": 592,
+          "updates_per_second": 29.65,
+          "no_update_refreshes": 608,
+          "shots_per_second_per_player": [
+            9.87,
+            9.87
+          ],
+          "logicStep_histogram": {
+            "2": 1168,
+            "3": 32
+          },
+          "target_met": false,
+          "late_dma": 0,
+          "ppu_range_over": 0,
+          "ppu_time_over": 0,
+          "road_nmi_late": 0
+        },
+        {
+          "name": "chapter6_coop_rockets",
+          "loadout": [
+            3,
+            3
+          ],
+          "refreshes": 1200,
+          "gameplay_updates": 674,
+          "updates_per_second": 33.76,
+          "no_update_refreshes": 526,
+          "shots_per_second_per_player": [
+            2.0,
+            2.0
+          ],
+          "logicStep_histogram": {
+            "2": 985,
+            "3": 14,
+            "1": 201
+          },
+          "target_met": false,
+          "late_dma": 0,
+          "ppu_range_over": 0,
+          "ppu_time_over": 0,
+          "road_nmi_late": 0
+        },
+        {
+          "name": "chapter6_coop_mixed",
+          "loadout": [
+            4,
+            3
+          ],
+          "refreshes": 1200,
+          "gameplay_updates": 612,
+          "updates_per_second": 30.65,
+          "no_update_refreshes": 588,
+          "shots_per_second_per_player": [
+            9.92,
+            2.0
+          ],
+          "logicStep_histogram": {
+            "2": 1141,
+            "3": 12,
+            "1": 47
+          },
+          "target_met": false,
+          "late_dma": 0,
+          "ppu_range_over": 0,
+          "ppu_time_over": 0,
+          "road_nmi_late": 0
+        },
+        {
+          "name": "chapter6_coop_shotguns",
+          "loadout": [
+            1,
+            1
+          ],
+          "refreshes": 1200,
+          "gameplay_updates": 654,
+          "updates_per_second": 32.75,
+          "no_update_refreshes": 546,
+          "shots_per_second_per_player": [
+            3.0,
+            3.0
+          ],
+          "logicStep_histogram": {
+            "2": 1038,
+            "3": 14,
+            "1": 148
+          },
+          "target_met": false,
+          "late_dma": 0,
+          "ppu_range_over": 0,
+          "ppu_time_over": 0,
+          "road_nmi_late": 0
+        }
+      ],
+      "chapter6_controls": "All four Chapter6 cases restore the same section-start state. Laser held; rocket trigger3 refreshes on/7 off. Same moving aim. Invulnerability and large magazines keep the bounded stress fixture active.",
+      "steady_60_gameplay_updates_per_second": false,
+      "core_option_requested_and_supplied": "compatible",
+      "core_binary_SHA256": "a7995f01a20fd7a54ded76cb653e9490fb32d5a0288b9642f832e978c03e6d27",
+      "CPU_OVERCLOCK": "compatible",
+      "ROM_SHA256": "005c9ee48d4dfdfbf1edee1d23504e8fb8b72b0f5978e6c59a583f20f7f5d4a7"
+    },
+    {
+      "version": "1.0.0d",
+      "refresh_target_hz": 60.0988,
+      "cpu_overclock": "max",
+      "chapter6_MG_pickups": false,
+      "cases": [
+        {
+          "name": "chapter1_field",
+          "loadout": null,
+          "refreshes": 600,
+          "gameplay_updates": 538,
+          "updates_per_second": 53.89,
+          "no_update_refreshes": 62,
+          "shots_per_second_per_player": [
+            0.0,
+            0.0
+          ],
+          "logicStep_histogram": {
+            "1": 550,
+            "5": 7,
+            "2": 43
+          },
+          "target_met": false,
+          "late_dma": 0,
+          "ppu_range_over": 0,
+          "ppu_time_over": 0,
+          "road_nmi_late": 0
+        },
+        {
+          "name": "chapter7_field",
+          "loadout": null,
+          "refreshes": 600,
+          "gameplay_updates": 517,
+          "updates_per_second": 51.79,
+          "no_update_refreshes": 83,
+          "shots_per_second_per_player": [
+            0.0,
+            0.0
+          ],
+          "logicStep_histogram": {
+            "1": 506,
+            "2": 94
+          },
+          "target_met": false,
+          "late_dma": 0,
+          "ppu_range_over": 0,
+          "ppu_time_over": 0,
+          "road_nmi_late": 0
+        },
+        {
+          "name": "chapter7_boss",
+          "loadout": null,
+          "refreshes": 600,
+          "gameplay_updates": 554,
+          "updates_per_second": 55.49,
+          "no_update_refreshes": 46,
+          "shots_per_second_per_player": [
+            0.0,
+            0.0
+          ],
+          "logicStep_histogram": {
+            "1": 554,
+            "2": 46
+          },
+          "target_met": false,
+          "late_dma": 0,
+          "ppu_range_over": 0,
+          "ppu_time_over": 0,
+          "road_nmi_late": 0
+        },
+        {
+          "name": "chapter1_coop_machinegun",
+          "loadout": [
+            2,
+            2
+          ],
+          "refreshes": 1200,
+          "gameplay_updates": 1094,
+          "updates_per_second": 54.79,
+          "no_update_refreshes": 106,
+          "shots_per_second_per_player": [
+            14.72,
+            14.52
+          ],
+          "logicStep_histogram": {
+            "2": 83,
+            "1": 1101,
+            "5": 13,
+            "6": 1,
+            "4": 2
+          },
+          "target_met": false,
+          "late_dma": 0,
+          "ppu_range_over": 0,
+          "ppu_time_over": 0,
+          "road_nmi_late": 0
+        },
+        {
+          "name": "highway_coop_laser_main",
+          "loadout": [
+            4,
+            4
+          ],
+          "refreshes": 1200,
+          "gameplay_updates": 988,
+          "updates_per_second": 49.48,
+          "no_update_refreshes": 212,
+          "shots_per_second_per_player": [
+            9.97,
+            9.92
+          ],
+          "logicStep_histogram": {
+            "1": 884,
+            "2": 316
+          },
+          "target_met": false,
+          "late_dma": 0,
+          "ppu_range_over": 0,
+          "ppu_time_over": 0,
+          "road_nmi_late": 0
+        },
+        {
+          "name": "final_boss_coop_machinegun",
+          "loadout": [
+            2,
+            2
+          ],
+          "refreshes": 1200,
+          "gameplay_updates": 1108,
+          "updates_per_second": 55.49,
+          "no_update_refreshes": 92,
+          "shots_per_second_per_player": [
+            14.67,
+            14.67
+          ],
+          "logicStep_histogram": {
+            "1": 1107,
+            "2": 93
+          },
+          "target_met": false,
+          "late_dma": 0,
+          "ppu_range_over": 0,
+          "ppu_time_over": 0,
+          "road_nmi_late": 0
+        },
+        {
+          "name": "chapter6_no_fire",
+          "loadout": null,
+          "refreshes": 600,
+          "gameplay_updates": 551,
+          "updates_per_second": 55.19,
+          "no_update_refreshes": 49,
+          "shots_per_second_per_player": [
+            0.0,
+            0.0
+          ],
+          "logicStep_histogram": {
+            "1": 548,
+            "2": 52
+          },
+          "target_met": false,
+          "late_dma": 0,
+          "ppu_range_over": 0,
+          "ppu_time_over": 0,
+          "road_nmi_late": 0
+        },
+        {
+          "name": "chapter6_coop_laser",
+          "loadout": [
+            4,
+            4
+          ],
+          "refreshes": 1200,
+          "gameplay_updates": 1003,
+          "updates_per_second": 50.23,
+          "no_update_refreshes": 197,
+          "shots_per_second_per_player": [
+            9.92,
+            9.92
+          ],
+          "logicStep_histogram": {
+            "1": 943,
+            "2": 257
+          },
+          "target_met": false,
+          "late_dma": 0,
+          "ppu_range_over": 0,
+          "ppu_time_over": 0,
+          "road_nmi_late": 0
+        },
+        {
+          "name": "chapter6_coop_rockets",
+          "loadout": [
+            3,
+            3
+          ],
+          "refreshes": 1200,
+          "gameplay_updates": 1086,
+          "updates_per_second": 54.39,
+          "no_update_refreshes": 114,
+          "shots_per_second_per_player": [
+            2.0,
+            2.0
+          ],
+          "logicStep_histogram": {
+            "1": 1073,
+            "2": 127
+          },
+          "target_met": false,
+          "late_dma": 0,
+          "ppu_range_over": 0,
+          "ppu_time_over": 0,
+          "road_nmi_late": 0
+        },
+        {
+          "name": "chapter6_coop_mixed",
+          "loadout": [
+            4,
+            3
+          ],
+          "refreshes": 1200,
+          "gameplay_updates": 1094,
+          "updates_per_second": 54.79,
+          "no_update_refreshes": 106,
+          "shots_per_second_per_player": [
+            9.97,
+            2.0
+          ],
+          "logicStep_histogram": {
+            "1": 1078,
+            "2": 122
+          },
+          "target_met": false,
+          "late_dma": 0,
+          "ppu_range_over": 0,
+          "ppu_time_over": 0,
+          "road_nmi_late": 0
+        },
+        {
+          "name": "chapter6_coop_shotguns",
+          "loadout": [
+            1,
+            1
+          ],
+          "refreshes": 1200,
+          "gameplay_updates": 1072,
+          "updates_per_second": 53.69,
+          "no_update_refreshes": 128,
+          "shots_per_second_per_player": [
+            3.0,
+            3.0
+          ],
+          "logicStep_histogram": {
+            "1": 1051,
+            "2": 149
+          },
+          "target_met": false,
+          "late_dma": 0,
+          "ppu_range_over": 0,
+          "ppu_time_over": 0,
+          "road_nmi_late": 0
+        }
+      ],
+      "chapter6_controls": "All four Chapter6 cases restore the same section-start state. Laser held; rocket trigger3 refreshes on/7 off. Same moving aim. Invulnerability and large magazines keep the bounded stress fixture active.",
+      "steady_60_gameplay_updates_per_second": false,
+      "core_option_requested_and_supplied": "max",
+      "core_binary_SHA256": "a7995f01a20fd7a54ded76cb653e9490fb32d5a0288b9642f832e978c03e6d27",
+      "CPU_OVERCLOCK": "max",
+      "ROM_SHA256": "005c9ee48d4dfdfbf1edee1d23504e8fb8b72b0f5978e6c59a583f20f7f5d4a7"
+    }
+  ],
+  "all44_cases_hardware_limits_pass": true,
+  "steady60_all_profiles": false
+}

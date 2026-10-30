@@ -1,0 +1,42 @@
+Cryptid: Nightfall v1.0.0d - automated verification
+ROM SHA256: 005c9ee48d4dfdfbf1edee1d23504e8fb8b72b0f5978e6c59a583f20f7f5d4a7
+Core SHA256: a7995f01a20fd7a54ded76cb653e9490fb32d5a0288b9642f832e978c03e6d27
+
+77 current-ROM report groups pass. qa/current103.json lists exact report/log pairs.
+
+- All8 boss forms, all24 sweep positions and strict post-return OAM size/tile
+  checks at Normal and Max. All192 packed frames reconstruct exactly, with
+  complete linked payloads, cursor patterns, DMA prefixes and hardware budgets.
+- All8 forms publish all3 painful success-recoil poses and award the exact
+  once-only ceil(maxHP/8) damage. Target textures match in BOTH sprite buffers;
+  countdown/individual HP steps, pause holds and lethal bonus->recoil->death pass.
+- Both players deplete MG at1/3/5/7/80 rounds then fire3 fresh pistol pulls,
+  without pausing. Actual supplied-core IR hybrid reload sampling passes for
+  both, including held button/no restart and the next pistol trigger.
+-60 committed volleys split30/30; dead agents skipped; full pools consume no turn.
+- Actual framebuffer pixels prove drop/flash over box, text above opaque boss,
+  and rear enemy visible above ground. All7 boss terrain arenas match native
+  VRAM/map/palette pixels with zero Mode2 offset controls. Flying floor-depth
+  ordering remains stable through real hover crossings.
+-3-2 stays dry for1100 refreshes; natural3-1 pools remain. UFO smoke bounds stay
+  around the wreck. Animation/death/UFO crash/entrance and Vesper collapse/held
+  defeat/rise/transformation regressions pass. MG grouped audio and ammo HUD,
+  boss-box carryover, pickups, chapter rosters, buckshot and save tests pass.
+- All44 benchmark cases (Normal/Light/Compatible/Max) have zero late DMA,
+  PPU range/time overflow and late highway commits. All3 soundbank chunks linked.
+
+An independent clean rebuild must match the ROM and every copied input hash.
+qa/rebuild103.json records those inputs; package verification checks all extracted
+bytes and CRC, including the full rebuild source, assets and source .cinc files.
+
+Methodology: supplied snes9x_ir_gun core, same binary for every profile. Read-only
+frame/PC snapshots and explicit isolated QA routine entry are instrumented; core
+timing is unchanged. The core binary is not bundled. Set CORE_PATH to that core
+when rerunning Python QA. qa/current103.json excludes copied historical reports.
+
+Rates are bounded scenario averages, not guaranteed minimums or identical replay
+traces across ROMs/profiles. Boss benchmarks disable challenge interruptions.
+Normal field rates are below C in several cases. This is not steady30/60 gameplay;
+display refresh remains60.0988Hz. A24-pose sequence is not24FPS. Full manual
+campaigns and physical gun hardware were not rerun. Save format9 is unchanged;
+old-ROM savestates are incompatible.

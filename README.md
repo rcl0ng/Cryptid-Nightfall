@@ -1,5 +1,108 @@
 # Cryptid: Nightfall
 
+**Latest playable build: v1.0.0d — reload fixes, sprite layering and painful boss recoil.**
+
+[Download ROM](https://github.com/rcl0ng/Cryptid-Nightfall/raw/refs/heads/main/Cryptid_Nightfall_v1.0.0d.sfc) ·
+[Download complete project ZIP](https://github.com/rcl0ng/Cryptid-Nightfall/raw/refs/heads/main/Cryptid_Nightfall_v1.0.0d.zip)
+
+- Fixes MG depletion leaving the replacement pistol unable to fire without pausing.
+  Both agents pass fresh pistol-trigger checks after full and partial MG depletion.
+- P2 uses the same reload shortcut as P1. Both IR players get first-sampled
+  offscreen-trigger reload, latched until release so holding it cannot restart it.
+- Boss intro text, dropped rewards and pistol flashes draw above their intended
+  world layers. Flying enemies sort by projected floor depth. Rear enemies remain
+  visible over the ground while boxes cover them at the appropriate depth.
+- Normal boss tiles and sizes rebuild after huge sweeps, fixing corrupted returns.
+  Actual committed volleys/lunges alternate between living agents. Water entrances
+  are restricted to **3-1**, and UFO smoke stays near the crashed saucer.
+- Each boss target has an **amber countdown semicircle above** and **green HP
+  semicircle below**. Success deals **ceil(maximum boss HP / 8)** damage once,
+  with three new painful recoil drawings per boss: impact, buckle, recovery.
+  A lethal bonus completes recoil before the existing death sequence.
+
+The approved 24-position huge sweeps, early harder challenge with reduced miss
+penalty, five-shot MG/grouped sound/ammo behavior, carried boss boxes and existing
+UFO crash/Vesper collapse and transformation remain. Chapter 6 is flying-only
+with Shotgun/Rocket/Laser pickups; trainer weapon pickups give rockets.
+
+[Changes](CHANGES-v1.0.0d.txt) · [QA scope](QA-v1.0.0d.txt) ·
+[99-page native sprite/animation/weapon/level guide](SPRITE-AND-LEVEL-GUIDE-v1.0.0d.pdf) ·
+[Weapon/enemy chapter rules](CHAPTER-RULES-v1.0.0d.md) ·
+[All eight bosses’ painful recoil artwork](boss-recoil-v1.0.0d.png)
+
+![Actual target semicircles on the supplied core](boss-targets-v1.0.0d.png)
+
+Completed gameplay updates/sec on the supplied core:
+
+| Scenario | Normal timing | Max overclock |
+|---|---:|---:|
+| Chapter 1 field | 22.94 | 53.89 |
+| Chapter 7 field | 21.64 | 51.79 |
+| Boss, no firing | 27.04 | 55.49 |
+| Field, co-op MG | 24.79 | 54.79 |
+| Final boss, co-op MG | 26.94 | 55.49 |
+| Chapter 6 control, co-op Laser | 20.68 | 50.23 |
+
+This build **does not reach steady 30 or 60 gameplay updates/sec**. Some normal
+field cases are slower than v1.0.0c; boss results are close. These fixes prioritize
+correct input, layering and target feedback. Display refresh remains 60.0988 Hz.
+Max increases the emulated CPU budget and is measured separately from normal
+SNES timing. Values are bounded scenario averages, not guaranteed minimums or
+identical instruction-by-instruction replay traces. A pose count is not FPS.
+
+[Full v0.9.8–current history and chart PDF](PERFORMANCE-TABLES-v1.0.0d.pdf) ·
+[Normal methodology](PERFORMANCE-HISTORY-v1.0.0d.md) ·
+[Normal/Light/Compatible/Max PDF](OVERCLOCK-BENCHMARKS-v1.0.0d.pdf) ·
+[Benchmark CSV](overclock-benchmarks-v1.0.0d.csv)
+
+**77 current-ROM report groups pass**, including all eight boss forms at Normal
+and Max. Tests cover actual IR reload sampling, MG exhaustion, once-only recoil
+damage and lethal recovery, exact target textures in both buffers, real overlap
+pixels, terrain pixels, all 192 sweep packets, normal animations, pickups,
+chapter rules, audio and saves. All 44 benchmark cases have zero late DMA, PPU
+overflow or late highway commits. The independent clean rebuild is byte-identical;
+1,665 copied inputs match the package, which passes CRC and every extracted-byte
+comparison. Full manual campaigns and physical gun hardware were not rerun.
+
+The ROM is **6 MiB extended LoROM**. Battery-save format 9 remains unchanged.
+Back up your `.srm`, then copy/rename it to the new ROM basename. Earlier-ROM
+savestates are incompatible.
+
+Files in the repository root:
+
+```text
+Cryptid_Nightfall_v1.0.0d.sfc
+Cryptid_Nightfall_v1.0.0d.zip
+CHANGES-v1.0.0d.txt
+QA-v1.0.0d.txt, QA-v1.0.0d.json
+CHAPTER-RULES-v1.0.0d.md
+SPRITE-AND-LEVEL-GUIDE-v1.0.0d.pdf
+PERFORMANCE-TABLES-v1.0.0d.pdf
+OVERCLOCK-BENCHMARKS-v1.0.0d.pdf
+```
+
+The complete project ZIP contains:
+
+```text
+Cryptid_Nightfall_v1.0.0d/
+  Cryptid_Nightfall_v1.0.0d.sfc, Cryptid_Nightfall_v1.0.0d.sym
+  Makefile, hdr.asm, README.txt, QA.txt, SHA256SUMS.txt
+  src/                  Full game, native renderer/depth/HUD and SPC/audio
+  assets/approved100/   Retained repaired canonical enemy/boss sheets
+  assets/approved102/   Huge sweeps, provenance and packing metadata
+  assets/approved103/   Painful recoil art, source/provenance and target bars
+  assets/               Complete linked art, maps, masks, palettes and soundbank
+  tools/                Conversion, documentation, verification and packaging
+  qa/                   Tests, final-ROM reports/logs and actual screenshots
+  ...                   Current PDFs, chapter rules, credits and measured history
+```
+
+[Checksums](SHA256SUMS.txt) · [Package verification](PACKAGE-v1.0.0d.json) ·
+[Rebuild input manifest](REBUILD-v1.0.0d.json)
+
+<details>
+<summary>Previous builds and archived release notes</summary>
+
 **Latest playable build: v1.0.0c — approved huge24-position boss sweeps.**
 
 [Download ROM](https://github.com/rcl0ng/Cryptid-Nightfall/raw/refs/heads/main/Cryptid_Nightfall_v1.0.0c.sfc) ·
@@ -99,8 +202,7 @@ Cryptid_Nightfall_v1.0.0c/
 [Checksums](SHA256SUMS.txt) · [Package verification](PACKAGE-v1.0.0c.json) ·
 [Rebuild input manifest](REBUILD-v1.0.0c.json)
 
-<details>
-<summary>Previous builds and archived release notes</summary>
+
 
 **v1.0.0b — fixes from the v1.0.0a Max-overclock playtest.**
 
