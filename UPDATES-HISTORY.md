@@ -1,8 +1,8 @@
-# Gameplay updates per second - v1.0.0e
+# Gameplay updates per second - v1.0.1a
 
 Supplied core, normal SNES CPU timing, no overclock. Display refresh is60.0988Hz.
 
-| Version | Chapter1 field | Chapter7 field | Boss no fire | Field co-op MG | Highway co-op MG | Final co-op MG |
+| Version | Ch1 field | Ch7 field | Boss idle | Field co-op MG | Highway MG | Final co-op MG |
 |---|---:|---:|---:|---:|---:|---:|
 | 0.9.8 | 9.72 | 8.71 | 10.62 | - | - | - |
 | 0.9.82 | 21.94 | 20.03 | 27.95 | 19.88 | 13.97 | 25.14 |
@@ -16,6 +16,7 @@ Supplied core, normal SNES CPU timing, no overclock. Display refresh is60.0988Hz
 | 1.0.0c | 25.94 | 23.54 | 27.14 | 26.14 | Not allowed | 26.89 |
 | 1.0.0d | 22.94 | 21.64 | 27.04 | 24.79 | Not allowed | 26.94 |
 | 1.0.0e | 21.94 | 20.83 | 27.14 | 22.84 | Not allowed | 26.79 |
+| 1.0.1a | 25.64 | 27.45 | 39.57 | 24.99 | Not allowed | 28.55 |
 
 These are measured bounded scenarios, not identical frame-for-frame replays or guaranteed minimums.
 Historical numbers are archived measurements; unmeasured versions are omitted rather than estimated.
@@ -24,15 +25,15 @@ The engine still accounts for elapsed display refreshes when updating movement a
 
 ## Chapter6 controlled loadouts
 
-| Loadout | v0.9.9 | v1.0.0e |
+| Loadout | v0.9.9 | v1.0.1a |
 |---|---:|---:|
-| No firing | 28.25 | 22.74 |
-| Two lasers | 25.14 | 20.03 |
-| Two rocket launchers | 27.70 | 23.94 |
-| Laser + rocket | 27.09 | 23.29 |
-| Two shotguns | 27.04 | 22.84 |
+| No firing | 28.25 | 25.64 |
+| Two lasers | 25.14 | 22.24 |
+| Two rocket launchers | 27.70 | 26.14 |
+| Laser + rocket | 27.09 | 23.69 |
+| Two shotguns | 27.04 | 25.04 |
 
 Within each ROM, loadouts restore the same section-start savestate; large magazines and invulnerability sustain the test. Laser held; rocket/shotgun triggers3 refreshes on,7 off. Moving aim is unchanged.
 All current benchmark cases require zero late DMA, PPU range/time overflow and late road commits.
 
-ROM SHA256: 085f4c6bcbe8462b150b062fcd9ebce8830e5a8e14c5d40ea62812e894611e16
+ROM SHA256: c95dfd89cc1a602b0a4ed8f3640ebe99c8388eeb5d0e36b15cb5e9c6e790d11b

@@ -1,5 +1,108 @@
 # Cryptid: Nightfall
 
+**Latest playable build: v1.0.1a — performance work with v1.0.0e gameplay.**
+
+[Download ROM](Cryptid_Nightfall_v1.0.1a.sfc?raw=true) ·
+[Download complete source/assets ZIP](Cryptid_Nightfall_v1.0.1a.zip?raw=true) ·
+[Previous v1.0.0e ROM](Cryptid_Nightfall_v1.0.0e.sfc?raw=true)
+
+Four changes reduce repeated CPU work:
+
+1. Cache depth and occlusion while actor position, projected floor and cover geometry remain unchanged.
+2. Build a priority-ordered active sprite list before expensive scanline-budget checks.
+3. Cache unchanged HUD output and eight ordinary boss poses per arena/form.
+4. Use native scalar, cover-pixel, HP-bar removal and paired RLE loops.
+
+Difficulty, enemy/weapon allowances, attack/spawn timing, guard defense, shared
+health pickups, all three badge challenges, weighted boss target tiers, MG,
+24-position sweeps, recoil and chapter-select ending rules carry forward from E.
+All 1,446 checked native graphics/palette/mask/map files are byte-identical to E.
+The boss cache uses 49,152 bytes of existing WRAM and warms once per arena/form.
+Visible graphics retain bounded, atomic DMA; the ROM remains **6 MiB**.
+
+Completed gameplay updates/sec on the supplied core:
+
+| Scenario | E normal | A normal | A Max overclock |
+|---|---:|---:|---:|
+| Chapter 1 field | 21.94 | 25.64 | 53.39 |
+| Chapter 7 field | 20.83 | 27.45 | 56.89 |
+| Boss, no firing | 27.14 | 39.57 | 57.09 |
+| Field, co-op MG | 22.84 | 24.99 | 54.49 |
+| Final boss, co-op MG | 26.79 | 28.55 | 57.09 |
+| Chapter 6 control, co-op Laser | 20.03 | 22.24 | 55.04 |
+
+The E normal baseline was rerun with the same core and reproduced all eleven
+archived cases exactly. Current gains vary by loadout: Chapter 7 field improves
+31.8%, idle boss 45.8%, and the controlled highway mixed loadout 1.7%.
+These are bounded scenario averages with changing encounter traces, not identical
+replays or guaranteed minimums. This build does **not** reach steady 30 or 60
+gameplay updates/sec. Display refresh remains 60.0988 Hz. Max increases the
+emulated CPU budget and is reported separately from normal SNES timing.
+
+[Direct E/A comparison and matched-state kernel costs (PDF)](PERFORMANCE-COMPARISON-v1.0.1a.pdf) ·
+[Comparison table](PERFORMANCE-COMPARISON-v1.0.1a.md) ·
+[Full v0.9.8–current history/chart PDF](PERFORMANCE-TABLES-v1.0.1a.pdf) ·
+[Normal/Light/Compatible/Max PDF](OVERCLOCK-BENCHMARKS-v1.0.1a.pdf) ·
+[Benchmark CSV](overclock-benchmarks-v1.0.1a.csv)
+
+**122 current-ROM report groups pass.** They include 2,996 native/reference kernel
+cases, 260 cache/HUD cases, all eight boss forms and three target tiers at
+Normal/Max, all 192 sweep packets, real-input badge challenges, highway entry HP,
+cutscene publication, chapter-select endings, health carryover and the closed
+MG/reload/layering regressions. All 44 benchmark cases have zero late DMA,
+PPU overflow or late highway commits. The independent clean rebuild is
+byte-identical; 1,688 source/asset inputs match the archive,
+which passes CRC and every extracted-byte comparison. Full manual campaigns
+and physical gun hardware were not rerun.
+
+[Changes](CHANGES-v1.0.1a.txt) · [QA scope](QA-v1.0.1a.txt) ·
+[101-page native sprite/animation/weapon/level/challenge guide](SPRITE-AND-LEVEL-GUIDE-v1.0.1a.pdf) ·
+[Weapon/enemy chapter rules](CHAPTER-RULES-v1.0.1a.md)
+
+Back up your `.srm`, then copy/rename it to the A ROM's basename. Battery-save
+format 9 remains; earlier-ROM savestates are incompatible. Keep E and A as
+separate ROM files for back-to-back testing.
+
+Files in the repository root:
+
+```text
+Cryptid_Nightfall_v1.0.1a.sfc
+Cryptid_Nightfall_v1.0.1a.zip
+CHANGES-v1.0.1a.txt
+QA-v1.0.1a.txt, QA-v1.0.1a.json
+CHAPTER-RULES-v1.0.1a.md
+SPRITE-AND-LEVEL-GUIDE-v1.0.1a.pdf
+PERFORMANCE-COMPARISON-v1.0.1a.pdf
+PERFORMANCE-TABLES-v1.0.1a.pdf
+OVERCLOCK-BENCHMARKS-v1.0.1a.pdf
+```
+
+The complete project ZIP contains:
+
+```text
+Cryptid_Nightfall_v1.0.1a/
+  Cryptid_Nightfall_v1.0.1a.sfc, Cryptid_Nightfall_v1.0.1a.sym
+  Makefile, hdr.asm, README.txt, QA.txt, SHA256SUMS.txt
+  src/                  Game, native renderer/depth/HUD, cache and SPC/audio
+  assets/approved100/   Canonical enemy/boss poses
+  assets/approved102/   Huge sweeps and packing provenance
+  assets/approved103/   Painful recoil and target semicircles
+  assets/approved104/   Full-body guard/collapse repairs and provenance
+  assets/               Linked art, masks, maps, palettes and soundbank
+  tools/                Conversion, documentation, rebuild and packaging
+  qa/                   Tests, final-ROM reports/logs and actual screenshots
+    baseline105/        Independently rerun E normal benchmark evidence
+    disabled105/        Normal timing and differential/cache/cost checks
+    light105/, compatible105/, max105/
+  ...                   Current PDFs, chapter rules, credits and history
+```
+
+[Checksums](SHA256SUMS.txt) · [Package verification](PACKAGE-v1.0.1a.json) ·
+[Rebuild input manifest](REBUILD-v1.0.1a.json)
+
+<details>
+<summary>Previous builds and archived release notes</summary>
+
 **Latest playable build: v1.0.0e — playtest repairs, harder badges and more active Agent encounters.**
 
 [Download ROM](https://github.com/rcl0ng/Cryptid-Nightfall/raw/refs/heads/main/Cryptid_Nightfall_v1.0.0e.sfc) ·
@@ -117,8 +220,7 @@ Cryptid_Nightfall_v1.0.0e/
 [Checksums](SHA256SUMS.txt) · [Package verification](PACKAGE-v1.0.0e.json) ·
 [Rebuild input manifest](REBUILD-v1.0.0e.json)
 
-<details>
-<summary>Previous builds and archived release notes</summary>
+
 
 **Latest playable build: v1.0.0d — reload fixes, sprite layering and painful boss recoil.**
 

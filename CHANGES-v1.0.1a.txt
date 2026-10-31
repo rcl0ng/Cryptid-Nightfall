@@ -1,0 +1,33 @@
+CRYPTID: NIGHTFALL v1.0.1a - E GAMEPLAY, LESS REPEATED CPU WORK
+
+1. Depth/occlusion caches keyed by actor position, projected floor and cover geometry.
+   Caches invalidate on scene, spawn, cover rebuild and changed camera/point inputs.
+2. Priority-ordered active sprite list avoids expensive checks for hidden objects.
+   Original scanline limits, priority order, culling and bolt side effects remain.
+3. Changed-only badge/counter/feedback HUD, with text/bar/scenery invalidation.
+   Eight ordinary boss poses decoded once per arena/form into49,152 bytes WRAM.
+   Boss graphics still publish through bounded atomic DMA. ROM remains6MiB.
+4. Native kind/HP/floor/cover-pixel/bar-removal loops and paired RLE byte copying.
+   Original paths retained behind QA switches for compiled differential checks.
+
+All native art is unchanged from E. Difficulty, attack/spawn timing, guard defense,
+three badge challenges, weighted boss target tiers, shared health pickups, MG,
+weapons/enemy allowances, water, UFO crash, chapter-select ending logic and save
+format9 are retained. No attacks removed, actor cap reduction or frame-rate cap.
+
+Normal final samples21.84-39.57updates/sec; Max53.39-57.09. Largest normal gains:
+Ch7field20.83->27.45; idle boss27.14->39.57. Co-op MG22.84->24.99field,
+26.79->28.55final. Controlled Ch6Laser20.03->22.24; Rocket23.94->26.14.
+Averages are bounded scenario comparisons, not identical encounter replays or
+minimums. Not steady30/60gameplay. Refresh remains60.0988Hz. E normal baseline
+rerun reproduced every archived case. Full tables/history/four profiles included.
+
+122 final-ROM report groups; native/reference kernels and exact cached bytes,
+all E regressions, all8forms x3tiers xNormal/Max and all192sweep packets pass.
+All44benchmark cases have zero late DMA, PPU overflow and late road commits.
+Includes101-page native guide, chapter allowances, E/A comparison PDF and source.
+Independent clean rebuild and all archive extracted bytes are verified.
+Full manual campaigns and physical gun hardware were not rerun.
+
+Back up .srm and copy/rename it to the A ROM basename. Old-ROM savestates cannot
+be reused; battery-save format9 remains unchanged.
