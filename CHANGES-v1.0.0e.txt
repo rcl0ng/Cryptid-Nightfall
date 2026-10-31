@@ -1,0 +1,44 @@
+CRYPTID: NIGHTFALL v1.0.0e - PLAYTEST REPAIRS AND CHALLENGE BALANCE
+
+- Holds new cutscenes in forced blank until complete OAM/text publication;
+  moves story/ending/transform headers into the upper black margin.
+- Repairs all8 Vesper collapse poses with his complete head/body. Morph0 exactly
+  matches the held lying pose. Completed transformations hold standing Vesperoth
+  instead of accidentally selecting his final death/melt pose; layout invalidated.
+- Repairs both distance banks of the armed guard's8 firing poses. Walking frames
+  and lateral defensive movement are retained; shooter-only guards cannot enter
+  an unallocated large-lunge bank. Guard movement pixels are checked unchanged.
+- Shows highway HP bars during all visible entry styles, retaining pose publication.
+- Moves pickup/badge boxes earlier in n-2; no boxes occupy the final viewport or
+  carry into boss arenas. Floating boss drops retain ordinary eligibility.
+- Chapter7 completion from chapter select now uses actual saved badge totals and
+  qualified ending artwork. The old replay route skipped ending selection and
+  used a generic results background.19/21 gets partial; all21 gets complete.
+- Adds three badge challenges per chapter: guarded cache, shutter window and
+  three distinct precision seals. Activate, solve, then shoot the exposed badge.
+  Clear HUD cues and finite solve/collection windows; missed attempts award none.
+- Agent/Veteran enemies attack sooner with shorter visibility/walking waits,
+  shorter early windup padding, less spawn downtime and overlapping attacks sooner.
+  Existing3-field/2-highway on-screen caps and chapter enemy rosters are retained.
+  Armored kinds8/10/13 gain one HP; other ordinary durability is retained.
+- Health pickups STILL heal both living agents: Rookie+6, Agent+2, Veteran+2.
+  Normal campaign HP carries between sections/chapters. Boss checkpoint resumes
+  restore recorded HP instead of providing an unintended full refill.
+- Every boss chooses Light/Standard/Heavy target challenges pseudo-randomly.
+  Brute weights75/20/5%; later forms increasingly favor stronger checks, reaching
+ 10/30/60% for Vesperoth. All three tiers remain possible at every form.
+- Agent base windows3/4.5/6sec, shortened2% per chapter step; Rookie+20%, Veteran-10%.
+  Target HP2/4/5, missed sweep damage10/20/30% maximum player HP, and successful
+  challenge damageceil(boss maximum HP x1/16,2/16,3/16). Both risk and reward scale.
+  Vesper has3 markers, Vesperoth4. All markers use independent semicircle bars,
+  separated rows and complete double-buffer publication without sprite overflow.
+- Filters isolated invalid lightgun samples so an on-screen target tap cannot
+  accidentally request reload; retains latched, responsive reload for both agents.
+- Preserves five-shot MG, grouped sound/ammo behavior, existing sprite layering,
+  weapon/enemy chapter allowances, trainer rockets, UFO crash and SRAM format9.
+
+Includes101-page native sprite/weapon/level/challenge guide, complete history from
+v0.9.8, Normal/Light/Compatible/Max comparisons,116 current-ROM report groups and
+complete rebuildable source/assets. Full manual campaigns/physical guns not rerun.
+This is not steady30/60 gameplay. Old-ROM savestates are incompatible; back up
+and copy/rename your .srm battery save to the new ROM basename.

@@ -1,4 +1,4 @@
-# Gameplay updates per second - v1.0.0d
+# Gameplay updates per second - v1.0.0e
 
 Supplied core, normal SNES CPU timing, no overclock. Display refresh is60.0988Hz.
 
@@ -15,6 +15,7 @@ Supplied core, normal SNES CPU timing, no overclock. Display refresh is60.0988Hz
 | 1.0.0b | 26.14 | 23.94 | 41.47 | 25.14 | Not allowed | 28.70 |
 | 1.0.0c | 25.94 | 23.54 | 27.14 | 26.14 | Not allowed | 26.89 |
 | 1.0.0d | 22.94 | 21.64 | 27.04 | 24.79 | Not allowed | 26.94 |
+| 1.0.0e | 21.94 | 20.83 | 27.14 | 22.84 | Not allowed | 26.79 |
 
 These are measured bounded scenarios, not identical frame-for-frame replays or guaranteed minimums.
 Historical numbers are archived measurements; unmeasured versions are omitted rather than estimated.
@@ -23,15 +24,15 @@ The engine still accounts for elapsed display refreshes when updating movement a
 
 ## Chapter6 controlled loadouts
 
-| Loadout | v0.9.9 | v1.0.0d |
+| Loadout | v0.9.9 | v1.0.0e |
 |---|---:|---:|
-| No firing | 28.25 | 23.44 |
-| Two lasers | 25.14 | 20.68 |
-| Two rocket launchers | 27.70 | 26.34 |
-| Laser + rocket | 27.09 | 23.49 |
-| Two shotguns | 27.04 | 24.59 |
+| No firing | 28.25 | 22.74 |
+| Two lasers | 25.14 | 20.03 |
+| Two rocket launchers | 27.70 | 23.94 |
+| Laser + rocket | 27.09 | 23.29 |
+| Two shotguns | 27.04 | 22.84 |
 
 Within each ROM, loadouts restore the same section-start savestate; large magazines and invulnerability sustain the test. Laser held; rocket/shotgun triggers3 refreshes on,7 off. Moving aim is unchanged.
 All current benchmark cases require zero late DMA, PPU range/time overflow and late road commits.
 
-ROM SHA256: 005c9ee48d4dfdfbf1edee1d23504e8fb8b72b0f5978e6c59a583f20f7f5d4a7
+ROM SHA256: 085f4c6bcbe8462b150b062fcd9ebce8830e5a8e14c5d40ea62812e894611e16

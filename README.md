@@ -1,5 +1,125 @@
 # Cryptid: Nightfall
 
+**Latest playable build: v1.0.0e — playtest repairs, harder badges and more active Agent encounters.**
+
+[Download ROM](https://github.com/rcl0ng/Cryptid-Nightfall/raw/refs/heads/main/Cryptid_Nightfall_v1.0.0e.sfc) ·
+[Download complete project ZIP](https://github.com/rcl0ng/Cryptid-Nightfall/raw/refs/heads/main/Cryptid_Nightfall_v1.0.0e.zip)
+
+- Repairs glitched scene transitions and moves cutscene titles into the upper
+  black margin. Highway enemies show HP bars throughout visible entry animations.
+- Restores Vesper's full head/body in all collapse poses. Vesperoth stays standing
+  after transforming. Guard firing poses keep a complete body; his movement and
+  defensive sliding feel are retained.
+- Moves pickup/badge boxes earlier in n-2: none occupy its final screen or carry
+  into the boss arena. Floating boss supplies retain ordinary eligibility.
+- Fixes Chapter 7 completion through chapter select: **19/21 badges gets the partial
+  ending; all 21 gets the complete ending**. The old replay path bypassed ending
+  choice and used a generic results background.
+- Agent/Veteran enemies attack sooner, leave less downtime and overlap attacks
+  earlier. Existing on-screen actor limits and chapter rosters remain. Selected
+  armored guards gain one HP.
+- Health pickups **still heal both living agents**: Rookie +6, Agent +2, Veteran +2
+  each. Campaign HP carries between sections/chapters; checkpoints restore saved HP.
+
+Every boss can randomly choose **Light, Standard or Heavy** target challenges.
+The first boss favors Light (75% / 20% / 5%); later bosses favor stronger checks,
+reaching 10% / 30% / 60% at Vesperoth. Base windows are 3 / 4.5 / 6 seconds, with
+chapter/difficulty adjustments and 2 / 4 / 5 HP per marker. Missed sweep damage
+scales 10% / 20% / 30% of maximum player HP; successful challenge damage scales
+1/16 / 2/16 / 3/16 of maximum boss HP, followed by painful recoil. Vesper has three
+markers; Vesperoth has four. Semicircle time/HP bars and all 24 sweep positions remain.
+
+There are **three badges per chapter, one of each challenge**. Shoot a cache to
+activate it and follow the HUD cue:
+
+1. **Guarded:** defeat the guarding enemy, then shoot the exposed badge to collect.
+2. **Timed:** shoot during the gold/open phase to expose the badge, then shoot the
+   exposed badge to collect.
+3. **Three seals:** hit each of the three marked spots once, then shoot the exposed
+   badge to collect. Repeating one spot or using splash does not clear the others.
+
+Agent/Veteran allow six seconds to solve the cache and three to collect the badge;
+Rookie allows eight and four. Missing the opportunity does not award a badge.
+Five-shot MG, grouped sound/ammo, existing sprite layers, weapon/enemy allowances,
+trainer rockets, UFO crash/entrance and battery-save format 9 remain.
+
+[Changes](CHANGES-v1.0.0e.txt) · [QA scope](QA-v1.0.0e.txt) ·
+[101-page native sprite/animation/weapon/level/challenge guide](SPRITE-AND-LEVEL-GUIDE-v1.0.0e.pdf) ·
+[Weapon/enemy chapter rules](CHAPTER-RULES-v1.0.0e.md) ·
+[Repaired Vesper collapse](Vesper-collapse-v1.0.0e.png) · [Guard firing poses](armed-guard-v1.0.0e.png)
+
+Completed gameplay updates/sec on the supplied core:
+
+| Scenario | Normal timing | Max overclock |
+|---|---:|---:|
+| Chapter 1 field | 21.94 | 51.79 |
+| Chapter 7 field | 20.83 | 48.28 |
+| Boss, no firing | 27.14 | 55.49 |
+| Field, co-op MG | 22.84 | 51.99 |
+| Final boss, co-op MG | 26.79 | 55.49 |
+| Chapter 6 control, co-op Laser | 20.03 | 46.83 |
+
+The more active encounters are somewhat slower than D in several field/weapon
+scenarios. These are bounded averages with changing encounter traces, not identical
+replays or guaranteed minimums. This build does **not** reach steady 30 or 60
+gameplay updates/sec. Display refresh remains 60.0988 Hz. Max increases the emulated
+CPU budget and is reported separately from normal SNES timing; pose count is not FPS.
+
+[Full v0.9.8–current history and chart PDF](PERFORMANCE-TABLES-v1.0.0e.pdf) ·
+[Normal methodology](PERFORMANCE-HISTORY-v1.0.0e.md) ·
+[Normal/Light/Compatible/Max PDF](OVERCLOCK-BENCHMARKS-v1.0.0e.pdf) ·
+[Benchmark CSV](overclock-benchmarks-v1.0.0e.csv)
+
+**116 current-ROM report groups pass.** Coverage includes all eight boss forms
+and all three tiers at Normal/Max, all 192 sweep packets, all three real-input
+badge challenges, every highway entry kind/style, cutscene publication, native
+art, health carryover and actual chapter selection with incomplete badge totals.
+MG, reload, audio, layering, rosters, pickups, water, UFO and saves regressions pass.
+All 44 benchmark cases have zero late DMA, PPU overflow or late highway commits.
+The independent clean build is byte-identical; 1,679 copied inputs match the archive,
+which passes CRC and every extracted-byte comparison. Full manual campaigns and
+physical gun hardware were not rerun; this balance is ready for playtesting.
+
+The ROM is **6 MiB extended LoROM**. Back up your `.srm`, then copy/rename it to
+this ROM's basename. Battery-save format 9 remains; earlier-ROM savestates are
+incompatible.
+
+Files in the repository root:
+
+```text
+Cryptid_Nightfall_v1.0.0e.sfc
+Cryptid_Nightfall_v1.0.0e.zip
+CHANGES-v1.0.0e.txt
+QA-v1.0.0e.txt, QA-v1.0.0e.json
+CHAPTER-RULES-v1.0.0e.md
+SPRITE-AND-LEVEL-GUIDE-v1.0.0e.pdf
+PERFORMANCE-TABLES-v1.0.0e.pdf
+OVERCLOCK-BENCHMARKS-v1.0.0e.pdf
+```
+
+The complete project ZIP contains:
+
+```text
+Cryptid_Nightfall_v1.0.0e/
+  Cryptid_Nightfall_v1.0.0e.sfc, Cryptid_Nightfall_v1.0.0e.sym
+  Makefile, hdr.asm, README.txt, QA.txt, SHA256SUMS.txt
+  src/                  Complete game, native renderer/depth/HUD and SPC/audio
+  assets/approved100/   Current isolated canonical enemy/boss poses
+  assets/approved102/   Retained huge sweeps and packing provenance
+  assets/approved103/   Retained painful recoil and target semicircles
+  assets/approved104/   Full-body guard/collapse repairs, source and provenance
+  assets/               Linked graphics, palettes, masks, maps and soundbank
+  tools/                Conversion, documentation, verification and packaging
+  qa/                   Tests, final-ROM reports/logs and actual screenshots
+  ...                   Current PDFs, chapter rules, credits and measured history
+```
+
+[Checksums](SHA256SUMS.txt) · [Package verification](PACKAGE-v1.0.0e.json) ·
+[Rebuild input manifest](REBUILD-v1.0.0e.json)
+
+<details>
+<summary>Previous builds and archived release notes</summary>
+
 **Latest playable build: v1.0.0d — reload fixes, sprite layering and painful boss recoil.**
 
 [Download ROM](https://github.com/rcl0ng/Cryptid-Nightfall/raw/refs/heads/main/Cryptid_Nightfall_v1.0.0d.sfc) ·
@@ -100,8 +220,7 @@ Cryptid_Nightfall_v1.0.0d/
 [Checksums](SHA256SUMS.txt) · [Package verification](PACKAGE-v1.0.0d.json) ·
 [Rebuild input manifest](REBUILD-v1.0.0d.json)
 
-<details>
-<summary>Previous builds and archived release notes</summary>
+
 
 **Latest playable build: v1.0.0c — approved huge24-position boss sweeps.**
 

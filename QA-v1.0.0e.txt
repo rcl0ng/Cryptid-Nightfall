@@ -1,0 +1,52 @@
+Cryptid: Nightfall v1.0.0e - verification scope
+ROM SHA256: 085f4c6bcbe8462b150b062fcd9ebce8830e5a8e14c5d40ea62812e894611e16
+Core SHA256: a7995f01a20fd7a54ded76cb653e9490fb32d5a0288b9642f832e978c03e6d27
+
+116 final-ROM report groups pass; qa/current104.json lists exact report/log pairs.
+
+New playtest coverage:
+- Real input for all3 badge challenges, distinct seals, closed shutter rejection,
+  guarding enemy defeat, collection, expiry and no award on failed deadlines.
+- All4 highway kinds x3 entry styles have HP bars while bodies are visibly published.
+- First-visible cutscene publication/forced blank and upper-margin headers at
+  Normal/Max. All7 boss arenas retain pixel-exact terrain and zero Mode2 offsets.
+- Complete8-pose Vesper collapse,16-pose rise/morph, exact pixel/palette handoffs,
+  standing final endpoint; original guard movement pixels retained and16 full-body
+  firing poses linked. Actual guard shooter path never allocates large-lunge poses.
+- All8 boss forms x3 target tiers x2 profiles =48 real-input success/recoil cases.
+  Exact once-only tier rewards, marker count3Vesper/4Vesperoth, complete publication.
+- All8 forms x2 profiles publish all24 sweep positions and return correct OAM
+  tile indices/sizes. All192 sweep packets reconstruct exactly within sprite/DMA
+  budgets. Both target buffers, timer/HP steps, pause and lethal recoil also pass.
+- Each form's linked pseudo-random choice exercised400times; all3 tiers occur and
+  selection moves from mostlyLight early to mostlyHeavy late. This tests actual
+  compiled selection code, not a reimplementation of the random generator.
+- Completed-save chapter selection ->Chapter7 ->completion with19/21 badges uses
+  partial ending.0/19/20/21 badge totals checked in both campaign/replay. Returning
+  to campaign clears replay state. User savestate was not assumed to originate
+  from chapter select; the menu integration is tested separately.
+- HP carries through sections/chapters; shared Agent pickup heals both by2;
+  checkpoint resumes restore recorded HP. All7chapters/four earlier box layouts
+  and both native field/highway final viewport paths are box-free. Boss clears crates.
+
+Retained regressions: both real IR reload paths (latched hold, same duration,
+next pistol shot), MG1/3/5/7/80-round depletion then fresh pistol taps, grouped
+five-cue audio, ammo HUD, depth sorting/flying floor projection, roster/weapon
+eligibility, trainer rockets, water3-1only, UFO wreck smoke/crash/entrance,
+buckshot/rocket effects and save logic. MG/layering are retained, not redesigned.
+
+All44 benchmark cases (Normal/Light/Compatible/Max) have zero late DMA, PPU
+range/time overflow and late road commits. The same supplied core binary is used;
+its read-only snapshots and isolated QA entry do not modify gameplay timing.
+The core binary is not bundled. CORE_PATH selects it; HYBRID=1 tests IR protocol.
+
+An independent clean build matches the ROM byte for byte. qa/rebuild104.json
+records all source/asset hashes; archive CRC and every extracted byte are checked.
+Only reports enumerated in current104.json establish final-ROM verification.
+
+Limitations: bounded emulator scenarios, not full manual campaigns or physical
+gun tests. More active encounters change replay trajectories; rates are averages,
+not guaranteed minimums. Some field rates are below D. Not steady30/60 gameplay;
+display refresh remains60.0988Hz. Source art has been converted to native palettes
+and manually reviewed for full bodies/margins. The new balance awaits playtesting.
+Old-ROM savestates are incompatible. Battery-save format9 is unchanged.
