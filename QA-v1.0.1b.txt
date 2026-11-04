@@ -1,0 +1,65 @@
+Cryptid: Nightfall v1.0.1b - verification scope
+
+Authoritative final-ROM evidence: qa/current106.json. Every listed JSON report
+must have this ROM's SHA256 and a passing companion log with no traceback.
+The manifest excludes stale reports inherited from earlier releases.
+
+Supplied snes9x_ir_gun core SHA256:
+a7995f01a20fd7a54ded76cb653e9490fb32d5a0288b9642f832e978c03e6d27
+Tests use its Linux build with read-only timing/PPU observation and an isolated
+QA-call trampoline. Normal emulator timing is retained. Real Wiimote callback
+pair: P1 device5633 and P2 device5889 (HYBRID=1). Physical guns, vJoy,
+VirtualHere networking and RetroBat hardware were unavailable.
+
+Covered on the final B ROM:
+- All 8 boss forms, all 24 sweep positions, atomic body restoration, Normal/Max.
+- All 3 weighted target tiers per form, 48 success/recoil checks, pause, timers,
+  once-only damage, backgrounds, crosshairs and safe publication.
+- Real-input direct/2-target/3-target badges. Final target collects immediately;
+  no extra collection shot. Expiry grants nothing. Actual rendered target pixels
+  match the native shape; surrounding terrain remains unchanged.
+- 25 points per actual HP removed, nonlethal hits, kill bonus and overkill clamp
+  for both players. 134 numeric formatting cases; popup underlay restoration.
+- Level-complete trigger gates; all ordinary boss intros still wait after420
+  refreshes; actual reset/file-menu resume into the correct Vesperoth body.
+- 72 credit-intent cases; real menu Resume versus fresh Chapter Select versus
+  post-GameOver checkpoint retry; saved one-credit and zero-credit balances.
+- Complete version9 prefix migration to format10 plus retained older migration
+  paths. Persistent Vesperoth form, HP/loadout and retry allowance.
+- 14,135 highway projection cases; all 7 final viewport cover maps clear. Actual
+  item/drop screenshots above the HUD, boss intro text above body, foreground
+  pistol flashes/drops over boxes and rear actors above terrain.
+- Actual small-saucer and UFO-boss hit paths request slot3. Isolated SPC PCM
+  matches at Normal/Max with the same sample, pitch and volume.
+- MG exhaustion, five-shot bullets/ammo/sound, both reload paths, enemy/weapon
+  chapter rosters, health carryover, water-only3-1, UFO wreck smoke, cutscene
+  publication, repaired guards/collapse/morph and chapter-select badge endings.
+- 2,996 native/reference kernel cases and260 cache/HUD cases retain safeguards.
+- 44 bounded benchmark cases across Normal/Light/Compatible/Max. Every case
+  passes zero late DMA, PPU range/time overflow and late highway commits.
+- Independent clean rebuild and source/asset input hashes: qa/rebuild106.json.
+  Package CRC and every extracted-byte comparison are checked before publishing.
+
+Reproduce (set CORE_PATH to the supplied instrumented core):
+python3 qa/run106_batch.py regress
+python3 qa/run106_batch.py sweeps
+python3 qa/run106_batch.py targets
+python3 qa/run106_batch.py bench
+python3 qa/run106_features.py
+python3 qa/run106_focus.py
+python3 qa/run106_extra.py
+python3 qa/run106_kernels.py
+python3 qa/run106_finalextras.py
+HYBRID=1 CPU_OVERCLOCK=disabled QA_REPORT_DIR=disabled106 \
+  RUN_NAME=b106_ready106_disabled python3 qa/ready106.py
+Repeat ready106 with CPU_OVERCLOCK=max, QA_REPORT_DIR=max106 and matching RUN_NAME.
+HYBRID=1 CPU_OVERCLOCK=disabled QA_REPORT_DIR=disabled106 \
+  RUN_NAME=b106_places106_disabled python3 qa/places106.py
+python3 tools/manifest106.py
+PVSNESLIB_HOME=/path/to/pvsneslib python3 tools/rebuild106.py
+
+These are bounded automated scenarios and selected actual visual checks, not a
+complete manual campaign or physical-gun/network certification. Normal SNES
+CPU timing is not steady30/60 gameplay updates/sec; Max is separate. Historical
+measurements are archived scenario averages, not identical encounter replays.
+All current benchmark tables include slower cases as well as improvements.

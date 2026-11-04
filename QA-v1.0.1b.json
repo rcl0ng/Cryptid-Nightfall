@@ -1,0 +1,600 @@
+{
+  "version": "1.0.1b",
+  "ROM_SHA256": "1338247c8ba03b18c78ab2ac31e9d47ffa62520b44746b3a62b6fe417434131e",
+  "core_binary_SHA256": "a7995f01a20fd7a54ded76cb653e9490fb32d5a0288b9642f832e978c03e6d27",
+  "passed_reports": [
+    {
+      "report": "disabled106/sweeps102_stage0.json",
+      "log": "run106_sweeps_disabled_0_0_0.log"
+    },
+    {
+      "report": "disabled106/targets104_tier0_stage0.json",
+      "log": "run106_targets_disabled_0_0_0.log"
+    },
+    {
+      "report": "disabled106/targets104_tier1_stage0.json",
+      "log": "run106_targets_disabled_0_0_1.log"
+    },
+    {
+      "report": "disabled106/targets104_tier2_stage0.json",
+      "log": "run106_targets_disabled_0_0_2.log"
+    },
+    {
+      "report": "disabled106/sweeps102_stage1.json",
+      "log": "run106_sweeps_disabled_1_0_0.log"
+    },
+    {
+      "report": "disabled106/targets104_tier0_stage1.json",
+      "log": "run106_targets_disabled_1_0_0.log"
+    },
+    {
+      "report": "disabled106/targets104_tier1_stage1.json",
+      "log": "run106_targets_disabled_1_0_1.log"
+    },
+    {
+      "report": "disabled106/targets104_tier2_stage1.json",
+      "log": "run106_targets_disabled_1_0_2.log"
+    },
+    {
+      "report": "disabled106/sweeps102_stage2.json",
+      "log": "run106_sweeps_disabled_2_0_0.log"
+    },
+    {
+      "report": "disabled106/targets104_tier0_stage2.json",
+      "log": "run106_targets_disabled_2_0_0.log"
+    },
+    {
+      "report": "disabled106/targets104_tier1_stage2.json",
+      "log": "run106_targets_disabled_2_0_1.log"
+    },
+    {
+      "report": "disabled106/targets104_tier2_stage2.json",
+      "log": "run106_targets_disabled_2_0_2.log"
+    },
+    {
+      "report": "disabled106/sweeps102_stage3.json",
+      "log": "run106_sweeps_disabled_3_0_0.log"
+    },
+    {
+      "report": "disabled106/targets104_tier0_stage3.json",
+      "log": "run106_targets_disabled_3_0_0.log"
+    },
+    {
+      "report": "disabled106/targets104_tier1_stage3.json",
+      "log": "run106_targets_disabled_3_0_1.log"
+    },
+    {
+      "report": "disabled106/targets104_tier2_stage3.json",
+      "log": "run106_targets_disabled_3_0_2.log"
+    },
+    {
+      "report": "disabled106/sweeps102_stage4.json",
+      "log": "run106_sweeps_disabled_4_0_0.log"
+    },
+    {
+      "report": "disabled106/targets104_tier0_stage4.json",
+      "log": "run106_targets_disabled_4_0_0.log"
+    },
+    {
+      "report": "disabled106/targets104_tier1_stage4.json",
+      "log": "run106_targets_disabled_4_0_1.log"
+    },
+    {
+      "report": "disabled106/targets104_tier2_stage4.json",
+      "log": "run106_targets_disabled_4_0_2.log"
+    },
+    {
+      "report": "disabled106/sweeps102_stage5.json",
+      "log": "run106_sweeps_disabled_5_0_0.log"
+    },
+    {
+      "report": "disabled106/targets104_tier0_stage5.json",
+      "log": "run106_targets_disabled_5_0_0.log"
+    },
+    {
+      "report": "disabled106/targets104_tier1_stage5.json",
+      "log": "run106_targets_disabled_5_0_1.log"
+    },
+    {
+      "report": "disabled106/targets104_tier2_stage5.json",
+      "log": "run106_targets_disabled_5_0_2.log"
+    },
+    {
+      "report": "disabled106/sweeps102_stage6.json",
+      "log": "run106_sweeps_disabled_6_0_0.log"
+    },
+    {
+      "report": "disabled106/targets104_tier0_stage6.json",
+      "log": "run106_targets_disabled_6_0_0.log"
+    },
+    {
+      "report": "disabled106/targets104_tier1_stage6.json",
+      "log": "run106_targets_disabled_6_0_1.log"
+    },
+    {
+      "report": "disabled106/targets104_tier2_stage6.json",
+      "log": "run106_targets_disabled_6_0_2.log"
+    },
+    {
+      "report": "disabled106/sweeps102_stage6_form.json",
+      "log": "run106_sweeps_disabled_6_1_0.log"
+    },
+    {
+      "report": "disabled106/targets104_tier0_stage6_form.json",
+      "log": "run106_targets_disabled_6_1_0.log"
+    },
+    {
+      "report": "disabled106/targets104_tier1_stage6_form.json",
+      "log": "run106_targets_disabled_6_1_1.log"
+    },
+    {
+      "report": "disabled106/targets104_tier2_stage6_form.json",
+      "log": "run106_targets_disabled_6_1_2.log"
+    },
+    {
+      "report": "max106/sweeps102_stage0.json",
+      "log": "run106_sweeps_max_0_0_0.log"
+    },
+    {
+      "report": "max106/targets104_tier0_stage0.json",
+      "log": "run106_targets_max_0_0_0.log"
+    },
+    {
+      "report": "max106/targets104_tier1_stage0.json",
+      "log": "run106_targets_max_0_0_1.log"
+    },
+    {
+      "report": "max106/targets104_tier2_stage0.json",
+      "log": "run106_targets_max_0_0_2.log"
+    },
+    {
+      "report": "max106/sweeps102_stage1.json",
+      "log": "run106_sweeps_max_1_0_0.log"
+    },
+    {
+      "report": "max106/targets104_tier0_stage1.json",
+      "log": "run106_targets_max_1_0_0.log"
+    },
+    {
+      "report": "max106/targets104_tier1_stage1.json",
+      "log": "run106_targets_max_1_0_1.log"
+    },
+    {
+      "report": "max106/targets104_tier2_stage1.json",
+      "log": "run106_targets_max_1_0_2.log"
+    },
+    {
+      "report": "max106/sweeps102_stage2.json",
+      "log": "run106_sweeps_max_2_0_0.log"
+    },
+    {
+      "report": "max106/targets104_tier0_stage2.json",
+      "log": "run106_targets_max_2_0_0.log"
+    },
+    {
+      "report": "max106/targets104_tier1_stage2.json",
+      "log": "run106_targets_max_2_0_1.log"
+    },
+    {
+      "report": "max106/targets104_tier2_stage2.json",
+      "log": "run106_targets_max_2_0_2.log"
+    },
+    {
+      "report": "max106/sweeps102_stage3.json",
+      "log": "run106_sweeps_max_3_0_0.log"
+    },
+    {
+      "report": "max106/targets104_tier0_stage3.json",
+      "log": "run106_targets_max_3_0_0.log"
+    },
+    {
+      "report": "max106/targets104_tier1_stage3.json",
+      "log": "run106_targets_max_3_0_1.log"
+    },
+    {
+      "report": "max106/targets104_tier2_stage3.json",
+      "log": "run106_targets_max_3_0_2.log"
+    },
+    {
+      "report": "max106/sweeps102_stage4.json",
+      "log": "run106_sweeps_max_4_0_0.log"
+    },
+    {
+      "report": "max106/targets104_tier0_stage4.json",
+      "log": "run106_targets_max_4_0_0.log"
+    },
+    {
+      "report": "max106/targets104_tier1_stage4.json",
+      "log": "run106_targets_max_4_0_1.log"
+    },
+    {
+      "report": "max106/targets104_tier2_stage4.json",
+      "log": "run106_targets_max_4_0_2.log"
+    },
+    {
+      "report": "max106/sweeps102_stage5.json",
+      "log": "run106_sweeps_max_5_0_0.log"
+    },
+    {
+      "report": "max106/targets104_tier0_stage5.json",
+      "log": "run106_targets_max_5_0_0.log"
+    },
+    {
+      "report": "max106/targets104_tier1_stage5.json",
+      "log": "run106_targets_max_5_0_1.log"
+    },
+    {
+      "report": "max106/targets104_tier2_stage5.json",
+      "log": "run106_targets_max_5_0_2.log"
+    },
+    {
+      "report": "max106/sweeps102_stage6.json",
+      "log": "run106_sweeps_max_6_0_0.log"
+    },
+    {
+      "report": "max106/targets104_tier0_stage6.json",
+      "log": "run106_targets_max_6_0_0.log"
+    },
+    {
+      "report": "max106/targets104_tier1_stage6.json",
+      "log": "run106_targets_max_6_0_1.log"
+    },
+    {
+      "report": "max106/targets104_tier2_stage6.json",
+      "log": "run106_targets_max_6_0_2.log"
+    },
+    {
+      "report": "max106/sweeps102_stage6_form.json",
+      "log": "run106_sweeps_max_6_1_0.log"
+    },
+    {
+      "report": "max106/targets104_tier0_stage6_form.json",
+      "log": "run106_targets_max_6_1_0.log"
+    },
+    {
+      "report": "max106/targets104_tier1_stage6_form.json",
+      "log": "run106_targets_max_6_1_1.log"
+    },
+    {
+      "report": "max106/targets104_tier2_stage6_form.json",
+      "log": "run106_targets_max_6_1_2.log"
+    },
+    {
+      "report": "disabled106/animation100.json",
+      "log": "run106_animation100_disabled.log"
+    },
+    {
+      "report": "max106/animation100.json",
+      "log": "run106_animation100_max.log"
+    },
+    {
+      "report": "disabled106/exhaust103.json",
+      "log": "run106_exhaust103_disabled.log"
+    },
+    {
+      "report": "max106/exhaust103.json",
+      "log": "run106_exhaust103_max.log"
+    },
+    {
+      "report": "disabled106/reload103.json",
+      "log": "run106_reload103_disabled.log"
+    },
+    {
+      "report": "max106/reload103.json",
+      "log": "run106_reload103_max.log"
+    },
+    {
+      "report": "disabled106/flying103.json",
+      "log": "run106_flying103_disabled.log"
+    },
+    {
+      "report": "max106/flying103.json",
+      "log": "run106_flying103_max.log"
+    },
+    {
+      "report": "disabled106/water103.json",
+      "log": "run106_water103_disabled.log"
+    },
+    {
+      "report": "max106/water103.json",
+      "log": "run106_water103_max.log"
+    },
+    {
+      "report": "disabled106/wreck103.json",
+      "log": "run106_wreck103_disabled.log"
+    },
+    {
+      "report": "max106/wreck103.json",
+      "log": "run106_wreck103_max.log"
+    },
+    {
+      "report": "disabled106/hud102.json",
+      "log": "run106_hud102_disabled.log"
+    },
+    {
+      "report": "max106/hud102.json",
+      "log": "run106_hud102_max.log"
+    },
+    {
+      "report": "disabled106/mg088.json",
+      "log": "run106_mg088_disabled.log"
+    },
+    {
+      "report": "max106/mg088.json",
+      "log": "run106_mg088_max.log"
+    },
+    {
+      "report": "disabled106/water101_disabled.json",
+      "log": "run106_water101_disabled.log"
+    },
+    {
+      "report": "max106/water101_max.json",
+      "log": "run106_water101_max.log"
+    },
+    {
+      "report": "disabled106/reward104.json",
+      "log": "run106_reward104_disabled.log"
+    },
+    {
+      "report": "max106/reward104.json",
+      "log": "run106_reward104_max.log"
+    },
+    {
+      "report": "disabled106/balance103.json",
+      "log": "run106_balance103_disabled.log"
+    },
+    {
+      "report": "disabled106/layers101.json",
+      "log": "run106_layers101_disabled.log"
+    },
+    {
+      "report": "disabled106/roadlayers101.json",
+      "log": "run106_roadlayers101_disabled.log"
+    },
+    {
+      "report": "disabled106/audio088.json",
+      "log": "run106_audio088_disabled.log"
+    },
+    {
+      "report": "pickups088.json",
+      "log": "run106_pickups088_disabled.log"
+    },
+    {
+      "report": "roster100.json",
+      "log": "run106_roster100_disabled.log"
+    },
+    {
+      "report": "buckshot099.json",
+      "log": "run106_buckshot099_disabled.log"
+    },
+    {
+      "report": "disabled106/impact099.json",
+      "log": "run106_impact099_disabled.log"
+    },
+    {
+      "report": "disabled106/saves082.json",
+      "log": "run106_saves082_disabled.log"
+    },
+    {
+      "report": "disabled106/order100.json",
+      "log": "run106_order100_disabled.log"
+    },
+    {
+      "report": "disabled106/overlap100.json",
+      "log": "run106_overlap100_disabled.log"
+    },
+    {
+      "report": "art100.json",
+      "log": "run106_art100_disabled.log"
+    },
+    {
+      "report": "art103.json",
+      "log": "run106_art103_disabled.log"
+    },
+    {
+      "report": "packing102.json",
+      "log": "run106_packing102_disabled.log"
+    },
+    {
+      "report": "disabled106/performance100.json",
+      "log": "run106_bench_disabled.log"
+    },
+    {
+      "report": "light106/performance100_overclock_light.json",
+      "log": "run106_bench_light.log"
+    },
+    {
+      "report": "compatible106/performance100_overclock_compatible.json",
+      "log": "run106_bench_compatible.log"
+    },
+    {
+      "report": "max106/performance100_overclock_max.json",
+      "log": "run106_bench_max.log"
+    },
+    {
+      "report": "disabled106/entries104.json",
+      "log": "run106_entries104_disabled.log"
+    },
+    {
+      "report": "max106/entries104.json",
+      "log": "run106_entries104_max.log"
+    },
+    {
+      "report": "disabled106/scenes104.json",
+      "log": "run106_scenes104_disabled.log"
+    },
+    {
+      "report": "max106/scenes104.json",
+      "log": "run106_scenes104_max.log"
+    },
+    {
+      "report": "disabled106/logic104.json",
+      "log": "run106_logic104_disabled.log"
+    },
+    {
+      "report": "max106/logic104.json",
+      "log": "run106_logic104_max.log"
+    },
+    {
+      "report": "disabled106/placement104.json",
+      "log": "run106_placement104_disabled.log"
+    },
+    {
+      "report": "max106/placement104.json",
+      "log": "run106_placement104_max.log"
+    },
+    {
+      "report": "disabled106/terrain103.json",
+      "log": "run106_terrain103_disabled.log"
+    },
+    {
+      "report": "max106/terrain103.json",
+      "log": "run106_terrain103_max.log"
+    },
+    {
+      "report": "disabled106/lethal102.json",
+      "log": "run106_lethal102_disabled.log"
+    },
+    {
+      "report": "art104.json",
+      "log": "run106_art104_disabled.log"
+    },
+    {
+      "report": "disabled106/kernels105_rle.json",
+      "log": "run106_kernel_rle.log"
+    },
+    {
+      "report": "disabled106/kernels105_budget.json",
+      "log": "run106_kernel_budget.log"
+    },
+    {
+      "report": "disabled106/kernels105_geometry.json",
+      "log": "run106_kernel_geometry.log"
+    },
+    {
+      "report": "disabled106/kernels105_bars.json",
+      "log": "run106_kernel_bars.log"
+    },
+    {
+      "report": "disabled106/caches105.json",
+      "log": "run106_caches105_disabled.log"
+    },
+    {
+      "report": "disabled106/cost105.json",
+      "log": "run106_cost105_disabled.log"
+    },
+    {
+      "report": "disabled106/state106.json",
+      "log": "run106_state_disabled.log"
+    },
+    {
+      "report": "disabled106/feature106_badges.json",
+      "log": "run106_badges_disabled.log"
+    },
+    {
+      "report": "disabled106/feature106_points.json",
+      "log": "run106_points_disabled.log"
+    },
+    {
+      "report": "disabled106/feature106_completion.json",
+      "log": "run106_completion_disabled.log"
+    },
+    {
+      "report": "disabled106/flow106.json",
+      "log": "run106_flow106_disabled.log"
+    },
+    {
+      "report": "disabled106/format106.json",
+      "log": "run106_format106_disabled.log"
+    },
+    {
+      "report": "disabled106/visual106.json",
+      "log": "run106_visual106_disabled.log"
+    },
+    {
+      "report": "disabled106/foreground103.json",
+      "log": "run106_foreground103_disabled.log"
+    },
+    {
+      "report": "disabled106/ufo106.json",
+      "log": "run106_ufo106_disabled.log"
+    },
+    {
+      "report": "max106/state106.json",
+      "log": "run106_state_max.log"
+    },
+    {
+      "report": "max106/feature106_badges.json",
+      "log": "run106_badges_max.log"
+    },
+    {
+      "report": "max106/feature106_points.json",
+      "log": "run106_points_max.log"
+    },
+    {
+      "report": "max106/feature106_completion.json",
+      "log": "run106_completion_max.log"
+    },
+    {
+      "report": "max106/flow106.json",
+      "log": "run106_flow106_max.log"
+    },
+    {
+      "report": "max106/format106.json",
+      "log": "run106_format106_max.log"
+    },
+    {
+      "report": "max106/visual106.json",
+      "log": "run106_visual106_max.log"
+    },
+    {
+      "report": "max106/foreground103.json",
+      "log": "run106_foreground103_max.log"
+    },
+    {
+      "report": "max106/ufo106.json",
+      "log": "run106_ufo106_max.log"
+    },
+    {
+      "report": "disabled106/guide106.json",
+      "log": "run106_guide106_disabled.log"
+    },
+    {
+      "report": "disabled106/ready106.json",
+      "log": "run106_ready106_disabled.log"
+    },
+    {
+      "report": "max106/ready106.json",
+      "log": "run106_ready106_max.log"
+    },
+    {
+      "report": "disabled106/places106.json",
+      "log": "run106_places106_disabled.log"
+    }
+  ],
+  "report_groups": 142,
+  "boss_forms": 8,
+  "sweep_positions_per_form": 24,
+  "target_tiers_per_form": 3,
+  "all_tier_success_checks": 48,
+  "weighted_random_forms_tested": 8,
+  "badge_challenge_types": 3,
+  "highway_entry_kind_style_cases": 12,
+  "benchmark_cases": 44,
+  "overclock_profiles": [
+    "disabled",
+    "light",
+    "compatible",
+    "max"
+  ],
+  "display_refresh_hz": 60.0988,
+  "steady30_or60": false,
+  "native_differential_cases": 2996,
+  "native_graphics_retained_from_A": true,
+  "points_per_actual_HP": 25,
+  "ordinary_kill_bonus": 100,
+  "v9_save_migration": true,
+  "highway_projection_cases": 14135,
+  "baseline_A_ROM_SHA256": "c95dfd89cc1a602b0a4ed8f3640ebe99c8388eeb5d0e36b15cb5e9c6e790d11b",
+  "scope": "Bounded supplied-core Normal/Max scenarios, real input, actual native/PPU tests, chapter-selection integration and independent clean rebuild. Full manual campaigns and physical gun hardware not rerun."
+}

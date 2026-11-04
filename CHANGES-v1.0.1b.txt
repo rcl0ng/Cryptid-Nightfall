@@ -1,0 +1,27 @@
+CRYPTID: NIGHTFALL v1.0.1b
+
+- Replace guarded/shutter/seal badges with direct badge1 and boss-style2/3-target
+  challenges. Final target immediately awards the badge; retain500 team points.
+- Add <Level Name> Complete / Pull Trigger before the outgoing story sequence.
+- Wait for a fresh trigger after final boss-intro dialogue; remove its auto timeout.
+- Award25 points per actual HP removed to the damaging player, plus the existing
+  100-point ordinary kill bonus. Include splash and successful-target recoil;
+  clamp overkill. Show two bounded, coalesced floating score numbers.
+- Cache score popups and use native decimal score formatting to limit HUD cost.
+- Use advancing lunge feet for depth; retain projected ground depth for flyers,
+  foreground projectile/drop priority, UI visibility and scanline safety checks.
+- Remove generic cover-box graphics as well as pickup/badge objects from the
+  final n-2 viewport and boss arena. Clamp whole highway item graphics aboveHUD.
+- Load the actual small-saucer hit sample into the UFO boss's hit-effect slot.
+- Store a phase-two checkpoint after human Vesper defeat. Resuming shows the
+  correct Vesperoth body, waits for trigger, and bypasses the human fight.
+- Distinguish fresh chapter starts/restarts (full normal credits), same-attempt
+  resume (exact saved balance), and post-GameOver checkpoint retry (2solo/4co-op).
+- Save format10 preserves the entire valid format9 prefix and old boss-gate
+  balances, including zero. Older migration paths and actual badge totals remain.
+- Update the complete native sprite/level guide with regular/boss HP by difficulty,
+  points per HP, kill bonuses, badge rules and credit/checkpoint rules.
+- Preserve chapter enemy/weapon allowances, trainer rockets, HP carryover, shared
+  health pickups, five-real-shot MG bursts, reloads,24-position sweeps and recoil.
+
+Performance and QA are in the accompanying current-ROM tables and reports.
