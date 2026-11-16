@@ -1,0 +1,12 @@
+scenario,B_normal_old,Current_normal,normal_change_percent,B_max_old,Current_max
+Chapter1 field,23.04,24.34,5.64,53.19,53.69
+Chapter7 field,26.14,26.94,3.06,55.09,55.79
+"Boss, no firing",42.07,39.87,-5.23,57.09,57.09
+"Field, co-op MG",24.84,24.39,-1.81,54.64,54.54
+"Highway route, co-op Laser",20.08,21.79,8.52,47.63,49.63
+"Vesper, co-op MG",28.55,28.2,-1.23,57.09,57.04
+"Chapter6 control, no firing",23.94,24.94,4.18,55.29,55.29
+"Chapter6 control, co-op Laser",19.78,21.34,7.89,52.34,53.79
+"Chapter6 control, co-op Rocket",24.19,24.84,2.69,53.54,54.04
+"Chapter6 control, Laser + Rocket",23.24,23.54,1.29,53.34,54.74
+"Chapter6 control, co-op Shotgun",23.59,24.14,2.33,54.54,52.84

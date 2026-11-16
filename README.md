@@ -1,5 +1,112 @@
 # Cryptid: Nightfall
 
+**Latest playable build: v1.0.2 — clean score graphics, visible badge targets and a stronger Vesperoth.**
+
+[Download ROM](Cryptid_Nightfall_v1.0.2.sfc?raw=true) ·
+[Download complete source/assets ZIP](Cryptid_Nightfall_v1.0.2.zip?raw=true) ·
+[Previous v1.0.1b ROM](Cryptid_Nightfall_v1.0.1b.sfc?raw=true)
+
+- Tiny outlined **graphical score numbers** rise and expire without editing the background text map. Enemy HP bars clear when enemies leave, including while both players await revival.
+- Badge 2/3 remain visible centrally with **two/three boss-style perimeter targets**. Shoot the badge to begin; the final target collects immediately. The third badge appears later in Stage 2. All three highway badges use sprite memory without overwriting the sky map.
+- Every section ends with **Level Name / Stage 1, Stage 2 or Boss Name / Complete**, then waits for a fresh trigger. Highway completion uses a static closing road view. **Pull / Trigger** sits between the weapon HUD blocks whenever it advances a HUD page.
+- Both agents can answer **Lost A Credit** with the responsive direct reload shortcut. Fresh-edge and once-only credit handling remain.
+- **Vesperoth's opaque rectangle is removed.** His native idle height is 93 pixels versus Vesper's 82, with transparent margins and matching morph, recoil and sweep handoffs. Shorter gaps and extra projectiles increase ordinary attack pressure; HP and player damage are unchanged.
+- Boss fireballs have four frontal red/orange/yellow/white flame cels. Regular enemy blue fireballs and UFO rings retain their artwork.
+
+Five-shot MG bursts, reloads, shared health pickups and HP carryover, enemy/weapon
+chapter rules, trainer rockets, final-viewport box removal, weighted boss targets,
+24-position sweeps, painful recoil and actual-badge endings carry forward.
+Between-form checkpoint and exact saved-credit rules are unchanged. The ROM is **6 MiB**.
+
+Completed gameplay updates/sec on the supplied core:
+
+| Scenario | v1.0.1b Normal | v1.0.2 Normal | v1.0.2 Max |
+|---|---:|---:|---:|
+| Chapter 1 field | 23.04 | 24.34 | 53.69 |
+| Chapter 7 field | 26.14 | 26.94 | 55.79 |
+| Boss, no firing | 42.07 | 39.87 | 57.09 |
+| Field, co-op MG | 24.84 | 24.39 | 54.54 |
+| Human Vesper, co-op MG | 28.55 | 28.20 | 57.04 |
+| Chapter 6 control, co-op Laser | 19.78 | 21.34 | 53.79 |
+
+Bounded scenario averages, with different encounter traces rather than identical
+replays or guaranteed minimums. Some cases are slower and remain in the tables.
+Normal timing does **not** reach steady 30 or 60 gameplay updates/sec. Display
+refresh remains 60.0988 Hz. Max increases the emulated CPU budget and is separate.
+The historical final-boss MG scenario is **human Vesper**; the guide and comparison
+include separate actual Vesperoth full/low-HP attack counts and throughput.
+
+[Direct B/current comparison (PDF)](PERFORMANCE-COMPARISON-v1.0.2.pdf) ·
+[Comparison table](PERFORMANCE-COMPARISON-v1.0.2.md) ·
+[Full v0.9.8–current history/chart PDF](PERFORMANCE-TABLES-v1.0.2.pdf) ·
+[Normal/Light/Compatible/Max PDF](OVERCLOCK-BENCHMARKS-v1.0.2.pdf) ·
+[Benchmark CSV](overclock-benchmarks-v1.0.2.csv)
+
+**149 current-ROM report groups pass.** All eight boss forms, all 24 sweep
+positions and three target tiers pass at Normal/Max. New checks cover all 21 badges,
+actual compact badge/arc pixels, graphical score cleanup, field/highway completion,
+both direct revives, Vesperoth pressure including Veteran low HP, and all four
+frontal flame cels. Closed MG/reload, depth, rosters, shared health, save/credits,
+UFO sound/wreck, guard/collapse/morph and chapter-select ending checks remain.
+All 44 benchmark cases have zero late DMA, PPU overflow or late road commits.
+
+The independent clean rebuild is byte-identical; **1,715 build inputs** match
+the source ZIP, which passes CRC and every extracted-byte comparison. Tests use
+the supplied core's **Wiimote IR Justifier + Gamepad** / **Wiimote IR Justifier
+(Player 2)** callback pair. Physical Wiimotes/vJoy/VirtualHere/RetroBat networking
+and complete manual campaigns were unavailable.
+
+[Changes](CHANGES-v1.0.2.txt) · [QA scope](QA-v1.0.2.txt) ·
+[107-page native sprite/animation/weapon/HP/points guide](SPRITE-AND-LEVEL-GUIDE-v1.0.2.pdf) ·
+[Weapon/enemy chapter rules](CHAPTER-RULES-v1.0.2.md)
+
+**Back up your `.srm`**, then copy/rename it to `Cryptid_Nightfall_v1.0.2.srm`.
+Battery-save format 10 remains compatible with v1.0.1b; format 9 migration remains.
+Keep separate old saves for older ROMs. Earlier-ROM savestates are incompatible;
+use battery saves/checkpoints. Keep B and v1.0.2 as separate ROMs for comparison.
+
+Files in the repository root:
+
+```text
+Cryptid_Nightfall_v1.0.2.sfc
+Cryptid_Nightfall_v1.0.2.zip
+CHANGES-v1.0.2.txt
+QA-v1.0.2.txt, QA-v1.0.2.json
+CHAPTER-RULES-v1.0.2.md
+SPRITE-AND-LEVEL-GUIDE-v1.0.2.pdf
+PERFORMANCE-COMPARISON-v1.0.2.pdf
+PERFORMANCE-TABLES-v1.0.2.pdf
+OVERCLOCK-BENCHMARKS-v1.0.2.pdf
+```
+
+The complete source ZIP preserves the project tree:
+
+```text
+Cryptid_Nightfall_v1.0.2/
+  Cryptid_Nightfall_v1.0.2.sfc, Cryptid_Nightfall_v1.0.2.sym
+  Makefile, hdr.asm, README.txt, QA.txt, SHA256SUMS.txt
+  src/                  Gameplay, renderer/depth/HUD, native kernels and audio
+  assets/approved100/   Canonical enemy/boss poses
+  assets/approved102/   Huge 24-position sweeps and packing provenance
+  assets/approved103/   Recoil and boss target semicircles
+  assets/approved104/   Guard/collapse repairs and provenance
+  assets/approved107/   Vesperoth transparency/size conversion provenance
+  assets/               Linked native graphics, masks, palettes and soundbank
+  tools/                Conversion, documentation, clean rebuild and packaging
+  qa/                   Tests, runners, matching reports/logs/screenshots
+    baseline107/        Previous B benchmark/pressure evidence
+    disabled107/        Normal timing, native and new-feature checks
+    light107/, compatible107/, max107/
+  ...                   Current PDFs, chapter rules, credits and history
+```
+
+Build with the [official PVSnesLib 4.6.0 Linux binaries](https://github.com/alekmaul/pvsneslib/releases/download/4.6.0/pvsneslib_460_64b_linux_release.zip).
+[Checksums](SHA256SUMS.txt) · [Package verification](PACKAGE-v1.0.2.json) ·
+[Clean rebuild input manifest](REBUILD-v1.0.2.json)
+
+<details>
+<summary>Previous builds and archived release notes</summary>
+
 **Latest playable build: v1.0.1b — badge targets, damage points and Vesperoth checkpoint.**
 
 [Download ROM](Cryptid_Nightfall_v1.0.1b.sfc?raw=true) ·
@@ -1326,6 +1433,8 @@ Use SRAM to upgrade rather than an older ROM's emulator save state.
 [Previous v0.9.0 ZIP](https://github.com/rcl0ng/Cryptid-Nightfall/raw/refs/heads/main/Cryptid_Nightfall_v0.9.0.zip)
 
 ZIP checksums: [SHA256SUMS.txt](SHA256SUMS.txt).
+
+</details>
 
 </details>
 

@@ -1,0 +1,39 @@
+CRYPTID: NIGHTFALL v1.0.2
+
+- Replace floating score text with tiny outlined graphical digits. Each player has
+  a bounded coalesced popup which rises and expires. No score text/underlay writes
+  to the world map; enemy bars also clear while both players await revival.
+- Keep badge 2/3 visible centrally, with two/three boss-style perimeter targets.
+  Final target immediately collects. Late Stage 2 third badge placement. Compact
+  sprite-only arc graphics prevent highway badge writes into Mode 7 sky memory.
+- Every section gets Level Name / Stage 1, Stage 2 or Boss Name / Complete, then
+  a fresh-trigger gate. Highway uses a static closing road view for readable text.
+- Center Pull / Trigger in the bottom HUD whenever a trigger advances a HUD page.
+- Read latched gun input before target publication bookkeeping can cross the
+  display-frame boundary. Four-target challenges no longer mistake aimed shots
+  for offscreen reloads. Both existing fast reload shortcuts remain.
+- Both players' Lost A Credit screens accept the direct reload shortcut promptly,
+  with fresh-edge and once-only credit handling retained.
+- Remove Vesperoth's opaque backdrop and increase his native idle height from
+  81 to 93 pixels (Vesper 82). Apply transparent margins and matching size to
+  movement/casts, recoil, morph endpoint and 24-position sweep handoffs.
+- Increase only Vesperoth's ordinary attack pressure: shorter idle/recovery,
+  faster casts, two projectiles per cast and a third below half HP. Clamp Veteran
+  low-HP timing to prevent unsigned wrap and a stalled attack cycle. No HP buff.
+- Animate boss fireballs with four frontal red/orange/yellow/white flame cels.
+  Regular enemy blue fireballs and UFO rings retain their original art.
+- Publish coherent cutscene/arena frames earlier in VBlank so the Normal-speed
+  UFO boss cannot remain blank while offscreen input appears to reload.
+- Preserve native sprite admission/scanline limits, bounded DMA and scene holds.
+  Score and badge uploads yield to pending road graphics. No global update cap.
+- Retain five-shot MG behavior, responsive reloads, shared healing and HP carryover,
+  chapter weapon/enemy rosters, trainer rockets, final viewport box removal,
+  weighted boss challenges/recoil and actual-badge endings. Between-form checkpoint,
+  exact saved credits and the explicit post-GameOver retry allowance are unchanged.
+- Battery-save format remains 10; v1.0.1b .srm files remain compatible. Back up and
+  copy/rename to the new ROM basename. Prior-ROM savestates are incompatible.
+- Updated full native sprite/weapon/enemy guide with HP and points, actual new UI
+  captures, Vesperoth pressure results, historical update tables from v0.9.8 and
+  four-profile CPU benchmarks. Normal and Max are always reported separately.
+
+Verification: see QA.txt and qa/current107.json for exact-ROM evidence and limits.

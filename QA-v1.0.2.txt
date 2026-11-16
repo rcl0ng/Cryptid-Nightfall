@@ -1,0 +1,82 @@
+Cryptid: Nightfall v1.0.2 - verification scope
+
+Authoritative final-ROM evidence: qa/current107.json. Every listed JSON report
+must match the shipped ROM SHA256 and have a clean passing companion log.
+Stale inherited reports are excluded from this manifest and the source package.
+
+Supplied snes9x_ir_gun Linux core SHA256:
+a7995f01a20fd7a54ded76cb653e9490fb32d5a0288b9642f832e978c03e6d27
+Read-only timing/PPU observation and an isolated QA-call trampoline are enabled.
+Normal emulator timing is retained. Controller callbacks use P1 device 5633 and
+P2 device 5889 (HYBRID=1). Physical Wiimotes, vJoy, VirtualHere networking and
+RetroBat hardware were unavailable.
+
+Final-ROM checks:
+- All 8 boss forms, 24 sweep positions, atomic body restoration, Normal/Max.
+- All 3 weighted target tiers per form with the5633/5889 device pair: 48
+  success/recoil checks, pause/timers,
+  once-only damage, backgrounds, crosshairs and safe publication. Target-success
+  presses/releases span alternating Justifier samples; deadline checks remain
+  separate from this hit-progression fixture. Onscreen target presses must not
+  enter reload after transient position-latch loss.
+- All 21 badges via real trigger input: direct/2/3 targets, immediate final-target
+  collection, timeout behavior, late third placement and intact highway sky map.
+  Exact native central badge and compact arc pixels checked in field/highway.
+- Graphical score packing, 134 numeric format cases, actual sustained co-op fire,
+  zero BG score writes/trails, popup expiry and HP-bar cleanup. Native sprite
+  budgeting remains in force; scores use already budgeted native OBJ slots.
+- Stage 1, Stage 2 and boss completion cards in field/highway, static road view,
+  fresh-trigger gates, centered prompt and intro wait for every ordinary boss.
+- Actual projectile death and direct-reload revive for each player; once-only
+  credit spend and identical responsive shortcut handling.
+- Vesperoth full/low-HP pressure at Normal/Max, balanced player targeting, unchanged
+  maximum HP, and a separate Veteran low-HP attack-cycle check. All four frontal
+  boss flame cels publish to actual VRAM and use the warm palette.
+- Native Vesperoth transparency, increased size, 85 pose/packing checks and exact
+  morph/sweep handoffs. Strict allowlist preserves all unrelated native artwork.
+- 72 credit-intent cases, real menu Resume vs fresh chapter vs post-GameOver retry,
+  saved zero credits, format 9 -> 10 migration, older migration paths, persistent
+  between-form checkpoint and real reset/menu resume into Vesperoth's body.
+- HP/points read from the linked ROM; both-player nonlethal/kill/overkill scoring.
+- 14,135 highway projection cases, final viewport box maps, above-HUD items,
+  foreground drops/flashes, flying/lunge depth and boss dialogue ordering.
+- Small saucer/UFO hit sample paths and captured PCM comparison, Normal/Max.
+- MG exhaustion and five bullets/ammo/audio, reloads, enemy/weapon chapter rosters,
+  shared health/carryover, water only on 3-1, UFO wreck smoke, guards, collapse,
+  morph, chapter-select badge endings and all-seven-chapter scene publication.
+- 2,996 native/reference kernel cases and 260 cache/HUD/WRAM safeguard cases.
+- 44 benchmark scenarios across Normal/Light/Compatible/Max, each requiring zero
+  late DMA, PPU range/time overflow and late road commits.
+- Selected actual screenshots reviewed for badge layout, score/HP cleanup,
+  highway completion, frontal fire, Vesperoth size/backdrop and intro layering.
+- Independent byte-identical clean build with official PVSnesLib 4.6.0 binaries:
+  qa/rebuild107.json. Package CRC and every extracted byte verified before upload.
+
+Reproduce with CORE_PATH pointing to the supplied instrumented core:
+python3 qa/run107_batch.py regress
+python3 qa/run107_batch.py sweeps
+python3 qa/run107_batch.py targets
+python3 qa/run107_batch.py bench
+python3 qa/run107_new.py
+python3 qa/run107_finalextras.py
+python3 qa/run107_preserved.py
+python3 qa/run107_focus.py
+python3 qa/run107_extra.py
+python3 qa/run107_kernels.py
+python3 qa/art107.py
+python3 tools/manifest107.py
+PVSNESLIB_HOME=/path/to/official/pvsneslib python3 tools/rebuild107.py
+art107.py requires the archived v1.0.1b assets in its sibling source folder for
+its unchanged-art comparison. All runtime tests use this ROM and its symbols.
+
+The previous Normal baseline was rebuilt byte-identically from v1.0.1b with the
+same official SDK, and all 11 baseline rates reproduced exactly with this core.
+Archived B Max rates remain identified as archived in comparison evidence.
+Historical final_boss_coop_machinegun means human Vesper; actual Vesperoth has
+separate ordinary-attack counts and throughput. Target challenges are disabled
+only in that isolated pressure fixture, with invulnerable agents and no firing.
+These are bounded automated scenarios and selected visual checks, not complete
+manual campaigns or physical-gun/network certification. Rates are averages with
+different encounter traces, not guaranteed minimums. Display refresh remains
+60.0988 Hz. Normal SNES timing is not steady 30/60 gameplay updates/sec; Max CPU
+overclock is separate. Slower cases remain visible in the published tables.
