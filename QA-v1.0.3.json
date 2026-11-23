@@ -1,0 +1,686 @@
+{
+  "version": "1.0.3",
+  "ROM_SHA256": "74965b3ea8e4c8bdd1ee5574dfa52edcc099a653a14225de58804854b0483c36",
+  "core_binary_SHA256": "a7995f01a20fd7a54ded76cb653e9490fb32d5a0288b9642f832e978c03e6d27",
+  "passed_reports": [
+    {
+      "report": "disabled108/sweeps102_stage0.json",
+      "log": "run108_sweeps_disabled_0_0_0.log"
+    },
+    {
+      "report": "disabled108/targets104_tier0_stage0.json",
+      "log": "run108_targets_disabled_0_0_0.log"
+    },
+    {
+      "report": "disabled108/targets104_tier1_stage0.json",
+      "log": "run108_targets_disabled_0_0_1.log"
+    },
+    {
+      "report": "disabled108/targets104_tier2_stage0.json",
+      "log": "run108_targets_disabled_0_0_2.log"
+    },
+    {
+      "report": "disabled108/sweeps102_stage1.json",
+      "log": "run108_sweeps_disabled_1_0_0.log"
+    },
+    {
+      "report": "disabled108/targets104_tier0_stage1.json",
+      "log": "run108_targets_disabled_1_0_0.log"
+    },
+    {
+      "report": "disabled108/targets104_tier1_stage1.json",
+      "log": "run108_targets_disabled_1_0_1.log"
+    },
+    {
+      "report": "disabled108/targets104_tier2_stage1.json",
+      "log": "run108_targets_disabled_1_0_2.log"
+    },
+    {
+      "report": "disabled108/sweeps102_stage2.json",
+      "log": "run108_sweeps_disabled_2_0_0.log"
+    },
+    {
+      "report": "disabled108/targets104_tier0_stage2.json",
+      "log": "run108_targets_disabled_2_0_0.log"
+    },
+    {
+      "report": "disabled108/targets104_tier1_stage2.json",
+      "log": "run108_targets_disabled_2_0_1.log"
+    },
+    {
+      "report": "disabled108/targets104_tier2_stage2.json",
+      "log": "run108_targets_disabled_2_0_2.log"
+    },
+    {
+      "report": "disabled108/sweeps102_stage3.json",
+      "log": "run108_sweeps_disabled_3_0_0.log"
+    },
+    {
+      "report": "disabled108/targets104_tier0_stage3.json",
+      "log": "run108_targets_disabled_3_0_0.log"
+    },
+    {
+      "report": "disabled108/targets104_tier1_stage3.json",
+      "log": "run108_targets_disabled_3_0_1.log"
+    },
+    {
+      "report": "disabled108/targets104_tier2_stage3.json",
+      "log": "run108_targets_disabled_3_0_2.log"
+    },
+    {
+      "report": "disabled108/sweeps102_stage4.json",
+      "log": "run108_sweeps_disabled_4_0_0.log"
+    },
+    {
+      "report": "disabled108/targets104_tier0_stage4.json",
+      "log": "run108_targets_disabled_4_0_0.log"
+    },
+    {
+      "report": "disabled108/targets104_tier1_stage4.json",
+      "log": "run108_targets_disabled_4_0_1.log"
+    },
+    {
+      "report": "disabled108/targets104_tier2_stage4.json",
+      "log": "run108_targets_disabled_4_0_2.log"
+    },
+    {
+      "report": "disabled108/sweeps102_stage5.json",
+      "log": "run108_sweeps_disabled_5_0_0.log"
+    },
+    {
+      "report": "disabled108/targets104_tier0_stage5.json",
+      "log": "run108_targets_disabled_5_0_0.log"
+    },
+    {
+      "report": "disabled108/targets104_tier1_stage5.json",
+      "log": "run108_targets_disabled_5_0_1.log"
+    },
+    {
+      "report": "disabled108/targets104_tier2_stage5.json",
+      "log": "run108_targets_disabled_5_0_2.log"
+    },
+    {
+      "report": "disabled108/sweeps102_stage6.json",
+      "log": "run108_sweeps_disabled_6_0_0.log"
+    },
+    {
+      "report": "disabled108/targets104_tier0_stage6.json",
+      "log": "run108_targets_disabled_6_0_0.log"
+    },
+    {
+      "report": "disabled108/targets104_tier1_stage6.json",
+      "log": "run108_targets_disabled_6_0_1.log"
+    },
+    {
+      "report": "disabled108/targets104_tier2_stage6.json",
+      "log": "run108_targets_disabled_6_0_2.log"
+    },
+    {
+      "report": "disabled108/sweeps102_stage6_form.json",
+      "log": "run108_sweeps_disabled_6_1_0.log"
+    },
+    {
+      "report": "disabled108/targets104_tier0_stage6_form.json",
+      "log": "run108_targets_disabled_6_1_0.log"
+    },
+    {
+      "report": "disabled108/targets104_tier1_stage6_form.json",
+      "log": "run108_targets_disabled_6_1_1.log"
+    },
+    {
+      "report": "disabled108/targets104_tier2_stage6_form.json",
+      "log": "run108_targets_disabled_6_1_2.log"
+    },
+    {
+      "report": "max108/sweeps102_stage0.json",
+      "log": "run108_sweeps_max_0_0_0.log"
+    },
+    {
+      "report": "max108/targets104_tier0_stage0.json",
+      "log": "run108_targets_max_0_0_0.log"
+    },
+    {
+      "report": "max108/targets104_tier1_stage0.json",
+      "log": "run108_targets_max_0_0_1.log"
+    },
+    {
+      "report": "max108/targets104_tier2_stage0.json",
+      "log": "run108_targets_max_0_0_2.log"
+    },
+    {
+      "report": "max108/sweeps102_stage1.json",
+      "log": "run108_sweeps_max_1_0_0.log"
+    },
+    {
+      "report": "max108/targets104_tier0_stage1.json",
+      "log": "run108_targets_max_1_0_0.log"
+    },
+    {
+      "report": "max108/targets104_tier1_stage1.json",
+      "log": "run108_targets_max_1_0_1.log"
+    },
+    {
+      "report": "max108/targets104_tier2_stage1.json",
+      "log": "run108_targets_max_1_0_2.log"
+    },
+    {
+      "report": "max108/sweeps102_stage2.json",
+      "log": "run108_sweeps_max_2_0_0.log"
+    },
+    {
+      "report": "max108/targets104_tier0_stage2.json",
+      "log": "run108_targets_max_2_0_0.log"
+    },
+    {
+      "report": "max108/targets104_tier1_stage2.json",
+      "log": "run108_targets_max_2_0_1.log"
+    },
+    {
+      "report": "max108/targets104_tier2_stage2.json",
+      "log": "run108_targets_max_2_0_2.log"
+    },
+    {
+      "report": "max108/sweeps102_stage3.json",
+      "log": "run108_sweeps_max_3_0_0.log"
+    },
+    {
+      "report": "max108/targets104_tier0_stage3.json",
+      "log": "run108_targets_max_3_0_0.log"
+    },
+    {
+      "report": "max108/targets104_tier1_stage3.json",
+      "log": "run108_targets_max_3_0_1.log"
+    },
+    {
+      "report": "max108/targets104_tier2_stage3.json",
+      "log": "run108_targets_max_3_0_2.log"
+    },
+    {
+      "report": "max108/sweeps102_stage4.json",
+      "log": "run108_sweeps_max_4_0_0.log"
+    },
+    {
+      "report": "max108/targets104_tier0_stage4.json",
+      "log": "run108_targets_max_4_0_0.log"
+    },
+    {
+      "report": "max108/targets104_tier1_stage4.json",
+      "log": "run108_targets_max_4_0_1.log"
+    },
+    {
+      "report": "max108/targets104_tier2_stage4.json",
+      "log": "run108_targets_max_4_0_2.log"
+    },
+    {
+      "report": "max108/sweeps102_stage5.json",
+      "log": "run108_sweeps_max_5_0_0.log"
+    },
+    {
+      "report": "max108/targets104_tier0_stage5.json",
+      "log": "run108_targets_max_5_0_0.log"
+    },
+    {
+      "report": "max108/targets104_tier1_stage5.json",
+      "log": "run108_targets_max_5_0_1.log"
+    },
+    {
+      "report": "max108/targets104_tier2_stage5.json",
+      "log": "run108_targets_max_5_0_2.log"
+    },
+    {
+      "report": "max108/sweeps102_stage6.json",
+      "log": "run108_sweeps_max_6_0_0.log"
+    },
+    {
+      "report": "max108/targets104_tier0_stage6.json",
+      "log": "run108_targets_max_6_0_0.log"
+    },
+    {
+      "report": "max108/targets104_tier1_stage6.json",
+      "log": "run108_targets_max_6_0_1.log"
+    },
+    {
+      "report": "max108/targets104_tier2_stage6.json",
+      "log": "run108_targets_max_6_0_2.log"
+    },
+    {
+      "report": "max108/sweeps102_stage6_form.json",
+      "log": "run108_sweeps_max_6_1_0.log"
+    },
+    {
+      "report": "max108/targets104_tier0_stage6_form.json",
+      "log": "run108_targets_max_6_1_0.log"
+    },
+    {
+      "report": "max108/targets104_tier1_stage6_form.json",
+      "log": "run108_targets_max_6_1_1.log"
+    },
+    {
+      "report": "max108/targets104_tier2_stage6_form.json",
+      "log": "run108_targets_max_6_1_2.log"
+    },
+    {
+      "report": "disabled108/animation100.json",
+      "log": "run108_animation100_disabled.log"
+    },
+    {
+      "report": "max108/animation100.json",
+      "log": "run108_animation100_max.log"
+    },
+    {
+      "report": "disabled108/exhaust103.json",
+      "log": "run108_exhaust103_disabled.log"
+    },
+    {
+      "report": "max108/exhaust103.json",
+      "log": "run108_exhaust103_max.log"
+    },
+    {
+      "report": "disabled108/reload103.json",
+      "log": "run108_reload103_disabled.log"
+    },
+    {
+      "report": "max108/reload103.json",
+      "log": "run108_reload103_max.log"
+    },
+    {
+      "report": "disabled108/flying103.json",
+      "log": "run108_flying103_disabled.log"
+    },
+    {
+      "report": "max108/flying103.json",
+      "log": "run108_flying103_max.log"
+    },
+    {
+      "report": "disabled108/water103.json",
+      "log": "run108_water103_disabled.log"
+    },
+    {
+      "report": "max108/water103.json",
+      "log": "run108_water103_max.log"
+    },
+    {
+      "report": "disabled108/wreck103.json",
+      "log": "run108_wreck103_disabled.log"
+    },
+    {
+      "report": "max108/wreck103.json",
+      "log": "run108_wreck103_max.log"
+    },
+    {
+      "report": "disabled108/hud102.json",
+      "log": "run108_hud102_disabled.log"
+    },
+    {
+      "report": "max108/hud102.json",
+      "log": "run108_hud102_max.log"
+    },
+    {
+      "report": "disabled108/mg088.json",
+      "log": "run108_mg088_disabled.log"
+    },
+    {
+      "report": "max108/mg088.json",
+      "log": "run108_mg088_max.log"
+    },
+    {
+      "report": "disabled108/water101_disabled.json",
+      "log": "run108_water101_disabled.log"
+    },
+    {
+      "report": "max108/water101_max.json",
+      "log": "run108_water101_max.log"
+    },
+    {
+      "report": "disabled108/reward104.json",
+      "log": "run108_reward104_disabled.log"
+    },
+    {
+      "report": "max108/reward104.json",
+      "log": "run108_reward104_max.log"
+    },
+    {
+      "report": "disabled108/balance103.json",
+      "log": "run108_balance103_disabled.log"
+    },
+    {
+      "report": "disabled108/layers101.json",
+      "log": "run108_layers101_disabled.log"
+    },
+    {
+      "report": "disabled108/roadlayers101.json",
+      "log": "run108_roadlayers101_disabled.log"
+    },
+    {
+      "report": "disabled108/audio088.json",
+      "log": "run108_audio088_disabled.log"
+    },
+    {
+      "report": "pickups088.json",
+      "log": "run108_pickups088_disabled.log"
+    },
+    {
+      "report": "roster100.json",
+      "log": "run108_roster100_disabled.log"
+    },
+    {
+      "report": "buckshot099.json",
+      "log": "run108_buckshot099_disabled.log"
+    },
+    {
+      "report": "disabled108/impact099.json",
+      "log": "run108_impact099_disabled.log"
+    },
+    {
+      "report": "disabled108/saves082.json",
+      "log": "run108_saves082_disabled.log"
+    },
+    {
+      "report": "disabled108/order100.json",
+      "log": "run108_order100_disabled.log"
+    },
+    {
+      "report": "disabled108/overlap100.json",
+      "log": "run108_overlap100_disabled.log"
+    },
+    {
+      "report": "art100.json",
+      "log": "run108_art100_disabled.log"
+    },
+    {
+      "report": "art103.json",
+      "log": "run108_art103_disabled.log"
+    },
+    {
+      "report": "packing102.json",
+      "log": "run108_packing102_disabled.log"
+    },
+    {
+      "report": "disabled108/performance100.json",
+      "log": "run108_bench_disabled.log"
+    },
+    {
+      "report": "light108/performance100_overclock_light.json",
+      "log": "run108_bench_light.log"
+    },
+    {
+      "report": "compatible108/performance100_overclock_compatible.json",
+      "log": "run108_bench_compatible.log"
+    },
+    {
+      "report": "max108/performance100_overclock_max.json",
+      "log": "run108_bench_max.log"
+    },
+    {
+      "report": "disabled108/entries104.json",
+      "log": "run108_entries104_disabled.log"
+    },
+    {
+      "report": "max108/entries104.json",
+      "log": "run108_entries104_max.log"
+    },
+    {
+      "report": "disabled108/scenes104.json",
+      "log": "run108_scenes104_disabled.log"
+    },
+    {
+      "report": "max108/scenes104.json",
+      "log": "run108_scenes104_max.log"
+    },
+    {
+      "report": "disabled108/logic104.json",
+      "log": "run108_logic104_disabled.log"
+    },
+    {
+      "report": "max108/logic104.json",
+      "log": "run108_logic104_max.log"
+    },
+    {
+      "report": "disabled108/placement104.json",
+      "log": "run108_placement104_disabled.log"
+    },
+    {
+      "report": "max108/placement104.json",
+      "log": "run108_placement104_max.log"
+    },
+    {
+      "report": "disabled108/terrain103.json",
+      "log": "run108_terrain103_disabled.log"
+    },
+    {
+      "report": "max108/terrain103.json",
+      "log": "run108_terrain103_max.log"
+    },
+    {
+      "report": "disabled108/lethal102.json",
+      "log": "run108_lethal102_disabled.log"
+    },
+    {
+      "report": "art104.json",
+      "log": "run108_art104_disabled.log"
+    },
+    {
+      "report": "disabled108/kernels105_rle.json",
+      "log": "run108_kernel_rle.log"
+    },
+    {
+      "report": "disabled108/kernels105_budget.json",
+      "log": "run108_kernel_budget.log"
+    },
+    {
+      "report": "disabled108/kernels105_geometry.json",
+      "log": "run108_kernel_geometry.log"
+    },
+    {
+      "report": "disabled108/kernels105_bars.json",
+      "log": "run108_kernel_bars.log"
+    },
+    {
+      "report": "disabled108/caches105.json",
+      "log": "run108_caches105_disabled.log"
+    },
+    {
+      "report": "disabled108/cost105.json",
+      "log": "run108_cost105_disabled.log"
+    },
+    {
+      "report": "disabled108/boss107.json",
+      "log": "run108_boss107_disabled.log"
+    },
+    {
+      "report": "disabled108/flow106.json",
+      "log": "run108_flow106_disabled.log"
+    },
+    {
+      "report": "disabled108/format106.json",
+      "log": "run108_format106_disabled.log"
+    },
+    {
+      "report": "disabled108/visual107.json",
+      "log": "run108_visual107_disabled.log"
+    },
+    {
+      "report": "disabled108/foreground103.json",
+      "log": "run108_foreground103_disabled.log"
+    },
+    {
+      "report": "disabled108/ufo106.json",
+      "log": "run108_ufo106_disabled.log"
+    },
+    {
+      "report": "disabled108/state106.json",
+      "log": "run108_state106_disabled.log"
+    },
+    {
+      "report": "disabled108/ready106.json",
+      "log": "run108_ready106_disabled.log"
+    },
+    {
+      "report": "disabled108/feature106_points.json",
+      "log": "run108_points_disabled.log"
+    },
+    {
+      "report": "disabled108/features107_badges.json",
+      "log": "run108_badges_disabled.log"
+    },
+    {
+      "report": "disabled108/features107_overlays.json",
+      "log": "run108_overlays_disabled.log"
+    },
+    {
+      "report": "disabled108/features107_completion.json",
+      "log": "run108_completion_disabled.log"
+    },
+    {
+      "report": "disabled108/features107_revive.json",
+      "log": "run108_revive_disabled.log"
+    },
+    {
+      "report": "max108/boss107.json",
+      "log": "run108_boss107_max.log"
+    },
+    {
+      "report": "max108/flow106.json",
+      "log": "run108_flow106_max.log"
+    },
+    {
+      "report": "max108/format106.json",
+      "log": "run108_format106_max.log"
+    },
+    {
+      "report": "max108/visual107.json",
+      "log": "run108_visual107_max.log"
+    },
+    {
+      "report": "max108/foreground103.json",
+      "log": "run108_foreground103_max.log"
+    },
+    {
+      "report": "max108/ufo106.json",
+      "log": "run108_ufo106_max.log"
+    },
+    {
+      "report": "max108/state106.json",
+      "log": "run108_state106_max.log"
+    },
+    {
+      "report": "max108/ready106.json",
+      "log": "run108_ready106_max.log"
+    },
+    {
+      "report": "max108/feature106_points.json",
+      "log": "run108_points_max.log"
+    },
+    {
+      "report": "max108/features107_badges.json",
+      "log": "run108_badges_max.log"
+    },
+    {
+      "report": "max108/features107_overlays.json",
+      "log": "run108_overlays_max.log"
+    },
+    {
+      "report": "max108/features107_completion.json",
+      "log": "run108_completion_max.log"
+    },
+    {
+      "report": "max108/features107_revive.json",
+      "log": "run108_revive_max.log"
+    },
+    {
+      "report": "disabled108/guide106.json",
+      "log": "run108_guide106_disabled.log"
+    },
+    {
+      "report": "disabled108/places106.json",
+      "log": "run108_places106_disabled.log"
+    },
+    {
+      "report": "art108.json",
+      "log": "run108_art108.log"
+    },
+    {
+      "report": "disabled108/initials108.json",
+      "log": "run108_initials108_disabled.log"
+    },
+    {
+      "report": "disabled108/accuracy108.json",
+      "log": "run108_accuracy108_disabled.log"
+    },
+    {
+      "report": "disabled108/difficulty108.json",
+      "log": "run108_difficulty108_disabled.log"
+    },
+    {
+      "report": "disabled108/badgeallocation108.json",
+      "log": "run108_badgeallocation108_disabled.log"
+    },
+    {
+      "report": "disabled108/stats108.json",
+      "log": "run108_stats108_disabled.log"
+    },
+    {
+      "report": "disabled108/edges108.json",
+      "log": "run108_edges108_disabled.log"
+    },
+    {
+      "report": "max108/initials108.json",
+      "log": "run108_initials108_max.log"
+    },
+    {
+      "report": "max108/accuracy108.json",
+      "log": "run108_accuracy108_max.log"
+    },
+    {
+      "report": "max108/difficulty108.json",
+      "log": "run108_difficulty108_max.log"
+    },
+    {
+      "report": "max108/badgeallocation108.json",
+      "log": "run108_badgeallocation108_max.log"
+    },
+    {
+      "report": "max108/stats108.json",
+      "log": "run108_stats108_max.log"
+    },
+    {
+      "report": "max108/edges108.json",
+      "log": "run108_edges108_max.log"
+    },
+    {
+      "report": "disabled108/road108.json",
+      "log": "run108_road108_disabled.log"
+    }
+  ],
+  "report_groups": 162,
+  "boss_forms": 8,
+  "sweep_positions_per_form": 24,
+  "target_tiers_per_form": 3,
+  "all_tier_success_checks": 48,
+  "benchmark_cases": 44,
+  "overclock_profiles": [
+    "disabled",
+    "light",
+    "compatible",
+    "max"
+  ],
+  "display_refresh_hz": 60.0988,
+  "steady30_or60": false,
+  "native_differential_cases": 2996,
+  "badges_tested_by_real_input": 21,
+  "badge_and_score_placement": "native foreground badge slots and native-budgeted OBJ score slots; no BG score writes",
+  "normal_and_max_visual_checks": true,
+  "Vesperoth_idle_native_height": 93,
+  "Vesper_idle_native_height": 82,
+  "Vesperoth_HP_change_percent": 15,
+  "Vesperoth_pressure_cases": 4,
+  "Veteran_low_HP_pressure_checked_Normal_Max": true,
+  "boss_fire_frontal_cels": 4,
+  "independent_statistics_extension_version": 1,
+  "statistics_SRAM_byte_offset": 512,
+  "approved_badge_source_SHA256": "447e561cfff982f068a2c984ad3ac519d5cd3d4ca96bed0094a0bd580a30c049",
+  "save_format": 10,
+  "B_battery_saves_compatible": true,
+  "baseline_v102_ROM_SHA256": "db32dae4a82b6aed8564edf9313c30440e3a89bd18ef8c6b01cff21031e7d6ae",
+  "scope": "Bounded supplied-core real input/PPU/graphics/Normal-Max checks, four-profile benchmarks and independent clean rebuild. Full manual campaigns and physical Wiimote/vJoy/VirtualHere/RetroBat hardware were not available."
+}

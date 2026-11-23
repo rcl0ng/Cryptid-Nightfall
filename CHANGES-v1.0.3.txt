@@ -1,0 +1,50 @@
+Cryptid: Nightfall v1.0.3
+
+Presentation
+- Use the user's approved dark CBI shield with a white glow. Native32px full
+  shield replaces the cropped quarter-icon; collected HUD badge uses its8px form.
+- Badge2/3 use close black/white circular cross targets; final target collects.
+  Badge1 remains a direct shot. Badge announcements are removed, HUD slots stay.
+- Boss completion ends with Defeated. Stage1/2 still end with Complete.
+- UFO completion keeps the grounded wreck and open secret entrance, freezes the
+  road and places its title/Defeated text above the scene. Bottom HUD prompts stay.
+- Two rural center stripes cycle solid-left/broken-right -> double solid yellow
+  -> broken-left/solid-right in the existing native Mode7 texture.
+
+Initials and accuracy
+- Separate P1/P2 three-letter initials through a6x5 lightgun grid: A-Z, BKSP, SPC,
+  END and one unused cell. One action per fresh trigger; reload also backspaces.
+- Ask on first start / fresh Chapter1 run; retain names for save/checkpoint resumes.
+  A newly joined player enters before their first scorecard. Separate player turns.
+- Scorecards show each player's initials and chapter shot accuracy, or N/A when
+  no bullets were emitted. Legacy checkpoint statistics say SINCE RESUME.
+- Five real MG bullets =five attempts. Each shot earns at most one accuracy hit,
+  including splash. Valid gameplay pickups/badges/projectiles count; menus,
+  empty trigger clicks and reloads do not. Dialogue advance cannot spend a shot.
+- Independent checksummed SRAM extension at byte512 stores new fields. Original
+  format10 campaign prefix, badge/credit/checkpoint fields and migration stay intact.
+
+Modest progression
+- Chapter3-7 enemy wait/spawn multipliers95/92/90/88/85 percent, rounded up.
+  Chapter1/2 stage pacing, entrance visibility and windup safety stay unchanged.
+- Vary encounter lanes/depths/directions while keeping exact weighted enemy rosters.
+  Stagger new threats and alternate highway lanes; retain the existing actor caps.
+- Armed guards in Chapters5/7 add a brief sliding sidestep while walking; no
+  invulnerability is introduced. Their ordinary attack recovery remains vulnerable.
+- Boss HP: Brute+5%; Chapters2-5+10%; UFO/Vesper/Vesperoth+15%, rounded up.
+  Boss idle/recovery after Chapter1 shortens about5% (Chapters2-5) or8% (6-7).
+- Ordinary enemy HP, player damage, healing, credits, checkpoints, target HP,
+  deadlines, tier weights and sweep damage retain v1.0.2 rules.
+
+Rendering safety and retained fixes
+- Boss charging effects use the normal sprite scanline budget. Composite body
+  cells at the SNES X=256/-256 special case are hidden to prevent left-edge wrap.
+- Full shields survive every tall/wide lunge upload through invisible native
+  padding. Highway scenery moves to an unused field slot/palette for the badge.
+- Existing MG5/exhaustion/reload, native graphical score cleanup, depth, health
+  carryover, final-viewport box removal, water3-1 only, saucer/UFO hit sound,
+  Vesper collapse/morph/checkpoint, boss24-position sweeps/recoil and actual-badge
+  endings remain covered by regression checks.
+
+See QA.txt, CHAPTER-RULES-v1.0.3.md and the current-ROM manifest for exact measured
+coverage and limits. Normal and overclock performance are reported separately.

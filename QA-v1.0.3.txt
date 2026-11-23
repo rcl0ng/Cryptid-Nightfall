@@ -1,0 +1,115 @@
+Cryptid: Nightfall v1.0.3 - verification scope
+
+Authoritative final-ROM evidence: qa/current108.json. Every listed JSON report
+must match the shipped ROM SHA256 and have a clean passing companion log.
+Stale inherited reports are excluded from this manifest and the source package.
+
+Supplied snes9x_ir_gun Linux core SHA256:
+a7995f01a20fd7a54ded76cb653e9490fb32d5a0288b9642f832e978c03e6d27
+Read-only timing/PPU observation and an isolated QA-call trampoline are enabled.
+Normal emulator timing is retained. Controller callbacks use P1 device 5633 and
+P2 device 5889 (HYBRID=1). Physical Wiimotes, vJoy, VirtualHere networking and
+RetroBat hardware were unavailable.
+
+Final-ROM checks:
+- All 8 boss forms, 24 sweep positions, atomic body restoration, Normal/Max.
+- All 3 weighted target tiers per form with the5633/5889 device pair: 48
+  success/recoil checks, pause/timers,
+  once-only damage, backgrounds, crosshairs and safe publication. Target-success
+  presses/releases span alternating Justifier samples; deadline checks remain
+  separate from this hit-progression fixture. Onscreen target presses must not
+  enter reload after transient position-latch loss.
+- All 21 badges via real trigger input: direct/2/3 targets, immediate final-target
+  collection, timeout behavior, late third placement and intact highway sky map.
+  Exact native full shield and circular cross pixels checked in field/highway.
+- Graphical score packing, 134 numeric format cases, actual sustained co-op fire,
+  zero BG score writes/trails, popup expiry and HP-bar cleanup. Native sprite
+  budgeting remains in force; scores use already budgeted native OBJ slots.
+- Stage 1, Stage 2 and boss completion cards in field/highway, static road view,
+  fresh-trigger gates, centered prompt and intro wait for every ordinary boss.
+- Actual projectile death and direct-reload revive for each player; once-only
+  credit spend and identical responsive shortcut handling.
+- Vesperoth full/low-HP pressure at Normal/Max, balanced player targeting, 15 percent higher
+  maximum HP, and a separate Veteran low-HP attack-cycle check. All four frontal
+  boss flame cels publish to actual VRAM and use the warm palette.
+- Native Vesperoth transparency, increased size, native pose/packing checks and exact
+  morph/sweep handoffs. Strict allowlist preserves all unrelated native artwork.
+- 72 credit-intent cases, real menu Resume vs fresh chapter vs post-GameOver retry,
+  saved zero credits, format 9 -> 10 migration, older migration paths, persistent
+  between-form checkpoint and real reset/menu resume into Vesperoth's body.
+- HP/points read from the linked ROM; both-player nonlethal/kill/overkill scoring.
+- 14,135 highway projection cases, final viewport box maps, above-HUD items,
+  foreground drops/flashes, flying/lunge depth and boss dialogue ordering.
+- Small saucer/UFO hit sample paths and captured PCM comparison, Normal/Max.
+- MG exhaustion and five bullets/ammo/audio, reloads, enemy/weapon chapter rosters,
+  shared health/carryover, water only on 3-1, UFO wreck smoke, guards, collapse,
+  morph, chapter-select badge endings and all-seven-chapter scene publication.
+- 2,996 native/reference kernel cases and 260 cache/HUD/WRAM safeguard cases.
+- 44 benchmark scenarios across Normal/Light/Compatible/Max, each requiring zero
+  late DMA, PPU range/time overflow and late road commits.
+- Selected actual screenshots reviewed for badge layout, score/HP cleanup,
+  highway completion, frontal fire, Vesperoth size/backdrop and intro layering.
+- Independent byte-identical clean build with official PVSnesLib 4.6.0 binaries:
+  qa/rebuild108.json. Package CRC and every extracted byte verified before upload.
+
+Reproduce with CORE_PATH pointing to the supplied instrumented core:
+python3 qa/run108_batch.py regress
+python3 qa/run108_batch.py sweeps
+python3 qa/run108_batch.py targets
+python3 qa/run108_batch.py bench
+python3 qa/run108_new.py
+python3 qa/run108_finalextras.py
+python3 qa/run108_preserved.py
+python3 qa/run108_focus.py
+python3 qa/run108_extra.py
+python3 qa/run108_kernels.py
+python3 qa/art108.py
+python3 tools/manifest108.py
+PVSNESLIB_HOME=/path/to/official/pvsneslib python3 tools/rebuild108.py
+art108.py requires the archived v1.0.2 assets in its sibling source folder for
+its unchanged-art comparison. All runtime tests use this ROM and its symbols.
+
+The previous v1.0.2 Normal baseline was rebuilt byte-identically from v1.0.2 with the
+same official SDK and matched the archived ROM byte for byte. The previous
+measurements are retained from its original passing QA reports.
+Archived v1.0.2 Normal/Max rates remain immutable comparison evidence.
+Historical final_boss_coop_machinegun means human Vesper; actual Vesperoth has
+separate ordinary-attack counts and throughput. Target challenges are disabled
+only in that isolated pressure fixture, with invulnerable agents and no firing.
+These are bounded automated scenarios and selected visual checks, not complete
+manual campaigns or physical-gun/network certification. Rates are averages with
+different encounter traces, not guaranteed minimums. Display refresh remains
+60.0988 Hz. Normal SNES timing is not steady 30/60 gameplay updates/sec; Max CPU
+overclock is separate. Slower cases remain visible in the published tables.
+
+
+v1.0.3 added checks (all current-ROM, Normal/Max unless specified):
+- Exact approved badge PNG hash and deterministic native conversion. Complete
+ 32px shield,16px black/white circular cross ring and same-source8px HUD badge.
+- All88 tall/wide growth bodies byte-identical outside guaranteed invisible
+ padding; original masks/bounds unchanged. Shared shield memory survives all
+ eight growth frames in both layouts. Field/highway actual opaque pixels match.
+- Separate lightgun initials entry, one action per held trigger, A-Z/Backspace/
+ Space/End, unused cell, P1/P2 turn isolation and real-reset name persistence.
+- Actual emitted bullets, misses,5-shot MG, multi-victim rockets and reload
+ exclusion. Separate player counts survive CPU reset and menu checkpoint resume.
+-56 native32-bit accuracy arithmetic cases per profile; separate50%/75% rendered
+ scorecard. Zero-shot path and saturation boundary do not exceed100 percent.
+- Corrupt statistics extension resets only new fields. The original216-byte
+ campaign/credit prefix remains byte-identical through an actual core reset.
+- All boss HP values across three difficulties and solo/co-op. Chapter pacing
+ multipliers, unchanged ordinary enemy HP and actual armed-guard sliding defense.
+-154 native screen-edge cases per profile across all22 composite-body slots:
+ X=256/-256 cells hide; true X=0 and other coordinates remain unchanged.
+- Native/reference sprite-budget differential cases cover both field and boss
+ states, including reused48-53 cast-charge slots. All44 benchmark cases must have
+ zero actual PPU time/range overflow, late DMA and late road commits.
+-1024 texture rows satisfy the three rural two-line patterns, exact map/tile
+ bytes reach Mode7 VRAM, and three projected road phases differ (Normal).
+- Boss Defeated vs stage Complete cards; UFO wreck/open entrance persist under
+ the stopped road view, with readable upper text and bottom HUD trigger prompt.
+
+The authoritative passed-report count, final ROM hash, independent clean rebuild
+input count and package CRC/extracted-byte verification are recorded in
+qa/current108.json, qa/rebuild108.json and PACKAGE-v1.0.3.json respectively.
+Earlier build logs and failed development probes are not final evidence.
