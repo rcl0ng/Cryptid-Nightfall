@@ -173,7 +173,7 @@ void badgeRender106(void){}
 void badgeTexture106_fn(void){}
 void native_step(void){
  videoFrames++;native_frame++;logicStep=1;tick++;inputs();
- if(!paused)for(u16 p=0;p<2;p++)if(rocketAge062[p]<99){if(rocketAge062[p]<30)rocketAge062[p]++;else rocketAge062[p]=99;}if(chaseActive)roadTick092();frameBegin085();waterDraw087=0;targetDraw097=0;
+ if(!paused)for(u16 p=0;p<2;p++)if(rocketAge062[p]<99){if(rocketAge062[p]<30)rocketAge062[p]++;else rocketAge062[p]=99;}frameBegin085();waterDraw087=0;targetDraw097=0;
  if(counterFlash096)counterFlash096--;if(bossFlash)bossFlash--;
  if(state==TITLE&&((pressed[0]|pressed[1])&KEY_SELECT))cn_board_open();
  if(state==LEADERBOARD_PLUS)cn_board_step();else if(state==CASE_NAME_PLUS)cn_profile_name_step();else if(state==INITIALS108)initialsStep108();else if(state==GAMEOVER)gameOverStep();else if(state==FAKEOUT)fakeoutStep();else if(state==TRANSFORM)transformStep();

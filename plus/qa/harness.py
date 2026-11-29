@@ -15,7 +15,7 @@ INPUT=C.CFUNCTYPE(C.c_int16,C.c_uint,C.c_uint,C.c_uint,C.c_uint)
 class GameInfo(C.Structure):_fields_=[('path',C.c_char_p),('data',C.c_void_p),('size',C.c_size_t),('meta',C.c_char_p)]
 
 class Host:
- def __init__(self,path=None):
+ def __init__(self,path=None,content=None):
   self.lib=C.CDLL(str(path or os.environ.get('CN_QA_CORE') or ROOT/'build/cryptid_nightfall_plus_libretro.so'))
   self.axes=[[0,0],[0,0]];self.buttons=[0,0];self.video_count=0;self.audio_frames=0;self.capture_path=None
   self.tmp=tempfile.TemporaryDirectory(prefix='cryptid-plus-qa-',dir='/tmp');self.tmp_b=self.tmp.name.encode();self.keep=[]
@@ -49,7 +49,7 @@ class Host:
   self.lib.retro_serialize_size.restype=C.c_size_t
   self.lib.retro_serialize.argtypes=self.lib.retro_unserialize.argtypes=[C.c_void_p,C.c_size_t]
   self.lib.retro_serialize.restype=self.lib.retro_unserialize.restype=C.c_bool
-  self.lib.retro_init();self.path_b=str(ROOT/'CryptidNightfallPlus.game').encode();info=GameInfo(self.path_b,None,0,None)
+  self.lib.retro_init();self.path_b=str(content or ROOT/'CryptidNightfallPlus.game').encode();info=GameInfo(self.path_b,None,0,None)
   assert self.lib.retro_load_game(C.byref(info)),'load_game failed'
   self.run(1)
  def run(self,n=1):

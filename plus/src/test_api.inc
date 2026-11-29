@@ -1,5 +1,14 @@
 /* Compiled only into the QA core. Release binaries contain no fixture API. */
 RETRO_API void cn_test_scene(unsigned n){enter(n);tick=120;}
+RETRO_API void cn_test_resume(unsigned mode){creditMode106=mode;runActive=0;resumeSection=section;beginStage();}
+RETRO_API void cn_test_gate(void){gateStore097();}
+RETRO_API unsigned cn_test_credit_allowance(void){return creditAllowance();}
+RETRO_API unsigned cn_test_ending_scene(void){return endingScene104();}
+RETRO_API void cn_test_complete(unsigned next){completeBegin106(next);}
+RETRO_API unsigned cn_test_hit(unsigned i,int x,int y){return cn_enemy_hit(i,x,y);}
+RETRO_API void cn_test_enemy_ground(unsigned g){foes[0].ground=pathBase[0]=g;native_draw();}
+RETRO_API void cn_test_area(unsigned scatter,int x,int y){ax[0]=x;ay[0]=y;cn_blast(0,scatter);}
+RETRO_API void cn_test_flush(void){writeSave();cn_profiles_flush(1);}
 RETRO_API void cn_test_camera(unsigned x){camera=cameraWanted=x;}
 RETRO_API unsigned cn_test_item(unsigned kind,unsigned index,unsigned f){
  if(kind<2){itemPosition(kind,index);switch(f){case 0:return (u32)(s32)itemX;case 1:return (u32)(s32)itemY;case 2:return itemSize;case 3:return kind?crate[index]:badgeOpen[index];case 4:return kind?supplyType[index]:cn_badge_crates[index];case 5:return kind?supplyReady[index]:badgeCollected(index);}}

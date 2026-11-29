@@ -6,6 +6,7 @@ ROOT=Path(__file__).resolve().parents[1]
 
 def main():
  ap=argparse.ArgumentParser();ap.add_argument('--wip',action='store_true');ap.add_argument('--jpeg-quality',type=int,default=88);args=ap.parse_args()
+ label='WIP' if args.wip else 'TEST CANDIDATE'
  version=re.search(r'#define CN_VERSION "([^"]+)"',(ROOT/'src/core.inc').read_text())[1]
  name=f'Cryptid_Nightfall_Plus_v{version}_RetroBat_Windows_x64'+('_WIP' if args.wip else '')
  dest=ROOT/'dist'/name
@@ -30,11 +31,11 @@ def main():
  for p in (ROOT/'assets/music').iterdir():
   if p.is_file():shutil.copy2(p,rom/'assets/music'/p.name)
  Image.open(ROOT/'assets/source/title.png').convert('RGB').resize((960,540),Image.Resampling.LANCZOS).save(rom/'image.png')
- (rom/'gamelist.xml').write_text(f'''<?xml version="1.0"?><gameList><game><path>./CryptidNightfallPlus.game</path><name>Cryptid Nightfall Plus v{version} (WIP)</name><desc>Seven-chapter HD libretro remake. Work-in-progress test package; checks are continuing.</desc><image>./image.png</image><developer>RC Long</developer><publisher>RC Long</publisher><genre>Lightgun / Horror</genre><players>1-2</players></game></gameList>''')
+ (rom/'gamelist.xml').write_text(f'''<?xml version="1.0"?><gameList><game><path>./CryptidNightfallPlus.game</path><name>Cryptid Nightfall Plus v{version} ({label})</name><desc>Seven-chapter HD libretro remake. Work-in-progress test package; checks are continuing.</desc><image>./image.png</image><developer>RC Long</developer><publisher>RC Long</publisher><genre>Lightgun / Horror</genre><players>1-2</players></game></gameList>''')
  (rb/'emulationstation/.emulationstation/es_systems_cryptidnightfallplus.cfg').write_text('''<?xml version="1.0"?>
 <systemList><system><fullname>Cryptid Nightfall Plus</fullname><hardware>port</hardware><manufacturer>RC Long</manufacturer><release>2026</release><name>cryptidnightfallplus</name><path>~\\..\\roms\\cryptidnightfallplus</path><extension>.game .GAME</extension><command>"%HOME%\\emulatorLauncher.exe" -gameinfo %GAMEINFOXML% %CONTROLLERSCONFIG% -system %SYSTEM% -emulator %EMULATOR% -core %CORE% -rom %ROM%</command><platform>pc</platform><theme>ports</theme><group>ports</group><emulators><emulator name="libretro"><cores><core>cryptid_nightfall_plus</core></cores></emulator></emulators></system></systemList>
 ''')
- (ra/'info/cryptid_nightfall_plus_libretro.info').write_text(f'''display_name = "Cryptid Nightfall Plus v{version} (WIP)"
+ (ra/'info/cryptid_nightfall_plus_libretro.info').write_text(f'''display_name = "Cryptid Nightfall Plus v{version} ({label})"
 authors = "RC Long|ChatGPT / Codex"
 supported_extensions = "game"
 corename = "Cryptid Nightfall Plus"
@@ -59,10 +60,11 @@ config_save_on_exit = "false"
  sep=chr(92)
  launch_lines=['@echo off','setlocal',f'cd /d "%~dp0emulators{sep}retroarch"','if not exist "retroarch.exe" (','  echo Copy the contents of the included RetroBat folder into your actual RetroBat root first.','  pause','  exit /b 1',')',f'"retroarch.exe" --verbose --log-file "cryptid-nightfall-plus-launch.log" --appendconfig "config{sep}Cryptid Nightfall Plus{sep}Cryptid Nightfall Plus.cfg" -L "cores{sep}cryptid_nightfall_plus_libretro.dll" "%~dp0roms{sep}cryptidnightfallplus{sep}CryptidNightfallPlus.game"']
  (rb/'Launch-Cryptid-Nightfall-Plus.cmd').write_bytes(((chr(13)+chr(10)).join(launch_lines)+chr(13)+chr(10)).encode('ascii'))
- readme=f'''CRYPTID NIGHTFALL PLUS v{version} — WORK-IN-PROGRESS TEST PACKAGE
+ readme=f'''CRYPTID NIGHTFALL PLUS v{version} — {label} PACKAGE
 
-This package is being uploaded at the creator's request before all release checks pass.
-It contains the full campaign implementation. It is not a finished or fully verified release.
+This package contains the full campaign implementation.
+See Documentation/VERIFICATION.md for measured checks and remaining playtest limitations.
+Windows runtime and physical controller testing are pending.
 
 INSTALL
 1. Close RetroBat and RetroArch.
@@ -86,12 +88,13 @@ SNES savestates cannot be loaded into this native core.
 Development savestates may become incompatible when the core changes.
 
 CURRENT STATUS
-Controller/MG/reload, badge and six-case UI regressions have passed.
-Normal sweep scenarios for all eight boss forms, Vesper transformation and UFO entrance
-progression have passed. Ground/hitbox, visual-art, full-campaign, persistence and performance
-checks are still continuing. Windows runtime, physical Wiimotes and VirtualHere latency
-have not been tested on this build here. Some artwork/transparency/framing repairs are ongoing.
-A full illustrated guide and final benchmark report will follow those checks.
+Automated controller, pickup, badge, saved-credit, ending-gate, completion-card,
+enemy hitbox, fixed-width melt, normal sweep, desperation, transformation and
+UFO entrance scenarios have passed on Linux. The full campaign uses all chapters,
+but these accelerated scenario tests do not replace a human start-to-finish playthrough.
+The Windows x64 DLL is cross-built; RetroBat/Windows runtime and physical Wiimotes
+with VirtualHere have not been run here. Isolated cold artwork loads can cause hitches.
+The illustrated guide and detailed timings are included in Documentation.
 
 New rule: each boss/form has one very difficult target challenge near 20% HP.
 Its resulting desperation sweep takes one HP per player, with normal invulnerability respected.
@@ -101,10 +104,10 @@ See Documentation/PROGRESS.md and the Plus branch for the latest source checkpoi
 https://github.com/rcl0ng/Cryptid-Nightfall/tree/plus
 '''
  (dest/'READ-ME-FIRST.txt').write_text(readme)
- for n in ['PROGRESS.md','BASELINE-RULES.md','THIRD-PARTY.md','FluidR3-GM-LICENSE.txt','DejaVu-LICENSE.txt','stb-LICENSE.txt','libretro-LICENSE.txt']:
+ for n in ['PLUS-GUIDE.pdf','VERIFICATION.md','PROGRESS.md','BASELINE-RULES.md','THIRD-PARTY.md','FluidR3-GM-LICENSE.txt','DejaVu-LICENSE.txt','stb-LICENSE.txt','libretro-LICENSE.txt']:
   shutil.copy2(ROOT/'docs'/n,dest/'Documentation'/n)
  sha=lambda p:hashlib.sha256(p.read_bytes()).hexdigest()
- manifest=dict(version=version,status='work in progress; release checks pending',source_commit=subprocess.check_output(['git','rev-parse','HEAD'],cwd=ROOT,text=True).strip(),source_has_changes=subprocess.run(['git','diff','--quiet','HEAD','--','src','tools','reference','assets','docs','Makefile','CryptidNightfallPlus.game','README.md'],cwd=ROOT).returncode!=0,core_sha256=sha(dll),resolution=[1920,1080],simulation_hz=60,audio_hz=48000,controller_device_id=5377,runtime_textures=len(meta['textures']),windows_runtime_tested=False)
+ manifest=dict(version=version,status='work in progress; release checks pending' if args.wip else 'complete campaign test candidate; automated scenario checks passed; Windows/hardware playtest pending',source_commit=subprocess.check_output(['git','rev-parse','HEAD'],cwd=ROOT,text=True).strip(),source_has_changes=subprocess.run(['git','diff','--quiet','HEAD','--','src','tools','reference','assets','docs','Makefile','CryptidNightfallPlus.game','README.md'],cwd=ROOT).returncode!=0,core_sha256=sha(dll),resolution=[1920,1080],simulation_hz=60,audio_hz=48000,controller_device_id=5377,runtime_textures=len(meta['textures']),windows_runtime_tested=False)
  (dest/'BUILD.json').write_text(json.dumps(manifest,indent=2))
  out=ROOT/'dist'/(name+'.zip')
  with zipfile.ZipFile(out,'w',compression=zipfile.ZIP_DEFLATED,compresslevel=9) as z:
