@@ -1,0 +1,434 @@
+{
+  "themes": [
+    {
+      "track": "forest",
+      "sample_rate": 48000,
+      "channels": 2,
+      "seconds": 32.6530625,
+      "roots": [
+        35,
+        31,
+        33,
+        30
+      ],
+      "melody": [
+        0,
+        7,
+        10,
+        14,
+        12,
+        7,
+        3,
+        2
+      ],
+      "tempo": 98,
+      "speed": 5,
+      "instruments": [
+        33,
+        48,
+        8,
+        14,
+        52,
+        0,
+        89,
+        48
+      ],
+      "loop": true,
+      "source": "Original Nightfall themes; new FluidR3 GM orchestration",
+      "sha256": "923ecd5deab47c784613acb385963854bf66e11807f3c92bf515c7123ccb9769"
+    },
+    {
+      "track": "bridge",
+      "sample_rate": 48000,
+      "channels": 2,
+      "seconds": 20.0,
+      "roots": [
+        40,
+        36,
+        38,
+        35
+      ],
+      "melody": [
+        0,
+        0,
+        7,
+        10,
+        12,
+        10,
+        7,
+        3
+      ],
+      "tempo": 128,
+      "speed": 4,
+      "instruments": [
+        33,
+        48,
+        11,
+        14,
+        52,
+        0,
+        89,
+        48
+      ],
+      "loop": true,
+      "source": "Original Nightfall themes; new FluidR3 GM orchestration",
+      "sha256": "ef1023eadc9c0d8482ee67465986a52a72a7cda90d3732433a5c1c8976e583bb"
+    },
+    {
+      "track": "swamp",
+      "sample_rate": 48000,
+      "channels": 2,
+      "seconds": 42.666666666666664,
+      "roots": [
+        28,
+        29,
+        34,
+        31
+      ],
+      "melody": [
+        0,
+        1,
+        7,
+        6,
+        12,
+        10,
+        6,
+        1
+      ],
+      "tempo": 90,
+      "speed": 6,
+      "instruments": [
+        33,
+        48,
+        71,
+        14,
+        52,
+        0,
+        89,
+        48
+      ],
+      "loop": true,
+      "source": "Original Nightfall themes; new FluidR3 GM orchestration",
+      "sha256": "9b6eada5ae4a96345b1d75bf3092118c705d04c3f7cda78cd66fb38d06cafd87"
+    },
+    {
+      "track": "desert",
+      "sample_rate": 48000,
+      "channels": 2,
+      "seconds": 28.070166666666665,
+      "roots": [
+        31,
+        32,
+        35,
+        30
+      ],
+      "melody": [
+        0,
+        1,
+        4,
+        7,
+        8,
+        7,
+        4,
+        1
+      ],
+      "tempo": 114,
+      "speed": 5,
+      "instruments": [
+        33,
+        48,
+        12,
+        14,
+        52,
+        0,
+        89,
+        48
+      ],
+      "loop": true,
+      "source": "Original Nightfall themes; new FluidR3 GM orchestration",
+      "sha256": "37f2a02c59e6105eb39e8689e0029b894eb2969aa7bd9485bbfd9f16980af83f"
+    },
+    {
+      "track": "conspiracy",
+      "sample_rate": 48000,
+      "channels": 2,
+      "seconds": 21.333333333333332,
+      "roots": [
+        34,
+        30,
+        33,
+        29
+      ],
+      "melody": [
+        0,
+        7,
+        3,
+        10,
+        1,
+        8,
+        5,
+        7
+      ],
+      "tempo": 120,
+      "speed": 4,
+      "instruments": [
+        33,
+        48,
+        8,
+        14,
+        52,
+        0,
+        89,
+        48
+      ],
+      "loop": true,
+      "source": "Original Nightfall themes; new FluidR3 GM orchestration",
+      "sha256": "504993edd65a40c5ce35560516ac3f4986626d796cdb7aac058c62fa86260385"
+    },
+    {
+      "track": "chase",
+      "sample_rate": 48000,
+      "channels": 2,
+      "seconds": 12.972979166666667,
+      "roots": [
+        35,
+        38,
+        33,
+        30
+      ],
+      "melody": [
+        0,
+        12,
+        7,
+        15,
+        12,
+        19,
+        10,
+        7
+      ],
+      "tempo": 148,
+      "speed": 3,
+      "instruments": [
+        33,
+        48,
+        30,
+        14,
+        52,
+        0,
+        89,
+        48
+      ],
+      "loop": true,
+      "source": "Original Nightfall themes; new FluidR3 GM orchestration",
+      "sha256": "a3caf2de0247db05efed8735424908c3a6d47ea24f1bbbd1453b195eb41faa9a"
+    },
+    {
+      "track": "lab",
+      "sample_rate": 48000,
+      "channels": 2,
+      "seconds": 31.372541666666667,
+      "roots": [
+        28,
+        29,
+        25,
+        27
+      ],
+      "melody": [
+        0,
+        1,
+        6,
+        7,
+        12,
+        13,
+        6,
+        3
+      ],
+      "tempo": 102,
+      "speed": 5,
+      "instruments": [
+        33,
+        48,
+        8,
+        14,
+        52,
+        0,
+        89,
+        48
+      ],
+      "loop": true,
+      "source": "Original Nightfall themes; new FluidR3 GM orchestration",
+      "sha256": "747b4cb6f8ec2c22512f2aa55c503e5c73c02ab8705bef76f77cf6504d81c2d9"
+    },
+    {
+      "track": "boss",
+      "sample_rate": 48000,
+      "channels": 2,
+      "seconds": 13.913041666666667,
+      "roots": [
+        35,
+        36,
+        32,
+        33
+      ],
+      "melody": [
+        0,
+        7,
+        0,
+        10,
+        1,
+        8,
+        3,
+        11
+      ],
+      "tempo": 138,
+      "speed": 3,
+      "instruments": [
+        33,
+        48,
+        48,
+        14,
+        52,
+        0,
+        89,
+        48
+      ],
+      "loop": true,
+      "source": "Original Nightfall themes; new FluidR3 GM orchestration",
+      "sha256": "d6cd0117a810e33f16ea4e6bd80d55041fe902f9e28861bcb18af450de9c7cdc"
+    },
+    {
+      "track": "clear",
+      "sample_rate": 48000,
+      "channels": 2,
+      "seconds": 28.5714375,
+      "roots": [
+        40,
+        43,
+        47,
+        52
+      ],
+      "melody": [
+        0,
+        4,
+        7,
+        12,
+        7,
+        4,
+        0,
+        7
+      ],
+      "tempo": 112,
+      "speed": 5,
+      "instruments": [
+        33,
+        48,
+        0,
+        14,
+        52,
+        0,
+        89,
+        48
+      ],
+      "loop": true,
+      "source": "Original Nightfall themes; new FluidR3 GM orchestration",
+      "sha256": "7bb8999bcc66244adb804627f00af65b8fccdee4605afa89f4eaa98756d5afad"
+    },
+    {
+      "track": "gameover",
+      "sample_rate": 48000,
+      "channels": 2,
+      "seconds": 33.68420833333333,
+      "roots": [
+        40,
+        37,
+        34,
+        28
+      ],
+      "melody": [
+        0,
+        3,
+        7,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "tempo": 95,
+      "speed": 5,
+      "instruments": [
+        33,
+        48,
+        0,
+        14,
+        52,
+        0,
+        89,
+        48
+      ],
+      "loop": false,
+      "source": "Original Nightfall themes; new FluidR3 GM orchestration",
+      "sha256": "b496670ebde051c35eccf9aae91d085b76381a18b7fb44dc0f975cfd7db04471"
+    },
+    {
+      "track": "finalboss",
+      "sample_rate": 48000,
+      "channels": 2,
+      "seconds": 11.4285625,
+      "roots": [
+        28,
+        29,
+        25,
+        27
+      ],
+      "melody": [
+        0,
+        0,
+        12,
+        1,
+        0,
+        7,
+        6,
+        3
+      ],
+      "tempo": 168,
+      "speed": 3,
+      "instruments": [
+        33,
+        48,
+        30,
+        14,
+        52,
+        0,
+        89,
+        48
+      ],
+      "loop": true,
+      "source": "Original Nightfall themes; new FluidR3 GM orchestration",
+      "sha256": "8af35e37148f46d88703e16c4252c4eabab993731cf8d93b57701e50a61bc61e"
+    }
+  ],
+  "effects": [
+    "pistol",
+    "hurt",
+    "reload",
+    "growl",
+    "shotgun",
+    "machinegun",
+    "rocket",
+    "pickup",
+    "empty",
+    "hurt-female",
+    "bat",
+    "spit",
+    "explosion",
+    "huge",
+    "deathroar",
+    "splash",
+    "laser",
+    "ufo"
+  ],
+  "soundfont": "FluidR3 GM",
+  "sample_rate": 48000,
+  "channels": 2
+}

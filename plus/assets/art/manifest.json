@@ -1,0 +1,920 @@
+{
+  "format": "JPEG RGB92 + PNG lossless alpha",
+  "textures": {
+    "font": {
+      "width": 1024,
+      "height": 384,
+      "grid": [
+        16,
+        6
+      ],
+      "source_sha256": null
+    },
+    "score-digits": {
+      "width": 768,
+      "height": 80,
+      "grid": [
+        12,
+        1
+      ],
+      "source_sha256": null
+    },
+    "enemy-00": {
+      "width": 1536,
+      "height": 1536,
+      "grid": [
+        4,
+        4
+      ],
+      "source_sha256": "a73cbf8af76a126941386dcc8ce63a5a4c02276d09232fd69de81721a3d556f4"
+    },
+    "enemy-01": {
+      "width": 1536,
+      "height": 1536,
+      "grid": [
+        4,
+        4
+      ],
+      "source_sha256": "665775e63c798dde94c6071aa3f8bfef75da706cc6ec43f165c42c117ef77ea5"
+    },
+    "forest-1": {
+      "width": 2560,
+      "height": 1080,
+      "grid": null,
+      "source_sha256": "bf7412738de732f3f4ab7f05835cefaa2bb24ce06f046ac1ef0e027e24bf8365"
+    },
+    "forest-2": {
+      "width": 2560,
+      "height": 1080,
+      "grid": null,
+      "source_sha256": "4fe9095dcfc643c1733455ceccef0143f41e24eba86f19901c74683d0fadad15"
+    },
+    "boss-00-main": {
+      "width": 1536,
+      "height": 1536,
+      "grid": [
+        4,
+        4
+      ],
+      "source_sha256": "f09ad9443b24798b99b31728383729d277c33d2dfebb2c76588b419a90a5cdef"
+    },
+    "boss-00-special": {
+      "width": 1536,
+      "height": 1536,
+      "grid": [
+        4,
+        4
+      ],
+      "source_sha256": "7a23ba07da200e7619c176f2766c53f539b046b3d43f6516a6f3ba5dcb60b97b"
+    },
+    "boss-01-main": {
+      "width": 1536,
+      "height": 1536,
+      "grid": [
+        4,
+        4
+      ],
+      "source_sha256": "77e287a1a79820c03edd3b1acca5e0cb5eb84d52305c1232b467ef4cf4147afe"
+    },
+    "boss-01-special": {
+      "width": 1536,
+      "height": 1536,
+      "grid": [
+        4,
+        4
+      ],
+      "source_sha256": "aee3003b09601b3f4babe1ca9ce3ead1828f56a7bb005d936931a2ffbcbf1a54"
+    },
+    "boss-02-main": {
+      "width": 1536,
+      "height": 1536,
+      "grid": [
+        4,
+        4
+      ],
+      "source_sha256": "3e847b9be0948cf9f3e9f8a62b4c9cf0f6ec482867f9fab288c79ea8151b07cb"
+    },
+    "boss-02-special": {
+      "width": 1536,
+      "height": 1536,
+      "grid": [
+        4,
+        4
+      ],
+      "source_sha256": "0539ba58b167389d1c03210b02b936c369b12476a48539d83afb15bd3747d5f6"
+    },
+    "boss-03-main": {
+      "width": 1536,
+      "height": 1536,
+      "grid": [
+        4,
+        4
+      ],
+      "source_sha256": "0b355a0c3bb0e4525c2876f431ab3ed64eb97139e7ba3ab665c69374d3848d86"
+    },
+    "boss-03-special": {
+      "width": 1536,
+      "height": 1536,
+      "grid": [
+        4,
+        4
+      ],
+      "source_sha256": "ad7dc9971b45275a120dc21c579006d01f0bce221468fe6fb599cc7ddaa991bf"
+    },
+    "boss-04-main": {
+      "width": 1536,
+      "height": 1536,
+      "grid": [
+        4,
+        4
+      ],
+      "source_sha256": "aed8046648dc1fd461b46acbaf60fa9d013419420b355b3c36534d871884e2ce"
+    },
+    "boss-04-special": {
+      "width": 1536,
+      "height": 1536,
+      "grid": [
+        4,
+        4
+      ],
+      "source_sha256": "ad387e5bf49ad94d7fba7ad8c25ac0133221e4aea8b7861da830d0edd51c2f81"
+    },
+    "bridge-1": {
+      "width": 2560,
+      "height": 1080,
+      "grid": null,
+      "source_sha256": "f906a4f383ceb96ee06898a6d05b502a8c53c9051dd56bf02ad936b6b7ac2bca"
+    },
+    "bridge-2": {
+      "width": 2560,
+      "height": 1080,
+      "grid": null,
+      "source_sha256": "26a622235d69f6ba01b64eee24075cf2091ef3c3d536c410fb6a84eac3ddd71f"
+    },
+    "cbi-1": {
+      "width": 2560,
+      "height": 1080,
+      "grid": null,
+      "source_sha256": "4eeb2c4dfc7e40915dda471b714d668199c308af18880bd947abe9479349571b"
+    },
+    "cbi-2": {
+      "width": 2560,
+      "height": 1080,
+      "grid": null,
+      "source_sha256": "51fa7f56c80cdfb91ba4fb4140a9affcc1bd4cdf60e7c00908fa1e3e4a149285"
+    },
+    "enemy-02": {
+      "width": 1536,
+      "height": 1536,
+      "grid": [
+        4,
+        4
+      ],
+      "source_sha256": "31d75bd8f102249bd2d6f93a2819cab967b2f45057c42d385d818b30cce4c2fe"
+    },
+    "enemy-03": {
+      "width": 1536,
+      "height": 1536,
+      "grid": [
+        4,
+        4
+      ],
+      "source_sha256": "6191366d7a643b9277f7f8bf239c4109d7f73c933b3c7c0489fe8d6519468f95"
+    },
+    "enemy-04": {
+      "width": 1536,
+      "height": 1536,
+      "grid": [
+        4,
+        4
+      ],
+      "source_sha256": "426ac9a740c253ad926669d8e8ff936cc3f6aa148421c7125a3308b84ba93406"
+    },
+    "enemy-05": {
+      "width": 1536,
+      "height": 1536,
+      "grid": [
+        4,
+        4
+      ],
+      "source_sha256": "53f474864f99c19eb02335b7b4aea3805da4c733b1dad1bef35a0cf7423ed53a"
+    },
+    "enemy-06": {
+      "width": 1536,
+      "height": 1536,
+      "grid": [
+        4,
+        4
+      ],
+      "source_sha256": "54fdb0683eeaa3a6a238b26b62be6da582067522f7dbf3bd775437f733547d1c"
+    },
+    "enemy-07": {
+      "width": 1536,
+      "height": 1536,
+      "grid": [
+        4,
+        4
+      ],
+      "source_sha256": "da8b89bef255b15de605d96c18d6601e92471345ee1069114a28403ffb134990"
+    },
+    "enemy-08": {
+      "width": 1536,
+      "height": 1536,
+      "grid": [
+        4,
+        4
+      ],
+      "source_sha256": "533090de4ba49f053ef54021c3ab426103e8e25d4766fb4208309ad728412408"
+    },
+    "enemy-09": {
+      "width": 1536,
+      "height": 1536,
+      "grid": [
+        4,
+        4
+      ],
+      "source_sha256": "5769eb3620f2273ff28970baa76bae75f501f5c7c54e0a4899ed23deaf3460ad"
+    },
+    "enemy-10": {
+      "width": 1536,
+      "height": 1536,
+      "grid": [
+        4,
+        4
+      ],
+      "source_sha256": "bd9dbc3400196034bd9c30cfa0d93a5367104cfb8af464f740b559d76a9948c5"
+    },
+    "enemy-11": {
+      "width": 1536,
+      "height": 1536,
+      "grid": [
+        4,
+        4
+      ],
+      "source_sha256": "8b6f5a94d99a01581e5d9a7262bc73766a4b380d5baf884e2003102ef4e7166f"
+    },
+    "enemy-12": {
+      "width": 1536,
+      "height": 1536,
+      "grid": [
+        4,
+        4
+      ],
+      "source_sha256": "ca1fa4941a6cac9d5f0f32d8e56340b465b381164646ede20779b6eb99097fb1"
+    },
+    "enemy-13": {
+      "width": 1536,
+      "height": 1536,
+      "grid": [
+        4,
+        4
+      ],
+      "source_sha256": "aba06051fe3bb8d6b41227bfa3c1273083b033ae1159710871551c9b0e44c7f9"
+    },
+    "enemy-14": {
+      "width": 1536,
+      "height": 1536,
+      "grid": [
+        4,
+        4
+      ],
+      "source_sha256": "960b3699293204d1695c026239a687b302228841d7e46e53e9d4a78dd5c0233b"
+    },
+    "enemy-15": {
+      "width": 1536,
+      "height": 1536,
+      "grid": [
+        4,
+        4
+      ],
+      "source_sha256": "fa826df0e5ec87a8206ecc09cc1a51a0e90e1d7f9bbd54af7c43575bf36e867b"
+    },
+    "enemy-16": {
+      "width": 1536,
+      "height": 1536,
+      "grid": [
+        4,
+        4
+      ],
+      "source_sha256": "d89d3f3c01364f4e2ea831e5338a594c760d04b2cf100d52f298c3b0b5912caa"
+    },
+    "enemy-17": {
+      "width": 1536,
+      "height": 1536,
+      "grid": [
+        4,
+        4
+      ],
+      "source_sha256": "c3bba34398f20ae30436948257a7a6c9db7487e8e2c3a7341f934a3cd7ff2d6e"
+    },
+    "highway-1": {
+      "width": 2560,
+      "height": 1080,
+      "grid": null,
+      "source_sha256": "7f4571f6a2041833f61ab4f9d571e2277838e7096d8ff07096c83dfef1b56014"
+    },
+    "highway-2": {
+      "width": 2560,
+      "height": 1080,
+      "grid": null,
+      "source_sha256": "c83e04c9319df01dc45dc85997bd75cc5b6305055b0bf4eced44d483495b553a"
+    },
+    "lab-1": {
+      "width": 2560,
+      "height": 1080,
+      "grid": null,
+      "source_sha256": "08bdf493bd66c1251c960b9417dda666ba1d92da90fd029c741c0d47e1a562e6"
+    },
+    "lab-2": {
+      "width": 2560,
+      "height": 1080,
+      "grid": null,
+      "source_sha256": "6f6c329573d86b31aec9efaa7b5f3e304974071319b3947b5e5969ec3d2dbfbd"
+    },
+    "outpost-1": {
+      "width": 2560,
+      "height": 1080,
+      "grid": null,
+      "source_sha256": "b024922d1b4ba928690e2fdd2edaa1860582ec622b7c15a921fdd7a37dc47881"
+    },
+    "outpost-2": {
+      "width": 2560,
+      "height": 1080,
+      "grid": null,
+      "source_sha256": "102cae7fef6300f395bc5db551c456762deaa92ecb78bce7998513cc14c2aeb6"
+    },
+    "swamp-1": {
+      "width": 2560,
+      "height": 1080,
+      "grid": null,
+      "source_sha256": "0044a2b3297a76b3bf788a2d228a99f5e4535a65105ce91ee03fe3fcf3f9e2f6"
+    },
+    "swamp-2": {
+      "width": 2560,
+      "height": 1080,
+      "grid": null,
+      "source_sha256": "cf9a121e713c47ad2e43580628cb381b6128be433318812d8d1c48880ad65ca7"
+    },
+    "boss-00-extra": {
+      "width": 2304,
+      "height": 1536,
+      "grid": [
+        6,
+        4
+      ],
+      "source_sha256": "f6d3af36794aef9dc8377935c0c59f712a694ffeb628cb94cd279dc1fb7b226b"
+    },
+    "boss-00-sweep": {
+      "width": 2304,
+      "height": 1536,
+      "grid": [
+        6,
+        4
+      ],
+      "source_sha256": "300ed54482e3bd2c3e7b7111512a33f638a35d0cc7d0b0b2c66c942cc41d7b5c"
+    },
+    "boss-01-extra": {
+      "width": 2304,
+      "height": 1536,
+      "grid": [
+        6,
+        4
+      ],
+      "source_sha256": "7d92df681d06f7296d30660e15104d111a4b7c40446516ef6f66ad4b5cbd5ef1"
+    },
+    "boss-01-sweep": {
+      "width": 2304,
+      "height": 1536,
+      "grid": [
+        6,
+        4
+      ],
+      "source_sha256": "ccf3dec1c1fe9cc8af6ce231bcfdd90cb6dae067be9c15b02022ac7286bd8d28"
+    },
+    "boss-02-extra": {
+      "width": 2304,
+      "height": 1536,
+      "grid": [
+        6,
+        4
+      ],
+      "source_sha256": "41975ebe70cd94376effb445305c528083f3e26123416335128d4a529f4660ee"
+    },
+    "boss-02-sweep": {
+      "width": 2304,
+      "height": 1536,
+      "grid": [
+        6,
+        4
+      ],
+      "source_sha256": "5999e76820f8582eef652941477861ebba44acb4679abe3f38dc7db86385dbf8"
+    },
+    "boss-03-extra": {
+      "width": 2304,
+      "height": 1536,
+      "grid": [
+        6,
+        4
+      ],
+      "source_sha256": "abd893863492e49bade9d387d47f52fe35d2a52386d01003e691a481ed211fc6"
+    },
+    "boss-03-sweep": {
+      "width": 2304,
+      "height": 1536,
+      "grid": [
+        6,
+        4
+      ],
+      "source_sha256": "d72197f7b2d951fee5f3ed83ca59a92c8f973ce080c939d0bd17ab2acfdb868b"
+    },
+    "boss-04-extra": {
+      "width": 2304,
+      "height": 1536,
+      "grid": [
+        6,
+        4
+      ],
+      "source_sha256": "3153d7a206207c310aebe605635249807a82ea85e24c4ad56d13573a995f154d"
+    },
+    "boss-04-sweep": {
+      "width": 2304,
+      "height": 1536,
+      "grid": [
+        6,
+        4
+      ],
+      "source_sha256": "4813707f777755813404a2a724213ad6eb99bcd164681a253577430cec0f5bd9"
+    },
+    "boss-05-extra": {
+      "width": 2304,
+      "height": 1536,
+      "grid": [
+        6,
+        4
+      ],
+      "source_sha256": "b1f69fb09a2d3c3308d909d04efb0c4867d0794572ede8e2b296facc5ee8076f"
+    },
+    "boss-05-main": {
+      "width": 1536,
+      "height": 1536,
+      "grid": [
+        4,
+        4
+      ],
+      "source_sha256": "f71693a4fac774f860ca4f83067c344f58cddbba15118b5c5d66a40d24d8e144"
+    },
+    "boss-05-special": {
+      "width": 1536,
+      "height": 1536,
+      "grid": [
+        4,
+        4
+      ],
+      "source_sha256": "78f4e8aa2b79abb954d8bdaa79543d93daba4ce31cc967a55eaf95dc5ed21755"
+    },
+    "boss-05-sweep": {
+      "width": 2304,
+      "height": 1536,
+      "grid": [
+        6,
+        4
+      ],
+      "source_sha256": "e2370fa1f838a904dae53fa8131466e67042ff3e561d1ef4456f1a23ea102b51"
+    },
+    "boss-06-extra": {
+      "width": 2304,
+      "height": 1536,
+      "grid": [
+        6,
+        4
+      ],
+      "source_sha256": "0609344e56090cd7437cce2b06ec4fe5f34919332f89946980f94fb5bc4a6ec3"
+    },
+    "boss-06-main": {
+      "width": 1536,
+      "height": 1536,
+      "grid": [
+        4,
+        4
+      ],
+      "source_sha256": "c422c087436482e4e3393995c5415c04021549a14f1f94d922d7fb0da4b169be"
+    },
+    "boss-06-special": {
+      "width": 1536,
+      "height": 1536,
+      "grid": [
+        4,
+        4
+      ],
+      "source_sha256": "bc3cdf8b22489db296e2f3ec14a18cd8c9cbee057517a7ff324ad07774b43f03"
+    },
+    "boss-06-sweep": {
+      "width": 2304,
+      "height": 1536,
+      "grid": [
+        6,
+        4
+      ],
+      "source_sha256": "8d85eaf51f02e493cb221cf5b4dbc4f5cfb38ee3897991e2e524c46f4582e2c6"
+    },
+    "boss-07-extra": {
+      "width": 2304,
+      "height": 1536,
+      "grid": [
+        6,
+        4
+      ],
+      "source_sha256": "4b16588a8284d0df301adb533b6e93c739f8fbbe0c21736a269975b2dea9c465"
+    },
+    "boss-07-main": {
+      "width": 1536,
+      "height": 1536,
+      "grid": [
+        4,
+        4
+      ],
+      "source_sha256": "6e144d80c1c4654d6dc086ccacf5caa27ec7d7814dfa0470a7c27f9d406b840b"
+    },
+    "boss-07-special": {
+      "width": 1536,
+      "height": 1536,
+      "grid": [
+        4,
+        4
+      ],
+      "source_sha256": "2d49c2d81fa7146a752923166921c12e5b0cf6203412953cb594b2dad247cf5c"
+    },
+    "boss-07-sweep": {
+      "width": 2304,
+      "height": 1536,
+      "grid": [
+        6,
+        4
+      ],
+      "source_sha256": "38a447c676d35d10b3315331cf604c90431317b6cd97a1d5d1c0cf01eb43c9b5"
+    },
+    "dialogue-00": {
+      "width": 1920,
+      "height": 1080,
+      "grid": null,
+      "source_sha256": "b114ab7e43cba9b67380148ff99fbd008af684d99f0cb1b6c502c28da9d77dd1"
+    },
+    "dialogue-01": {
+      "width": 1920,
+      "height": 1080,
+      "grid": null,
+      "source_sha256": "a1de3a7aadb6ac8fcb94108d46b62375d584afe9425c6fdba6f71a7512d29c43"
+    },
+    "dialogue-02": {
+      "width": 1920,
+      "height": 1080,
+      "grid": null,
+      "source_sha256": "35f1a2e71cca08515099344a4ce50d66a64c54ff0e4bf8ad5c7aba42e914e85d"
+    },
+    "dialogue-04": {
+      "width": 1920,
+      "height": 1080,
+      "grid": null,
+      "source_sha256": "a65e66045608783689bcf164bf2ccc22883ab7f69e164ad81704c1f5c080442b"
+    },
+    "dialogue-05": {
+      "width": 1920,
+      "height": 1080,
+      "grid": null,
+      "source_sha256": "a0077a34e876dbb200ddfe13eeec97f6748d180d34781247ad41cd4fd82c21a3"
+    },
+    "dialogue-06": {
+      "width": 1920,
+      "height": 1080,
+      "grid": null,
+      "source_sha256": "6aaabb20ae1bff00a9482e89634fe0217c631e3c5d65ae01543ab056df95a9a7"
+    },
+    "effects": {
+      "width": 1536,
+      "height": 1536,
+      "grid": [
+        4,
+        4
+      ],
+      "source_sha256": "156029f71ee88f2c8cd1dae625373e40118f047f80e8d16f96e9e1161e8766c0"
+    },
+    "ending-00": {
+      "width": 1920,
+      "height": 1080,
+      "grid": null,
+      "source_sha256": "754cb03684f77c5b7e2158de091ab52e6cf8cfac2c17e2c9ff438a1885522d14"
+    },
+    "ending-01": {
+      "width": 1920,
+      "height": 1080,
+      "grid": null,
+      "source_sha256": "0621b4f376949c687b7bae1330a94d71df88926200f3d0498ccdb8a13a685026"
+    },
+    "ending-02": {
+      "width": 1920,
+      "height": 1080,
+      "grid": null,
+      "source_sha256": "5e82762c5500f0f684dec1d6e58ad6b29167c99c33d2b4aea9a9ddd70e1f26dd"
+    },
+    "ending-03": {
+      "width": 1920,
+      "height": 1080,
+      "grid": null,
+      "source_sha256": "f90f79d1cfb83d5e29ee01d2b8501bca40934049dc67c1527bf8b8407a9c7505"
+    },
+    "ending-04": {
+      "width": 1920,
+      "height": 1080,
+      "grid": null,
+      "source_sha256": "84b4c2b379b26a4fe5f45a37455097ded3da8421483b849b98cdadc9d61af294"
+    },
+    "enemy-00-extra": {
+      "width": 1536,
+      "height": 1536,
+      "grid": [
+        4,
+        4
+      ],
+      "source_sha256": "9b4d3aa6534d2ccf92c17b7b913647925c27fbb9ba659b028ba16bb97d82bfdc"
+    },
+    "enemy-01-extra": {
+      "width": 1536,
+      "height": 1536,
+      "grid": [
+        4,
+        4
+      ],
+      "source_sha256": "0baff31c657d42168833613f8e55a04fd842a14dbaffadadce487eadbfc50922"
+    },
+    "enemy-02-extra": {
+      "width": 1536,
+      "height": 1536,
+      "grid": [
+        4,
+        4
+      ],
+      "source_sha256": "4e526f6d197b1d17a59be8131e0f21b6ccec050c0945076e9ec566e59c9065aa"
+    },
+    "enemy-03-extra": {
+      "width": 1536,
+      "height": 1536,
+      "grid": [
+        4,
+        4
+      ],
+      "source_sha256": "359cd8abfc30cc411336cf48e3a12094ba128faa1d644bb864e99f668944a031"
+    },
+    "enemy-04-extra": {
+      "width": 1536,
+      "height": 1536,
+      "grid": [
+        4,
+        4
+      ],
+      "source_sha256": "2789dd97978b1944d485b748311df34dfa28caade6adab701cc065c9e87e8953"
+    },
+    "enemy-05-extra": {
+      "width": 1536,
+      "height": 1536,
+      "grid": [
+        4,
+        4
+      ],
+      "source_sha256": "603804fac9fe09140cc56b99df636729e6c6576c6224106b19eb6554f9b630db"
+    },
+    "enemy-06-extra": {
+      "width": 1536,
+      "height": 1536,
+      "grid": [
+        4,
+        4
+      ],
+      "source_sha256": "de627560ba95e78a9a59865798e70e43152fd25372b75d2fbde1d77734e27e5b"
+    },
+    "enemy-07-extra": {
+      "width": 1536,
+      "height": 1536,
+      "grid": [
+        4,
+        4
+      ],
+      "source_sha256": "398670a503b0589d6645add103d1d3cefc92b882da64957b0da7fd4d7a412de1"
+    },
+    "enemy-08-extra": {
+      "width": 1536,
+      "height": 1536,
+      "grid": [
+        4,
+        4
+      ],
+      "source_sha256": "2a8f95f88a6d83edd1700dcf46a49359540d397e55f09db16e9981994db2db74"
+    },
+    "enemy-09-extra": {
+      "width": 1536,
+      "height": 1536,
+      "grid": [
+        4,
+        4
+      ],
+      "source_sha256": "aba3a7b6c45cd3e21ddcfa96e8ea7228c11a1387e5c62f31e16b7337b50c2c9c"
+    },
+    "enemy-10-extra": {
+      "width": 1536,
+      "height": 1536,
+      "grid": [
+        4,
+        4
+      ],
+      "source_sha256": "ae98890d9cf6842ef9b336e70ccdade1993b58a8db15fe4d256fe4f24628ba26"
+    },
+    "enemy-11-extra": {
+      "width": 1536,
+      "height": 1536,
+      "grid": [
+        4,
+        4
+      ],
+      "source_sha256": "68b43d6507689ec41b789c3a508145093f01f5b643034e5191754ccc54e50e2d"
+    },
+    "enemy-12-extra": {
+      "width": 1536,
+      "height": 1536,
+      "grid": [
+        4,
+        4
+      ],
+      "source_sha256": "20e2e1578d57646090ea1d293275b805899d3632fc3876fd551e2a0f767e7d9b"
+    },
+    "enemy-13-extra": {
+      "width": 1536,
+      "height": 1536,
+      "grid": [
+        4,
+        4
+      ],
+      "source_sha256": "b676737104aff1f1ddc63af081e6e614da37b4add7cff4b4ddc3dacb37e0d7c7"
+    },
+    "enemy-14-extra": {
+      "width": 1536,
+      "height": 1536,
+      "grid": [
+        4,
+        4
+      ],
+      "source_sha256": "2d30b5b68622c51fec0ed1390e1003a05aa3dc74e61e3f4a51e2bf025581d9b1"
+    },
+    "enemy-15-extra": {
+      "width": 1536,
+      "height": 1536,
+      "grid": [
+        4,
+        4
+      ],
+      "source_sha256": "101b5862d8fd94433c3e91e6a841beed53684aa7162ab0481c8342e7dde33645"
+    },
+    "enemy-16-extra": {
+      "width": 1536,
+      "height": 1536,
+      "grid": [
+        4,
+        4
+      ],
+      "source_sha256": "6f325c895742535a75374314c1d12f959498a24d87610f5c6d48afbbb23703f8"
+    },
+    "enemy-17-extra": {
+      "width": 1536,
+      "height": 1536,
+      "grid": [
+        4,
+        4
+      ],
+      "source_sha256": "e5594644dda9691975e4d884ab805a49845abcc31c0c4d44af7600acc027317c"
+    },
+    "entrance-00": {
+      "width": 1536,
+      "height": 1536,
+      "grid": [
+        4,
+        4
+      ],
+      "source_sha256": "44b20d26154ac1302d2db70d20231ae59e32bedc2a5fe4707e9308d89bcf0d0e"
+    },
+    "entrance-01": {
+      "width": 1536,
+      "height": 1536,
+      "grid": [
+        4,
+        4
+      ],
+      "source_sha256": "d0775ae6616cdb8f6282baf5eb0d2c1642b1d9ba09b685d3d30d82ed46e68081"
+    },
+    "guard-slide": {
+      "width": 1536,
+      "height": 1536,
+      "grid": [
+        4,
+        4
+      ],
+      "source_sha256": "83f1127b56860b690c4a18fcc2307592c907ba97c7591b361637dab987b7416a"
+    },
+    "highway-sky": {
+      "width": 1920,
+      "height": 1080,
+      "grid": null,
+      "source_sha256": "22bab97c8e20931445e22d774beaa98f0bf235d0099a7181ca5e962e665a428f"
+    },
+    "morph-00": {
+      "width": 1536,
+      "height": 1536,
+      "grid": [
+        4,
+        4
+      ],
+      "source_sha256": "736f1b6819936ffec753b6959e818d80da0eaa9898b1a0fc3b5c903642643993"
+    },
+    "morph-01": {
+      "width": 1536,
+      "height": 1536,
+      "grid": [
+        4,
+        4
+      ],
+      "source_sha256": "471e7d2aac2ace468d662093b38a3ec6e2c87bbaf5a20fb7a8b839b8956d6b51"
+    },
+    "morph-02": {
+      "width": 1536,
+      "height": 1536,
+      "grid": [
+        4,
+        4
+      ],
+      "source_sha256": "f1ba2a0b9fee4395e42af859e271a1ea41ce6a4b9b7f0fcf9b634a031542ca2e"
+    },
+    "props": {
+      "width": 1536,
+      "height": 1536,
+      "grid": [
+        4,
+        4
+      ],
+      "source_sha256": "299a6e05e9d9a9f3b98076cbb0c24665475e1655cd1fdb53d12bdb9dd09e7ad5"
+    },
+    "road-materials": {
+      "width": 1024,
+      "height": 1024,
+      "grid": [
+        2,
+        2
+      ],
+      "source_sha256": "db5a5f97a2bd13c9f2c0b0179954ce1e001aabe38cc5d130540339306abc6a77"
+    },
+    "roadside": {
+      "width": 1536,
+      "height": 1536,
+      "grid": [
+        4,
+        4
+      ],
+      "source_sha256": "746080ab5073988522b4d6cf451417d3564d4ecb98fb865b23d1b6632490d3b1"
+    },
+    "title": {
+      "width": 1920,
+      "height": 1080,
+      "grid": null,
+      "source_sha256": "5fb6a9630353021cbfa259fd13ea0d4d07f331cd3a71c8d9a8874c4f08408253"
+    },
+    "ufo-crash": {
+      "width": 1536,
+      "height": 1536,
+      "grid": [
+        4,
+        4
+      ],
+      "source_sha256": "343c5a3a4b64368644e67563926659753e2253532706e15718ac0821894a89c9"
+    },
+    "water": {
+      "width": 1536,
+      "height": 1536,
+      "grid": [
+        4,
+        4
+      ],
+      "source_sha256": "556809874adb56f5e541027c852c76abfe9f9afc32d6332f9d937659cadc6e12"
+    },
+    "weapons": {
+      "width": 1536,
+      "height": 1536,
+      "grid": [
+        4,
+        4
+      ],
+      "source_sha256": "77c2840982dd2025ddc2bf3189ca36ce425f92015e5e2d0764f43597142b7fe2"
+    },
+    "dialogue-03": {
+      "width": 1920,
+      "height": 1080,
+      "grid": null,
+      "source_sha256": "94ec150654663de6edec770e7a89ede12f7f3417f9dac9bd8f8b6fddb875792f"
+    }
+  }
+}
