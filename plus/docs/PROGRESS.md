@@ -1,3 +1,7 @@
+# v0.0.1a1 WIP package checkpoint
+
+A Windows RetroBat test package is being uploaded at the creator's explicit request before the remaining release checks are complete. The core and title identify this build as v0.0.1a1. This is a separate native Plus build; the SNES main branch is preserved.
+
 # Plus v0.0.1 progress checkpoint — 29 November 2026
 
 This checkpoint preserves current development; it is not a completed release. No finished Plus package has been published.
@@ -33,3 +37,5 @@ Linux and Windows x64 cores compile. The Windows DLL statically links the compil
 8. **Pending:** final Windows/RetroBat packaging, updated guide, checksums and published download.
 
 Authored animation keys and runtime interpolation are separate: ordinary loops use base and in-between art, boss sweeps currently have 24 painted keys with smooth native motion, and the Vesper transformation has 48 painted keys. The UFO beam is drawn natively to avoid a rectangular beam-image backdrop.
+
+Recent a1 changes: the title now uses the original poster composition, extended to16:9; seven sprite sheets received alpha/padding repairs; regular boss defeat width is held fixed during vertical melting; Vesper keeps his prone/rise sequence and the UFO keeps its crash. These visual changes are not yet through the complete final test pass.

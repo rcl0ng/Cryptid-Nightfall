@@ -1,8 +1,10 @@
-# Cryptid Nightfall Plus — v0.0.1 in development
+# Cryptid Nightfall Plus — v0.0.1a1 WIP test build
 
 A complete seven-chapter native PC/libretro remake of Cryptid Nightfall, using painted horror artwork, 1920×1080 output, richer stereo music, and independent hybrid Wiimote aiming for two players.
 
-This is a **work-in-progress source checkpoint**, not the finished test package. The full Windows/RetroBat build is being assembled and tested. The original SNES edition remains on [`main`](https://github.com/rcl0ng/Cryptid-Nightfall/tree/main).
+**[Download the v0.0.1a1 WIP RetroBat package](Cryptid_Nightfall_Plus_v0.0.1a1_RetroBat_Windows_x64_WIP.zip)**
+
+This package is uploaded at the creator's request before all release checks pass. Read the included installation notes and pending-check list. The original SNES edition remains on [`main`](https://github.com/rcl0ng/Cryptid-Nightfall/tree/main).
 
 - [Plus source and build instructions](plus/README.md)
 - [Current progress and remaining release checks](plus/docs/PROGRESS.md)

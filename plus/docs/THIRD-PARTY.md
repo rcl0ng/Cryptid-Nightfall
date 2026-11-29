@@ -7,3 +7,5 @@
 The music uses the project's original Nightfall compositions. Full-resolution instrument samples are rendered offline with FluidSynth and FluidR3 GM. FluidSynth is not linked into the core. The applicable FluidR3 license/attribution is bundled with the package.
 
 New artwork was generated for this project from the user's approved Type A direction and original character references. Generated source art and runtime asset derivatives are identified separately in the asset manifests.
+
+Local stb integration changes: speaker-position macros from stb_vorbis are undefined after inclusion to avoid Windows header collisions. The PNG tRNS check explicitly rejects channel counts above three before writing the three-channel transparency array.

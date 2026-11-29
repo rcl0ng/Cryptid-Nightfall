@@ -20,12 +20,13 @@ static void cn_road_draw(void){
   }
  }
 }
+static NativeBody cn_road_bodies[8];static int cn_road_depth[8],cn_road_count;
 static void cn_road_prop(s16 relative,unsigned variant,unsigned side,int sign){
  if(relative<roadSample096[0]||relative>roadSample096[95])return;int j=roadIndex085[relative-roadSample096[0]],curve=roadCurve085[(cn_clamp(roadBend,-24,24)+24)*96+j],off=sign?roadSignOff085[j]:roadTreeOff085[j];
  int x=cn_x(128+curve+(side?off:-off)),y=cn_y(96+j),h=sign?70+j*2:115+j*5,w=sign?h*3/4:h*4/5;
- cn_frame("roadside",sign?8+variant%4:variant%8,x-w/2,y-h,w,h,0,255,0);
+ if(cn_road_count>=8)return;NativeTexture *t=cn_image("roadside");int f=sign?8+variant%4:variant%8;if(t){int *a=t->bounds[f];w=h*(a[2]-a[0])/(a[3]-a[1]);}NativeBody *b=cn_road_bodies+cn_road_count;memset(b,0,sizeof(*b));strcpy(b->texture,"roadside");b->x=x-w/2;b->y=y-h;b->w=w;b->h=h;b->frame=f;b->valid=1;cn_road_depth[cn_road_count++]=96+j;
 }
-static void cn_road_props_draw(void){
+static void cn_road_props_collect(void){cn_road_count=0;
  for(int pass=0;pass<2;pass++)for(int i=0;i<4;i++){s16 q=(((roadFrames&255)*4+i*256)&1023)+roadSample096[0];if((q>180)==pass)cn_road_prop(q,i+section*2,i&1,0);}
  if(section&&camera>=176&&!forestSeen096){forestSeen096=1;forestBorn096=roadFrames;}
  if(forestSeen096)for(int i=0;i<2;i++){unsigned age=(u16)(roadFrames-forestBorn096);if(age>=i*64)cn_road_prop(((age-i*64)%128)*4+roadSample096[0],6+i,i,0);}
@@ -37,3 +38,6 @@ static void cn_entrance_draw(void){
  int wf=cn_clamp(t*16/150,0,15),ww=520,wh=210,wx=cn_clamp(1000+t*2,1000,1600),wy=t<150?260+t*3:CN_BOTTOM-wh-20;
  cn_frame("ufo-crash",wf,wx-ww/2,wy,ww,wh,0,255,0);cn_boss_smoke(wx,wy+wh/2,ww/2);
 }
+
+static void cn_road_prop_draw(unsigned i){if(i>=(unsigned)cn_road_count)return;NativeBody *b=cn_road_bodies+i;cn_frame(b->texture,b->frame,b->x,b->y,b->w,b->h,0,255,0);}
+static int cn_road_occluded(unsigned i,s16 x,s16 y){int depth=floorDepth103(i);for(int j=0;j<cn_road_count;j++)if(cn_road_depth[j]>depth&&cn_body_hit(cn_road_bodies+j,x,y,0))return 1;for(int j=0;j<8;j++)if(cn_supply_depth[j]>depth&&cn_body_hit(cn_supplies+j,x,y,0))return 1;return 0;}

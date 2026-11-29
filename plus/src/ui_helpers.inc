@@ -12,7 +12,7 @@ static void cn_badge_geometry(s16 cx,s16 cy){
 }
 static void cn_badge_mini(int x,int y,int h,int collected){int w,bh;cn_badge_size(&w,&bh);w=w*h/bh;cn_frame("props",3,x-w/2,y-h/2,w,h,0,collected?255:75,collected?0:0x90070d13);}
 static void cn_badge_draw(unsigned i){
- itemPosition(0,i);NativeBody *q=cn_badges+i;q->valid=0;if(!itemSize||itemX< -32||itemX>=256)return;int x,y;double scale;cn_badge_location(i,&x,&y,&scale);
+ itemPosition(0,i);NativeBody *q=cn_badges+i;q->valid=0;if(!itemSize||itemX< -32||itemX>=256)return;cn_badge_depth[i]=itemY+32;int x,y;double scale;cn_badge_location(i,&x,&y,&scale);
  if(!cn_badge_crates[i]){NativeTexture *t=cn_image("props");int *a=t?t->bounds[0]:NULL;int w=240*scale,h=a?w*(a[3]-a[1])/(a[2]-a[0]):175*scale;cn_body_frame(q,"props",0,x,y+(int)(105*scale),w,h,0);return;}
  if(badgeActive106==i){x=cn_x(cn_badge_center[0]);y=cn_y(cn_badge_center[1]);scale=1;}
  int w,h;cn_badge_size(&w,&h);w*=scale;h*=scale;cn_body_frame(q,"props",3,x,y+h/2,w,h,0);
@@ -30,4 +30,4 @@ static void cn_chapters_draw(void){
  cn_text("D-PAD: BROWSE   SELECT: BACK",960,982,25,0xd7dfd0,1);
 }
 
-static void cn_title_draw(void){cn_rect(640,915,640,132,0x040a10,175);cn_rect(640,915,640,2,0xb27e40,230);cn_rect(640,1045,640,2,0xb27e40,230);cn_text("PRESS START",960,929,35,0xf2ead6,1);cn_text("SELECT / MINUS: LEADERBOARD",960,998,22,0xbfc9b6,1);cn_text("v0.0.1",1830,1031,20,0x9dab9d,1);}
+static void cn_title_draw(void){cn_rect(640,915,640,132,0x040a10,175);cn_rect(640,915,640,2,0xb27e40,230);cn_rect(640,1045,640,2,0xb27e40,230);cn_text("PRESS START",960,929,35,0xf2ead6,1);cn_text("SELECT / MINUS: LEADERBOARD",960,998,22,0xbfc9b6,1);cn_text("v0.0.1a1",1830,1031,20,0x9dab9d,1);}

@@ -53,7 +53,7 @@ s=s.replace('#include <snes.h>','#include "../src/platform.h"')
 s=s.replace('#define REG(a) (*(volatile u8 *)(a))','#define REG(a) native_registers[(unsigned)(a)&65535]')
 s=s.replace('(volatile u16 *)0x700200','(volatile u16 *)(native_sram+512)')
 s=s.replace('%llu','%u')
-s=s.replace('v1.0.3','Plus 0.0.1').replace('BUILT WITH PVSNESLIB','NATIVE LIBRETRO / 1080P')
+s=s.replace('v1.0.3','Plus 0.0.1a1').replace('BUILT WITH PVSNESLIB','NATIVE LIBRETRO / 1080P')
 
 # Asset labels are kept only for bounds/metadata references. Rendering does not
 # read the old palette/tile artwork. Bounds arrays retain their exact bytes.
@@ -76,7 +76,7 @@ s=s.replace('#include "../src/platform.h"','#include "../src/platform.h"\n'+'\n'
 override_text=(ROOT/'src/adapters.inc').read_text()
 overrides=functions(override_text)
 sourcefuncs=functions(s)
-aliases={'setupSupplies088':'setupSuppliesOriginalPlus','supplyChoice088':'supplyChoiceOriginalPlus','resetBadge104':'resetBadgeOriginalPlus','badgeTouch104':'badgeTouchOriginalPlus','grantSupply':'grantSupplyOriginalPlus','bossSupplyStep':'bossSupplyOriginalPlus','dropLoot096':'dropLootOriginalPlus','menus':'menusOriginalPlus','bossStep':'bossStepOriginalPlus','killEnemy':'killEnemyOriginalPlus'}
+aliases={'setupSupplies088':'setupSuppliesOriginalPlus','supplyChoice088':'supplyChoiceOriginalPlus','resetBadge104':'resetBadgeOriginalPlus','badgeTouch104':'badgeTouchOriginalPlus','grantSupply':'grantSupplyOriginalPlus','bossSupplyStep':'bossSupplyOriginalPlus','dropLoot096':'dropLootOriginalPlus','menus':'menusOriginalPlus','bossStep':'bossStepOriginalPlus','killEnemy':'killEnemyOriginalPlus','startBossDeath':'startBossDeathOriginalPlus'}
 clones=[]
 for name,alias in aliases.items():
     a,b,_=sourcefuncs[name]
@@ -117,7 +117,7 @@ for stmt in globals_only.split(';'):
     for part in parts:
         n=re.match(r'\s*(\w+)',part)
         if n and n[1] not in objects:objects.append(n[1])
-objects+=['native_frame','native_scene','native_sram','native_textmap','native_pad','native_x','native_y','native_off','native_previous','native_effect_counter','cn_music_pos','native_music','cn_voices','cn_badge_crates','cn_badge_center','cn_reward_context','cn_board_submitted','cn_board_previous','cn_case_id','cn_case_name','cn_case_draft','cn_case_selected','cn_case_key','cn_sweep_elapsed','cn_desperation_active','cn_desperation_used','cn_loot_wx','cn_loot_ground','cn_loot_lift','cn_case_focus','cn_case_aim_x','cn_case_aim_y']
+objects+=['native_frame','native_scene','native_sram','native_textmap','native_pad','native_x','native_y','native_off','native_previous','native_effect_counter','cn_music_pos','native_music','cn_voices','cn_badge_crates','cn_badge_center','cn_reward_context','cn_board_submitted','cn_board_previous','cn_case_id','cn_case_name','cn_case_draft','cn_case_selected','cn_case_key','cn_sweep_elapsed','cn_melt_w','cn_melt_h','cn_melt_x','cn_melt_floor','cn_desperation_active','cn_desperation_used','cn_loot_wx','cn_loot_ground','cn_loot_lift','cn_case_focus','cn_case_aim_x','cn_case_aim_y']
 state='typedef struct {void *p;size_t n;} NativeStateObject;\nstatic NativeStateObject state_objects[]={\n'+''.join('{(void *)&'+n+',sizeof('+n+')},\n' for n in objects)+'};\n'
 (OUT/'state.inc').write_text(state)
 (OUT/'state-objects.json').write_text(json.dumps(objects,indent=2))

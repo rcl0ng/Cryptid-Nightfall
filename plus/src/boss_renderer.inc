@@ -1,5 +1,6 @@
 /* HD boss playback uses source poses for mechanics and a native visual clock. */
 static NativeBody cn_boss_body;
+static void cn_melt_capture(void){cn_melt_w=cn_boss_body.w;cn_melt_h=cn_boss_body.h;cn_melt_x=cn_boss_body.x+cn_boss_body.w/2;cn_melt_floor=cn_boss_body.y+cn_boss_body.h;}
 static int cn_body_hit(NativeBody *b,int x,int y,int flip){
  if(!b->valid||b->w<1||b->h<1)return 0;x=cn_x(x)-b->x;y=cn_y(y)-b->y;if(x<0||y<0||x>=b->w||y>=b->h)return 0;
  NativeTexture *t=cn_image(b->texture);if(!t)return 0;int *a=t->bounds[b->frame],sx=x*(a[2]-a[0])/b->w,sy=y*(a[3]-a[1])/b->h;if(flip)sx=a[2]-a[0]-sx-1;
@@ -28,13 +29,13 @@ static void cn_boss_draw(void){
  }
  if(state==BOSSDEATH){
   if(stage==5)return;key=14+(deathClock>=180);snprintf(id,sizeof(id),"boss-%02u-special",k);
-  h=cn_clamp(h*(330-deathClock)/330,4,h);
+  if(cn_melt_h>0){h=cn_clamp(cn_melt_h*(330-deathClock)/330,4,cn_melt_h);center=cn_melt_x;ground=cn_melt_floor;}else h=cn_clamp(h*(330-deathClock)/330,4,h);
  }
  double sweep=0;if(sweepActive102==2){
   double p=fmin(1,cn_sweep_elapsed/99.0);sweep=sin(p*3.14159265);center=(int)(center+(960-center)*sweep);ground=k==5?480:CN_BOTTOM-14;h=k==5?215:h+(int)(220*sweep);if(h>750)h=750;
   if(k==5){snprintf(id,sizeof(id),"boss-%02u-main",k);key=(native_frame/6)%8;}else{snprintf(id,sizeof(id),"boss-%02u-sweep",k);key=cn_clamp(sweepDisplay102,0,23);}
  }
- NativeTexture *t=cn_image(id);if(!t)return;int *a=t->bounds[key];int w=h*(a[2]-a[0])/(a[3]-a[1]);
+ NativeTexture *t=cn_image(id);if(!t)return;int *a=t->bounds[key];int w=state==BOSSDEATH&&stage!=5&&cn_melt_w>0?cn_melt_w:h*(a[2]-a[0])/(a[3]-a[1]);
  if(w>1740){h=h*1740/w;w=1740;}int x=cn_clamp(center-w/2,6,CN_W-w-6),y=ground-h;if(y<CN_TOP+6)y=CN_TOP+6;
  q->x=x;q->y=y;q->w=w;q->h=h;q->frame=key;q->valid=state==PLAY&&!sweepActive102;snprintf(q->texture,sizeof(q->texture),"%s",id);
  cn_frame(id,key,x,y,w,h,0,255,bossFlash?0x80fff5cb:0);

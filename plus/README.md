@@ -1,6 +1,6 @@
-# Cryptid Nightfall Plus v0.0.1 — development checkpoint
+# Cryptid Nightfall Plus v0.0.1a1 — WIP test build
 
-The full game is being ported from the preserved SNES v1.0.3 mechanics to a native libretro core. This branch is not the final release package. Read [the progress report](docs/PROGRESS.md) before testing a locally built core.
+The full game is being ported from the preserved SNES v1.0.3 mechanics to a native libretro core. The a1 RetroBat package is a work-in-progress test upload; checks are continuing. Read [the progress report](docs/PROGRESS.md) before testing a locally built core.
 
 ## Build
 

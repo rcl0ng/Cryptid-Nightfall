@@ -1,6 +1,6 @@
 /* Native content marker supplies the asset directory; save RAM is owned by
  * the frontend through the standard libretro memory interface. */
-#define CN_VERSION "0.0.1"
+#define CN_VERSION "0.0.1a1"
 #define CN_HYBRID RETRO_DEVICE_SUBCLASS(RETRO_DEVICE_JOYPAD,20)
 #define CN_RELATIVE RETRO_DEVICE_SUBCLASS(RETRO_DEVICE_JOYPAD,21)
 static unsigned native_devices[2]={CN_HYBRID,CN_HYBRID};
@@ -55,6 +55,7 @@ RETRO_API void retro_init(void){if(!native_initial_state){native_initial_state=m
 RETRO_API void retro_deinit(void){cn_profiles_free();native_assets_free();cn_audio_free();if(native_initial_state)native_state_copy(native_initial_state,1);free(native_initial_state);native_initial_state=NULL;native_loaded=0;native_initialized=0;}
 RETRO_API bool retro_load_game(const struct retro_game_info *info){
  if(!info||!info->path)return false;
+ FILE *marker=fopen(info->path,"rb");char magic[4];if(!marker)return false;int marker_ok=fread(magic,1,4,marker)==4&&!memcmp(magic,"CNPL",4);fclose(marker);if(!marker_ok)return false;
  size_t len=strlen(info->path);if(len>=sizeof(native_asset_root)-16)return false;
  memcpy(native_asset_root,info->path,len+1);char *slash=strrchr(native_asset_root,'/'),*back=strrchr(native_asset_root,'\\');if(back&&(!slash||back>slash))slash=back;if(slash)slash[1]=0;else native_asset_root[0]=0;strcat(native_asset_root,"assets/");
  const char *savedir=NULL;if(env_cb&&env_cb(RETRO_ENVIRONMENT_GET_SAVE_DIRECTORY,&savedir)&&savedir)snprintf(native_save_root,sizeof(native_save_root),"%s",savedir);else snprintf(native_save_root,sizeof(native_save_root),"%s",native_asset_root);
@@ -63,7 +64,7 @@ RETRO_API bool retro_load_game(const struct retro_game_info *info){
  native_loaded=1;native_initialized=0;return true;
 }
 RETRO_API bool retro_load_game_special(unsigned type,const struct retro_game_info *info,size_t n){return false;}
-RETRO_API void retro_unload_game(void){native_save_flush();cn_profiles_flush(1);native_assets_free();native_loaded=0;native_initialized=0;}
+RETRO_API void retro_unload_game(void){native_save_flush();cn_profiles_flush(1);native_assets_free();cn_audio_free();native_loaded=0;native_initialized=0;}
 RETRO_API void retro_reset(void){u8 saved[8192];memcpy(saved,native_sram,sizeof(saved));if(native_initial_state)native_state_copy(native_initial_state,1);memcpy(native_sram,saved,sizeof(saved));native_initialized=0;}
 RETRO_API void retro_run(void){if(!native_loaded)return;if(!native_initialized)native_boot();native_poll();native_step();native_draw();if(video_cb)video_cb(native_video,1920,1080,1920*4);native_audio();cn_profiles_flush(0);}
 RETRO_API void *retro_get_memory_data(unsigned id){return id==RETRO_MEMORY_SAVE_RAM?native_sram:NULL;}

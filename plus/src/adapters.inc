@@ -127,7 +127,7 @@ void itemPositionNative106(u16 kind,u16 i){
  if(chaseActive&&!kind){u16 old=i==0?0:i==1?72:184,start=i==0?12:i==1?24:152,actual=camera;if(actual<start||actual-start>64){itemSize=0;return;}camera=old+actual-start;itemPositionReference085(kind,i);camera=actual;return;}
  if(chaseActive&&kind){
  static const u16 starts[2][8]={{8,36,64,95,126,158,190,218},{16,48,82,116,146,178,208,232}};
- u16 start=starts[section][i],actual=camera;if(actual<start||actual-start>64){itemSize=0;return;}camera=i*28+actual-start;itemPositionReference085(kind,i);camera=actual;return;
+ u16 start=starts[section][i],actual=camera;if(actual<start||actual-start>64){itemSize=0;return;}camera=i*28+actual-start;itemPositionReference085(kind,i);itemSize=itemSize085[actual-start];camera=actual;return;
  }
  itemPositionReference085(kind,i);if(!kind){itemX+=badgeX[stage][i]-badgeWX[i];itemY=badgeY[stage][i];}
 }
@@ -172,7 +172,8 @@ u16 badgeVblank106(void){return 0;}
 void badgeRender106(void){}
 void badgeTexture106_fn(void){}
 void native_step(void){
- videoFrames++;native_frame++;logicStep=1;tick++;inputs();if(chaseActive)roadTick092();frameBegin085();waterDraw087=0;targetDraw097=0;
+ videoFrames++;native_frame++;logicStep=1;tick++;inputs();
+ if(!paused)for(u16 p=0;p<2;p++)if(rocketAge062[p]<99){if(rocketAge062[p]<30)rocketAge062[p]++;else rocketAge062[p]=99;}if(chaseActive)roadTick092();frameBegin085();waterDraw087=0;targetDraw097=0;
  if(counterFlash096)counterFlash096--;if(bossFlash)bossFlash--;
  if(state==TITLE&&((pressed[0]|pressed[1])&KEY_SELECT))cn_board_open();
  if(state==LEADERBOARD_PLUS)cn_board_step();else if(state==CASE_NAME_PLUS)cn_profile_name_step();else if(state==INITIALS108)initialsStep108();else if(state==GAMEOVER)gameOverStep();else if(state==FAKEOUT)fakeoutStep();else if(state==TRANSFORM)transformStep();
@@ -284,3 +285,5 @@ s16 handY096(u16 h){return cn_boss_hand(h,1);}
 
 void killEnemy(u16 i){killEnemyOriginalPlus(i);cn_death_anchor(i);}
 u16 lootHit085(u16 p){return cn_loot_pickup(p);}
+
+void startBossDeath(void){cn_melt_capture();startBossDeathOriginalPlus();}

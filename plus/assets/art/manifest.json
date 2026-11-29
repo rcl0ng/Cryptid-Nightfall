@@ -119,7 +119,7 @@
         4,
         4
       ],
-      "source_sha256": "ad7dc9971b45275a120dc21c579006d01f0bce221468fe6fb599cc7ddaa991bf"
+      "source_sha256": "769ad2f9916989f06d98ed755fbfd0496cef7002458eb9ffe299a9e887d14254"
     },
     "boss-04-main": {
       "width": 1536,
@@ -179,7 +179,7 @@
         4,
         4
       ],
-      "source_sha256": "6191366d7a643b9277f7f8bf239c4109d7f73c933b3c7c0489fe8d6519468f95"
+      "source_sha256": "883a1d5c040573e1872689ab05cf15eb4fa790007a391f5cc9403f6524cfee61"
     },
     "enemy-04": {
       "width": 1536,
@@ -389,7 +389,7 @@
         6,
         4
       ],
-      "source_sha256": "ccf3dec1c1fe9cc8af6ce231bcfdd90cb6dae067be9c15b02022ac7286bd8d28"
+      "source_sha256": "32085b061bb834cceca57a352720872f88b7dcfdceaaf8a6e6da0ca1f31fa5d4"
     },
     "boss-02-extra": {
       "width": 2304,
@@ -425,7 +425,7 @@
         6,
         4
       ],
-      "source_sha256": "d72197f7b2d951fee5f3ed83ca59a92c8f973ce080c939d0bd17ab2acfdb868b"
+      "source_sha256": "297b13c22e5b96aaba505746f4529bf298bf8f6ef59c683a62166acdde0e9251"
     },
     "boss-04-extra": {
       "width": 2304,
@@ -743,7 +743,7 @@
         4,
         4
       ],
-      "source_sha256": "20e2e1578d57646090ea1d293275b805899d3632fc3876fd551e2a0f767e7d9b"
+      "source_sha256": "f97bdf551d9ee99d92e4683d4e7319d320652acc922496deee5f02cd39659d92"
     },
     "enemy-13-extra": {
       "width": 1536,
@@ -839,7 +839,7 @@
         4,
         4
       ],
-      "source_sha256": "471e7d2aac2ace468d662093b38a3ec6e2c87bbaf5a20fb7a8b839b8956d6b51"
+      "source_sha256": "66965a91b87f165dc0159a38014ad1b97a34d72ef084665b0c76da3c0d00d913"
     },
     "morph-02": {
       "width": 1536,
@@ -899,7 +899,7 @@
         4,
         4
       ],
-      "source_sha256": "556809874adb56f5e541027c852c76abfe9f9afc32d6332f9d937659cadc6e12"
+      "source_sha256": "b5d91627590d0b0fda0b53c69a838664185419022ce8768e120ea46917612a76"
     },
     "weapons": {
       "width": 1536,
