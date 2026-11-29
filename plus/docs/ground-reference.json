@@ -1,0 +1,34 @@
+{
+  "coordinate_system": "original 256x224 canvas; ground contacts in original world space",
+  "horizon_logical": [
+    [
+      78,
+      80
+    ],
+    [
+      66,
+      78
+    ],
+    [
+      74,
+      76
+    ],
+    [
+      70,
+      76
+    ],
+    [
+      62,
+      62
+    ],
+    [
+      96,
+      96
+    ],
+    [
+      62,
+      62
+    ]
+  ],
+  "rule": "Match original reference composition, then scale all grounded sprites by distance below its horizon. Highway uses the original perspective tables."
+}

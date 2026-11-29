@@ -1,0 +1,75 @@
+/* One perspective model for field enemies, covers, crates and loose rewards.
+ * Horizons were reviewed against the decoded original backgrounds. */
+static NativeBody cn_supplies[8],cn_badges[3],cn_covers[8],cn_loot[4];
+static const int cn_horizon[14]={78,80,66,78,74,76,70,76,62,62,96,96,62,62};
+static double cn_depth_fraction(int ground){int h=cn_horizon[stage*2+section];return fmax(0,fmin(1,(double)(ground-h)/(208-h)));}
+static double cn_ground_scale(int ground){return .35+.85*cn_depth_fraction(ground);}
+static int cn_floor_y(int ground){int h=cn_y(cn_horizon[stage*2+section]);return h+(int)((CN_BOTTOM-14-h)*cn_depth_fraction(ground));}
+static int cn_floor_x(int x,int ground){return 960+(int)((cn_x(x)-960)*cn_ground_scale(ground));}
+static void cn_body_frame(NativeBody *q,const char *id,int frame,int center,int floor,int w,int h,int flip){
+ memset(q,0,sizeof(*q));snprintf(q->texture,sizeof(q->texture),"%s",id);q->frame=frame;q->w=w;q->h=h;q->x=center-w/2;q->y=floor-h;q->valid=1;cn_frame(id,frame,q->x,q->y,w,h,flip,255,0);
+}
+static void cn_supply_draw(int i){
+ NativeBody *q=cn_supplies+i;q->valid=0;itemPosition(1,i);if(!itemSize||crate[i]>=2||itemX< -32||itemX>=256)return;
+ int ground=chaseActive?itemY+itemSize:supplyWY[i]+32;double scale=chaseActive?itemSize/32.0:cn_ground_scale(ground);
+ NativeTexture *t=cn_image("props");int *a=t?t->bounds[crate[i]?1:0]:NULL;int w=240*scale,h=a?w*(a[3]-a[1])/(a[2]-a[0]):175*scale,cx=chaseActive?cn_x(itemX+itemSize/2):cn_floor_x(itemX+16,ground),foot=chaseActive?cn_y(itemY+itemSize):cn_floor_y(ground);
+ cn_body_frame(q,"props",crate[i]?1:0,cx,foot,w,h,0);
+ if(crate[i]){if(!supplyType[i])cn_frame("weapons",nextWeapon098(),q->x+w/5,q->y+h/5,w*3/5,h*3/5,0,255,0);else cn_frame("props",supplyType[i]==1?2:12,q->x+w/4,q->y+h/4,w/2,h/2,0,255,0);}
+}
+static void cn_cover_draw(int i){
+ int ground=coverY[i],kind=4+coverKind[i];NativeTexture *t=cn_image("props");int *a=t?t->bounds[kind]:NULL;int w=(coverKind[i]==0?150:260)*cn_ground_scale(ground),h=a?w*(a[3]-a[1])/(a[2]-a[0]):130*cn_ground_scale(ground);cn_body_frame(cn_covers+i,"props",4+coverKind[i],cn_floor_x(coverWX[i]-camera+16,ground),cn_floor_y(ground),w,h,0);
+}
+static void cn_badge_location(unsigned i,int *cx,int *cy,double *scale){
+ itemPosition(0,i);int ground=itemY+32;*scale=chaseActive?fmax(.6,itemSize/32.0):cn_ground_scale(ground);*cx=chaseActive?cn_x(itemX+16):cn_floor_x(itemX+16,ground);*cy=(chaseActive?cn_y(ground):cn_floor_y(ground))-(int)(105*(*scale));
+}
+static void cn_badge_prepare(unsigned i){int x,y;double scale;cn_badge_location(i,&x,&y,&scale);x=cn_clamp(x,290,1630);y=cn_clamp(y,350,800);cn_badge_geometry((s16)lrint(x*2.0/15),(s16)lrint(y*28.0/135));}
+static int cn_pickup_hit(unsigned p){
+ if(boss||finalBoxArea106())return 0;int best=-1,depth=-1;
+ for(int i=0;i<8;i++)if(cn_supplies[i].valid&&cn_body_hit(cn_supplies+i,ax[p],ay[p],0)){int d=chaseActive?supplyWY[i]+32:supplyWY[i]+32;if(d>depth){depth=d;best=i;}}
+ for(int i=0;i<3;i++)if(cn_badges[i].valid&&cn_body_hit(cn_badges+i,ax[p],ay[p],0)){int d=(section?i!=0:i==0)?(i==2?150:144):0;if(d>depth){depth=d;best=8+i;}}
+ if(best<0)return 0;
+ for(int i=0;i<4;i++)if(foes[i].active==1&&floorDepth103(i)>=depth&&cn_body_hit(cn_bodies+i,ax[p],ay[p],foes[i].dir<0&&foes[i].pose<8))return 0;
+ if(shotActive108)shotTouched108=1;
+ if(best>=8)return badgeTouch104(p,best-8);
+ if(!crate[best]){crate[best]=1;supplyType[best]=supplyChoice088(supplyType[best]);supplyReady[best]=clockn+45;coverStamp=999;sound(7);}else if((s16)(clockn-supplyReady[best])>=0)spawnSupply(best,p);return 1;
+}
+static int cn_cover_hit(unsigned i,s16 x,s16 y){return i<8&&cn_body_hit(cn_covers+i,x,y,0);}
+static int cn_world_occluded(unsigned i,s16 x,s16 y){
+ if(chaseActive||boss||giantSlot==i)return 0;int depth=floorDepth103(i);
+ for(int j=0;j<8;j++)if(coverY[j]>depth&&cn_cover_hit(j,x,y))return 1;
+ for(int j=0;j<8;j++)if(supplyWY[j]+32>depth&&cn_body_hit(cn_supplies+j,x,y,0))return 1;
+ return 0;
+}
+static void cn_title_cast(void){
+ static const int bx[8]={145,390,640,900,1170,1420,1820,1635};static const int order[8]={7,0,1,2,3,4,5,6};
+ for(int z=0;z<8;z++){int k=order[z];char id[32];snprintf(id,sizeof(id),"boss-%02u-main",k);NativeTexture *t=cn_image(id);if(!t)continue;int *b=t->bounds[0],h=k==7?425:k==5?155:330,w=h*(b[2]-b[0])/(b[3]-b[1]);cn_frame(id,0,bx[k]-w/2,790-h,w,h,0,190,0x50071018);}
+ for(int r=0;r<2;r++)for(int j=0;j<9;j++){int k=r*9+j;char id[32];snprintf(id,sizeof(id),"enemy-%02u",k);NativeTexture *t=cn_image(id);if(!t)continue;int f=12,*b=t->bounds[f],h=170+r*75,w=h*(b[2]-b[0])/(b[3]-b[1]),x=90+j*215;cn_frame(id,f,x-w/2,930+r*145-h,w,h,0,210,0x30071018);}
+}
+
+static void cn_launch_enemy(unsigned i){NativeBody *b=cn_bodies+i;if(!b->valid)return;launchOwner062=i;launch((s16)((b->x+b->w/2)*2/15)-16,(s16)((b->y+b->h/3)*28/135)-16,chaseActive&&foes[i].kind==14?2:0);launchOwner062=99;}
+
+static int cn_attack_visible(unsigned i){
+ if(i>=4||actorShown[i]==NO_FRAME||!actorRendered062[i]||visibleAge062[i]<(difficulty?72:120))return 0;
+ NativeBody *b=cn_bodies+i;if(!b->valid)return 0;s16 x=(b->x+b->w/2)*2/15,y=(b->y+b->h/3)*28/135;
+ return x>=20&&x<=236&&y>=HUD_BOTTOM&&y<198&&!cn_world_occluded(i,x,y);
+}
+static void cn_blast(unsigned p,int scatter){
+ buckshotFX099[p]=scatter;rocketX062[p]=ax[p];rocketY062[p]=ay[p];rocketAge062[p]=0;if(scatter)buckshotImpacts099++;else{rocketImpacts062++;sound(12);}if(boss)return;
+ int radius=scatter?16:32;
+ for(unsigned i=0;i<4;i++){
+  NativeBody *b=cn_bodies+i;if(!b->valid||foes[i].active!=1||(waterEntry[i]&&entryAge[i]<60))continue;
+  s16 left=b->x*2/15,right=(b->x+b->w)*2/15,top=b->y*28/135,bottom=(b->y+b->h)*28/135;
+  s16 x=cn_clamp(ax[p],left,right),y=cn_clamp(ay[p],top,bottom),dx=ax[p]-x,dy=ay[p]-y;
+  if(dx*dx+dy*dy>radius*radius||(scatter&&cn_world_occluded(i,x,y)))continue;
+  u16 damage=enemyHit(i,ax[p],ay[p])?(scatter?3:6):(scatter?1:4);hits[p]++;if(scatter)buckshotVictims099++;else rocketVictims062++;foes[i].flash=8;damagePoints106(p,foes[i].hp,damage,ax[p],ay[p]);
+  if(foes[i].hp<=damage){killEnemy(i);points106(p,100,ax[p],ay[p]);}else foes[i].hp-=damage;
+ }
+}
+
+static void cn_loot_spawn(unsigned slot,unsigned i){if(slot>=4||i>=4)return;cn_loot_wx[slot]=foes[i].wx;cn_loot_ground[slot]=cn_clamp(foes[i].ground,96,196);cn_loot_lift[slot]=cn_bodies[i].valid?cn_bodies[i].h/2+20:120;}
+static void cn_death_anchor(unsigned i){if(i<4&&cn_bodies[i].valid){deathCenterX[i]=(cn_bodies[i].x+cn_bodies[i].w/2)*2/15;deathCenterY[i]=(cn_bodies[i].y+cn_bodies[i].h/2)*28/135;}}
+static void cn_loot_draw(unsigned i){
+ NativeBody *b=cn_loot+i;b->valid=0;if(!lootActive096[i])return;int g=cn_loot_ground[i]?cn_loot_ground[i]:160;double scale=cn_ground_scale(g),t=fmin(1,lootAge096[i]/60.0);int x=cn_floor_x(cn_loot_wx[i]-camera,g),y=cn_floor_y(g)-15-cn_loot_lift[i]*(1-t*t);
+ if(!lootType096[i])cn_body_frame(b,"weapons",nextWeapon098(),x,y,(int)(145*scale),(int)(65*scale),0);else cn_body_frame(b,"props",lootType096[i]==1?2:12,x,y,(int)(90*scale),(int)(85*scale),0);
+}
+static int cn_loot_pickup(unsigned p){for(unsigned i=0;i<4;i++)if(lootActive096[i]&&lootAge096[i]>=24&&cn_body_hit(cn_loot+i,ax[p],ay[p],0))return i+1;return 0;}

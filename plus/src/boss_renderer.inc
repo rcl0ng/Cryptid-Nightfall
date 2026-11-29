@@ -1,0 +1,49 @@
+/* HD boss playback uses source poses for mechanics and a native visual clock. */
+static NativeBody cn_boss_body;
+static int cn_body_hit(NativeBody *b,int x,int y,int flip){
+ if(!b->valid||b->w<1||b->h<1)return 0;x=cn_x(x)-b->x;y=cn_y(y)-b->y;if(x<0||y<0||x>=b->w||y>=b->h)return 0;
+ NativeTexture *t=cn_image(b->texture);if(!t)return 0;int *a=t->bounds[b->frame],sx=x*(a[2]-a[0])/b->w,sy=y*(a[3]-a[1])/b->h;if(flip)sx=a[2]-a[0]-sx-1;
+ sx+=a[0]+b->frame%t->cols*(t->w/t->cols);sy+=a[1]+b->frame/t->cols*(t->h/t->rows);return (t->pixels[sy*t->w+sx]>>24)>48;
+}
+static u16 cn_boss_hit(s16 x,s16 y){return cn_body_hit(&cn_boss_body,x,y,0);}
+static s16 cn_boss_hand(unsigned hand,unsigned axis){
+ NativeBody *q=&cn_boss_body;if(!q->valid)return axis?by:bx;unsigned f=frameShown==NO_FRAME?stage*64:frameShown,k=f/64;if(k>7)k=7;u8 *b=poseBounds098(k,f%64),*a=(u8 *)&handAnchors100+(k*64+f%64)*4;
+ int low=b[axis],high=b[axis+2],anchor=a[(hand&1)*2+axis];double p=high>low?(double)(anchor-low)/(high-low):.5;p=fmax(-.1,fmin(1.1,p));return axis?(q->y+(int)(q->h*p))*28/135:(q->x+(int)(q->w*p))*2/15;
+}
+static void cn_cell_frame(const char *name,int frame,int x,int y,int size){NativeTexture *t=cn_image(name);if(!t)return;int w=t->w/t->cols,h=t->h/t->rows;cn_blit(t,frame%t->cols*w,frame/t->cols*h,w,h,x,y,size,size,0,255,0);}
+static void cn_boss_smoke(int x,int y,int width){
+ for(int j=0;j<9;j++){int age=(native_frame*2+j*23)%145,xx=x-width/2+(j*131)%width+(int)(sin((native_frame+j*17)*.035)*22);cn_ellipse(xx,y-age,12+age/4,9+age/5,0x79827e,(145-age)*90/145);}
+}
+static void cn_boss_draw(void){
+ NativeBody *q=&cn_boss_body;q->valid=0;if(!boss||frameShown==NO_FRAME)return;
+ unsigned k=stage==6&&vesperForm?7:stage,f=frameShown&63,elapsed=(u16)(videoFrames-bossVisibleSince063);int h=k==7?560:k==6?470:k==5?215:430,ground=k==5?cn_y(by+34):cn_y(by+48),center=cn_x(bx+16),key=f<16?f:0;
+ char id[48];snprintf(id,sizeof(id),"boss-%02u-%s",k,elapsed>=3?"extra":"main");
+ if(f>=32&&f<=34){key=elapsed>=4?19+f-32:f-32;snprintf(id,sizeof(id),"boss-%02u-%s",k,elapsed>=4?"extra":"special");}
+ if(f==38||f==39){key=elapsed>=2?22+(f-38):0;snprintf(id,sizeof(id),"boss-%02u-%s",k,elapsed>=2?"extra":"main");}
+ if(f>=40&&f<=42){key=elapsed>=3?16+f-40:11+f-40;snprintf(id,sizeof(id),"boss-%02u-%s",k,elapsed>=3?"extra":"special");}
+ if((state==FAKEOUT)||(state==TRANSFORM&&!morphDone)){
+  unsigned pose;if(state==FAKEOUT)pose=15-cn_clamp((deathFrame098-24)*2+cn_clamp(elapsed/5,0,1),0,15);
+  else pose=transformPage==0?0:cn_clamp(morphStep*3+morphHold*3/8,0,47);
+  snprintf(id,sizeof(id),"morph-%02u",pose/16);cn_cell_frame(id,pose%16,center-310,ground-620,620);return;
+ }
+ if(state==BOSSDEATH){
+  if(stage==5)return;key=14+(deathClock>=180);snprintf(id,sizeof(id),"boss-%02u-special",k);
+  h=cn_clamp(h*(330-deathClock)/330,4,h);
+ }
+ double sweep=0;if(sweepActive102==2){
+  double p=fmin(1,cn_sweep_elapsed/99.0);sweep=sin(p*3.14159265);center=(int)(center+(960-center)*sweep);ground=k==5?480:CN_BOTTOM-14;h=k==5?215:h+(int)(220*sweep);if(h>750)h=750;
+  if(k==5){snprintf(id,sizeof(id),"boss-%02u-main",k);key=(native_frame/6)%8;}else{snprintf(id,sizeof(id),"boss-%02u-sweep",k);key=cn_clamp(sweepDisplay102,0,23);}
+ }
+ NativeTexture *t=cn_image(id);if(!t)return;int *a=t->bounds[key];int w=h*(a[2]-a[0])/(a[3]-a[1]);
+ if(w>1740){h=h*1740/w;w=1740;}int x=cn_clamp(center-w/2,6,CN_W-w-6),y=ground-h;if(y<CN_TOP+6)y=CN_TOP+6;
+ q->x=x;q->y=y;q->w=w;q->h=h;q->frame=key;q->valid=state==PLAY&&!sweepActive102;snprintf(q->texture,sizeof(q->texture),"%s",id);
+ cn_frame(id,key,x,y,w,h,0,255,bossFlash?0x80fff5cb:0);
+ if(sweepActive102==2&&sweep>.05){
+  if(k==5){int reach=(int)(1730*sweep);for(int yy=y+h-12;yy<CN_BOTTOM;yy++){double p=(double)(yy-y-h+12)/(CN_BOTTOM-y-h+12);int half=(int)(28+(reach/2-28)*p);cn_rect(center-half,yy,half*2,1,0x69dbe3,(unsigned)(70*sweep));}cn_line(center-180,y+h-10,center+180,y+h-10,0xd7fbef,6,220);}
+  else {int rx=250+(int)(620*sweep),ry=70+(int)(100*sweep),cy=cn_clamp(y+h/2,CN_TOP+180,CN_BOTTOM-160);double start=-.5+cn_sweep_elapsed*.025;
+   for(int j=0;j<3;j++){double a=start+j*.15;int px=960+cos(a)*rx,py=cy+sin(a)*ry;for(int z=1;z<=90;z++){double b=a+z*4.5/90;int nx=960+cos(b)*rx,ny=cy+sin(b)*ry;cn_line(px,py,nx,ny,k==7?0xeccbd0:0xe6d3ad,j?3:9,(unsigned)(sweep*(j?120:210)));px=nx;py=ny;}}}
+ }
+ if(state==BOSSDEATH)cn_boss_smoke(center,ground-10,w>60?w:60);
+ if(state==PLAY&&!sweepActive102&&!targetState097&&(bphase==1||bphase==4)){partx=(x+w*(35+weak*15)/100)*2/15;party=(y+h*45/100)*28/135;int px=cn_x(partx),py=cn_y(party);cn_arc(px,py,18,0,6.2831853,0xf2ce86,3,230);cn_line(px-10,py,px+10,py,0xf2ce86,2,200);cn_line(px,py-10,px,py+10,0xf2ce86,2,200);}
+ if(state==PLAY&&!sweepActive102){int bw=400,bx=cn_clamp(center-bw/2,10,CN_W-bw-10),by=cn_clamp(y-22,CN_TOP+5,CN_BOTTOM-20);cn_rect(bx-3,by-3,bw+6,15,0x060a0d,255);cn_rect(bx,by,bw,9,0x5c635d,255);cn_rect(bx,by,bw*bossHP/(bossMaxHP?bossMaxHP:1),9,0x49c37b,255);}
+}

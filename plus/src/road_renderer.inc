@@ -1,0 +1,39 @@
+/* Original road sample, curve and projection tables; new material artwork. */
+static void cn_road_draw(void){
+ NativeTexture *sky=cn_image("highway-sky"),*m=cn_image("road-materials");
+ if(sky)cn_blit(sky,0,0,sky->w,sky->h,0,0,CN_W,cn_y(96),0,255,0);
+ int cinema=(state==BOSSDEATH)||(state==COMPLETE106&&completeNext106==2);
+ double travel=roadY;if(cinema){double t=cn_clamp(deathClock-90,0,390),v=1-t/390;travel=roadY+2*t*t/390;}
+ for(int y=cn_y(96);y<CN_BOTTOM;y++){
+  double j=(double)y*28/135-96;int row=cn_clamp((int)j,0,95),next=row<95?row+1:row;double a=j-row;if(a>1)a=1;
+  double scale=roadScale096[row]+(roadScale096[next]-roadScale096[row])*a;
+  double curve=cinema?0:roadCurve085[(cn_clamp(roadBend,-24,24)+24)*96+row];
+  double sample=roadSample096[row]+(roadSample096[next]-roadSample096[row])*a;int v=((int)travel+(int)sample)&1023;
+  double fog=.35+.65*row/95.0;
+  for(int x=0;x<CN_W;x++){
+   double u=512+(x*2.0/15-128-curve)*scale/256;int ui=(int)floor(u),part=ui>=450&&ui<574?0:ui>=440&&ui<584?2:1;u32 color=part==0?0x252b2e:part==2?0x363b3a:0x142724;
+   if(m){int cw=m->w/2,ch=m->h/2,tx=((ui%128+128)%128)*cw/128,ty=(v%128)*ch/128;color=m->pixels[(part/2*ch+ty)*m->w+part%2*cw+tx]&0xffffff;}
+   int marking=(ui>=448&&ui<450)||(ui>=574&&ui<576),left=ui>=507&&ui<510,right=ui>=514&&ui<517;
+   if(marking)color=0xa6ada4;
+   else if((left&&(v<640||(v%128)<40))||(right&&(v>=320||(v%128)<40)))color=0xb8a25b;
+   unsigned r=(color>>16&255)*fog,g=(color>>8&255)*fog,b=(color&255)*fog;native_video[y*CN_W+x]=(r<<16)|(g<<8)|b;
+  }
+ }
+}
+static void cn_road_prop(s16 relative,unsigned variant,unsigned side,int sign){
+ if(relative<roadSample096[0]||relative>roadSample096[95])return;int j=roadIndex085[relative-roadSample096[0]],curve=roadCurve085[(cn_clamp(roadBend,-24,24)+24)*96+j],off=sign?roadSignOff085[j]:roadTreeOff085[j];
+ int x=cn_x(128+curve+(side?off:-off)),y=cn_y(96+j),h=sign?70+j*2:115+j*5,w=sign?h*3/4:h*4/5;
+ cn_frame("roadside",sign?8+variant%4:variant%8,x-w/2,y-h,w,h,0,255,0);
+}
+static void cn_road_props_draw(void){
+ for(int pass=0;pass<2;pass++)for(int i=0;i<4;i++){s16 q=(((roadFrames&255)*4+i*256)&1023)+roadSample096[0];if((q>180)==pass)cn_road_prop(q,i+section*2,i&1,0);}
+ if(section&&camera>=176&&!forestSeen096){forestSeen096=1;forestBorn096=roadFrames;}
+ if(forestSeen096)for(int i=0;i<2;i++){unsigned age=(u16)(roadFrames-forestBorn096);if(age>=i*64)cn_road_prop(((age-i*64)%128)*4+roadSample096[0],6+i,i,0);}
+ for(int i=0;i<2;i++){if(!signSeen096[i]&&!boss&&camera>=(i?208:88)){signSeen096[i]=1;signBorn096[i]=roadFrames;signCount096++;}if(signSeen096[i]==1){s16 q=(u16)(roadFrames-signBorn096[i])*4+roadSample096[0];if(q>roadSample096[95])signSeen096[i]=2;else cn_road_prop(q,i,i&1,1);}}
+}
+static void cn_entrance_draw(void){
+ int t=state==COMPLETE106?600:deathClock;double p=cn_clamp(t-90,0,390)/390.0;p=p*p*(3-2*p);int h=110+(int)(580*p),w=h*7/4,x=960-w/2,y=cn_y(120)+(int)((CN_BOTTOM-cn_y(120))*p)-h;
+ int frame=cn_clamp((t-330)*32/210,0,31);char id[32];snprintf(id,sizeof(id),"entrance-%02u",frame/16);cn_frame(id,frame%16,x,y,w,h,0,255,0);
+ int wf=cn_clamp(t*16/150,0,15),ww=520,wh=210,wx=cn_clamp(1000+t*2,1000,1600),wy=t<150?260+t*3:CN_BOTTOM-wh-20;
+ cn_frame("ufo-crash",wf,wx-ww/2,wy,ww,wh,0,255,0);cn_boss_smoke(wx,wy+wh/2,ww/2);
+}

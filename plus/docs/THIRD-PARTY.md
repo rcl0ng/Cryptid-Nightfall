@@ -1,0 +1,9 @@
+# Third-party components
+
+`src/libretro.h` is the libretro API header, distributed under its own license in the header.
+
+`src/stb_image.h` and `src/stb_vorbis.c` are from the stb project, revision `5736b15f7ea0ffb08dd38af21067c314d6a3aae9`. Their public-domain/MIT dual license is included in each source file.
+
+The music uses the project's original Nightfall compositions. Full-resolution instrument samples are rendered offline with FluidSynth and FluidR3 GM. FluidSynth is not linked into the core. The applicable FluidR3 license/attribution is bundled with the package.
+
+New artwork was generated for this project from the user's approved Type A direction and original character references. Generated source art and runtime asset derivatives are identified separately in the asset manifests.
