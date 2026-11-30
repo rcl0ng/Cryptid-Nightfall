@@ -80,6 +80,7 @@ Left analog X/Y: absolute full-screen aim, independently for each player.
 RetroPad B: Trigger. RetroPad A: reload/back.
 Start: start/pause; P2 Start joins solo play. Select/Minus: title leaderboard.
 D-pad: all menus, named saves and initials. Trigger selects a key; Start accepts the name.
+Credit loss: wait one second, then press Reload. An early held Reload must be released and pressed again.
 Post-boss statistics: Pull Trigger to Continue. Credits used are per player; continues are shared per chapter.
 Aim/IR selection is used only during gameplay.
 

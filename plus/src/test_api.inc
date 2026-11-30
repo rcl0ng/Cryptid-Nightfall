@@ -74,3 +74,5 @@ RETRO_API unsigned cn_test_case_setting(unsigned kind){return kind==0?cn_case_ca
 RETRO_API int cn_test_boss_position(unsigned axis){return axis?by:bx;}
 RETRO_API void cn_test_result_stats(unsigned p,unsigned total,unsigned base,unsigned fired,unsigned hit){if(p>1)return;scoreP[p]=total;chapterBase[p]=base;chapterShots108[p]=fired;chapterHits108[p]=hit;}
 RETRO_API unsigned cn_test_usage(unsigned kind,unsigned p){return kind?cn_usage.continues[slot][stage]:cn_usage.credits[slot][stage][p%2];}
+RETRO_API int cn_test_feedback(unsigned p,unsigned kind){if(p>1)return -1;switch(kind){case 0:return continueWait[p];case 1:return (s16)(continueReady[p]-videoFrames);case 2:return continueDrawn[p];case 3:return retired[p];case 4:return damageUntil[p]&&(s16)(damageUntil[p]-videoFrames)>0;default:return 0;}}
+RETRO_API unsigned cn_test_legacy_credit_text(void){unsigned n=0;for(unsigned row=0;row<28;row++){char line[33];for(unsigned x=0;x<32;x++){unsigned c=((u16 *)native_textmap)[row*32+x]&1023;line[x]=c<95?c+32:' ';}line[32]=0;if(strstr(line,"Lost A Credit")||strstr(line,"Press Reload"))n++;}return n;}

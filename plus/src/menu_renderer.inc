@@ -56,11 +56,16 @@ static void cn_initials_draw(void){
 static void cn_feedback_draw(void){
  if(state!=PLAY)return;
  for(unsigned p=0;p<players;p++){
-  int lost=continueWait[p],hurt=damageUntil[p]&&(s16)(damageUntil[p]-videoFrames)>0;
-  if(!lost&&!hurt)continue;int x=players==1?960:p?1440:480,y=lost?490:390,w=lost?760:530;
-  cn_rect(x-w/2,y-20,w,lost?220:110,0x110b10,180);cn_rect(x-w/2,y-20,5,lost?220:110,0xcf7461,240);
-  if(lost){cn_text("LOST A CREDIT",x,y,39,0xffdbc4,1);cn_text("PRESS RELOAD BUTTON",x,y+72,30,0xe9e5d8,1);cn_text("TO CONTINUE",x,y+121,32,0xe9e5d8,1);}
-  else{cn_text("DAMAGED",x,y+12,42,0xffb5a1,1);for(int j=0;j<3;j++)cn_line(x-w/2+15+j*11,y+67,x-w/2+35+j*11,y+47,0xd6846a,3,220);}
+  int lost=continueWait[p],out=players==2&&retired[p]&&!hp[p],hurt=damageUntil[p]&&(s16)(damageUntil[p]-videoFrames)>0;
+  if(!lost&&!hurt&&!out)continue;int x=players==1?960:p?1440:480;
+  if(lost||out){
+   const char *title=out?"OUT OF CREDITS":"LOST A CREDIT";
+   int y=490,w=cn_text_width(title,39)+64,h=out?132:178;
+   cn_rect(x-w/2,y-16,w,h,0x110b10,180);cn_rect(x-w/2,y-16,5,h,0xcf7461,240);
+   cn_text(title,x,y,39,0xffdbc4,1);
+   cn_text(out?"PLEASE WAIT":"PRESS RELOAD",x,y+62,32,0xe9e5d8,1);
+   if(!out)cn_text("TO CONTINUE",x,y+108,32,0xe9e5d8,1);
+  }else cn_frame("feedback-damaged",0,x-280,340,560,200,0,255,0);
  }
 }
 static void cn_dialogue_draw(void){

@@ -915,6 +915,12 @@
       "height": 1080,
       "grid": null,
       "source_sha256": "94ec150654663de6edec770e7a89ede12f7f3417f9dac9bd8f8b6fddb875792f"
+    },
+    "feedback-damaged": {
+      "width": 1120,
+      "height": 370,
+      "grid": null,
+      "source_sha256": "c3469cd76f93c20c83820f5b1577ba384323c64b41db9d46a78a89763fecb7fe"
     }
   }
 }

@@ -1,3 +1,7 @@
+# v0.1b hotfix
+
+Damage feedback uses an OG-inspired comic impact burst. Lost-credit notices appear once, with a 60-update (one second at 60 Hz) input delay starting when the credit is lost. A fresh Reload press is required; an early held button cannot auto-revive. Out of Credits / Please Wait remains visible for a retired co-op agent.
+
 # Chapter weapon and enemy rules — Plus v0.1a / SNES v1.0.3
 
 ## Plus v0.1a overrides

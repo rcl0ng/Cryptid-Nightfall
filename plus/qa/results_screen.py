@@ -23,7 +23,7 @@ try:
  for p in (0, 1, 1):
   for _ in range(8):
    L.cn_test_damage(p)
-  h.run(20)
+  h.run(65)
   h.tap(p, 8)
  check('Spent credits counted once per lost life and separately per agent',
        L.cn_test_usage(0, 0) == 1 and L.cn_test_usage(0, 1) == 2)

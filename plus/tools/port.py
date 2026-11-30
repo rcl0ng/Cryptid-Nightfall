@@ -53,7 +53,7 @@ s=s.replace('#include <snes.h>','#include "../src/platform.h"')
 s=s.replace('#define REG(a) (*(volatile u8 *)(a))','#define REG(a) native_registers[(unsigned)(a)&65535]')
 s=s.replace('(volatile u16 *)0x700200','(volatile u16 *)(native_sram+512)')
 s=s.replace('%llu','%u')
-s=s.replace('v1.0.3','Plus 0.1a').replace('BUILT WITH PVSNESLIB','NATIVE LIBRETRO / 1080P')
+s=s.replace('v1.0.3','Plus 0.1b').replace('BUILT WITH PVSNESLIB','NATIVE LIBRETRO / 1080P')
 
 # Asset labels are kept only for bounds/metadata references. Rendering does not
 # read the old palette/tile artwork. Bounds arrays retain their exact bytes.

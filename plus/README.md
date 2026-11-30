@@ -1,4 +1,4 @@
-# Cryptid Nightfall Plus v0.1a — campaign test candidate
+# Cryptid Nightfall Plus v0.1b — campaign test candidate
 
 The complete seven-chapter game uses the preserved SNES v1.0.3 mechanics with native HD rendering and audio. Read [the progress report](docs/PROGRESS.md) and [verification report](docs/VERIFICATION.md) for measured checks and target-hardware limitations.
 

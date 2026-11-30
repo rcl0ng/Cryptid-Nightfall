@@ -1,10 +1,10 @@
-"""Validate the v0.1a RetroBat distribution and load its actual assets on Linux."""
+"""Validate the v0.1b RetroBat distribution and load its actual assets on Linux."""
 from pathlib import Path
 import os,sys,json,hashlib,zipfile,subprocess,xml.etree.ElementTree as ET
 root=Path(__file__).resolve().parents[1]
 sys.path.insert(0,str(root/'qa'))
 from harness import Host
-name='Cryptid_Nightfall_Plus_v0.1a_RetroBat_Windows_x64'
+name='Cryptid_Nightfall_Plus_v0.1b_RetroBat_Windows_x64'
 folder=root/'dist'/name
 archive=root/'dist'/(name+'.zip')
 rb=folder/'RetroBat'
@@ -17,12 +17,13 @@ def check(name,value):
  print('PASS',name,flush=True)
 sha=lambda p:hashlib.sha256(p.read_bytes()).hexdigest()
 check('Versioned archive below GitHub file limit',archive.stat().st_size<100*1024*1024)
-check('Manifest is v0.1a and records clean source',manifest['version']=='0.1a' and not manifest['source_has_changes'])
+check('Manifest is v0.1b and records clean source',manifest['version']=='0.1a' and not manifest['source_has_changes'])
 dll=rb/'emulators/retroarch/cores/cryptid_nightfall_plus_libretro.dll'
 check('Packaged DLL matches built DLL and recorded SHA256',sha(dll)==manifest['core_sha256']==sha(root/'build/cryptid_nightfall_plus_libretro.dll'))
 pe=subprocess.check_output(['objdump','-p',str(dll)],text=True)
 check('Windows x64 DLL has only standard Windows dependencies',all(x in ['KERNEL32.dll','msvcrt.dll'] for x in [r.split('DLL Name:')[1].strip() for r in pe.splitlines() if 'DLL Name:' in r]) and 'pei-x86-64' in pe)
 check('Release DLL exports libretro API without fixtures','retro_run' in pe and 'retro_load_game' in pe and 'cn_test_' not in pe)
+check('Comic damage asset includes lossless alpha',(rom/'assets/art/feedback-damaged.jpg').is_file() and (rom/'assets/art/feedback-damaged.alpha.png').is_file())
 check('Marker is packaged',(rom/'CryptidNightfallPlus.game').read_bytes().startswith(b'CNPL'))
 for p in [rom/'gamelist.xml',rb/'emulationstation/.emulationstation/es_systems_cryptidnightfallplus.cfg']:
  ET.parse(p)

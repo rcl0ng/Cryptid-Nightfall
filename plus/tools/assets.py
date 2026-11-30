@@ -95,6 +95,8 @@ def main():
   if name=='style-a-approved' or (args.only and name not in args.only):continue
   if re.match(r'(enemy|boss)-\d',name):issues[name]=atlas(p,6,4) if ('sweep' in name or (name.startswith('boss-') and name.endswith('-extra'))) else atlas(p)
   elif name.startswith(('props','effects','weapons','water','morph-','entrance-','ufo-crash','roadside')) or name=='guard-slide':issues[name]=atlas(p)
+  elif name=='feedback-damaged':
+   im=Image.open(p).convert('RGBA');box=im.getbbox();im=im.crop(box) if box else im;im.thumbnail((1120,400),Image.Resampling.LANCZOS);emit(name,im)
   elif name=='road-materials':
    emit(name,Image.open(p).resize((1024,1024),Image.Resampling.LANCZOS),[2,2])
   else:

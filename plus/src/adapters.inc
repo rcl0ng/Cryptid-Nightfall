@@ -22,6 +22,9 @@ void mgBulletSound088(void){sound(5);}
 void mgStep088(u16 p){mgStepReference088(p);}
 u16 shotBegin088(u16 p){return shotBeginReference088(p);}
 void statsStore108(void){stats108.magic=0x584e;stats108.version=1;stats108.check=statsChecksum108();memcpy(native_sram+512,&stats108,sizeof(stats108));native_save_flush();}
+/* Damage starts the input delay; repeated drawing must never extend it. */
+void drawContinues(void){for(u16 p=0;p<players;p++)continueDrawn[p]=continueWait[p]?1:(players==2&&retired[p]&&!hp[p]?2:0);}
+void handleContinues(void){for(u16 p=0;p<players;p++)if(continueWait[p]){u16 key=fire[p]==2,edge=(pressed[p]&KEY_B)||(key&&(pressed[p]&KEY_A));continueReloadDown[p]=key;fire[p]=0;if(edge&&(s16)(videoFrames-continueReady[p])>=0){continueWait[p]=0;pending[p]=queuedShot[p]=0;hp[p]=maxHP;weapon[p]=rounds[p]=0;ammo[p]=12;reloadUntil[p]=cool[p]=0;inv[p]=120;continueReloadDown[p]=0;textdirty=1;}}}
 u32 usageChecksumPlus(void){u32 h=2166136261u;u8 *p=(u8 *)&cn_usage;for(unsigned i=0;i<offsetof(CNUsage,check);i++)h=(h^p[i])*16777619u;return h;}
 void usageStorePlus(void){cn_usage.magic=0x53554e43;cn_usage.version=1;cn_usage.check=usageChecksumPlus();memcpy(native_sram+640,&cn_usage,sizeof(cn_usage));native_save_flush();}
 void readSave(void){readSaveOriginalPlus();memcpy(&cn_usage,native_sram+640,sizeof(cn_usage));if(cn_usage.magic!=0x53554e43||cn_usage.version!=1||cn_usage.check!=usageChecksumPlus())memset(&cn_usage,0,sizeof(cn_usage));}
@@ -269,7 +272,7 @@ u16 hitPickup(u16 p){return cn_pickup_hit(p);}
 void launchEnemy062(u16 i){cn_launch_enemy(i);}
 
 /* One deliberate, low-damage late-fight display challenge per boss/form. */
-void damagePlayer(u16 p,u16 heavy){u16 amount;if(p>=players||!hp[p]||inv[p]||retired[p]||respawnTimer[p])return;if(heavy==3){if(targetHitMask097&(1<<p))return;targetHitMask097|=1<<p;heavy=2;}amount=(cn_desperation_active&&sweepActive102)?1:heavy>=4?(maxHP*(heavy-3)+5)/10:heavy==2?maxHP/4:heavy?(difficulty==0?4:5):(difficulty==0?2:3);hitDamage=amount;hp[p]=hp[p]>amount?hp[p]-amount:0;damageUntil[p]=videoFrames+(chaseActive?90:60);inv[p]=difficulty==0?95:difficulty==1?65:45;sound(p?9:1);textdirty=1;if(!hp[p]){weapon[p]=0;rounds[p]=0;ammo[p]=12;if(cheat){respawnTimer[p]=60;trainerRefills++;}else if(credits){credits--;spentCredits++;if(stage<7&&cn_usage.credits[slot][stage][p]!=UINT32_MAX)cn_usage.credits[slot][stage][p]++;usageStorePlus();gateCredits097();continueWait[p]=1;continueReady[p]=videoFrames+12;continueReloadDown[p]=fire[p]==2;}else retired[p]=1;}}
+void damagePlayer(u16 p,u16 heavy){u16 amount;if(p>=players||!hp[p]||inv[p]||retired[p]||respawnTimer[p])return;if(heavy==3){if(targetHitMask097&(1<<p))return;targetHitMask097|=1<<p;heavy=2;}amount=(cn_desperation_active&&sweepActive102)?1:heavy>=4?(maxHP*(heavy-3)+5)/10:heavy==2?maxHP/4:heavy?(difficulty==0?4:5):(difficulty==0?2:3);hitDamage=amount;hp[p]=hp[p]>amount?hp[p]-amount:0;damageUntil[p]=videoFrames+(chaseActive?90:60);inv[p]=difficulty==0?95:difficulty==1?65:45;sound(p?9:1);textdirty=1;if(!hp[p]){weapon[p]=0;rounds[p]=0;ammo[p]=12;if(cheat){respawnTimer[p]=60;trainerRefills++;}else if(credits){credits--;spentCredits++;if(stage<7&&cn_usage.credits[slot][stage][p]!=UINT32_MAX)cn_usage.credits[slot][stage][p]++;usageStorePlus();gateCredits097();continueWait[p]=1;continueReady[p]=videoFrames+60;continueReloadDown[p]=fire[p]==2;}else retired[p]=1;}}
 void bossStep(void){
  u16 k=stage==6&&vesperForm?7:stage;
  if(!cn_desperation_used[k]&&bossHP&&bossHP<=bossMaxHP/5&&!targetState097&&!sweepActive102){

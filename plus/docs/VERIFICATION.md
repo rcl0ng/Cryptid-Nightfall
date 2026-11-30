@@ -1,6 +1,10 @@
-# v0.1a verification report
+# v0.1b verification report
 
 Tests ran against the final native Linux QA core at 1920×1080 with complete stereo audio and rendering. These are accelerated scenarios, not a human campaign playthrough. The Windows x64 release DLL is cross-built from the same mechanics/renderer without the fixture API.
+
+## v0.1b hotfix
+
+The original comic burst is reinterpreted as a transparent ivory/crimson impact graphic. Lost-credit notices have compact text-sized margins and no legacy text beside them. The one-second (60-update) reload deadline starts at credit loss and is never extended by drawing or a boss sweep. An early held Reload must be released and pressed again; direct Reload and offscreen-trigger reload use fresh button edges. Solo/P1/P2, simultaneous damage/loss, expiry, exact deadline, boss-sweep hold/recovery, and retired co-op notices are covered.
 
 ## Automated results
 
@@ -12,13 +16,17 @@ Tests ran against the final native Linux QA core at 1920×1080 with complete ste
 - Main-menu routes: 9 checks passed.
 - Post-boss statistics and usage persistence: 12 checks passed.
 
-Total: **371 checks passed**.
+- v0.1b feedback, reload cooldown and sweep edge cases: 33 checks passed.
+
+Total: **404 checks passed**.
 
 Checks cover both-player inputs, MG exhaustion/pistol recovery, reload shortcuts, saved zero credits, all five ending gates, fourteen completion cards, all eighteen enemy body hitboxes, normal/desperation sweeps, fixed-width melts, Vesper collapse/transformation, UFO entrance, original rosters, signs, guard slide, waterline emergence, crate/background pan and crate-free final approaches. A 720-update trace of every boss form has no position jump greater than the deliberate three-pixel windup step and retains a fixed simulation floor.
 
 New menu routes and case keyboards work without IR selection. Post-boss results have no menu choices; either player's fresh Trigger advances one chapter. Per-agent spent credits and shared Game Over retry counts survive named-case reloads and savestate round trips. New cases do not inherit another case's counters. Earlier case files have no historical usage data; new counters start at zero. Retry Chapter restores the full allowance; Retry Checkpoint grants 2 solo / 4 co-op; chapter-menu visits preserve the saved balance.
 
-## Performance
+## Performance (v0.1a baseline)
+
+The following timings were measured for v0.1a. This feedback hotfix has not been rebenchmarked; they are retained as a historical baseline, not presented as new v0.1b measurements.
 
 The game remains fixed at 60 Hz. Every measured 240-call interval advanced exactly 240 simulation updates and emitted 192,000 stereo sample frames (800 per update). These are CPU work timings in a headless Linux host, without concurrent build/test jobs. They are not Windows presentation FPS or physical-controller/network measurements. The cloud host can still introduce scheduling variation.
 
@@ -75,7 +83,7 @@ Runtime HP below was read in Chapter 5 on Rookie / Agent / Veteran. Scenario-spe
 
 ## Visual review and remaining checks
 
-Reviewed representative native captures of all eight boss forms before/during/after sweeps, Vesper prone and transformation, UFO entrance approach and crash smoke, water emergence, guard slide, dialogue and approved controller/case/statistics screens. Inspected the revised illustrated PDF in rendered form. This is not frame-by-frame approval of every art cell or every possible overlap.
+Reviewed representative native captures of all eight boss forms before/during/after sweeps, Vesper prone and transformation, UFO entrance approach and crash smoke, water emergence, guard slide, dialogue and approved controller/case/statistics screens. Inspected the revised 43-page illustrated PDF in rendered form, including the new damage/reload page. This is not frame-by-frame approval of every art cell or every possible overlap.
 
 - Remaining: target Windows RetroBat launch/configuration recognition and audio/video pacing.
 - Remaining: physical Lichtknarre/vJoy Wiimote aim, VirtualHere transport and two-player latency.
@@ -86,4 +94,4 @@ Release validation inspects the x64 DLL imports (KERNEL32.dll and msvcrt.dll onl
 
 ## Distribution validation
 
-The final package passes 39 additional packaging/content checks (`qa/package_checks.py`), including metadata/configuration, checksum matching and actual packaged-asset loads for all 14 stages and eight boss forms. `tools/package.py` checks all archive CRCs. Its BUILD.json identifies the source commit and records a clean source tree plus the release DLL SHA256. The companion .zip.sha256 identifies the downloadable archive. The 42-page illustrated guide includes chapter rosters, weapons, animations and approved menus/statistics. These checks do not execute RetroBat or the Windows DLL.
+The final package passes 40 additional packaging/content checks (`qa/package_checks.py`), including metadata/configuration, checksum matching and actual packaged-asset loads for all 14 stages and eight boss forms. `tools/package.py` checks all archive CRCs. Its BUILD.json identifies the source commit and records a clean source tree plus the release DLL SHA256. The companion .zip.sha256 identifies the downloadable archive. The 43-page illustrated guide includes chapter rosters, weapons, animations and approved menus/statistics. These checks do not execute RetroBat or the Windows DLL.
