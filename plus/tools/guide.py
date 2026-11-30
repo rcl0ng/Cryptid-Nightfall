@@ -32,6 +32,16 @@ for i,s in enumerate(['Native 1920 x 1080 libretro campaign; 60 Hz target; 48 kH
  'Painted keys are combined with native motion; keys do not imply playback FPS.']):text(s,34,505-i*27)
 new('v0.1a feedback, menus and continues')
 for i,s in enumerate(['RC Long - concept / direction / game design. Codex/ GPT - development.', 'SFX: freesound.org. Individual authors and licenses: SOUND-CREDITS.txt.', 'Every ending leads automatically to credits.', 'Retry Chapter after Game Over restores the normal full allowance (Agent: 3 solo / 6 co-op).', 'Retry Checkpoint remains 2 solo / 4 co-op. Chapter-menu visits preserve saved credits.', 'Damage and Lost A Credit panels appear on the affected side; centered in solo.', 'Barrels can be shot once to damage nearby enemies; players take no barrel damage.', 'Crates and world badges are 70 percent of their previous size.', 'Stage 2 field supplies are placed before the reserved final boss viewport.', 'Saucer attacks use three staggered shootable rings. Ordinary projectiles are larger.', 'Dark music plays in menus and chapter clears; celebratory music accompanies endings.']):text(s,34,510-i*37,11)
+new('Approved controller menus')
+for i,(f,caption) in enumerate([('15-main-menu-trigger.png','Main menu: New Case / Load Case / Audio / Leaderboard.'),('17-saved-case-bottom.png','Saved case: full chapter name, Players / Chapters / Delete.')]):
+ im=Image.open(ROOT/'qa/approval-v01a'/f).convert('RGB');im.thumbnail((1000,563));b=BytesIO();im.save(b,format='JPEG',quality=76);b.seek(0);c.drawImage(ImageReader(b),34,290-i*240,400,225)
+ text(caption,450,410-i*240,10)
+ text('D-pad selects. Trigger accepts. Reload goes back.',450,380-i*240,10)
+new('Post-boss statistics')
+im=Image.open(ROOT/'qa/approval-v01a/23-post-boss-trigger-only.png').convert('RGB');im.thumbnail((1200,675));b=BytesIO();im.save(b,format='JPEG',quality=78);b.seek(0);c.drawImage(ImageReader(b),70,135,700,394)
+text('Pull Trigger to Continue: there are no menu buttons on this screen.',34,104,12)
+text('Credits used: individual lives spent in this chapter. Continues used: shared Game Over retries.',34,78,11)
+text('Totals survive case reloads; historical usage from older builds cannot be reconstructed.',34,52,11)
 new('Chapter allowances and weapons')
 for i,r in enumerate(rosters):
  text(f'Chapter {i+1}: enemy kinds '+', '.join(map(str,r)),34,510-i*50,13)

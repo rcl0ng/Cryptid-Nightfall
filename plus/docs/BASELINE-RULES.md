@@ -1,4 +1,19 @@
-# Chapter weapon and enemy rules — v1.0.3
+# Chapter weapon and enemy rules — Plus v0.1a / SNES v1.0.3
+
+## Plus v0.1a overrides
+
+The chapter roster and weapon table below is retained. Plus presentation/input changes supersede historical SNES UI descriptions later in this document:
+
+- Menus, case names and initials use D-pad selection; Trigger activates, Reload goes back. IR aim selects only gameplay objects.
+- Case names use the initials keyboard with CAP and 50 optional suggested names. Saved cases are unlimited.
+- No health pickups in Chapters 1-2. No additional weapon spawns while another weapon is waiting on screen. World crates and badges are 70% of the earlier Plus size.
+- Field Stage 2 item opportunities occur before the reserved final boss viewport. No crates disappear on arrival at that viewport.
+- Retry Chapter after Game Over is a continue and restores the full difficulty/player allowance. Retry Checkpoint gives 2 solo / 4 co-op. Chapter-menu selection and save resumes preserve the exact saved balance, including zero.
+- Post-boss results have no buttons: Pull Trigger to Continue advances. Per-agent credits spent and shared Game Over retries accumulate for each chapter and survive named-case reloads. The old Accuracy Since Resume label is hidden; accuracy calculation is retained. Earlier saves start the new usage counters at zero.
+- Every game ending automatically leads to credits. Ordinary boss melts remain vertical at fixed width, with additional smoke; UFO crash and Vesper prone/rise exceptions remain.
+- Original weighted rosters remain, with paired arrivals from opposite sides in co-op. Saucer enemies and UFO boss fire three staggered rings.
+
+## Preserved campaign rules
 
 New weapon pickups follow these existing chapter rules. Each section starts with pistols; boss checkpoints restore their saved loadout.
 
@@ -14,7 +29,7 @@ New weapon pickups follow these existing chapter rules. Each section starts with
 
 Regular enemies use numeric kind IDs in the source. Match them to the portrait catalog below. Chapter 6 is flying-only: kinds 1, 3, 14 and 16; no walking enemies. Its moth and saucer use the highway-specific art.
 
-![Regular enemy kind portraits](enemy-roster-v1.0.3.png)
+The illustrated PLUS-GUIDE.pdf includes the actual HD artwork for every enemy kind and its allowed chapters.
 
 Outside Chapter 6, the first three successful normal weapon pickups are Shotgun → Machine Gun → Rocket Launcher. Subsequent rewards cycle through those three in Chapters 1–3, or those three plus Laser in Chapters 4–7. Chapter 6 replaces MG candidates with alternating Laser/Rocket rewards (first replacement Laser). Other chapter rules and saved progression steps remain unchanged. Old Chapter 6 MG boss checkpoints convert to Laser with proportional remaining ammo (80 MG rounds become40 Laser rounds). Progress is saved across chapters; replay uses its own progression copy.
 

@@ -1,6 +1,6 @@
-# Cryptid Nightfall Plus v0.0.1a1 — WIP test build
+# Cryptid Nightfall Plus v0.1a — campaign test candidate
 
-The full game is being ported from the preserved SNES v1.0.3 mechanics to a native libretro core. The a1 RetroBat package is a work-in-progress test upload; checks are continuing. Read [the progress report](docs/PROGRESS.md) before testing a locally built core.
+The complete seven-chapter game uses the preserved SNES v1.0.3 mechanics with native HD rendering and audio. Read [the progress report](docs/PROGRESS.md) and [verification report](docs/VERIFICATION.md) for measured checks and target-hardware limitations.
 
 ## Build
 
@@ -10,7 +10,7 @@ The checked-in runtime artwork and Ogg music are sufficient to build and run the
 make
 ```
 
-This creates `build/cryptid_nightfall_plus_libretro.so`. Load `CryptidNightfallPlus.game` with that core; keep the adjacent `assets` directory. Output is 1920×1080 XRGB8888, simulation is fixed at 60 Hz, and audio is 48 kHz stereo. Sustaining real time depends on the frontend and machine; final performance measurements are pending.
+This creates `build/cryptid_nightfall_plus_libretro.so`. Load `CryptidNightfallPlus.game` with that core; keep the adjacent `assets` directory. Output is 1920×1080 XRGB8888, simulation is fixed at 60 Hz, and audio is 48 kHz stereo. Sustaining real time depends on the frontend and machine; see the verification report for Linux CPU timings.
 
 For Windows x64, install MinGW-w64 and run `make windows`. Set `MINGW_CC` if the compiler has a different name. A RetroBat folder with the core, marker and assets will be provided with the finished build.
 
@@ -21,7 +21,7 @@ Select **Wiimote IR Hybrid (left analog + buttons)** for both ports. The core us
 | Input | Action |
 |---|---|
 | Left analog X/Y | Absolute full-screen aim |
-| RetroPad B | Trigger / confirm |
+| RetroPad B | Trigger / accept |
 | RetroPad A | Reload / back |
 | Start | Begin / pause; P2 joins during solo play |
 | Select / Minus | Leaderboard on title; menu/back elsewhere |

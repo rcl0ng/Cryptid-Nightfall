@@ -1,37 +1,52 @@
-# v0.0.1a1 verification report
+# v0.1a verification report
 
-These tests used the native Linux QA core at 1920×1080 with complete stereo audio and rendering. They are accelerated scenarios, not a human start-to-finish campaign playthrough. The release Windows DLL is built from the same mechanics and renderer with the fixture API excluded.
+Tests ran against the final native Linux QA core at 1920×1080 with complete stereo audio and rendering. These are accelerated scenarios, not a human campaign playthrough. The Windows x64 release DLL is cross-built from the same mechanics/renderer without the fixture API.
 
 ## Automated results
 
-- Controller/pickup/badge: 67 checks passed.
+- Controller/pickup/badge: 74 checks passed.
 - Boss/transform/entrance: 70 checks passed.
 - Persistence/ending/hitbox/melt: 119 checks passed.
+- v0.1a corrections and continuous boss motion: 71 checks passed.
+- Case-name keyboard/creation: 16 checks passed.
+- Main-menu routes: 9 checks passed.
+- Post-boss statistics and usage persistence: 12 checks passed.
 
-The post-upload correction removes a duplicated highway clock update. A regression verifies 60 road ticks for 60 simulation calls. Saved zero-credit balances survive named-case reloads, post-loss retry allowances are 2/4, all five ending gates select different source scene IDs, and all 14 completion cards accept fresh trigger edges. All 18 enemy types accept alpha-body hits and rocket damage. Every ordinary melting boss retains fixed width while losing height.
+Total: **371 checks passed**.
+
+Checks cover both-player inputs, MG exhaustion/pistol recovery, reload shortcuts, saved zero credits, all five ending gates, fourteen completion cards, all eighteen enemy body hitboxes, normal/desperation sweeps, fixed-width melts, Vesper collapse/transformation, UFO entrance, original rosters, signs, guard slide, waterline emergence, crate/background pan and crate-free final approaches. A 720-update trace of every boss form has no position jump greater than the deliberate three-pixel windup step and retains a fixed simulation floor.
+
+New menu routes and case keyboards work without IR selection. Post-boss results have no menu choices; either player's fresh Trigger advances one chapter. Per-agent spent credits and shared Game Over retry counts survive named-case reloads and savestate round trips. New cases do not inherit another case's counters. Earlier case files have no historical usage data; new counters start at zero. Retry Chapter restores the full allowance; Retry Checkpoint grants 2 solo / 4 co-op; chapter-menu visits preserve the saved balance.
 
 ## Performance
 
-The game advertises 60 Hz. Each measured 240-call interval advanced exactly 240 simulation updates and emitted 192,000 stereo sample frames (800 per update). The timings below measure CPU work, not presented FPS. Samples are short and include occasional cold texture loads; the shared cloud host and frontend/driver overhead limit extrapolation to Windows.
+The game remains fixed at 60 Hz. Every measured 240-call interval advanced exactly 240 simulation updates and emitted 192,000 stereo sample frames (800 per update). These are CPU work timings in a headless Linux host, without concurrent build/test jobs. They are not Windows presentation FPS or physical-controller/network measurements. The cloud host can still introduce scheduling variation.
 
 | Chapter | Scenario | Mean ms | p95 ms | p99 ms | Max ms |
 |---|---|---:|---:|---:|---:|
-| 1 | stage | 4.94 | 4.97 | 48.12 | 60.47 |
-| 1 | boss | 3.30 | 4.18 | 5.94 | 80.61 |
-| 2 | stage | 4.51 | 4.70 | 9.11 | 67.63 |
-| 2 | boss | 3.38 | 4.65 | 4.85 | 36.56 |
-| 3 | stage | 4.21 | 5.16 | 6.41 | 11.77 |
-| 3 | boss | 2.87 | 3.86 | 5.02 | 41.08 |
-| 4 | stage | 3.88 | 4.16 | 24.81 | 33.95 |
-| 4 | boss | 3.64 | 5.04 | 6.35 | 38.63 |
-| 5 | stage | 4.29 | 5.09 | 7.93 | 15.43 |
-| 5 | boss | 3.55 | 4.31 | 5.52 | 51.46 |
-| 6 | stage | 13.60 | 16.33 | 35.07 | 56.88 |
-| 6 | boss | 12.80 | 14.99 | 19.30 | 42.79 |
-| 7 | stage | 4.86 | 5.55 | 27.44 | 41.51 |
-| 7 | boss | 3.25 | 4.25 | 10.55 | 54.14 |
+| 1 | stage | 3.43 | 5.19 | 6.70 | 9.20 |
+| 1 | boss | 4.02 | 6.42 | 14.65 | 17.69 |
+| 2 | stage | 3.55 | 4.74 | 8.95 | 21.77 |
+| 2 | boss | 3.63 | 5.35 | 7.66 | 11.18 |
+| 3 | stage | 3.61 | 5.41 | 6.98 | 28.14 |
+| 3 | boss | 3.31 | 4.32 | 8.85 | 10.51 |
+| 4 | stage | 3.91 | 5.95 | 15.51 | 18.62 |
+| 4 | boss | 3.34 | 4.60 | 5.21 | 5.75 |
+| 5 | stage | 3.30 | 4.21 | 6.47 | 9.81 |
+| 5 | boss | 3.57 | 5.11 | 7.87 | 9.75 |
+| 6 | stage | 6.02 | 8.61 | 13.32 | 17.90 |
+| 6 | boss | 5.39 | 7.50 | 10.71 | 11.62 |
+| 7 | stage | 3.75 | 4.77 | 6.17 | 8.54 |
+| 7 | boss | 3.36 | 4.62 | 4.96 | 5.35 |
 
-At 60 Hz the work budget is 16.67 ms per update. Every measured mean is below that; isolated spikes exceed it. This is evidence of average CPU headroom, not proof of a hitch-free 60 FPS Windows build. Preloading artwork is a future optimization for those spikes.
+All measured means are below the 16.67 ms work budget; some individual calls exceed it. Their cause has not been profiled, so these results do not prove hitch-free Windows presentation.
+
+| Highway CPU comparison | v0.0.1a1 mean ms | v0.1a mean ms |
+|---|---:|---:|
+| stage | 13.60 | 6.02 |
+| boss | 12.80 | 5.39 |
+
+The highway keeps native-resolution actors, sky, HUD and effects while sampling road materials in 2×2 blocks. Artwork is prewarmed on scene entry. Original bends, signs and the distant UFO remain.
 
 ## Enemy HP and scoring
 
@@ -60,11 +75,11 @@ Runtime HP below was read in Chapter 5 on Rookie / Agent / Veteran. Scenario-spe
 
 ## Visual review and remaining checks
 
-Reviewed current rendered title, stage completion cards, five ending paintings, ordinary/sweep/returned boss captures, Vesper transformation, UFO entrance and fixed-width melts. No claim is made of a frame-by-frame inspection of every art cell or every overlap permutation.
+Reviewed representative native captures of all eight boss forms before/during/after sweeps, Vesper prone and transformation, UFO entrance approach and crash smoke, water emergence, guard slide, dialogue and approved controller/case/statistics screens. Inspected the revised illustrated PDF in rendered form. This is not frame-by-frame approval of every art cell or every possible overlap.
 
-- Remaining: Windows RetroBat launch and configuration recognition on the target installation.
+- Remaining: target Windows RetroBat launch/configuration recognition and audio/video pacing.
 - Remaining: physical Lichtknarre/vJoy Wiimote aim, VirtualHere transport and two-player latency.
-- Remaining: human full-campaign balance/credit progression and final title-art approval.
-- Remaining: exhaustive sprite overlap/occlusion cases and long-duration stability.
+- Remaining: a human full-campaign balance/credit progression playthrough and long-duration stability.
+- Remaining: exhaustive sprite overlap/occlusion permutations.
 
-The ZIP integrity, XML, marker, DLL checksum, CRLF launcher and standard Windows imports are checked separately during packaging. The package is a complete campaign test candidate with these limits, not a certified final release.
+Release validation inspects the x64 DLL imports (KERNEL32.dll and msvcrt.dll only) and absence of QA exports, ZIP CRCs, required assets/docs, marker, XML, DLL checksum and CRLF launcher. A final packaged-content scenario check uses the Linux QA host with the actual package assets; it does not execute the Windows DLL.

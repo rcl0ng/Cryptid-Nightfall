@@ -1,0 +1,35 @@
+{
+  "total_checks": 371,
+  "suites": [
+    {
+      "name": "Controller/pickup/badge",
+      "checks": 74
+    },
+    {
+      "name": "Boss/transform/entrance",
+      "checks": 70
+    },
+    {
+      "name": "Persistence/ending/hitbox/melt",
+      "checks": 119
+    },
+    {
+      "name": "v0.1a corrections and continuous boss motion",
+      "checks": 71
+    },
+    {
+      "name": "Case-name keyboard/creation",
+      "checks": 16
+    },
+    {
+      "name": "Main-menu routes",
+      "checks": 9
+    },
+    {
+      "name": "Post-boss statistics and usage persistence",
+      "checks": 12
+    }
+  ],
+  "linux_scenario_checks_passed": true,
+  "windows_runtime_tested": false
+}
