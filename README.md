@@ -1,4 +1,6 @@
-# Cryptid Nightfall Plus — v0.0.1a1 test candidate
+# Cryptid Nightfall Plus — v0.1a development
+
+**Current source: v0.1a.** The updated RetroBat package is being verified; the download below is the previous v0.0.1a1 build. [Progress checklist](plus/docs/PROGRESS.md).
 
 A complete seven-chapter native PC/libretro remake of Cryptid Nightfall, using painted horror artwork, 1920×1080 output, richer stereo music, and independent hybrid Wiimote aiming for two players.
 

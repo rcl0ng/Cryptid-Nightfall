@@ -36,7 +36,7 @@ def main():
 <systemList><system><fullname>Cryptid Nightfall Plus</fullname><hardware>port</hardware><manufacturer>RC Long</manufacturer><release>2026</release><name>cryptidnightfallplus</name><path>~\\..\\roms\\cryptidnightfallplus</path><extension>.game .GAME</extension><command>"%HOME%\\emulatorLauncher.exe" -gameinfo %GAMEINFOXML% %CONTROLLERSCONFIG% -system %SYSTEM% -emulator %EMULATOR% -core %CORE% -rom %ROM%</command><platform>pc</platform><theme>ports</theme><group>ports</group><emulators><emulator name="libretro"><cores><core>cryptid_nightfall_plus</core></cores></emulator></emulators></system></systemList>
 ''')
  (ra/'info/cryptid_nightfall_plus_libretro.info').write_text(f'''display_name = "Cryptid Nightfall Plus v{version} ({label})"
-authors = "RC Long|ChatGPT / Codex"
+authors = "RC Long|Codex/ GPT"
 supported_extensions = "game"
 corename = "Cryptid Nightfall Plus"
 systemname = "Cryptid Nightfall Plus"
@@ -79,7 +79,8 @@ CONTROLS
 Left analog X/Y: absolute full-screen aim, independently for each player.
 RetroPad B: trigger/confirm. RetroPad A: reload/back.
 Start: start/pause; P2 Start joins solo play. Select/Minus: title leaderboard.
-D-pad: menus and scrolling named saves; trigger confirms the selected keyboard key.
+D-pad: all menus, named saves and initials. Confirm selects a key; Start accepts the name.
+Aim/IR selection is used only during gameplay.
 
 SAVES
 Named case files and leaderboard data are stored below the RetroArch save directory:
@@ -94,7 +95,10 @@ UFO entrance scenarios have passed on Linux. The full campaign uses all chapters
 but these accelerated scenario tests do not replace a human start-to-finish playthrough.
 The Windows x64 DLL is cross-built; RetroBat/Windows runtime and physical Wiimotes
 with VirtualHere have not been run here. Isolated cold artwork loads can cause hitches.
-The illustrated guide and detailed timings are included in Documentation.
+The illustrated guide, individual SFX attributions and detailed timings are included in Documentation.
+Every ending automatically leads to the credits: RC Long; Codex/ GPT; SFX: freesound.org.
+Retry Chapter restores the normal full allowance. Retry Checkpoint grants 2 solo / 4 co-op.
+Chapter-menu visits preserve the exact saved balance, including zero.
 
 New rule: each boss/form has one very difficult target challenge near 20% HP.
 Its resulting desperation sweep takes one HP per player, with normal invulnerability respected.
@@ -104,7 +108,7 @@ See Documentation/PROGRESS.md and the Plus branch for the latest source checkpoi
 https://github.com/rcl0ng/Cryptid-Nightfall/tree/plus
 '''
  (dest/'READ-ME-FIRST.txt').write_text(readme)
- for n in ['PLUS-GUIDE.pdf','VERIFICATION.md','PROGRESS.md','BASELINE-RULES.md','THIRD-PARTY.md','FluidR3-GM-LICENSE.txt','DejaVu-LICENSE.txt','stb-LICENSE.txt','libretro-LICENSE.txt']:
+ for n in ['PLUS-GUIDE.pdf','VERIFICATION.md','PROGRESS.md','BASELINE-RULES.md','THIRD-PARTY.md','FluidR3-GM-LICENSE.txt','DejaVu-LICENSE.txt','stb-LICENSE.txt','libretro-LICENSE.txt','SOUND-CREDITS.txt']:
   shutil.copy2(ROOT/'docs'/n,dest/'Documentation'/n)
  sha=lambda p:hashlib.sha256(p.read_bytes()).hexdigest()
  manifest=dict(version=version,status='work in progress; release checks pending' if args.wip else 'complete campaign test candidate; automated scenario checks passed; Windows/hardware playtest pending',source_commit=subprocess.check_output(['git','rev-parse','HEAD'],cwd=ROOT,text=True).strip(),source_has_changes=subprocess.run(['git','diff','--quiet','HEAD','--','src','tools','reference','assets','docs','Makefile','CryptidNightfallPlus.game','README.md'],cwd=ROOT).returncode!=0,core_sha256=sha(dll),resolution=[1920,1080],simulation_hz=60,audio_hz=48000,controller_device_id=5377,runtime_textures=len(meta['textures']),windows_runtime_tested=False)

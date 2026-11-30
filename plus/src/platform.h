@@ -38,7 +38,14 @@ static void native_save_flush(void);
 static u16 native_alpha_hit(u16 kind,u16 pose,s16 tx,s16 ty,u16 size,u16 flip);
 static u16 cn_enemy_hit(u16 i,s16 x,s16 y);
 static u16 cn_badge_crates[3],cn_reward_context;static s16 cn_badge_center[2];
-static unsigned cn_sweep_elapsed;
+static unsigned cn_sweep_elapsed;static u16 cn_boss_walk_tick=65535;
+static u16 cn_initial_key,cn_barrel_used[8],cn_barrel_born[8];static s16 cn_barrel_x[8],cn_barrel_y[8];
+static char cn_menu_labels[8][96];static u16 cn_menu_count;
+/* Per-chapter use totals fit the unused bytes of each named case prefix. */
+typedef struct {u32 magic,version,credits[3][7][2],continues[3][7],check;} CNUsage;
+static CNUsage cn_usage;
+static int cn_barrel_hit(unsigned p);static int cn_supply_visible(unsigned i);static int cn_loot_visible(unsigned i);static void cn_menu_draw(void);static void cn_menu_shell(const char *title);static void cn_initials_draw(void);
+static int cn_projectile_radius(unsigned i);static int cn_x(s16 x);static int cn_y(s16 y);static void cn_feedback_draw(void);
 static s16 cn_melt_w,cn_melt_h,cn_melt_x,cn_melt_floor;static void cn_melt_capture(void);
 static u16 cn_desperation_active,cn_desperation_used[8];
 static u16 cn_boss_hit(s16 x,s16 y);
@@ -57,6 +64,9 @@ static const char *cn_active_name(void);static int cn_attack_visible(unsigned i)
 #define KEY_DOWN 0x400
 #define LEADERBOARD_PLUS 25
 #define CASE_NAME_PLUS 26
+#define MAIN_MENU_PLUS 27
+static u16 cn_audio_return=MAIN_MENU_PLUS,cn_board_return=15;
+static void cn_hub_step(void);static void cn_hub_draw(void);
 static void cn_profiles_init(void);static void cn_profiles_free(void);static void cn_profiles_mark_dirty(void);static void cn_profiles_flush(int force);static void cn_profiles_step(void);static void cn_profiles_draw(void);static void cn_profile_name_step(void);static void cn_profile_name_draw(void);static void cn_profiles_delete_active(void);
 static void cn_board_read(void);static void cn_board_update(void);static void cn_board_open(void);static void cn_board_step(void);static void cn_board_draw(void);
 #define OBJ_HIDE 0

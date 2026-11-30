@@ -15,21 +15,23 @@ def text(s,x,y,size=12):
 def new(title):
  global page
  if page:c.showPage()
- page+=1;c.setFillColorRGB(.025,.045,.065);c.rect(0,0,842,595,fill=1,stroke=0);text(title,34,555,22);text('Cryptid Nightfall Plus v0.0.1a1  |  '+str(page),34,20,9)
+ page+=1;c.setFillColorRGB(.025,.045,.065);c.rect(0,0,842,595,fill=1,stroke=0);text(title,34,555,22);text('Cryptid Nightfall Plus v0.1a  |  '+str(page),34,20,9)
 def art(name,x,y,w,h):
  p=ROOT/'assets/art'/(name+'.jpg');im=Image.open(p).convert('RGBA');alpha=p.with_name(name+'.alpha.png')
  if alpha.exists():im.putalpha(Image.open(alpha).convert('L'))
  bg=Image.new('RGBA',im.size,(18,28,37,255));bg.alpha_composite(im);bg=bg.convert('RGB');bg.thumbnail((1000,700));b=BytesIO();bg.save(b,format='JPEG',quality=76);b.seek(0);c.drawImage(ImageReader(b),x,y,w,h,preserveAspectRatio=True,anchor='c')
 new('Field guide and verification notes')
 for i,s in enumerate(['Native 1920 x 1080 libretro campaign; 60 Hz target; 48 kHz stereo.',
- 'Hybrid controls: left analog absolute aim, B trigger, A reload/back.',
+ 'Gameplay: left analog absolute aim, B trigger, A reload/back. Menus: D-pad selection.',
  'Start begins/pauses; P2 Start joins. Select/Minus opens the title leaderboard.',
  'D-pad browses named saves. Save files live below the RetroArch save directory.',
  'This is a complete-campaign test candidate, not a Windows-certified release.',
  'Linux automated scenarios passed; physical Wiimotes/VirtualHere need playtesting.',
- 'Cold artwork loads can cause isolated frame-time spikes.',
+ 'Chapter artwork is prewarmed; Windows timing still needs target-machine testing.',
  'The animation sheets below are the actual shipped art, read left to right by row.',
  'Painted keys are combined with native motion; keys do not imply playback FPS.']):text(s,34,505-i*27)
+new('v0.1a feedback, menus and continues')
+for i,s in enumerate(['RC Long - concept / direction / game design. Codex/ GPT - development.', 'SFX: freesound.org. Individual authors and licenses: SOUND-CREDITS.txt.', 'Every ending leads automatically to credits.', 'Retry Chapter after Game Over restores the normal full allowance (Agent: 3 solo / 6 co-op).', 'Retry Checkpoint remains 2 solo / 4 co-op. Chapter-menu visits preserve saved credits.', 'Damage and Lost A Credit panels appear on the affected side; centered in solo.', 'Barrels can be shot once to damage nearby enemies; players take no barrel damage.', 'Crates and world badges are 70 percent of their previous size.', 'Stage 2 field supplies are placed before the reserved final boss viewport.', 'Saucer attacks use three staggered shootable rings. Ordinary projectiles are larger.', 'Dark music plays in menus and chapter clears; celebratory music accompanies endings.']):text(s,34,510-i*37,11)
 new('Chapter allowances and weapons')
 for i,r in enumerate(rosters):
  text(f'Chapter {i+1}: enemy kinds '+', '.join(map(str,r)),34,510-i*50,13)

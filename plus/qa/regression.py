@@ -11,14 +11,15 @@ h=Host();L=h.lib;L.cn_test_item.restype=C.c_int;L.cn_test_extra.restype=C.c_uint
 act=L.cn_test_action;item=L.cn_test_item
 try:
  h.run(60);h.capture(OUT/'title.png');h.tap(key=2);check('Select title leaderboard',h.get(0)==25);h.run(20);h.tap(key=8);check('Reload leaves leaderboard',h.get(0)==15)
- h.tap(key=3);h.run(25);check('Title Start opens dynamic case browser',h.get(0)==0)
+ h.tap(key=3);h.run(25);check('Title Start opens main menu',h.get(0)==27);h.tap(key=5);h.tap();h.run(25);check('Load Case opens browser',h.get(0)==0)
  # Create six named cases through the controller UI, exceeding the old cap.
  for n in range(6):
   h.tap(key=5);h.tap(key=4);h.tap(key=0);h.run(15);check(f'New case {n+1} name screen',h.get(0)==26)
+  h.tap(key=5) # leave suggested-name strip for the A-Z keyboard
   for _ in range(n):h.tap(key=7)
   h.tap(key=0);h.tap(key=3);h.run(25);check('Name confirmation opens setup',h.get(0)==7)
-  h.tap(key=5);h.tap(key=5);h.tap(key=3);h.run(25);check('Create saves named file',h.get(0)==1 and h.get(56)==n+1,str((h.get(0),h.get(56))))
-  h.tap(key=5);h.tap(key=5);h.tap(key=5);h.tap(key=5);h.tap(key=3);h.run(25);check('File menu returns to case browser',h.get(0)==0)
+  h.tap(key=5);h.tap(key=5);h.tap(key=5);h.tap(key=3);h.run(25);check('Create saves named file',h.get(0)==1 and h.get(56)==n+1,str((h.get(0),h.get(56))))
+  h.tap(key=8);h.run(25);check('File menu returns to main menu',h.get(0)==27);h.tap(key=5);h.tap();h.run(25);check('Load Case returns to browser',h.get(0)==0)
  h.capture(OUT/'case-browser.png');files=list(Path(h.tmp.name).rglob('*.cncase'));check('Six separate persistent case files',len(files)==6,[p.name for p in files])
  # Reload saved case. A controller-selected file must not be overridden by idle IR.
  h.tap(key=5);h.tap(key=0);h.run(25);check('D-pad selection opens existing named case',h.get(0)==1)

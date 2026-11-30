@@ -75,7 +75,7 @@ def atlas(p,cols=4,rows=4):
  emit(p.stem,out,[cols,rows]);return issues
 
 def font():
- fpath='/usr/share/fonts/truetype/dejavu/DejaVuSansCondensed-Bold.ttf'
+ fpath='/usr/share/fonts/truetype/dejavu/DejaVuSerif-Bold.ttf'
  f=ImageFont.truetype(fpath,48);im=Image.new('RGBA',(16*64,6*64));d=ImageDraw.Draw(im);width=[]
  for i in range(96):
   ch=chr(32+i);x=i%16*64;y=i//16*64;d.text((x+4,y+2),ch,font=f,fill='white',stroke_width=0);width.append(round(f.getlength(ch)))

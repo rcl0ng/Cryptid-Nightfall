@@ -20,8 +20,8 @@ static void cn_board_update(void){
  if(!cn_board_submitted&&(state==GAMEOVER||state==LOST||(state==RESULTS&&stage==6))&&((stats108.ready[slot]&((1<<players)-1))==((1<<players)-1))){for(unsigned p=0;p<players;p++)cn_board_insert(p);cn_board_store();cn_board_submitted=1;}
  cn_board_previous=state;
 }
-static void cn_board_open(void){state=LEADERBOARD_PLUS;sceneclock=0;clearText();dialogueReset097();for(unsigned p=0;p<2;p++)fire[p]=pending[p]=queuedShot[p]=0;}
-static void cn_board_step(void){sceneclock++;if(sceneclock<15)return;unsigned edges=pressed[0]|pressed[1];if((edges&(KEY_SELECT|KEY_START|KEY_B))||fire[0]==1||fire[1]==1){for(unsigned p=0;p<2;p++)fire[p]=pending[p]=queuedShot[p]=0;enter(TITLE);}}
+static void cn_board_open(void){cn_board_return=state==MAIN_MENU_PLUS?MAIN_MENU_PLUS:TITLE;state=LEADERBOARD_PLUS;sceneclock=0;clearText();dialogueReset097();for(unsigned p=0;p<2;p++)fire[p]=pending[p]=queuedShot[p]=0;}
+static void cn_board_step(void){sceneclock++;if(sceneclock<15)return;unsigned edges=pressed[0]|pressed[1];if((edges&(KEY_SELECT|KEY_START|KEY_B))||fire[0]==1||fire[1]==1){for(unsigned p=0;p<2;p++)fire[p]=pending[p]=queuedShot[p]=0;enter(cn_board_return);}}
 static void cn_board_draw(void){
  cn_rect(170,135,1580,790,0x07111a,245);cn_rect(170,135,1580,2,0x9c9a7b,255);cn_rect(170,923,1580,2,0x9c9a7b,255);
  cn_text("CBI FIELD RECORDS",960,160,26,0xa6b4ad,1);cn_text("LEADERBOARD",960,203,48,0xf2ecd6,1);
@@ -34,5 +34,5 @@ static void cn_board_draw(void){
   snprintf(s,sizeof(s),"%u",e->score);cn_text(s,955,y,29,color,0);snprintf(s,sizeof(s),"CH %u %s",e->chapter,e->players==2?"CO-OP":"SOLO");cn_text(s,1250,y,24,color,0);
   snprintf(s,sizeof(s),"%s%s",level[e->difficulty<3?e->difficulty:1],e->trainer?" / TRN":"");cn_text(s,1440,y,24,color,0);
  }
- cn_text("PULL TRIGGER OR PRESS RELOAD TO RETURN",960,971,26,0xe4dfca,1);
+ cn_text("TRIGGER / RELOAD / START: RETURN",960,971,26,0xe4dfca,1);
 }

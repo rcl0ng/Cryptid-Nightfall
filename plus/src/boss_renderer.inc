@@ -2,7 +2,7 @@
 static NativeBody cn_boss_body;
 static void cn_melt_capture(void){cn_melt_w=cn_boss_body.w;cn_melt_h=cn_boss_body.h;cn_melt_x=cn_boss_body.x+cn_boss_body.w/2;cn_melt_floor=cn_boss_body.y+cn_boss_body.h;}
 static int cn_body_hit(NativeBody *b,int x,int y,int flip){
- if(!b->valid||b->w<1||b->h<1)return 0;x=cn_x(x)-b->x;y=cn_y(y)-b->y;if(x<0||y<0||x>=b->w||y>=b->h)return 0;
+ if(!b->valid||b->w<1||b->h<1||(b->clip_y&&cn_y(y)>=b->clip_y))return 0;x=cn_x(x)-b->x;y=cn_y(y)-b->y;if(x<0||y<0||x>=b->w||y>=b->h)return 0;
  NativeTexture *t=cn_image(b->texture);if(!t)return 0;int *a=t->bounds[b->frame],sx=x*(a[2]-a[0])/b->w,sy=y*(a[3]-a[1])/b->h;if(flip)sx=a[2]-a[0]-sx-1;
  sx+=a[0]+b->frame%t->cols*(t->w/t->cols);sy+=a[1]+b->frame/t->cols*(t->h/t->rows);return (t->pixels[sy*t->w+sx]>>24)>48;
 }
@@ -13,12 +13,16 @@ static s16 cn_boss_hand(unsigned hand,unsigned axis){
 }
 static void cn_cell_frame(const char *name,int frame,int x,int y,int size){NativeTexture *t=cn_image(name);if(!t)return;int w=t->w/t->cols,h=t->h/t->rows;cn_blit(t,frame%t->cols*w,frame/t->cols*h,w,h,x,y,size,size,0,255,0);}
 static void cn_boss_smoke(int x,int y,int width){
- for(int j=0;j<9;j++){int age=(native_frame*2+j*23)%145,xx=x-width/2+(j*131)%width+(int)(sin((native_frame+j*17)*.035)*22);cn_ellipse(xx,y-age,12+age/4,9+age/5,0x79827e,(145-age)*90/145);}
+ for(int j=0;j<24;j++){int age=(native_frame*2+j*23)%210,xx=x-width/2+(j*131)%width+(int)(sin((native_frame+j*17)*.035)*22);cn_ellipse(xx,y-age,20+age/3,15+age/4,0x79827e,(210-age)*150/210);}
 }
 static void cn_boss_draw(void){
  NativeBody *q=&cn_boss_body;q->valid=0;if(!boss||frameShown==NO_FRAME)return;
  unsigned k=stage==6&&vesperForm?7:stage,f=frameShown&63,elapsed=(u16)(videoFrames-bossVisibleSince063);int h=k==7?560:k==6?470:k==5?215:430,ground=k==5?cn_y(by+34):cn_y(by+48),center=cn_x(bx+16),key=f<16?f:0;
+ if(k==5&&state==PLAY&&!sweepActive102)ground+=(int)(sin(native_frame*.025)*9);
  char id[48];snprintf(id,sizeof(id),"boss-%02u-%s",k,elapsed>=3?"extra":"main");
+ if(f>=8&&f<16){key=4+(f-8);snprintf(id,sizeof(id),"boss-%02u-special",k);}
+ if(f>=16&&f<32){key=4+(f-16)*7/16;snprintf(id,sizeof(id),"boss-%02u-special",k);}
+ if(f>=35&&f<=37){key=8+f-35;snprintf(id,sizeof(id),"boss-%02u-special",k);}
  if(f>=32&&f<=34){key=elapsed>=4?19+f-32:f-32;snprintf(id,sizeof(id),"boss-%02u-%s",k,elapsed>=4?"extra":"special");}
  if(f==38||f==39){key=elapsed>=2?22+(f-38):0;snprintf(id,sizeof(id),"boss-%02u-%s",k,elapsed>=2?"extra":"main");}
  if(f>=40&&f<=42){key=elapsed>=3?16+f-40:11+f-40;snprintf(id,sizeof(id),"boss-%02u-%s",k,elapsed>=3?"extra":"special");}
@@ -35,10 +39,10 @@ static void cn_boss_draw(void){
   double p=fmin(1,cn_sweep_elapsed/99.0);sweep=sin(p*3.14159265);center=(int)(center+(960-center)*sweep);ground=k==5?480:CN_BOTTOM-14;h=k==5?215:h+(int)(220*sweep);if(h>750)h=750;
   if(k==5){snprintf(id,sizeof(id),"boss-%02u-main",k);key=(native_frame/6)%8;}else{snprintf(id,sizeof(id),"boss-%02u-sweep",k);key=cn_clamp(sweepDisplay102,0,23);}
  }
- NativeTexture *t=cn_image(id);if(!t)return;int *a=t->bounds[key];int w=state==BOSSDEATH&&stage!=5&&cn_melt_w>0?cn_melt_w:h*(a[2]-a[0])/(a[3]-a[1]);
- if(w>1740){h=h*1740/w;w=1740;}int x=cn_clamp(center-w/2,6,CN_W-w-6),y=ground-h;if(y<CN_TOP+6)y=CN_TOP+6;
- q->x=x;q->y=y;q->w=w;q->h=h;q->frame=key;q->valid=state==PLAY&&!sweepActive102;snprintf(q->texture,sizeof(q->texture),"%s",id);
- cn_frame(id,key,x,y,w,h,0,255,bossFlash?0x80fff5cb:0);
+ int x,y,w;
+ if(state==BOSSDEATH&&stage!=5&&cn_melt_w>0){w=cn_melt_w;x=cn_melt_x-w/2;y=ground-h;cn_body_frame(q,id,key,x+w/2,ground,w,h,0);}
+ else{cn_registered(q,id,key,center,ground,h,0,255,bossFlash?0x80fff5cb:0);x=q->x;y=q->y;w=q->w;h=q->h;}
+ q->valid=state==PLAY&&!sweepActive102;
  if(sweepActive102==2&&sweep>.05){
   if(k==5){int reach=(int)(1730*sweep);for(int yy=y+h-12;yy<CN_BOTTOM;yy++){double p=(double)(yy-y-h+12)/(CN_BOTTOM-y-h+12);int half=(int)(28+(reach/2-28)*p);cn_rect(center-half,yy,half*2,1,0x69dbe3,(unsigned)(70*sweep));}cn_line(center-180,y+h-10,center+180,y+h-10,0xd7fbef,6,220);}
   else {int rx=250+(int)(620*sweep),ry=70+(int)(100*sweep),cy=cn_clamp(y+h/2,CN_TOP+180,CN_BOTTOM-160);double start=-.5+cn_sweep_elapsed*.025;

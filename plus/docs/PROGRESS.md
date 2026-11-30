@@ -1,18 +1,24 @@
-# Cryptid Nightfall Plus v0.0.1a1
+# Cryptid Nightfall Plus v0.1a progress
 
-The requested WIP RetroBat archive is published on the plus branch. A second, complete-campaign test-candidate archive includes the post-upload highway clock correction, illustrated guide and verification report. The SNES main branch is unchanged.
+Source checkpoint for the complete seven-chapter update, including the approved controller menus, bottom-aligned case menu and trigger-only post-boss statistics screen. The current downloadable ZIP is still v0.0.1a1 until the v0.1a package is built and verified. The SNES main branch is unchanged.
 
-## Eight release checks
+## Implemented
 
-1. **Checked:** original background horizons/composition decoded and compared; twelve field paintings revised.
-2. **Partially checked:** shared ground scaling, all 18 enemy hitboxes and representative placement captures pass. Exhaustive overlap permutations and a human campaign pass remain.
-3. **Checked in-game:** original-poster title composition restored in 16:9; Start/Select tested. Final art approval remains with the creator.
-4. **Scenario checks passed:** all eight normal and desperation sweeps, return poses, Vesper collapse/48-key morph/music, fixed-width melts and UFO entrance. Representative visuals reviewed; every painted key has not been reviewed individually.
-5. **Scenario checks passed:** zero-credit case reload, restart/retry allowances, global leaderboard preservation, five actual badge-based ending gates, all 14 completion cards and more than three named saves. Full human campaign and cross-session soak remain.
-6. **Scenario checks passed:** independent aim, MG exhaustion/pistol recovery, both reload shortcuts, every enemy alpha hitbox, rocket hits, depth scaling, badge collection and final-arena crate suppression. Exhaustive cover/item overlap testing remains.
-7. **Measured:** 14 two-player 1080p render/audio scenarios. Average CPU times fit 60 Hz; isolated cold-load spikes remain. This is Linux headless CPU timing, not Windows presentation FPS.
-8. **Built and packaged:** Windows x64 DLL, RetroBat overlay, illustrated guide, notices and checksums. Archive checks pass. Target Windows/RetroBat launch and physical Wiimote/network validation remain.
+- Registered enemy/boss animation cells and continuous boss movement, with no periodic floor snap. Guard slide retained.
+- Original-style D-pad menus, main menu, unlimited named cases, initials keyboard, CAP and 50 suggested names. Trigger selects; Reload goes back.
+- Reflowed dialogue, translucent HUD/dialogue panels, larger blast zones and damage/credit-loss feedback.
+- Original player/enemy damage sounds, dark menu/clear music and automatic credits after every ending.
+- Crates follow the 2D panorama; smaller world crates/badges, reserved crate-free final field viewport, waterline emergence and exploding barrels.
+- Original chapter rosters and weapon rules, opposing co-op arrivals, triple saucer rings and larger shootable projectiles.
+- Cheaper highway material sampling, restored signs/distant UFO and smoother entrance approach.
+- Retry Chapter restores the full allowance; Retry Checkpoint gives 2 solo / 4 co-op. Chapter-menu visits and resumed saves preserve the saved balance, including zero.
+- Post-boss results show per-agent chapter/game scores, accuracy, hits/shots and credits used, plus shared continues used. Pull Trigger to Continue is the only action. Usage totals are saved per chapter in each case; historical usage before this feature cannot be reconstructed.
 
-See VERIFICATION.md for test counts, frame timings, enemy HP and exact limitations. The full test candidate contains all seven chapters; accelerated checks do not replace a human start-to-finish playthrough.
+## Remaining release checklist
 
-Retained: guard slide, 5-shot MG, original rosters/HUD layout, five ending paths, shared healing, unlimited named saves, leaderboard, badge crates, original road curves, 24-key boss sweeps, 48-key transformation, fixed-width vertical melting (UFO crash and human Vesper prone/rise exceptions).
+1. Final visual and regression checks against this source checkpoint.
+2. Final uncontended Linux CPU timing measurements; these do not establish Windows presentation FPS.
+3. Windows x64 cross-build, updated illustrated guide, RetroBat ZIP, checksums and GitHub package upload.
+4. Creator playtest on Windows/RetroBat with physical Lichtknarre/vJoy Wiimotes and VirtualHere; not available in this environment.
+
+Approved menu/statistics captures are in `qa/approval-v01a`. Scenario scripts include `qa/v01a.py`, `qa/results_screen.py`, `qa/case_names.py` and `qa/menu_routes.py`, in addition to the campaign/boss/release suites.

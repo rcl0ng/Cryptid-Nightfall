@@ -15,13 +15,16 @@ void inputs(void){
  if(players==1&&state==PLAY&&((pressed[1]&KEY_START)||fire[1]==1)){join097();fire[1]=0;if(!(pressed[0]&KEY_START))gunstart=0;}
  if(tick<30){fire[0]=fire[1]=gunstart=pressed[0]=pressed[1]=0;}
 }
-void song(u16 n){if(track==n)return;track=n;native_music_start(n);}
-void sound(u16 kind){if(!sfxOn)return;if(kind>16)kind=3;lastSound=kind;soundCounts[kind]++;soundQueued++;native_effect(kind,actingPlayer<2?actingPlayer:0);}
+void song(u16 n){u16 actual=n==8&&state!=ENDING&&state!=CREDITS?13:n;if(track==actual)return;track=actual;native_music_start(actual);}
+void sound(u16 kind){if(!sfxOn)return;if(kind>16)kind=3;lastSound=kind;soundCounts[kind]++;soundQueued++;native_effect(kind,kind==9?1:kind==1?0:actingPlayer<2?actingPlayer:0);}
 void spcBurst088(u16 p,u16 count){}
 void mgBulletSound088(void){sound(5);}
 void mgStep088(u16 p){mgStepReference088(p);}
 u16 shotBegin088(u16 p){return shotBeginReference088(p);}
 void statsStore108(void){stats108.magic=0x584e;stats108.version=1;stats108.check=statsChecksum108();memcpy(native_sram+512,&stats108,sizeof(stats108));native_save_flush();}
+u32 usageChecksumPlus(void){u32 h=2166136261u;u8 *p=(u8 *)&cn_usage;for(unsigned i=0;i<offsetof(CNUsage,check);i++)h=(h^p[i])*16777619u;return h;}
+void usageStorePlus(void){cn_usage.magic=0x53554e43;cn_usage.version=1;cn_usage.check=usageChecksumPlus();memcpy(native_sram+640,&cn_usage,sizeof(cn_usage));native_save_flush();}
+void readSave(void){readSaveOriginalPlus();memcpy(&cn_usage,native_sram+640,sizeof(cn_usage));if(cn_usage.magic!=0x53554e43||cn_usage.version!=1||cn_usage.check!=usageChecksumPlus())memset(&cn_usage,0,sizeof(cn_usage));}
 void scene(u16 s){
  native_scene=s;worldVersion105++;sceneGeneration104++;scenePending104=0;
  overlayReset106();resetPose098();mgCancel088(0);mgCancel088(1);
@@ -30,7 +33,7 @@ void scene(u16 s){
  chaseActive=0;actorPending=actorJobReady=largePending=framePending=columnPending=scrollPending=0;
  frameShown=bossVisiblePose063=NO_FRAME;bossDrawReady063=0;
  arenaBoss102=sweepActive102=sweepList102=0;
- memset(coverMap,0,sizeof(coverMap));coverStamp=999;hideAll();clearText();
+ memset(coverMap,0,sizeof(coverMap));memset(cn_barrel_used,0,sizeof(cn_barrel_used));memset(cn_barrel_born,0,sizeof(cn_barrel_born));memset(cn_menu_labels,0,sizeof(cn_menu_labels));cn_menu_count=0;coverStamp=999;hideAll();clearText();
 }
 void screenOn104(void){}
 void sceneCommit104(void){}
@@ -44,7 +47,7 @@ void restoreOrder100(void){}
 void sortBodies100(void){}
 void limitSprites(void){}
 void fieldLayers103(void){}
-void arenaSetup102(void){arenaBoss102=boss?1:0;cn_desperation_active=0;cn_desperation_used[stage]=0;if(stage==6)cn_desperation_used[7]=0;}
+void arenaSetup102(void){cn_boss_walk_tick=65535;arenaBoss102=boss?1:0;cn_desperation_active=0;cn_desperation_used[stage]=0;if(stage==6)cn_desperation_used[7]=0;}
 void arenaHudBuild102(void){}
 u16 arenaRoadVblank102(void){return 0;}
 void roadSetup(void){forestSeen096=0;signCount096=0;signSeen096[0]=signSeen096[1]=0;entrancePending096=0;entranceShown096=NO_FRAME;roadY=0;roadX=384;roadFrames=0;roadCurveOffset=0;roadBend=0;chaseActive=1;native_scene=26+section;}
@@ -112,7 +115,7 @@ u16 sweepVblank102(u16 busy){return 0;}
 u16 moveEnemyFast085(u16 i){return 0;}
 u16 enemyMaxHP(u16 k){return enemyMaxHPReference105(k);}
 u16 flying(u16 k){return flyingReference105(k);}
-u16 floorDepth103(u16 i){return floorDepthReference105(i);}
+u16 floorDepth103(u16 i){return giantSlot==i?floorDepthReference105(i):pathBase[i];}
 u16 actorDepth101(u16 i){return actorDepthReference105(i);}
 u16 depthPriority(u16 i){return 2;}
 u16 occluded(u16 i,s16 x,s16 y){return cn_world_occluded(i,x,y);}
@@ -120,7 +123,8 @@ u16 coverPixel(u16 i,s16 x,s16 y){if(finalBoxArea106())return 0;s16 left=coverWX
 u16 pickupDistance087(u16 p,u16 kind,u16 i){return pickupDistanceReference087(p,kind,i);}
 u16 lootHit085(u16 p){for(u16 i=0;i<4;i++)if(lootActive096[i]&&lootAge096[i]>=24){s16 dx=ax[p]-(lootWX096[i]-camera),dy=ay[p]-(lootY096[i]+(lootAge096[i]<60?lootAge096[i]/5:12));if(abs(dx)<13&&abs(dy)<13)return i+1;}return 0;}
 u16 enemyCandidates087(u16 p){return 15;}
-u16 boltHit085(u16 p){for(u16 i=0;i<6;i++)if(bolts[i].active&&!boltDelay[i]&&abs(ax[p]-bolts[i].x-16)<14&&abs(ay[p]-bolts[i].y-16)<14)return i+1;return 0;}
+u16 boltHit085(u16 p){for(u16 i=0;i<6;i++)if(bolts[i].active&&!boltDelay[i]){int dx=cn_x(ax[p]-bolts[i].x-16),dy=cn_y(ay[p]-bolts[i].y-16),r=cn_projectile_radius(i);if(dx*dx+dy*dy<r*r)return i+1;}return 0;}
+
 void itemPositionNative106(u16 kind,u16 i){
  static const s16 badgeX[7][3]={{144,90,382},{164,110,394},{152,96,376},{174,104,402},{148,88,388},{144,96,388},{162,112,396}};
  static const s16 badgeY[7][3]={{114,110,122},{118,116,126},{112,108,120},{116,112,122},{120,114,126},{114,110,122},{118,112,124}};
@@ -129,7 +133,7 @@ void itemPositionNative106(u16 kind,u16 i){
  static const u16 starts[2][8]={{8,36,64,95,126,158,190,218},{16,48,82,116,146,178,208,232}};
  u16 start=starts[section][i],actual=camera;if(actual<start||actual-start>64){itemSize=0;return;}camera=i*28+actual-start;itemPositionReference085(kind,i);itemSize=itemSize085[actual-start];camera=actual;return;
  }
- itemPositionReference085(kind,i);if(!kind){itemX+=badgeX[stage][i]-badgeWX[i];itemY=badgeY[stage][i];}
+ itemPositionReference085(kind,i);if(!kind){s16 wx=i==2?90:i==1?70+(stage%3)*5:badgeX[stage][i];itemX=wx-(s16)camera;itemY=badgeY[stage][i];if(i==2&&camera<152)itemSize=0;}
 }
 void itemPosition(u16 kind,u16 i){itemPositionNative106(kind,i);if(itemSize){if(itemY+(itemSize<24?24:32)>192)itemY=192-(itemSize<24?24:32);if(itemY<HUD_BOTTOM)itemY=HUD_BOTTOM;}}
 void eraseBars(void){memset(barSeen,0,sizeof(barSeen));}
@@ -176,10 +180,10 @@ void native_step(void){
  if(!paused)for(u16 p=0;p<2;p++)if(rocketAge062[p]<99){if(rocketAge062[p]<30)rocketAge062[p]++;else rocketAge062[p]=99;}frameBegin085();waterDraw087=0;targetDraw097=0;
  if(counterFlash096)counterFlash096--;if(bossFlash)bossFlash--;
  if(state==TITLE&&((pressed[0]|pressed[1])&KEY_SELECT))cn_board_open();
- if(state==LEADERBOARD_PLUS)cn_board_step();else if(state==CASE_NAME_PLUS)cn_profile_name_step();else if(state==INITIALS108)initialsStep108();else if(state==GAMEOVER)gameOverStep();else if(state==FAKEOUT)fakeoutStep();else if(state==TRANSFORM)transformStep();
+ if(state==MAIN_MENU_PLUS)cn_hub_step();else if(state==LEADERBOARD_PLUS)cn_board_step();else if(state==CASE_NAME_PLUS)cn_profile_name_step();else if(state==INITIALS108)initialsStep108();else if(state==GAMEOVER)gameOverStep();else if(state==FAKEOUT)fakeoutStep();else if(state==TRANSFORM)transformStep();
  else if(state==COMPLETE106)completeStep106();else if(state==ENDING)endingStep();else if(state==BOSSDEATH)bossDeath();else if(state==STORY||state==INTRO)story();
  else if(state==PLAY)combat();else if(state==REVEAL)reveal();else if(state==RESULTS||state==LOST)debrief();else menus();
- if(cn_desperation_active){if(!targetState097&&!sweepActive102)cn_desperation_active=0;else centered(5,sweepActive102?"DESPERATION SWEEP":"DESPERATION TARGETS");}
+ if(cn_desperation_active&&!targetState097&&!sweepActive102)cn_desperation_active=0;
  if(stage==5&&state==BOSSDEATH&&deathClock>=480)roadStopped=1;
  if(chaseActive&&!paused)roadTick092();advanceHud107();cursors();publish098();cn_board_update();
  if(growthFence)growthFence--;if(bossFence)bossFence--;
@@ -216,7 +220,7 @@ void setupSupplies088(void){
  unsigned row=stage*2+section;
  for(u16 i=0;i<8;i++){
   crate[i]=0;supplyReady[i]=supplyStarted097[i]=supplyAge097[i]=0;
-  supplyWX[i]=x[row][i];supplyWY[i]=y[row][i];
+  supplyWX[i]=section&&stage!=5?22+i*10:x[row][i];supplyWY[i]=y[row][i];
   for(u16 j=section?1:0;j<(section?3:1);j++){
    itemPosition(0,j);s16 wx=itemX+(camera&~7);
    if(abs(supplyWX[i]-wx)<42&&abs(supplyWY[i]-itemY)<34)supplyWY[i]=supplyWY[i]>142?108:176;
@@ -233,8 +237,8 @@ u16 badgeTouch104(u16 p,u16 i){
 u16 weaponWaitingPlus(void){
  u16 waiting=bossDropActive&&bossDropType==0&&cn_reward_context!=1;
  s16 oldx=itemX,oldy=itemY;u16 oldsize=itemSize,olddepth=itemDepth;
- for(u16 i=0;i<8&&!waiting;i++)if(crate[i]==1&&supplyType[i]==0&&supplyReady[i]){itemPosition(1,i);if(itemSize&&itemX> -16&&itemX<240)waiting=1;}
- for(u16 i=0;i<4&&!waiting;i++)if(cn_reward_context!=2+i&&lootActive096[i]&&lootType096[i]==0&&lootWX096[i]-(s16)camera> -16&&lootWX096[i]-(s16)camera<272)waiting=1;
+ for(u16 i=0;i<8&&!waiting;i++)if(crate[i]==1&&supplyType[i]==0&&supplyReady[i]){itemPosition(1,i);if(cn_supply_visible(i))waiting=1;}
+ for(u16 i=0;i<4&&!waiting;i++)if(cn_reward_context!=2+i&&lootActive096[i]&&lootType096[i]==0&&cn_loot_visible(i))waiting=1;
  itemX=oldx;itemY=oldy;itemSize=oldsize;itemDepth=olddepth;return waiting;
 }
 u16 supplyChoice088(u16 t){t=supplyChoiceOriginalPlus(t);if(t==0&&weaponWaitingPlus())t=stage<2?2:1;if(stage<2&&t==1)t=2;return t;}
@@ -242,7 +246,7 @@ void grantSupply(u16 t,u16 p){t=supplyChoice088(t);if(t==2){actingPlayer=2;award
 void bossSupplyStep(void){u16 old=cn_reward_context;cn_reward_context=bossDropActive?0:1;bossSupplyOriginalPlus();cn_reward_context=old;if(stage<2&&bossDropActive&&bossDropType==1)bossDropType=2;}
 void dropLoot096(u16 i){u16 old=cn_reward_context,n=lootNext096;cn_reward_context=2+n;dropLootOriginalPlus(i);cn_reward_context=old;if(n<4&&lootNext096>n&&lootActive096[n])cn_loot_spawn(n,i);}
 
-void menus(void){u16 before=state;if(state==SPLASH){cn_profiles_step();return;}menusOriginalPlus();if(before==DELETEFILE&&state==SPLASH&&!save.created[slot])cn_profiles_delete_active();}
+void menus(void){if(state==FILEMENU){cn_file_step();return;}if(state==SETUP){cn_setup_step();return;}u16 before=state;if((pressed[0]|pressed[1])&KEY_B){if(state==CREDITS)enter(TITLE);else if(state==SETUP)enter(SPLASH);else if(state==FILEMENU)enter(MAIN_MENU_PLUS);else if(state==OPTIONS)enter(cn_audio_return);else if(state==CHAPTERS||state==DELETEFILE)enter(FILEMENU);else if(state==SPLASH)enter(MAIN_MENU_PLUS);return;}u16 oldgun=gun;gun=0;fire[0]=fire[1]=0;if(state==SPLASH){cn_profiles_step();return;}u16 oldpress=pressed[0];pressed[0]|=pressed[1];menusOriginalPlus();pressed[0]=oldpress;gun=oldgun;if(before==CREDITS&&state==FILEMENU)enter(TITLE);if(before==TITLE&&state==SPLASH)enter(MAIN_MENU_PLUS);if(before==FILEMENU&&state==SPLASH)enter(MAIN_MENU_PLUS);if(before==FILEMENU&&state==OPTIONS)cn_audio_return=FILEMENU;if(before==OPTIONS&&state==FILEMENU&&cn_audio_return==MAIN_MENU_PLUS)enter(MAIN_MENU_PLUS);if(before==CHAPTERS&&(state==STORY||state==INTRO||state==PLAY)){creditMode106=0;}if(before==DELETEFILE&&state==SPLASH&&!save.created[slot])cn_profiles_delete_active();}
 
 /* These clocks replace upload fences: authored art is already resident. */
 
@@ -265,15 +269,20 @@ u16 hitPickup(u16 p){return cn_pickup_hit(p);}
 void launchEnemy062(u16 i){cn_launch_enemy(i);}
 
 /* One deliberate, low-damage late-fight display challenge per boss/form. */
-void damagePlayer(u16 p,u16 heavy){u16 amount;if(p>=players||!hp[p]||inv[p]||retired[p]||respawnTimer[p])return;if(heavy==3){if(targetHitMask097&(1<<p))return;targetHitMask097|=1<<p;heavy=2;}amount=(cn_desperation_active&&sweepActive102)?1:heavy>=4?(maxHP*(heavy-3)+5)/10:heavy==2?maxHP/4:heavy?(difficulty==0?4:5):(difficulty==0?2:3);hitDamage=amount;hp[p]=hp[p]>amount?hp[p]-amount:0;damageUntil[p]=videoFrames+(chaseActive?90:60);inv[p]=difficulty==0?95:difficulty==1?65:45;sound(p?9:1);textdirty=1;if(!hp[p]){weapon[p]=0;rounds[p]=0;ammo[p]=12;if(cheat){respawnTimer[p]=60;trainerRefills++;}else if(credits){credits--;spentCredits++;gateCredits097();continueWait[p]=1;continueReady[p]=videoFrames+12;continueReloadDown[p]=fire[p]==2;}else retired[p]=1;}}
+void damagePlayer(u16 p,u16 heavy){u16 amount;if(p>=players||!hp[p]||inv[p]||retired[p]||respawnTimer[p])return;if(heavy==3){if(targetHitMask097&(1<<p))return;targetHitMask097|=1<<p;heavy=2;}amount=(cn_desperation_active&&sweepActive102)?1:heavy>=4?(maxHP*(heavy-3)+5)/10:heavy==2?maxHP/4:heavy?(difficulty==0?4:5):(difficulty==0?2:3);hitDamage=amount;hp[p]=hp[p]>amount?hp[p]-amount:0;damageUntil[p]=videoFrames+(chaseActive?90:60);inv[p]=difficulty==0?95:difficulty==1?65:45;sound(p?9:1);textdirty=1;if(!hp[p]){weapon[p]=0;rounds[p]=0;ammo[p]=12;if(cheat){respawnTimer[p]=60;trainerRefills++;}else if(credits){credits--;spentCredits++;if(stage<7&&cn_usage.credits[slot][stage][p]!=UINT32_MAX)cn_usage.credits[slot][stage][p]++;usageStorePlus();gateCredits097();continueWait[p]=1;continueReady[p]=videoFrames+12;continueReloadDown[p]=fire[p]==2;}else retired[p]=1;}}
 void bossStep(void){
  u16 k=stage==6&&vesperForm?7:stage;
  if(!cn_desperation_used[k]&&bossHP&&bossHP<=bossMaxHP/5&&!targetState097&&!sweepActive102){
-  cn_desperation_used[k]=1;cn_desperation_active=1;targetBegin097();targetLimit097=18;targetClock097=0;targetMax104=8;for(u16 i=0;i<targetCount097;i++)targetHP097[i]=8;centered(5,"DESPERATION TARGETS");targetStep097();return;
+  cn_desperation_used[k]=1;cn_desperation_active=1;targetBegin097();targetLimit097=18;targetClock097=0;targetMax104=8;for(u16 i=0;i<targetCount097;i++)targetHP097[i]=8;targetStep097();return;
  }
+ u16 moving=!targetState097;
+ if(moving&&cn_boss_walk_tick==65535)cn_boss_walk_tick=cn_clamp_logical(bx-64,0,120);
  bossStepOriginalPlus();
+ if(moving&&!targetState097&&state==PLAY){cn_boss_walk_tick=(cn_boss_walk_tick+1)%240;u16 t=cn_boss_walk_tick;bx=64+(t<120?t:240-t);}
+ else{u16 x=cn_clamp_logical(bx-64,0,120);cn_boss_walk_tick=cn_boss_walk_tick>=120?((240-x)%240):x;}
+ by=stage==5?64:132;
 }
-void targetSuccess103(void){targetJob103=0;targetState097=5;targetDraw097=targetReady097=0;targetPose100=40;recoilBonus103=cn_desperation_active?(bossMaxHP+31)/32:(bossMaxHP*(targetTier104+1)+15)/16;damagePoints106(actingPlayer,bossHP,recoilBonus103,bx,by-30);bossHP=bossHP>recoilBonus103?bossHP-recoilBonus103:0;recoilAwards103++;bossFlash=8;counterFlash096=30;centered(5,"TARGETS CLEARED");sound(3);}
+void targetSuccess103(void){targetJob103=0;targetState097=5;targetDraw097=targetReady097=0;targetPose100=40;recoilBonus103=cn_desperation_active?(bossMaxHP+31)/32:(bossMaxHP*(targetTier104+1)+15)/16;damagePoints106(actingPlayer,bossHP,recoilBonus103,bx,by-30);bossHP=bossHP>recoilBonus103?bossHP-recoilBonus103:0;recoilAwards103++;bossFlash=8;counterFlash096=30;sound(3);}
 
 u16 attackVisible062(u16 i){return cn_attack_visible(i);}
 void rocketImpact062(u16 p){cn_blast(p,0);}
@@ -287,3 +296,70 @@ void killEnemy(u16 i){killEnemyOriginalPlus(i);cn_death_anchor(i);}
 u16 lootHit085(u16 p){return cn_loot_pickup(p);}
 
 void startBossDeath(void){cn_melt_capture();startBossDeathOriginalPlus();}
+
+void label(u16 n,u16 count,char *t){if(n<8){cn_menu_count=count;snprintf(cn_menu_labels[n],sizeof(cn_menu_labels[n]),"%s",t);}}
+u16 ui(u16 count,u16 row,u16 step){sceneclock++;if(sceneclock<20||!count)return 0;u16 p=pressed[0]|pressed[1],a=0;if(p&KEY_UP)menuline=(menuline+count-1)%count;if(p&KEY_DOWN)menuline=(menuline+1)%count;if(p&KEY_LEFT)a=2;if(p&KEY_RIGHT)a=3;if(p&(KEY_A|KEY_START))a=1;if(p&(KEY_UP|KEY_DOWN|KEY_LEFT|KEY_RIGHT|KEY_A|KEY_START))textdirty=1;return a;}
+void enter(u16 next){enterOriginalPlus(next);textdirty=1;if(next==MAIN_MENU_PLUS||next==TITLE||next==SPLASH||next==FILEMENU||next==SETUP||next==CHAPTERS||next==OPTIONS){song(12);}if(next==ENDING||next==CREDITS)song(8);}
+void initialsStep108(void){
+ if((s16)(videoFrames-initialsSince108)<0){cn_initial_key=0;return;}u16 p=initialsPlayer108,keys=pressed[p],oldax=ax[p],olday=ay[p];
+ if(keys&KEY_LEFT)cn_initial_key=(cn_initial_key+28)%29;if(keys&KEY_RIGHT)cn_initial_key=(cn_initial_key+1)%29;if(keys&KEY_UP){u16 row=(cn_initial_key/6+4)%5;cn_initial_key=row*6+cn_initial_key%6;if(cn_initial_key>28)cn_initial_key=28;}if(keys&KEY_DOWN){u16 row=(cn_initial_key/6+1)%5;cn_initial_key=row*6+cn_initial_key%6;if(cn_initial_key>28)cn_initial_key=28;}
+ fire[p]=keys&KEY_B?2:keys&(KEY_A|KEY_START)?1:0;
+ if(keys&KEY_START)cn_initial_key=28;
+ ax[p]=8+(cn_initial_key%6)*40+20;ay[p]=64+(cn_initial_key/6)*24+12;
+ initialsStepOriginalPlus();ax[p]=oldax;ay[p]=olday;fire[p]=0;
+}
+void spawnEnemy(u16 i){
+ spawnEnemyOriginalPlus(i);if(foes[i].kind==8)guardNext108[i]=clockn+55;
+ if(players==2&&!waterEntry[i]){
+  foes[i].dir=((wave-1)&1)?-1:1;
+  if(!chaseActive){foes[i].wx=camera+(foes[i].dir<0?292:-36);foes[i].x=foes[i].wx-camera-32;}
+  if(wave&1)nextSpawn=clockn+8;
+ }
+}
+void encounterStep(u16 alive){
+ u16 before=wave;encounterStepOriginalPlus(alive);
+ if(players==2&&!boss&&wave>before&&(wave&1)&&wave<sectionQuota){for(u16 i=0;i<(chaseActive?2:3);i++)if(!foes[i].active){spawnEnemy(i);sectorSpawns++;break;}}
+}
+void guardStep108(u16 i){Enemy *e=foes+i;if(stage<4||e->kind!=8||e->active!=1||giantSlot==i||attackSent[i]||!actorRendered062[i])return;
+ if(guardUntil108[i]){if((s16)(guardUntil108[i]-videoFrames)<=0){guardUntil108[i]=0;guardNext108[i]=clockn+120;return;}}
+ else{if(clockn<guardNext108[i]||visibleAge062[i]<40)return;guardDir108[i]=e->wx-camera<128?1:-1;guardUntil108[i]=videoFrames+24;}
+ e->wx=cn_clamp_logical(e->wx+guardDir108[i]*2,camera+32,camera+224);e->x=e->wx-camera-32;depthValid105[i]=occlusionValid105[i]=0;
+}
+s16 cn_clamp_logical(s16 n,s16 lo,s16 hi){return n<lo?lo:n>hi?hi:n;}
+
+
+void debrief(void){
+ if(state==RESULTS){
+  cn_menu_count=0;
+  if(stage==6){enter(CREDITS);return;}
+  u16 missing=((1<<players)-1)&~stats108.ready[slot];
+  if(missing){initialsOpen108(missing,0,RESULTS);return;}
+  sceneclock++;
+  if(sceneclock>=20&&((pressed[0]|pressed[1])&KEY_A)){stage++;section=0;advanceRun=1;startChapter(0);}
+  return;
+ }
+ u16 ready=!(((1<<players)-1)&~stats108.ready[slot]),ch=stage;
+ debriefOriginalPlus();
+ if(ready&&state!=LOST&&state!=FILEMENU&&ch<7){if(cn_usage.continues[slot][ch]!=UINT32_MAX)cn_usage.continues[slot][ch]++;usageStorePlus();}
+}
+
+u16 creditValue106(u16 fallback){if(creditMode106==1)return creditAllowance();if(creditMode106==2)return players*2;if(save.creditValid106[slot])return save.creditBalance106[slot];return fallback;}
+
+void cn_setup_step(void){
+ if((pressed[0]|pressed[1])&KEY_B){enter(MAIN_MENU_PLUS);return;}
+ if(textdirty){label(0,4,(char *)diffs[difficulty]);label(1,4,cheat?"TRAINER: ON":"TRAINER: OFF");label(2,4,players==2?"PLAYERS: 2 (CO-OP)":"PLAYERS: 1 (SOLO)");label(3,4,"CREATE FILE");textdirty=0;}
+ u16 action=ui(4,0,0);if(!action)return;
+ if(menuline==0)difficulty=(difficulty+(action==2?2:1))%3;
+ else if(menuline==1)cheat^=1;else if(menuline==2)players=3-players;
+ else if(action==1&&menuline==3){save.created[slot]=1;save.diff[slot]=difficulty;save.cheat[slot]=cheat;writeSave();enter(FILEMENU);return;}
+ textdirty=1;
+}
+
+void cn_file_step(void){
+ if((pressed[0]|pressed[1])&(KEY_B|KEY_SELECT)){enter(MAIN_MENU_PLUS);return;}
+ if(textdirty){label(0,4,"CONTINUE");label(1,4,players==2?"PLAYERS: 2 (CO-OP)":"PLAYERS: 1 (SOLO)");label(2,4,"CHAPTERS");label(3,4,"DELETE FILE");textdirty=0;}
+ u16 action=ui(4,0,0);if(!action)return;
+ if(menuline==1){players=3-players;native_save_flush();textdirty=1;return;}if(action!=1)return;
+ if(menuline==0){replayRun=0;runOrigin104=0;stage=save.next[slot];creditMode106=0;score=0;startChapter(save.checkpoint[slot]?(save.checkpoint[slot]-1)%2:0);}
+ else if(menuline==2)enter(CHAPTERS);else if(menuline==3)enter(DELETEFILE);
+}

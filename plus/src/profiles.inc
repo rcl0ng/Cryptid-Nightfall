@@ -18,7 +18,8 @@ static CNCaseCatalog cn_case_catalog;
 static uint64_t cn_case_id;
 static char cn_case_name[32],cn_case_draft[32],cn_case_root[4352],cn_case_error[160];
 static u16 cn_case_dirty,cn_case_loading,cn_case_key,cn_case_nav_age;
-static u16 cn_case_focus,cn_case_aim_x[2],cn_case_aim_y[2];
+static u16 cn_case_focus,cn_case_aim_x[2],cn_case_aim_y[2],cn_case_caps=1,cn_case_default,cn_case_suggested;
+#include "case_names.inc"
 static unsigned cn_case_last_flush;
 static u32 cn_bytes_hash(const void *data,size_t n,u32 h){const u8 *p=data;for(size_t i=0;i<n;i++)h=(h^p[i])*16777619u;return h;}
 static int cn_mkdir(const char *p){
@@ -96,51 +97,76 @@ static int cn_profile_load(size_t index){
 bad:snprintf(cn_case_error,sizeof(cn_case_error),"CASE FILE COULD NOT BE READ; THE FILE WAS PRESERVED");return 0;
 }
 static void cn_profile_new(void){
- if(!cn_case_root[0])return;cn_profiles_flush(1);cn_case_id=cn_case_reserve();cn_case_draft[0]=0;cn_case_key=0;sceneclock=0;state=CASE_NAME_PLUS;
+ if(!cn_case_root[0])return;cn_profiles_flush(1);cn_case_id=cn_case_reserve();cn_case_default=(cn_case_id-1)%50;snprintf(cn_case_draft,sizeof(cn_case_draft),"%s",cn_case_defaults[cn_case_default]);cn_case_key=30;cn_case_caps=1;cn_case_suggested=1;sceneclock=0;state=CASE_NAME_PLUS;
 }
 static void cn_profile_name_finish(int cancel){
- if(cancel){cn_case_id=0;cn_case_dirty=0;cn_case_active_store();enter(SPLASH);return;}
+ if(cancel){cn_case_id=0;cn_case_dirty=0;cn_case_active_store();enter(MAIN_MENU_PLUS);return;}
  size_t n=strlen(cn_case_draft);while(n&&cn_case_draft[n-1]==' ')cn_case_draft[--n]=0;if(!n)snprintf(cn_case_draft,sizeof(cn_case_draft),"CASE %llu",(unsigned long long)cn_case_id);
  snprintf(cn_case_name,sizeof(cn_case_name),"%s",cn_case_draft);cn_case_loading=1;memset(native_sram,0,1024);slot=0;readSave();cn_case_loading=0;difficulty=1;cheat=0;stage=0;runActive=replayRun=0;cn_case_dirty=0;cn_case_active_store();enter(SETUP);
 }
 static unsigned cn_menu_pressed(void){return pressed[0]|pressed[1];}
 static unsigned cn_menu_repeat(void){unsigned now=(pad[0]|pad[1])&(KEY_UP|KEY_DOWN|KEY_LEFT|KEY_RIGHT);if(!now){cn_case_nav_age=0;return cn_menu_pressed();}if(cn_menu_pressed()&now)cn_case_nav_age=0;else cn_case_nav_age++;return cn_menu_pressed()|((cn_case_nav_age>18&&cn_case_nav_age%5==0)?now:0);}
 static void cn_menu_focus(unsigned p){
- for(unsigned a=0;a<2;a++)if(abs((s16)(ax[a]-cn_case_aim_x[a]))>3||abs((s16)(ay[a]-cn_case_aim_y[a]))>3){cn_case_focus=0;cn_case_aim_x[a]=ax[a];cn_case_aim_y[a]=ay[a];}
- if(p&(KEY_UP|KEY_DOWN|KEY_LEFT|KEY_RIGHT)){cn_case_focus=1;for(unsigned a=0;a<2;a++){cn_case_aim_x[a]=ax[a];cn_case_aim_y[a]=ay[a];}}
+ cn_case_focus=1;
 }
 static void cn_profiles_step(void){
- unsigned p=cn_menu_repeat();cn_menu_focus(p);sceneclock++;if(p&(KEY_SELECT|KEY_B)){enter(TITLE);return;}
+ unsigned p=cn_menu_repeat();cn_menu_focus(p);sceneclock++;if(p&(KEY_SELECT|KEY_B)){enter(MAIN_MENU_PLUS);return;}
  size_t count=cn_case_count+1;if(p&KEY_UP)cn_case_selected=cn_case_selected?cn_case_selected-1:count-1;if(p&KEY_DOWN)cn_case_selected=(cn_case_selected+1)%count;if(p&KEY_LEFT)cn_case_selected=cn_case_selected>5?cn_case_selected-5:0;if(p&KEY_RIGHT)cn_case_selected=cn_case_selected+5<count?cn_case_selected+5:count-1;
- int confirm=(p&KEY_START)!=0||(cn_case_focus&&(p&KEY_A));size_t top=cn_case_selected>5?cn_case_selected-5:0;
- for(unsigned a=0;a<2;a++)if(!cn_case_focus&&fire[a]==1&&!off[a]&&sceneclock>12){int x=cn_x(ax[a]),y=cn_y(ay[a]);if(x>=170&&x<1750&&y>=225&&y<825){size_t row=(y-225)/100;if(top+row<count){cn_case_selected=top+row;confirm=1;}}}
+ int confirm=(p&(KEY_START|KEY_A))!=0;size_t top=cn_case_selected>5?cn_case_selected-5:0;
+
  if(confirm&&sceneclock>12){if(!cn_case_selected)cn_profile_new();else cn_profile_load(cn_case_selected-1);}
 }
 static const char *cn_name_label(unsigned key,char *one){if(key<36){one[0]="ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789"[key];one[1]=0;return one;}return key==36?"SPACE":key==37?"-":key==38?"BACK":key==39?"DONE":key==40?"CANCEL":"";}
 static void cn_profile_name_step(void){
- unsigned p=cn_menu_repeat();cn_menu_focus(p);sceneclock++;if(p&KEY_SELECT){cn_profile_name_finish(1);return;}if(p&KEY_B){size_t n=strlen(cn_case_draft);if(n)cn_case_draft[n-1]=0;}
- if(p&KEY_UP)cn_case_key=(cn_case_key+36)%42;if(p&KEY_DOWN)cn_case_key=(cn_case_key+6)%42;if(p&KEY_LEFT)cn_case_key=(cn_case_key+41)%42;if(p&KEY_RIGHT)cn_case_key=(cn_case_key+1)%42;
- unsigned confirm=p&KEY_START;if(confirm&&sceneclock>12){cn_profile_name_finish(0);return;}confirm=cn_case_focus&&(p&KEY_A)&&sceneclock>12;
- for(unsigned a=0;a<2;a++)if(!cn_case_focus&&fire[a]==1&&!off[a]&&sceneclock>12){int x=cn_x(ax[a])-400,y=cn_y(ay[a])-335;if(x>=0&&x<1120&&y>=0&&y<532){unsigned col=x/186,row=y/76;if(col<6&&row<7){cn_case_key=row*6+col;confirm=1;}}}
- if(!confirm)return;unsigned key=cn_case_key;if(key==39){cn_profile_name_finish(0);return;}if(key==40){cn_profile_name_finish(1);return;}if(key==38){size_t n=strlen(cn_case_draft);if(n)cn_case_draft[n-1]=0;return;}if(key>37)return;
- size_t n=strlen(cn_case_draft);if(n<24){cn_case_draft[n]=key<36?"ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789"[key]:key==36?' ':'-';cn_case_draft[n+1]=0;}
+ unsigned p=cn_menu_repeat();sceneclock++;if(p&KEY_SELECT){cn_profile_name_finish(1);return;}
+ if(p&KEY_B){size_t n=strlen(cn_case_draft);if(n)cn_case_draft[n-1]=0;cn_case_suggested=0;}
+ if(cn_case_key==30){
+  if(p&(KEY_LEFT|KEY_RIGHT)){cn_case_default=(cn_case_default+((p&KEY_LEFT)?49:1))%50;snprintf(cn_case_draft,sizeof(cn_case_draft),"%s",cn_case_defaults[cn_case_default]);cn_case_suggested=1;}
+  if(p&KEY_DOWN)cn_case_key=0;else if(p&KEY_UP)cn_case_key=24;
+  if((p&(KEY_A|KEY_START))&&sceneclock>12){cn_profile_name_finish(0);return;}return;
+ }
+ if(p&KEY_UP){if(cn_case_key<6)cn_case_key=30;else cn_case_key-=6;}
+ if(p&KEY_DOWN){if(cn_case_key>=24)cn_case_key=30;else cn_case_key+=6;}
+ if(p&KEY_LEFT)cn_case_key=cn_case_key/6*6+(cn_case_key%6+5)%6;if(p&KEY_RIGHT)cn_case_key=cn_case_key/6*6+(cn_case_key%6+1)%6;
+ if((p&KEY_START)&&sceneclock>12){cn_profile_name_finish(0);return;}
+ if(!(p&KEY_A)||sceneclock<12)return;unsigned key=cn_case_key;if(key==30)return;
+ if(key==28){cn_profile_name_finish(0);return;}if(key==29){cn_case_caps^=1;return;}
+ if(key==26){size_t n=strlen(cn_case_draft);if(n)cn_case_draft[n-1]=0;cn_case_suggested=0;return;}
+ if(cn_case_suggested){cn_case_draft[0]=0;cn_case_suggested=0;}
+ size_t n=strlen(cn_case_draft);if(n<24){cn_case_draft[n]=key<26?(cn_case_caps?'A':'a')+key:' ';cn_case_draft[n+1]=0;}
 }
 static void cn_profiles_draw(void){
- cn_rect(130,100,1660,830,0x08131d,245);cn_rect(130,100,1660,3,0xa59b75,255);cn_text("CBI CASE FILES",960,125,44,0xf0e9d4,1);char text[128];snprintf(text,sizeof(text),"%zu SAVED CASES",cn_case_count);cn_text(text,1660-cn_text_width(text,24),180,24,0x9daea8,0);
+ cn_menu_shell("CBI CASE FILES");char text[128];snprintf(text,sizeof(text),"%zu SAVED CASES",cn_case_count);cn_text(text,960,395,30,0xdfd2b0,1);
  if(cn_case_selected>cn_case_count)cn_case_selected=cn_case_count;size_t top=cn_case_selected>5?cn_case_selected-5:0;
  for(size_t row=0;row<6&&top+row<=cn_case_count;row++){
-  size_t index=top+row;int y=225+row*100;int selected=index==cn_case_selected;cn_rect(170,y,1580,91,selected?0x20332f:0x0c1a24,255);if(selected){cn_rect(170,y,5,91,0xe5d3a4,255);cn_rect(1745,y,5,91,0xe5d3a4,255);}
-  if(!index){cn_text("+ NEW CASE",225,y+17,37,0xefdfb7,0);cn_text("CREATE A NAMED SAVE FILE",900,y+30,25,0xb9c7bc,0);continue;}
-  CNCaseHeader *h=cn_cases+index-1;cn_text(h->name,225,y+12,33,0xe4e7d9,0);snprintf(text,sizeof(text),"%s / %u BADGES",h->players==2?"CO-OP":"SOLO",h->badges);cn_text(text,225,y+57,21,0x9fb4ad,0);
-  if((h->clear&127)==127)strcpy(text,"CASE CLOSED");else snprintf(text,sizeof(text),"CH %u / STAGE %u",h->chapter+1,h->checkpoint?(h->checkpoint-1)%2+1:1);cn_text(text,900,y+24,28,0xd5dfd4,0);
-  const char *d[3]={"ROOKIE","FIELD AGENT","VETERAN"};snprintf(text,sizeof(text),"%s%s",d[h->difficulty<3?h->difficulty:1],h->trainer?" / TRAINER":"");cn_text(text,1370,y+26,25,0xd9c58f,0);
+  size_t index=top+row;int y=485+row*76;int selected=index==cn_case_selected;cn_rect(230,y,1460,69,selected?0x304239:0x0d1b25,245);if(selected)cn_rect(230,y,5,69,0xe5d3a4,255);
+  if(!index){cn_text("+ NEW CASE",960,y+13,31,0xefdfb7,1);continue;}
+  CNCaseHeader *h=cn_cases+index-1;cn_text(h->name,270,y+12,28,0xe4e7d9,0);
+  snprintf(text,sizeof(text),"CH %u / STAGE %u / %s",h->chapter+1,h->checkpoint?(h->checkpoint-1)%2+1:1,h->players==2?"CO-OP":"SOLO");cn_text(text,820,y+15,24,0xc8d2c9,0);
+  const char *d[3]={"ROOKIE","AGENT","VETERAN"};cn_text(d[h->difficulty<3?h->difficulty:1],1470,y+15,24,0xd9c58f,1);
  }
- cn_text("D-PAD: BROWSE   START / TRIGGER: OPEN   RELOAD: BACK",960,953,25,0xd6dccc,1);if(cn_case_error[0])cn_text(cn_case_error,960,1000,22,0xf2b4a0,1);
+ cn_text("D-PAD: BROWSE    TRIGGER / START: OPEN    RELOAD: BACK",960,974,23,0xd6dccc,1);if(cn_case_error[0])cn_text(cn_case_error,960,1038,20,0xf2b4a0,1);
 }
 static void cn_profile_name_draw(void){
- cn_rect(300,120,1320,840,0x08131d,248);cn_text("NAME YOUR CASE",960,155,42,0xefe4c8,1);cn_text(cn_case_draft[0]?cn_case_draft:"_",960,246,38,0xf0f0df,1);
- for(unsigned k=0;k<42;k++){int x=400+k%6*186,y=335+k/6*76;cn_rect(x,y,170,63,k==cn_case_key?0x34483a:0x14242d,255);if(k==cn_case_key)cn_rect(x,y,170,3,0xead8a5,255);char one[2];cn_text(cn_name_label(k,one),x+85,y+12,k<36?32:23,0xe5e9dc,1);}
- cn_text("D-PAD: SELECT   TRIGGER: TYPE   START: DONE   RELOAD: BACKSPACE",960,990,23,0xcfd7c7,1);
+ cn_menu_shell("NAME YOUR CASE");char t[80];if(cn_case_suggested)snprintf(t,sizeof(t),"SUGGESTED CASE %02u / 50",cn_case_default+1);else snprintf(t,sizeof(t),"CUSTOM CASE / 24 CHARACTER LIMIT");cn_text(t,960,292,23,0xd2c5a6,1);
+ if(cn_case_key==30){cn_rect(315,335,1290,69,0x37483d,210);cn_text("<",275,346,42,0xefdcad,1);cn_text(">",1645,346,42,0xefdcad,1);}
+ cn_text(cn_case_draft[0]?cn_case_draft:"_",960,346,46,0xf0e5c8,1);cn_text("LEFT / RIGHT: SUGGESTIONS    TRIGGER: USE NAME    DOWN: TYPE YOUR OWN",960,425,19,0xd5d5bf,1);
+ for(unsigned key=0;key<30;key++){char label[8];if(key<26){label[0]=(cn_case_caps?'A':'a')+key;label[1]=0;}else snprintf(label,sizeof(label),"%s",key==26?"BKSP":key==27?"SPACE":key==28?"DONE":"CAP");int x=430+key%6*210,y=525+key/6*84;
+  cn_rect(x-85,y,170,65,key==cn_case_key?0x52624f:0x14232b,245);cn_text(label,x,y+10,32,key==29&&cn_case_caps?0xeed39a:0xeee6d4,1);
+ }
+ cn_text("D-PAD: SELECT    TRIGGER: KEY    START: SAVE    SELECT: CANCEL",960,974,22,0xd7dfd0,1);
 }
-
 static const char *cn_active_name(void){return cn_case_name[0]?cn_case_name:"CBI CASE FILE";}
+
+static void cn_hub_step(void){
+ unsigned keys=cn_menu_repeat();sceneclock++;if(sceneclock<12)return;
+ if(keys&(KEY_B|KEY_SELECT)){enter(TITLE);return;}
+ if(keys&KEY_UP)menuline=(menuline+3)%4;if(keys&KEY_DOWN)menuline=(menuline+1)%4;
+ if(!(keys&(KEY_A|KEY_START)))return;
+ if(menuline==0)cn_profile_new();else if(menuline==1)enter(SPLASH);else if(menuline==2){cn_audio_return=MAIN_MENU_PLUS;enter(OPTIONS);}else cn_board_open();
+}
+static void cn_hub_draw(void){
+ cn_menu_shell("MAIN MENU");cn_text("CBI / CRYPTID NIGHTFALL PLUS",960,390,28,0xdfd2b0,1);const char *labels[4]={"NEW CASE","LOAD CASE","AUDIO","LEADERBOARD"};
+ for(unsigned n=0;n<4;n++){int y=510+n*100;cn_rect(360,y,1200,80,n==menuline?0x34433d:0x111e27,245);cn_rect(360,y,n==menuline?5:2,80,n==menuline?0xe5d0a1:0x5b6b64,255);cn_text(labels[n],960,y+17,34,0xfff0cc,1);}
+ cn_text("D-PAD: SELECT    TRIGGER / START: OPEN    RELOAD: TITLE",960,974,22,0xcbd3c9,1);
+}

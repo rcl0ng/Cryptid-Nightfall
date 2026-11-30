@@ -1,6 +1,6 @@
 /* Native content marker supplies the asset directory; save RAM is owned by
  * the frontend through the standard libretro memory interface. */
-#define CN_VERSION "0.0.1a1"
+#define CN_VERSION "0.1a"
 #define CN_HYBRID RETRO_DEVICE_SUBCLASS(RETRO_DEVICE_JOYPAD,20)
 #define CN_RELATIVE RETRO_DEVICE_SUBCLASS(RETRO_DEVICE_JOYPAD,21)
 static unsigned native_devices[2]={CN_HYBRID,CN_HYBRID};
@@ -37,8 +37,8 @@ RETRO_API void retro_set_environment(retro_environment_t cb){env_cb=cb;bool no=f
  static const struct retro_controller_description types[]={{"Wiimote IR Hybrid (left analog + buttons)",CN_HYBRID},{"RetroPad (relative aim)",CN_RELATIVE},{"Light Gun",RETRO_DEVICE_LIGHTGUN}};
  static const struct retro_controller_info ports[]={{types,3},{types,3},{NULL,0}};cb(RETRO_ENVIRONMENT_SET_CONTROLLER_INFO,(void *)ports);
  static const struct retro_input_descriptor desc[]={
-  {0,RETRO_DEVICE_JOYPAD,0,RETRO_DEVICE_ID_JOYPAD_B,"P1 Trigger / Confirm"},{0,RETRO_DEVICE_JOYPAD,0,RETRO_DEVICE_ID_JOYPAD_A,"P1 Reload / Back"},{0,RETRO_DEVICE_JOYPAD,0,RETRO_DEVICE_ID_JOYPAD_START,"P1 Start / Pause"},{0,RETRO_DEVICE_JOYPAD,0,RETRO_DEVICE_ID_JOYPAD_SELECT,"P1 Leaderboard / Menu"},
-  {1,RETRO_DEVICE_JOYPAD,0,RETRO_DEVICE_ID_JOYPAD_B,"P2 Trigger / Confirm"},{1,RETRO_DEVICE_JOYPAD,0,RETRO_DEVICE_ID_JOYPAD_A,"P2 Reload / Back"},{1,RETRO_DEVICE_JOYPAD,0,RETRO_DEVICE_ID_JOYPAD_START,"P2 Join / Pause"},{1,RETRO_DEVICE_JOYPAD,0,RETRO_DEVICE_ID_JOYPAD_SELECT,"P2 Leaderboard / Menu"},{0,0,0,0,NULL}};cb(RETRO_ENVIRONMENT_SET_INPUT_DESCRIPTORS,(void *)desc);
+  {0,RETRO_DEVICE_JOYPAD,0,RETRO_DEVICE_ID_JOYPAD_B,"P1 Trigger"},{0,RETRO_DEVICE_JOYPAD,0,RETRO_DEVICE_ID_JOYPAD_A,"P1 Reload / Back"},{0,RETRO_DEVICE_JOYPAD,0,RETRO_DEVICE_ID_JOYPAD_START,"P1 Start / Pause"},{0,RETRO_DEVICE_JOYPAD,0,RETRO_DEVICE_ID_JOYPAD_SELECT,"P1 Leaderboard / Menu"},
+  {1,RETRO_DEVICE_JOYPAD,0,RETRO_DEVICE_ID_JOYPAD_B,"P2 Trigger"},{1,RETRO_DEVICE_JOYPAD,0,RETRO_DEVICE_ID_JOYPAD_A,"P2 Reload / Back"},{1,RETRO_DEVICE_JOYPAD,0,RETRO_DEVICE_ID_JOYPAD_START,"P2 Join / Pause"},{1,RETRO_DEVICE_JOYPAD,0,RETRO_DEVICE_ID_JOYPAD_SELECT,"P2 Leaderboard / Menu"},{0,0,0,0,NULL}};cb(RETRO_ENVIRONMENT_SET_INPUT_DESCRIPTORS,(void *)desc);
  cb(RETRO_ENVIRONMENT_GET_LOG_INTERFACE,&native_log);
 }
 RETRO_API void retro_set_video_refresh(retro_video_refresh_t cb){video_cb=cb;}
