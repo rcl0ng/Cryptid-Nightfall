@@ -17,7 +17,7 @@ def check(name,value):
  print('PASS',name,flush=True)
 sha=lambda p:hashlib.sha256(p.read_bytes()).hexdigest()
 check('Versioned archive below GitHub file limit',archive.stat().st_size<100*1024*1024)
-check('Manifest is v0.1b and records clean source',manifest['version']=='0.1a' and not manifest['source_has_changes'])
+check('Manifest is v0.1b and records clean source',manifest['version']=='0.1b' and not manifest['source_has_changes'])
 dll=rb/'emulators/retroarch/cores/cryptid_nightfall_plus_libretro.dll'
 check('Packaged DLL matches built DLL and recorded SHA256',sha(dll)==manifest['core_sha256']==sha(root/'build/cryptid_nightfall_plus_libretro.dll'))
 pe=subprocess.check_output(['objdump','-p',str(dll)],text=True)
