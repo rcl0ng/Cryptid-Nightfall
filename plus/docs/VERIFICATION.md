@@ -83,3 +83,7 @@ Reviewed representative native captures of all eight boss forms before/during/af
 - Remaining: exhaustive sprite overlap/occlusion permutations.
 
 Release validation inspects the x64 DLL imports (KERNEL32.dll and msvcrt.dll only) and absence of QA exports, ZIP CRCs, required assets/docs, marker, XML, DLL checksum and CRLF launcher. A final packaged-content scenario check uses the Linux QA host with the actual package assets; it does not execute the Windows DLL.
+
+## Distribution validation
+
+The final package passes 39 additional packaging/content checks (`qa/package_checks.py`), including metadata/configuration, checksum matching and actual packaged-asset loads for all 14 stages and eight boss forms. `tools/package.py` checks all archive CRCs. Its BUILD.json identifies the source commit and records a clean source tree plus the release DLL SHA256. The companion .zip.sha256 identifies the downloadable archive. The 42-page illustrated guide includes chapter rosters, weapons, animations and approved menus/statistics. These checks do not execute RetroBat or the Windows DLL.

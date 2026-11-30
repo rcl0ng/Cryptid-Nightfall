@@ -18,7 +18,7 @@ Source checkpoint for the complete seven-chapter update, including the approved 
 
 1. **Complete:** 371 automated checks passed; representative boss, transformation, entrance, water, dialogue and approved UI captures reviewed.
 2. **Complete:** 14 uncontended CPU timing scenarios measured. Highway stage mean 6.02 ms vs 13.60 ms previously; Windows presentation remains unmeasured.
-3. **In progress:** Windows x64 DLL cross-built; 42-page guide updated. Final RetroBat archive validation and GitHub upload are next.
+3. **Complete:** Windows x64 DLL cross-built; 42-page illustrated guide, sound credits, campaign rules, RetroBat configuration and checksum included. Archive integrity and 39 packaging/content checks passed. The versioned package is published on the plus branch.
 4. **Pending creator playtest:** Windows/RetroBat with physical Lichtknarre/vJoy Wiimotes and VirtualHere. No such hardware is available here.
 
 See VERIFICATION.md for all test counts, timings and limits. Approved menu/statistics captures are in `qa/approval-v01a`.
