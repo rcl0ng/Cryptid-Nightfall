@@ -1,0 +1,161 @@
+{
+  "sample_rate": 48000,
+  "channels": 2,
+  "source": "SNES v1.0.3 edited WAVs; see SOUND-CREDITS.txt",
+  "effects": [
+    {
+      "effect": "pistol",
+      "source": "reference/snes-v1.0.3/audio/pistol.wav",
+      "source_sha256": "7a979ce11d4f3f7d2d6d6394112763967d129ec50ea3607750e6bb19b7288ca3",
+      "runtime": "assets/music/sfx-pistol.ogg",
+      "runtime_sha256": "54807aea55a0005eae3f59482e52099cd733fc014455834beebf75419d2595f4"
+    },
+    {
+      "effect": "hurt",
+      "source": "reference/snes-v1.0.3/audio/hurt.wav",
+      "source_sha256": "6a053571a156bea09019c5e2f07674f0b8a51c3e59fb4f5a1d99a8ba220772e8",
+      "runtime": "assets/music/sfx-hurt.ogg",
+      "runtime_sha256": "c3933d37e1abe13b56d6638ad60bff2bb642e00e3cf32b67f68ea3e3445d7457"
+    },
+    {
+      "effect": "reload",
+      "source": "reference/snes-v1.0.3/audio/reload.wav",
+      "source_sha256": "2533d636b78d763d665671c4c1fc610a066c61e14ca244ce1b20917bd1f269d5",
+      "runtime": "assets/music/sfx-reload.ogg",
+      "runtime_sha256": "0a1d3d424b0d00d90d406efd8ce85501a8ae1b30e8b95b9c041e9d327fd163c5"
+    },
+    {
+      "effect": "growl",
+      "source": "reference/snes-v1.0.3/audio/growl.wav",
+      "source_sha256": "8fb51747f2e6fee237dc3f77a3d3407bf2930e65a9701b39966a188c582d40b8",
+      "runtime": "assets/music/sfx-growl.ogg",
+      "runtime_sha256": "c4af8883c23672f0ff8ea9472f01ed8b988345de048e84d1cc630b3748456040"
+    },
+    {
+      "effect": "shotgun",
+      "source": "reference/snes-v1.0.3/audio/shotgun.wav",
+      "source_sha256": "644d85a3733199f373f003a92b794cfecf644217e10cc08ad5cd459662df79ec",
+      "runtime": "assets/music/sfx-shotgun.ogg",
+      "runtime_sha256": "a0b29b7065e412770eac2d940ec7dec5ece550d3de0ac0522d1bf6d99455229e"
+    },
+    {
+      "effect": "machinegun",
+      "source": "reference/snes-v1.0.3/audio/machinegun.wav",
+      "source_sha256": "6764765164002e128f81344700f89af619b8790b60508b6215351d8a52e64d78",
+      "runtime": "assets/music/sfx-machinegun.ogg",
+      "runtime_sha256": "f2aeb84bba34c1d35c4ead511197f91186d4cac2296616324d32df9633d006d1"
+    },
+    {
+      "effect": "rocket",
+      "source": "reference/snes-v1.0.3/audio/rocket.wav",
+      "source_sha256": "fe0826639aeeb166db3ef2f7b48db3714319df589de1d30bf4879a6367e56470",
+      "runtime": "assets/music/sfx-rocket.ogg",
+      "runtime_sha256": "83639a328cebcede6b7b462bd725bd481cbccc6471c6b3016be9ded4fd331e93"
+    },
+    {
+      "effect": "pickup",
+      "source": "reference/snes-v1.0.3/audio/pickup.wav",
+      "source_sha256": "654a6d4df167c766ef8a1c87ce4a618e647fdd320119999925e4c565e2281d1d",
+      "runtime": "assets/music/sfx-pickup.ogg",
+      "runtime_sha256": "1ff5a4e1716ff381b42867f9e1219218021f9e29a6eb404cd4bea774a3638e1f"
+    },
+    {
+      "effect": "empty",
+      "source": "reference/snes-v1.0.3/audio/empty.wav",
+      "source_sha256": "6a442eff829a33c8d78feaf3b066e0560ca7625ee7d9eac5d4e24167857ffd49",
+      "runtime": "assets/music/sfx-empty.ogg",
+      "runtime_sha256": "427a1b942debd75f74b14adc793c211e4bb9781e5454386cc10657602dedab38"
+    },
+    {
+      "effect": "hurt_female",
+      "source": "reference/snes-v1.0.3/audio/hurt_female.wav",
+      "source_sha256": "d2c662acf21f3efd1f7c7a29b6b331cecd5c9781aedaa289331c00e8f6e354d6",
+      "runtime": "assets/music/sfx-hurt-female.ogg",
+      "runtime_sha256": "0debfaef405d2fc19f8e35430113fd826b9b8c43aac35c1da848a002d3703f5f"
+    },
+    {
+      "effect": "bat",
+      "source": "reference/snes-v1.0.3/audio/bat.wav",
+      "source_sha256": "da4a6463ba444c8066773137560651439b9844f77bb6f2986c895a86cfa23be5",
+      "runtime": "assets/music/sfx-bat.ogg",
+      "runtime_sha256": "e50d7b1c418c465567ac914709a80b002e626e40c06345ce7a5b5a775871fd54"
+    },
+    {
+      "effect": "spit",
+      "source": "reference/snes-v1.0.3/audio/spit.wav",
+      "source_sha256": "f26c4b32e0401033a64d131cd074f4aef5e623e627216d74a4d43268f5656b75",
+      "runtime": "assets/music/sfx-spit.ogg",
+      "runtime_sha256": "8b696b4d5cd030c6c0bb386b22a11bfdd1d94c45b81d22115b309b35da597c92"
+    },
+    {
+      "effect": "explosion",
+      "source": "reference/snes-v1.0.3/audio/explosion.wav",
+      "source_sha256": "b98d5bffc1c74388421ed0dc9e7128f1c125f274c3927d132c0c3152b849aa78",
+      "runtime": "assets/music/sfx-explosion.ogg",
+      "runtime_sha256": "61ebd80a437869201579fdc3f7d5c69c4acaa56d49b8a657491eae709f1b44f2"
+    },
+    {
+      "effect": "huge",
+      "source": "reference/snes-v1.0.3/audio/huge.wav",
+      "source_sha256": "37212a073eef9ae9d82239a8e69633bba38bb4262b433e2b3e38d1c4a104cd4f",
+      "runtime": "assets/music/sfx-huge.ogg",
+      "runtime_sha256": "b558cf9b2c625d660e88027ea6ca0363e66dbb6be1776cdb4b90058d8f9b610f"
+    },
+    {
+      "effect": "deathroar",
+      "source": "reference/snes-v1.0.3/audio/deathroar.wav",
+      "source_sha256": "e5188aa62ee21d50a9fd8305ca307adb3e748d5d41271c84cffaeec368612612",
+      "runtime": "assets/music/sfx-deathroar.ogg",
+      "runtime_sha256": "c30c07a5fa696356b08bdf8c9a1dace76900121a92384fa1fb00e73613fca9f4"
+    },
+    {
+      "effect": "splash",
+      "source": "reference/snes-v1.0.3/audio/splash.wav",
+      "source_sha256": "a62771580aafb1c3928b5c64aad4169c0160b37929be82f6f062f68e6edd9847",
+      "runtime": "assets/music/sfx-splash.ogg",
+      "runtime_sha256": "fd366350927f1aaf4fa3b31dfca1f93870beb272eb6c9c4d77a3478480890b99"
+    },
+    {
+      "effect": "laser",
+      "source": "reference/snes-v1.0.3/audio/laser.wav",
+      "source_sha256": "200ee55d065864a7928d888cc0677c566a6a886504bd85cd74b0231993c604d6",
+      "runtime": "assets/music/sfx-laser.ogg",
+      "runtime_sha256": "8c34a810b633471507d394e59a9af115d2fc574b8aef8b1f9db7a198446464e7"
+    },
+    {
+      "effect": "ufo",
+      "source": "reference/snes-v1.0.3/audio/ufo.wav",
+      "source_sha256": "3d8619fc8816ec7d7dee5a8d22a9c6b0ace87f9a898f185d7c8915b672e5556f",
+      "runtime": "assets/music/sfx-ufo.ogg",
+      "runtime_sha256": "324d78239717899cdb10ae09371b6bec685dc86e78ddbbad2d215ce973113d19"
+    },
+    {
+      "effect": "wolf",
+      "source": "reference/snes-v1.0.3/audio/wolf.wav",
+      "source_sha256": "8b942f1ccf8db9c00255b08aafeedbcbf44b0440cc029f4c50b1d1cfe237c410",
+      "runtime": "assets/music/sfx-wolf.ogg",
+      "runtime_sha256": "71121e6d01e945af16d9a53c3df5c71eefcee1409b5b56c67a0bbb0a833eb566"
+    },
+    {
+      "effect": "hiss",
+      "source": "reference/snes-v1.0.3/audio/hiss.wav",
+      "source_sha256": "b87a432a1f0a4713562059c3426c564e43a7992672f377f3b6476c1a3df6ba8e",
+      "runtime": "assets/music/sfx-hiss.ogg",
+      "runtime_sha256": "5b1fb4ff397de85e48a073981ecc3bac9262fd73d9e5e332d990b06d39273a4e"
+    },
+    {
+      "effect": "alien",
+      "source": "reference/snes-v1.0.3/audio/alien.wav",
+      "source_sha256": "2b04bec378bddbe24065ef0f36e7b186f9e9738a651861a8752825bea7a8b65f",
+      "runtime": "assets/music/sfx-alien.ogg",
+      "runtime_sha256": "f5744949a640e052f4ad200f2529c043b780e615001a874cb71e348e7513b637"
+    },
+    {
+      "effect": "impact",
+      "source": "reference/snes-v1.0.3/audio/impact.wav",
+      "source_sha256": "0d067cc2651e6dac4610e92ceeb712ec6f1d90186cbc91f5676ab44f17ddf61c",
+      "runtime": "assets/music/sfx-impact.ogg",
+      "runtime_sha256": "b72a5f97b3f8c39ca72c95a7501c47101ca8a5c3c43269885f375db2d7aa790c"
+    }
+  ]
+}

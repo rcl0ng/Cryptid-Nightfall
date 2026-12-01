@@ -47,7 +47,7 @@ RETRO_API void cn_test_action(unsigned op,unsigned value){
 }
 RETRO_API int cn_test_body(unsigned index,unsigned field){NativeBody *b=index<4?cn_bodies+index:index>=8&&index<16?cn_supplies+index-8:index>=16&&index<19?cn_badges+index-16:&cn_boss_body;switch(field){case 0:return b->valid;case 1:return b->x;case 2:return b->y;case 3:return b->w;case 4:return b->h;case 5:return b->frame;default:return 0;}}
 
-RETRO_API void cn_test_single_enemy(unsigned kind){memset(foes,0,sizeof(foes));Enemy *e=foes;e->active=1;e->kind=kind%18;e->hp=enemyMaxHP(e->kind);e->ground=pathBase[0]=170;e->wx=camera+128;e->x=96;e->y=106;e->size=56;e->dir=1;e->pose=0;e->age=0;waterEntry[0]=0;entryActive098[0]=0;attackAt[0]=60000;actorShown[0]=NO_FRAME;drawActor(0);native_draw();}
+RETRO_API void cn_test_single_enemy(unsigned kind){memset(foes,0,sizeof(foes));Enemy *e=foes;e->active=1;e->kind=kind%18;e->hp=enemyMaxHP(e->kind);e->ground=pathBase[0]=170;e->wx=camera+128;e->x=96;e->y=106;e->size=56;e->dir=1;e->pose=0;e->age=0;waterEntry[0]=0;entryAge[0]=0;entryActive098[0]=0;guardUntil108[0]=0;cn_actor_facing[0]=1;cn_actor_turn[0]=cn_actor_remainder[0]=0;cn_actor_last_x[0]=e->wx-camera;attackAt[0]=60000;actorShown[0]=NO_FRAME;drawActor(0);native_draw();}
 RETRO_API void cn_test_initials(unsigned mask,unsigned next){stats108.ready[slot]&=~mask;memset(stats108.initials+slot*6,32,6);initialsOpen108(mask,0,next);tick=120;}
 RETRO_API void cn_test_begin(void){beginStage();}
 RETRO_API void cn_test_unlock(void){save.clear[slot]=127;writeSave();}
@@ -76,3 +76,18 @@ RETRO_API void cn_test_result_stats(unsigned p,unsigned total,unsigned base,unsi
 RETRO_API unsigned cn_test_usage(unsigned kind,unsigned p){return kind?cn_usage.continues[slot][stage]:cn_usage.credits[slot][stage][p%2];}
 RETRO_API int cn_test_feedback(unsigned p,unsigned kind){if(p>1)return -1;switch(kind){case 0:return continueWait[p];case 1:return (s16)(continueReady[p]-videoFrames);case 2:return continueDrawn[p];case 3:return retired[p];case 4:return damageUntil[p]&&(s16)(damageUntil[p]-videoFrames)>0;default:return 0;}}
 RETRO_API unsigned cn_test_legacy_credit_text(void){unsigned n=0;for(unsigned row=0;row<28;row++){char line[33];for(unsigned x=0;x<32;x++){unsigned c=((u16 *)native_textmap)[row*32+x]&1023;line[x]=c<95?c+32:' ';}line[32]=0;if(strstr(line,"Lost A Credit")||strstr(line,"Press Reload"))n++;}return n;}
+RETRO_API int cn_test_actor_v02(unsigned i,unsigned f){if(i>=4)return -1;switch(f){case 0:return cn_actor_facing[i];case 1:return cn_enemy_flip(i);case 2:return entryAge[i];case 3:return waterEntry[i];case 4:return cn_bodies[i].clip_y;case 5:return cn_lunge_x[i];case 6:return cn_lunge_floor[i];case 7:return guardDir108[i];case 8:return entryActive098[i];case 9:return foes[i].wx;case 10:return actorRendered062[i];default:return 0;}}
+RETRO_API unsigned cn_test_badge_v02(unsigned f){return f==0?cn_boss_badge[stage]:f==1?badgeActive106:f==2?cn_badges[2].valid:badgeClock106;}
+RETRO_API void cn_test_water_start(unsigned kind){cn_test_single_enemy(kind);waterEntry[0]=1;entryAge[0]=0;poolAge101[0]=0;poolWX101[0]=foes[0].wx;poolWY101[0]=pathBase[0];cn_actor_facing[0]=foes[0].dir=1;attackAt[0]=90;}
+RETRO_API void cn_test_lunge_start(unsigned kind){cn_test_single_enemy(kind);cn_actor_facing[0]=foes[0].dir=1;native_draw();attackAt[0]=1;foes[0].age=32;foes[0].pose=enemyAttackPose100[0]=11;attackSent[0]=1;walkLoops098[0]=1;drawActor(0);beginGiant(0);}
+RETRO_API void cn_test_badge_half(void){bossHP=bossMaxHP/2;targetState097=sweepActive102=0;sweepEarlyDone102=1;targetLastCycle097=60000;bphase=1;btimer=0;cn_boss_badge_step();native_draw();}
+
+RETRO_API unsigned cn_test_scene_v02(unsigned kind){if(kind<3){startDialogue(kind);dialogShown=500;native_draw();}return cn_scene_artwork();}
+RETRO_API unsigned cn_test_boss_badge_box(unsigned f){NativeBody *b=cn_badges+2;return f==0?b->x:f==1?b->y:f==2?b->w:b->h;}
+RETRO_API void cn_test_v02_wardrobe(unsigned i,unsigned kind){cn_test_single_enemy(kind);foes[0].dir=cn_actor_facing[0]=i?1:-1;native_draw();}
+RETRO_API unsigned cn_test_v02_info(unsigned f,unsigned i){switch(f){case 0:return maxHP;case 1:return native_effect_counter[i%24];case 2:return cn_health_serial;case 3:return giantSlot;case 4:return lungeAge[i%4];case 5:return attackSent[i%4];case 6:return targetState097;case 7:return waterAllowed103(i%18);default:return 0;}}
+RETRO_API void cn_test_v02_motion(unsigned dir,unsigned kind){cn_test_single_enemy(kind);foes[0].wx=camera/2+192;foes[0].dir=cn_actor_facing[0]=dir?1:-1;foes[0].age=0;attackAt[0]=60000;native_draw();}
+RETRO_API void cn_test_v02_step(void){moveEnemy(0);drawActor(0);native_draw();}
+RETRO_API const char *cn_test_v02_texture(unsigned i){return i<4?cn_bodies[i].texture:cn_boss_body.texture;}
+
+RETRO_API int cn_test_v02_ring(unsigned i,unsigned f){if(i>=6)return -1;return f==0?cn_x(bolts[i].x+16):f==1?cn_y(bolts[i].y+16):cn_projectile_radius(i);}

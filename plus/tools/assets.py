@@ -6,7 +6,7 @@ import operations. Original generated paintings remain unchanged in source/.
 from pathlib import Path
 import argparse,json,hashlib,re
 import numpy as np
-from PIL import Image,ImageDraw,ImageFont
+from PIL import Image,ImageDraw,ImageFont,ImageOps
 from scipy import ndimage
 
 ROOT=Path(__file__).resolve().parents[1];SRC=ROOT/'assets/source';OUT=ROOT/'assets/art';OUT.mkdir(exist_ok=True)
@@ -99,6 +99,8 @@ def main():
    im=Image.open(p).convert('RGBA');box=im.getbbox();im=im.crop(box) if box else im;im.thumbnail((1120,400),Image.Resampling.LANCZOS);emit(name,im)
   elif name=='road-materials':
    emit(name,Image.open(p).resize((1024,1024),Image.Resampling.LANCZOS),[2,2])
+  elif name.startswith(('scene-snes-','ending-')):
+   im=ImageOps.fit(Image.open(p).convert('RGB'),(1920,1080),method=Image.Resampling.LANCZOS);emit(name,im)
   else:
    im=Image.open(p).convert('RGB');im=im.resize((2560,1080) if name.endswith(('-1','-2')) else (1920,1080),Image.Resampling.LANCZOS);emit(name,im)
  (OUT/'manifest.json').write_text(json.dumps(dict(format='JPEG RGB92 + PNG lossless alpha',textures=manifest),indent=2))

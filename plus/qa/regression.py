@@ -37,7 +37,11 @@ try:
   act(15,0);check(f'Chapter {ch+1} final arena no supply crates',all(item(1,i,3)==2 for i in range(8)))
  # Both badge target counts, visible timers and actual trigger hits.
  for badge in (1,2):
-  h.start(0,1);act(23,0);L.cn_test_camera(0 if badge==1 else 190);act(12,0);L.cn_test_badge(badge);h.run(3);check(f'Badge {badge+1} opens target challenge',h.get(33)==badge and h.get(66)!=65535)
+  h.start(0,1,1 if badge==2 else 0);act(23,0);L.cn_test_camera(0);act(12,0)
+  if badge==2:
+   L.cn_test_badge_half();h.aim(0,35,157);h.tap()
+  else:L.cn_test_badge(badge)
+  h.run(3);check(f'Badge {badge+1} opens target challenge',h.get(33)==badge and h.get(66)!=65535)
   h.capture(OUT/f'badge-{badge+1}.png');start=h.get(63);h.run(20);check('Badge countdown advances',h.get(63)>start)
   for t in range(badge+1):
    h.aim(0,item(3,t,0),item(3,t,1));h.run(4);h.tap();h.run(4)

@@ -1,10 +1,11 @@
 """Validate the v0.1b RetroBat distribution and load its actual assets on Linux."""
 from pathlib import Path
-import os,sys,json,hashlib,zipfile,subprocess,xml.etree.ElementTree as ET
+import os,sys,json,hashlib,zipfile,subprocess,re,xml.etree.ElementTree as ET
 root=Path(__file__).resolve().parents[1]
 sys.path.insert(0,str(root/'qa'))
 from harness import Host
-name='Cryptid_Nightfall_Plus_v0.1b_RetroBat_Windows_x64'
+version=re.search(r'#define CN_VERSION "([^"]+)"',(root/'src/core.inc').read_text())[1]
+name=f'Cryptid_Nightfall_Plus_v{version}_RetroBat_Windows_x64'
 folder=root/'dist'/name
 archive=root/'dist'/(name+'.zip')
 rb=folder/'RetroBat'
@@ -17,7 +18,7 @@ def check(name,value):
  print('PASS',name,flush=True)
 sha=lambda p:hashlib.sha256(p.read_bytes()).hexdigest()
 check('Versioned archive below GitHub file limit',archive.stat().st_size<100*1024*1024)
-check('Manifest is v0.1b and records clean source',manifest['version']=='0.1b' and not manifest['source_has_changes'])
+check('Manifest version matches core and records clean source',manifest['version']==version and not manifest['source_has_changes'])
 dll=rb/'emulators/retroarch/cores/cryptid_nightfall_plus_libretro.dll'
 check('Packaged DLL matches built DLL and recorded SHA256',sha(dll)==manifest['core_sha256']==sha(root/'build/cryptid_nightfall_plus_libretro.dll'))
 pe=subprocess.check_output(['objdump','-p',str(dll)],text=True)
@@ -32,7 +33,7 @@ config=(rb/'emulators/retroarch/config/Cryptid Nightfall Plus/Cryptid Nightfall 
 check('Both ports use hybrid device 5377',all(f'input_libretro_device_p{p} = "5377"' in config for p in [1,2]))
 launcher=(rb/'Launch-Cryptid-Nightfall-Plus.cmd').read_bytes()
 check('Windows launcher uses CRLF and references included DLL',b'cryptid_nightfall_plus_libretro.dll' in launcher and b'\r\n' in launcher and b'\n' not in launcher.replace(b'\r\n',b''))
-for f in ['PLUS-GUIDE.pdf','VERIFICATION.md','PROGRESS.md','BASELINE-RULES.md','SOUND-CREDITS.txt','CASE-NAME-SUGGESTIONS.txt']:
+for f in ['PLUS-GUIDE.pdf','VERIFICATION.md','PROGRESS.md','BASELINE-RULES.md','SOUND-CREDITS.txt','CASE-NAME-SUGGESTIONS.txt','CHAPTER7-ENEMY-SPRITE-GUIDE-v0.2.pdf','SCENE-MAP-v0.2.json','CHANGELOG-v0.2.md']:
  check('Documentation '+f,(folder/'Documentation'/f).is_file())
 check('SHA256 sidecar matches final archive',archive.with_suffix('.zip.sha256').read_text().split()[0]==sha(archive))
 # package.py has already checked the complete ZIP CRC; inspect manifest paths too.
@@ -47,6 +48,9 @@ try:
   for sec in [0,1]:
    h.start(chapter,sec,0,1);h.run(15)
    check(f'Actual package assets: Chapter {chapter+1} Stage {sec+1}',h.get(42)==0)
+  for beat in range(3):
+   h.lib.cn_test_scene_v02(beat);h.run(1)
+   check(f'Actual package story: Chapter {chapter+1} beat {beat}',h.get(42)==0)
  for boss in range(8):
   h.start(min(boss,6),1,2 if boss==7 else 1,1);h.run(15)
   check(f'Actual package assets: Boss form {boss}',h.get(42)==0)

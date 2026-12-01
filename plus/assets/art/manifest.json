@@ -602,31 +602,31 @@
       "width": 1920,
       "height": 1080,
       "grid": null,
-      "source_sha256": "754cb03684f77c5b7e2158de091ab52e6cf8cfac2c17e2c9ff438a1885522d14"
+      "source_sha256": "99eff331e50d27fb16e9f57e76a5ecad6b4a997a5f86bb85e4276d06fbde2702"
     },
     "ending-01": {
       "width": 1920,
       "height": 1080,
       "grid": null,
-      "source_sha256": "0621b4f376949c687b7bae1330a94d71df88926200f3d0498ccdb8a13a685026"
+      "source_sha256": "76282a4099da1ab5bb32271bcfa47270104f95bbfaa5c418b7fc49e29ec4f38d"
     },
     "ending-02": {
       "width": 1920,
       "height": 1080,
       "grid": null,
-      "source_sha256": "5e82762c5500f0f684dec1d6e58ad6b29167c99c33d2b4aea9a9ddd70e1f26dd"
+      "source_sha256": "5fbb5b1d739b9b0a7b0209a8ab93bc1d1dd43eb7a679afd8b89f06771a0b8878"
     },
     "ending-03": {
       "width": 1920,
       "height": 1080,
       "grid": null,
-      "source_sha256": "f90f79d1cfb83d5e29ee01d2b8501bca40934049dc67c1527bf8b8407a9c7505"
+      "source_sha256": "9410f388f81a2e0aae859c78c453dbca3f32646cd150082ebc316144ceb59f85"
     },
     "ending-04": {
       "width": 1920,
       "height": 1080,
       "grid": null,
-      "source_sha256": "84b4c2b379b26a4fe5f45a37455097ded3da8421483b849b98cdadc9d61af294"
+      "source_sha256": "b190150af896d1f7d112094fb729e4ca08b8d756502b7ebaf6bafc31a33c76d9"
     },
     "enemy-00-extra": {
       "width": 1536,
@@ -707,7 +707,7 @@
         4,
         4
       ],
-      "source_sha256": "2a8f95f88a6d83edd1700dcf46a49359540d397e55f09db16e9981994db2db74"
+      "source_sha256": "06b183b14a515b6d43b419df0a10e473040bc8aebde0b0bab526477a7f42c729"
     },
     "enemy-09-extra": {
       "width": 1536,
@@ -815,7 +815,7 @@
         4,
         4
       ],
-      "source_sha256": "83f1127b56860b690c4a18fcc2307592c907ba97c7591b361637dab987b7416a"
+      "source_sha256": "75aaa0c4f6e426b88f6d5a57875c7ba311d48439d9448fb43501172e59a6625a"
     },
     "highway-sky": {
       "width": 1920,
@@ -921,6 +921,94 @@
       "height": 370,
       "grid": null,
       "source_sha256": "c3469cd76f93c20c83820f5b1577ba384323c64b41db9d46a78a89763fecb7fe"
+    },
+    "highway-saucer": {
+      "width": 1536,
+      "height": 1536,
+      "grid": [
+        4,
+        4
+      ],
+      "source_sha256": "f71693a4fac774f860ca4f83067c344f58cddbba15118b5c5d66a40d24d8e144",
+      "derived_from": "boss-05-main"
+    },
+    "scene-snes-03": {
+      "width": 1920,
+      "height": 1080,
+      "grid": null,
+      "source_sha256": "9534dcef05e9f4928da9aca899a72ed12f8ddffb26ac896fbcce6626fe63c0c7"
+    },
+    "scene-snes-04": {
+      "width": 1920,
+      "height": 1080,
+      "grid": null,
+      "source_sha256": "36faf2c41d65a17deeda7ba6b0d9d21348825b5fa047303565be52b6bcc509c5"
+    },
+    "scene-snes-05": {
+      "width": 1920,
+      "height": 1080,
+      "grid": null,
+      "source_sha256": "83aae5fdc4a92840639c765c3966baacc00b1da3a0f9e82393a9e0aeb79de934"
+    },
+    "scene-snes-06": {
+      "width": 1920,
+      "height": 1080,
+      "grid": null,
+      "source_sha256": "c5bf82461bed378c4cf417ff78fc00d653fe878093e48c4188cf7a140c73ba5c"
+    },
+    "scene-snes-07": {
+      "width": 1920,
+      "height": 1080,
+      "grid": null,
+      "source_sha256": "d4343496e686cac9274ecd6d4b5b8772692870fb8dacda169fc789bbc7e51323"
+    },
+    "scene-snes-08": {
+      "width": 1920,
+      "height": 1080,
+      "grid": null,
+      "source_sha256": "d2147b81c5d123d69671709ab8e161339142d9e8865cc37add1911ba09837ea0"
+    },
+    "scene-snes-28": {
+      "width": 1920,
+      "height": 1080,
+      "grid": null,
+      "source_sha256": "e1cb67d98e24057b8eb680ec8ab8db62900a3270f8448aa614d7d318d107a526"
+    },
+    "scene-snes-29": {
+      "width": 1920,
+      "height": 1080,
+      "grid": null,
+      "source_sha256": "a0e03bdd6950d7ca595ae97e9b86edd3f315f6afa6d3e021f35c3d0a26eb04a8"
+    },
+    "scene-snes-30": {
+      "width": 1920,
+      "height": 1080,
+      "grid": null,
+      "source_sha256": "08639d965a9d582855216bf7418786c20e1bb0af2f37285605d461d63ea33682"
+    },
+    "scene-snes-31": {
+      "width": 1920,
+      "height": 1080,
+      "grid": null,
+      "source_sha256": "b5d0305eb3da795f6a1867d7548a3ce21be14860101b87e3f8b6a85373340972"
+    },
+    "scene-snes-32": {
+      "width": 1920,
+      "height": 1080,
+      "grid": null,
+      "source_sha256": "0d06d0d7ee116dc127f1a6af44e5b3cd76ef8419fcb984e8ebfd0a991e103370"
+    },
+    "scene-snes-33": {
+      "width": 1920,
+      "height": 1080,
+      "grid": null,
+      "source_sha256": "91cdd9c7adbe6a1b5b3b2acd09e18cf59cdd1314c43f6e2b4cb5c12b5d3aa183"
+    },
+    "scene-snes-34": {
+      "width": 1920,
+      "height": 1080,
+      "grid": null,
+      "source_sha256": "d2c04b68b007f53b0ef76dc52e8afdd0688da4fcb3f7ef6a66404e5e7f3c755b"
     }
   }
 }

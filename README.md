@@ -1,26 +1,24 @@
-# Cryptid Nightfall Plus — v0.1b test candidate
+# Cryptid Nightfall Plus — v0.2 test candidate
 
-A complete seven-chapter native PC/libretro remake of Cryptid Nightfall, using painted horror artwork, 1920×1080 output, richer stereo music, and independent hybrid Wiimote aiming for two players.
+A complete seven-chapter native PC/libretro remake of Cryptid Nightfall, with painted horror artwork, 1920×1080 output, richer stereo music and independent hybrid Wiimote aiming for two players.
 
-**[Download the v0.1b RetroBat Windows x64 package](Cryptid_Nightfall_Plus_v0.1b_RetroBat_Windows_x64.zip)**
+**[Download the v0.2 RetroBat Windows x64 package](Cryptid_Nightfall_Plus_v0.2_RetroBat_Windows_x64.zip)** · [SHA256 checksum](Cryptid_Nightfall_Plus_v0.2_RetroBat_Windows_x64.zip.sha256)
 
-[SHA256 checksum](Cryptid_Nightfall_Plus_v0.1b_RetroBat_Windows_x64.zip.sha256)
+[Complete illustrated guide — PDF](plus/docs/PLUS-GUIDE.pdf) · [Updated Chapter 7 sprite guide — PDF](plus/docs/CHAPTER7-ENEMY-SPRITE-GUIDE-v0.2.pdf) · [Changes](plus/docs/CHANGELOG-v0.2.md) · [Verification and timings](plus/docs/VERIFICATION.md)
 
-[Chapter 7 enemy sprite review — PDF](plus/docs/CHAPTER7-ENEMY-SPRITE-GUIDE-v0.1b.pdf) — numbered current-build frames, facing references and guard slide; the incorrect guard in-between sheet is marked.
+v0.2 corrects guard identity and the baseball slide, offscreen entry, backwards movement, water emergence, lunges and boss target placement. It restores OG weapon sounds and SNES-referenced chapter scenes, including the Chapter 6 hidden entrance. Badge 3 now appears in a half-HP boss crate before its three-target challenge; Chapter 7 uses Vesperoth. Health variants restore one-third or one-half HP to both living agents. Saucer rings form a tighter group, and new case names start at a random suggestion without an x/50 counter.
 
-[Previous v0.1a candidate](Cryptid_Nightfall_Plus_v0.1a_RetroBat_Windows_x64.zip) · [Earlier v0.0.1a1 candidate](Cryptid_Nightfall_Plus_v0.0.1a1_RetroBat_Windows_x64.zip) · [Earlier WIP snapshot](Cryptid_Nightfall_Plus_v0.0.1a1_RetroBat_Windows_x64_WIP.zip) · [Illustrated guide](plus/docs/PLUS-GUIDE.pdf) · [Verification and timings](plus/docs/VERIFICATION.md)
-
-The complete campaign is included. Automated Linux scenarios passed; Windows/RetroBat runtime, physical Wiimotes/VirtualHere and a human campaign playthrough remain to be verified. Read the included installation notes and verification report. The original SNES edition remains on [`main`](https://github.com/rcl0ng/Cryptid-Nightfall/tree/main).
+The Windows x64 core is cross-built. Automated Linux scenarios and package checks are described in the verification report; Windows/RetroBat, physical Lichtknarre/vJoy Wiimotes over VirtualHere, and a human campaign playthrough remain to be verified. Copy the package's RetroBat folder contents into your existing RetroBat installation and retain your saves.
 
 - [Plus source and build instructions](plus/README.md)
-- [Current progress and remaining release checks](plus/docs/PROGRESS.md)
-- [Original chapter weapon and enemy rules](plus/docs/BASELINE-RULES.md)
+- [Progress report](plus/docs/PROGRESS.md)
+- [Original chapter weapon/enemy allowances and Plus overrides](plus/docs/BASELINE-RULES.md)
+- [Original scene IDs and source hashes](plus/docs/SCENE-MAP-v0.2.json)
 - [HD artwork sources](plus/assets/source)
+- [Previous v0.1b package](Cryptid_Nightfall_Plus_v0.1b_RetroBat_Windows_x64.zip)
+- [Previous v0.1a package](Cryptid_Nightfall_Plus_v0.1a_RetroBat_Windows_x64.zip)
+- [Earlier v0.0.1a1 package](Cryptid_Nightfall_Plus_v0.0.1a1_RetroBat_Windows_x64.zip)
+
+The original SNES edition remains on [`main`](https://github.com/rcl0ng/Cryptid-Nightfall/tree/main). Plus retains its campaign, HUD arrangement, five endings, chapter rosters, five-shot MG behavior and Vesper/Vesperoth sequence.
 
 ![Original-composition title remaster](plus/assets/source/title.png)
-
-The remake retains the original campaign, HUD arrangement, five endings, enemy and weapon rosters, five-shot MG behavior, guard slide, and Vesper/Vesperoth sequence. New work includes badge crates and perimeter targets, scrolling named save files, a persistent leaderboard, a highway entrance approach, and a low-damage desperation sweep at roughly 20% boss HP.
-
-v0.1b adds the OG-inspired comic DAMAGED graphic and a compact, single credit-loss notice. Reload unlocks after one second and needs a fresh press; held buttons cannot bypass it.
-
-The v0.1a update corrects boss motion and animation scaling, restores original damage effects, revises menus for D-pad navigation, adds named-case suggestions and trigger-only post-boss statistics, and reduces highway CPU work. v0.1b passes 404 automated gameplay/UI checks and 40 distribution checks. The v0.1a baseline highway stage CPU mean is 6.02 ms, compared with 13.60 ms in a1; these are Linux CPU measurements, not Windows presentation FPS.

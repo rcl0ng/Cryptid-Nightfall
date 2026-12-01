@@ -14,7 +14,7 @@ static void cn_supply_draw(int i){
  int ground=chaseActive?itemY+itemSize:supplyWY[i]+32;cn_supply_depth[i]=ground;double scale=chaseActive?itemSize/32.0:cn_ground_scale(ground);
  NativeTexture *t=cn_image("props");int *a=t?t->bounds[crate[i]?1:0]:NULL;int w=168*scale,h=a?w*(a[3]-a[1])/(a[2]-a[0]):175*scale,cx=chaseActive?cn_x(itemX+itemSize/2):cn_floor_x(supplyWX[i]-(s16)camera+16,ground),foot=chaseActive?cn_y(itemY+itemSize):cn_floor_y(ground);
  cn_body_frame(q,"props",crate[i]?1:0,cx,foot,w,h,0);
- if(crate[i]){if(!supplyType[i])cn_frame("weapons",nextWeapon098(),q->x+w/5,q->y+h/5,w*3/5,h*3/5,0,255,0);else cn_frame("props",supplyType[i]==1?2:12,q->x+w/4,q->y+h/4,w/2,h/2,0,255,0);}
+ if(crate[i]){if(!supplyType[i])cn_frame("weapons",nextWeapon098(),q->x+w/5,q->y+h/5,w*3/5,h*3/5,0,255,0);else if(supplyType[i]==1||supplyType[i]==3)cn_health_draw(cx,q->y+h/2,90*scale,supplyType[i]==3);else cn_frame("props",12,q->x+w/4,q->y+h/4,w/2,h/2,0,255,0);}
 }
 static void cn_cover_draw(int i){
  if(coverKind[i]!=0||cn_barrel_used[i]){cn_covers[i].valid=0;return;}int ground=coverY[i],kind=4+coverKind[i];NativeTexture *t=cn_image("props");int *a=t?t->bounds[kind]:NULL;int w=(coverKind[i]==0?150:260)*cn_ground_scale(ground),h=a?w*(a[3]-a[1])/(a[2]-a[0]):130*cn_ground_scale(ground);cn_body_frame(cn_covers+i,"props",4+coverKind[i],cn_floor_x(coverWX[i]-camera+16,ground),cn_floor_y(ground),w,h,0);
@@ -28,10 +28,10 @@ static int cn_pickup_hit(unsigned p){
  for(int i=0;i<8;i++)if(cn_supplies[i].valid&&cn_body_hit(cn_supplies+i,ax[p],ay[p],0)){int d=cn_supply_depth[i];if(d>depth){depth=d;best=i;}}
  for(int i=0;i<3;i++)if(cn_badges[i].valid&&cn_body_hit(cn_badges+i,ax[p],ay[p],0)){int d=cn_badge_depth[i];if(d>depth){depth=d;best=8+i;}}
  if(best<0)return 0;
- for(int i=0;i<4;i++)if(!(best>=8&&badgeActive106==best-8)&&foes[i].active==1&&floorDepth103(i)>=depth&&cn_body_hit(cn_bodies+i,ax[p],ay[p],foes[i].dir<0&&foes[i].pose<8))return 0;
+ for(int i=0;i<4;i++)if(!(best>=8&&badgeActive106==best-8)&&foes[i].active==1&&floorDepth103(i)>=depth&&cn_body_hit(cn_bodies+i,ax[p],ay[p],cn_enemy_flip(i)))return 0;
  if(shotActive108)shotTouched108=1;
  if(best>=8)return badgeTouch104(p,best-8);
- if(!crate[best]){crate[best]=1;supplyType[best]=supplyChoice088(supplyType[best]);supplyReady[best]=clockn+45;coverStamp=999;sound(7);}else if((s16)(clockn-supplyReady[best])>=0)spawnSupply(best,p);return 1;
+ if(!crate[best]){crate[best]=1;supplyType[best]=healthChoicePlus(supplyChoice088(supplyType[best]));supplyReady[best]=clockn+45;coverStamp=999;sound(7);}else if((s16)(clockn-supplyReady[best])>=0)spawnSupply(best,p);return 1;
 }
 static int cn_cover_hit(unsigned i,s16 x,s16 y){return i<8&&cn_body_hit(cn_covers+i,x,y,0);}
 static int cn_world_occluded(unsigned i,s16 x,s16 y){
@@ -49,9 +49,9 @@ static void cn_title_cast(void){
 static void cn_launch_enemy(unsigned i){NativeBody *b=cn_bodies+i;if(!b->valid)return;launchOwner062=i;launch((s16)((b->x+b->w/2)*2/15)-16,(s16)((b->y+b->h/3)*28/135)-16,chaseActive&&foes[i].kind==14?2:0);launchOwner062=99;}
 
 static int cn_attack_visible(unsigned i){
- if(i>=4||actorShown[i]==NO_FRAME||!actorRendered062[i]||visibleAge062[i]<(difficulty?72:120))return 0;
+ if(i>=4||(waterEntry[i]&&entryAge[i]<60)||actorShown[i]==NO_FRAME||!actorRendered062[i]||visibleAge062[i]<(difficulty?72:120))return 0;
  NativeBody *b=cn_bodies+i;if(!b->valid)return 0;s16 x=(b->x+b->w/2)*2/15,y=(b->y+b->h/3)*28/135;
- return x>=20&&x<=236&&y>=HUD_BOTTOM&&y<198&&!cn_world_occluded(i,x,y);
+ return b->x>=25&&b->x+b->w<=1895&&y>=HUD_BOTTOM&&y<198&&!cn_world_occluded(i,x,y);
 }
 static void cn_blast(unsigned p,int scatter){
  buckshotFX099[p]=scatter;rocketX062[p]=ax[p];rocketY062[p]=ay[p];rocketAge062[p]=0;if(scatter)buckshotImpacts099++;else{rocketImpacts062++;sound(12);}if(boss)return;
@@ -70,7 +70,7 @@ static void cn_loot_spawn(unsigned slot,unsigned i){if(slot>=4||i>=4)return;cn_l
 static void cn_death_anchor(unsigned i){if(i<4&&cn_bodies[i].valid){deathCenterX[i]=(cn_bodies[i].x+cn_bodies[i].w/2)*2/15;deathCenterY[i]=(cn_bodies[i].y+cn_bodies[i].h/2)*28/135;}}
 static void cn_loot_draw(unsigned i){
  NativeBody *b=cn_loot+i;b->valid=0;if(!lootActive096[i])return;int g=cn_loot_ground[i]?cn_loot_ground[i]:160;double scale=cn_ground_scale(g),t=fmin(1,lootAge096[i]/60.0);int x=cn_floor_x(cn_loot_wx[i]-camera,g),y=cn_floor_y(g)-15-cn_loot_lift[i]*(1-t*t);
- if(!lootType096[i])cn_body_frame(b,"weapons",nextWeapon098(),x,y,(int)(145*scale),(int)(65*scale),0);else cn_body_frame(b,"props",lootType096[i]==1?2:12,x,y,(int)(90*scale),(int)(85*scale),0);
+ if(!lootType096[i])cn_body_frame(b,"weapons",nextWeapon098(),x,y,(int)(145*scale),(int)(65*scale),0);else if(lootType096[i]==1||lootType096[i]==3){int size=(lootType096[i]==3?135:112)*scale;cn_body_frame(b,"props",2,x,y,size,size,0);cn_health_draw(x,y-size/2,size,lootType096[i]==3);}else cn_body_frame(b,"props",12,x,y,(int)(90*scale),(int)(85*scale),0);
 }
 static int cn_loot_pickup(unsigned p){for(unsigned i=0;i<4;i++)if(lootActive096[i]&&lootAge096[i]>=24&&cn_body_hit(cn_loot+i,ax[p],ay[p],0))return i+1;return 0;}
 

@@ -44,6 +44,13 @@ static char cn_menu_labels[8][96];static u16 cn_menu_count;
 /* Per-chapter use totals fit the unused bytes of each named case prefix. */
 typedef struct {u32 magic,version,credits[3][7][2],continues[3][7],check;} CNUsage;
 static CNUsage cn_usage;
+static s16 cn_actor_facing[4],cn_actor_remainder[4],cn_actor_last_x[4];
+static u16 cn_actor_turn[4];
+static s16 cn_lunge_x[4],cn_lunge_floor[4],cn_lunge_height[4];
+static u16 cn_boss_badge[7],cn_health_serial;
+static int cn_enemy_flip(unsigned i);static int cn_actor_visible(unsigned i);static int cn_water_spawn_safe(unsigned i);
+static void cn_lunge_capture(unsigned i);static void cn_target_layout(void);static void cn_boss_badge_draw(void);static int cn_boss_badge_hit(unsigned p);
+static int cn_scene_artwork(void);static void cn_boss_badge_step(void);static void cn_health_draw(int x,int y,int size,unsigned large);
 static int cn_barrel_hit(unsigned p);static int cn_supply_visible(unsigned i);static int cn_loot_visible(unsigned i);static void cn_menu_draw(void);static void cn_menu_shell(const char *title);static void cn_initials_draw(void);
 static int cn_projectile_radius(unsigned i);static int cn_x(s16 x);static int cn_y(s16 y);static void cn_feedback_draw(void);
 static s16 cn_melt_w,cn_melt_h,cn_melt_x,cn_melt_floor;static void cn_melt_capture(void);

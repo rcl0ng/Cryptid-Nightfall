@@ -18,7 +18,7 @@ def main():
  shutil.copy2(dll,ra/'cores'/dll.name);shutil.copy2(ROOT/'CryptidNightfallPlus.game',rom/'CryptidNightfallPlus.game')
  # These three paintings are development references; the native road and UFO
  # beam use their own renderer. All chapter, roster and ending assets remain.
- omit={'highway-1','highway-2','boss-05-sweep'}
+ omit={'highway-1','highway-2','boss-05-sweep'}|{f'dialogue-{i:02d}' for i in range(1,7)}
  meta=json.loads((ROOT/'assets/art/manifest.json').read_text())
  for p in (ROOT/'assets/art').iterdir():
   if not p.is_file() or p.name=='manifest.json':continue
@@ -102,6 +102,12 @@ Every ending automatically leads to the credits: RC Long; Codex/ GPT; SFX: frees
 Retry Chapter restores the normal full allowance. Retry Checkpoint grants 2 solo / 4 co-op.
 Chapter-menu visits preserve the exact saved balance, including zero.
 
+v0.2: Badge 3 moves from Stage 2 into a half-HP boss crate. Shoot the crate, then its
+three perimeter targets; the last target collects. Chapter 7 uses Vesperoth.
+Original weapon sounds, approved baseball guard slide and SNES-referenced story scenes
+are restored. New cases randomize suggested names without an x/50 counter.
+Health pickups in Chapters 3-7 alternate one-third / one-half max HP for living players.
+
 New rule: each boss/form has one very difficult target challenge near 20% HP.
 Its resulting desperation sweep takes one HP per player, with normal invulnerability respected.
 Regular target tiers retain their ordinary damage and rewards.
@@ -110,7 +116,7 @@ See Documentation/PROGRESS.md and the Plus branch for the latest source checkpoi
 https://github.com/rcl0ng/Cryptid-Nightfall/tree/plus
 '''
  (dest/'READ-ME-FIRST.txt').write_text(readme)
- for n in ['PLUS-GUIDE.pdf','VERIFICATION.md','PROGRESS.md','BASELINE-RULES.md','THIRD-PARTY.md','FluidR3-GM-LICENSE.txt','DejaVu-LICENSE.txt','stb-LICENSE.txt','libretro-LICENSE.txt','SOUND-CREDITS.txt','CASE-NAME-SUGGESTIONS.txt']:
+ for n in ['PLUS-GUIDE.pdf','VERIFICATION.md','PROGRESS.md','BASELINE-RULES.md','THIRD-PARTY.md','FluidR3-GM-LICENSE.txt','DejaVu-LICENSE.txt','stb-LICENSE.txt','libretro-LICENSE.txt','SOUND-CREDITS.txt','CASE-NAME-SUGGESTIONS.txt','CHAPTER7-ENEMY-SPRITE-GUIDE-v0.2.pdf','SCENE-MAP-v0.2.json','CHANGELOG-v0.2.md']:
   shutil.copy2(ROOT/'docs'/n,dest/'Documentation'/n)
  sha=lambda p:hashlib.sha256(p.read_bytes()).hexdigest()
  manifest=dict(version=version,status='work in progress; release checks pending' if args.wip else 'complete campaign test candidate; automated scenario checks passed; Windows/hardware playtest pending',source_commit=subprocess.check_output(['git','rev-parse','HEAD'],cwd=ROOT,text=True).strip(),source_has_changes=subprocess.run(['git','diff','--quiet','HEAD','--','src','tools','reference','assets','docs','Makefile','CryptidNightfallPlus.game','README.md'],cwd=ROOT).returncode!=0,core_sha256=sha(dll),resolution=[1920,1080],simulation_hz=60,audio_hz=48000,controller_device_id=5377,runtime_textures=len(meta['textures']),windows_runtime_tested=False)

@@ -48,3 +48,6 @@
 48. The Aliens Ate My Report
 49. The Beast Was Here
 50. Case Closed, Probably
+
+Plus v0.2: each New Case starts with a randomized suggestion and avoids an immediate
+repeat. The x/50 counter is hidden. D-pad browsing and custom names are retained.

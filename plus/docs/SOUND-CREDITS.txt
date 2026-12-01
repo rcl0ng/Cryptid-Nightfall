@@ -75,3 +75,11 @@ Existing supplied sound-effect credits above remain applicable and unchanged.
 
 V0.9.63: native HUD pickup exports, compact effects, foamy waves, pale rings
 and three-row backing edited with tools/art063.py; existing music retained.
+
+PLUS v0.2 WEAPON RESTORATION
+Pistol, reload, shotgun, machine gun, rocket, laser, empty click and both explosion
+effects use the preserved SNES v1.0.3 edited WAVs with the same sources credited
+above. They are resampled to 48000 Hz stereo and Vorbis encoded; no new synthesis
+replaces these edits. Exact source/runtime hashes: assets/music/original-weapon-sfx.json.
+Rebuild: python tools/original_weapon_sfx.py. MG plays the original single report
+for each of its five actual bullets. Original damage/enemy sounds remain retained.

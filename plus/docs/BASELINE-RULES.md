@@ -1,3 +1,17 @@
+# Plus v0.2 overrides (current)
+
+These rules supersede the historical SNES notes below; original enemy and weapon allowances remain unchanged.
+
+- Badge 1 stays in Stage 1; Badge 2 stays in Stage 2. Badge 3 moves into the boss fight: a crate appears at half HP, opens into the approved shield and three touching perimeter targets, and the final hit awards it. Chapter 7 uses Vesperoth, never human Vesper. Boss target challenges cannot start during an active badge challenge. A missed badge expires without an award.
+- The final field viewport stays crate-free. The deliberate half-HP boss-badge crate is the sole boss-arena crate exception.
+- Health pickup variants alternate one-third / one-half of max HP, rounded up, shared by living non-retired agents and capped at max HP. Chapters 1-2 have no health pickups. They do not revive a defeated agent.
+- Armed guard ID 08 uses matching human banks and the approved feet-first baseball slide (16 keys over 32 updates). It remains shootable. Movement faces actual travel, including the left-facing werewolf source art and highway return paths.
+- Water emergence is restricted to 3-1, completes at source age 60, and cannot attack until clear. Pool placements overlapping supply crates fall back to offscreen entry. Lunges capture the rendered position and move continuously toward the player.
+- Boss targets follow the actual rendered body. Boss projectile cadence is higher; the Brute gains its extra cast only below half HP. UFO and small saucers keep three pale cyan/white circular projectiles with a tighter six-update stagger (original SNES delay: 16). The extra semicircle below the emergence puddle is removed.
+- Story artwork follows the exact original scene IDs in SCENE-MAP-v0.2.json. Chapter 6 post-boss uses scene 33: crashed UFO and hidden entrance. All five ending compositions are remastered from the original scenes.
+- Weapon effects use the preserved OG edits, resampled to 48 kHz stereo. Each MG trigger burst still produces five individual shots and five reports.
+- New case suggestions start at a randomized name, avoid immediate repetition, and show no x/50 counter. D-pad browsing and custom typing remain.
+
 # v0.1b hotfix
 
 Damage feedback uses an OG-inspired comic impact burst. Lost-credit notices appear once, with a 60-update (one second at 60 Hz) input delay starting when the credit is lost. A fresh Reload press is required; an early held button cannot auto-revive. Out of Credits / Please Wait remains visible for a retired co-op agent.
@@ -55,7 +69,7 @@ Source of truth: `src/nightfall.c` (`chapterRoster`), `src/v085.inc` (`spawnEnem
 
 Water emergence is restricted to Chapter 3 section 1 (3-1), for eligible kinds 2, 5 and 7. Chapter 3 section 2 has no water entrances or emergence pools. Enemy eligibility and weighted cycles above are unchanged.
 
-Playtest balance: campaign HP carries between sections/chapters; checkpoint resumes restore saved HP. Health pickups heal both living agents (+6 Rookie,+2 Agent,+2 Veteran). Early attack delays and spawn downtime are reduced on Agent/Veteran; on-screen actor caps are unchanged. Armored kinds8,10,13 gain one HP on Agent/Veteran.
+Playtest balance: campaign HP carries between sections/chapters; checkpoint resumes restore saved HP. Historical SNES health amounts below are superseded by the v0.2 one-third / one-half rule above. Early attack delays and spawn downtime are reduced on Agent/Veteran; on-screen actor caps are unchanged. Armored kinds8,10,13 gain one HP on Agent/Veteran.
 
 Each chapter retains three badges. Badge1 is collected by shooting it directly. Shoot the visible Badge2/3 to begin, then hit its2/3 black/white circular cross targets around the approved full dark shield; the last target automatically awards the badge. There is no extra collection shot. Rookie allows8sec; Agent/Veteran6sec. Active target challenges hold camera travel while enemies remain dangerous. Expiry awards no badge.
 
@@ -70,7 +84,7 @@ Battery-save format10 migrates version9 without discarding badges, scores, progr
 Boss target tiers are weighted pseudo-randomly at every boss. Light/Standard/Heavy have base windows3/4.5/6sec, targetHP2/4/5, missed-sweep damage10/20/30% of maximum player HP, and success rewardceil(maximum bossHP x1/16,2/16,3/16). Stage/difficulty adjust time. Light weights fall75%->10% from Brute->Vesperoth; Heavy rises5%->60%. Vesper has3 targets; Vesperoth has4.
 
 
-v1.0.3 presentation: the central badge remains visible during its challenge. Compact sprite targets show the boss-style countdown and one-hit HP arcs. The third badge is late in n-2 (field worldX432; highway camera window184-248), before the final screen. All three highway badges use sprite memory without editing the Mode7 sky map.
+v1.0.3 presentation: the central badge remains visible during its challenge. Compact sprite targets show the boss-style countdown and one-hit HP arcs. The historical third-badge field placement is superseded by the v0.2 boss-crate rule above. All three highway badges use sprite memory without editing the Mode7 sky map.
 
 Completion cards show the chapter name, Stage1/Stage2/boss name, then Complete. A fresh trigger advances. Highway completion uses a static closing road view. The advance prompt occupies the bottom HUD center. Lost A Credit accepts both players' direct reload shortcuts after12 display refreshes.
 

@@ -1,6 +1,7 @@
 /* Named case files: a dynamic directory, with one checkpoint prefix per file.
  * The original three internal records remain a compatibility detail. */
 #include <errno.h>
+#include <time.h>
 #ifdef _WIN32
 #define WIN32_LEAN_AND_MEAN
 #define NOMINMAX
@@ -96,8 +97,14 @@ static int cn_profile_load(size_t index){
  cn_case_id=h.id;snprintf(cn_case_name,sizeof(cn_case_name),"%s",h.name);players=h.players==2?2:1;difficulty=save.diff[slot];cheat=save.cheat[slot];stage=save.next[slot];runActive=replayRun=0;cn_case_active_store();enter(FILEMENU);return 1;
 bad:snprintf(cn_case_error,sizeof(cn_case_error),"CASE FILE COULD NOT BE READ; THE FILE WAS PRESERVED");return 0;
 }
+static u32 cn_case_name_rng;
+static unsigned cn_case_random_default(void){
+ if(!cn_case_name_rng)cn_case_name_rng=(u32)time(NULL)^(u32)clock()^(u32)(uintptr_t)&cn_case_name_rng^0x9e3779b9u;
+ cn_case_name_rng^=cn_case_name_rng<<13;cn_case_name_rng^=cn_case_name_rng>>17;cn_case_name_rng^=cn_case_name_rng<<5;
+ unsigned n=cn_case_name_rng%50;return n==cn_case_default?(n+1)%50:n;
+}
 static void cn_profile_new(void){
- if(!cn_case_root[0])return;cn_profiles_flush(1);cn_case_id=cn_case_reserve();cn_case_default=(cn_case_id-1)%50;snprintf(cn_case_draft,sizeof(cn_case_draft),"%s",cn_case_defaults[cn_case_default]);cn_case_key=30;cn_case_caps=1;cn_case_suggested=1;sceneclock=0;state=CASE_NAME_PLUS;
+ if(!cn_case_root[0])return;cn_profiles_flush(1);cn_case_id=cn_case_reserve();cn_case_default=cn_case_random_default();snprintf(cn_case_draft,sizeof(cn_case_draft),"%s",cn_case_defaults[cn_case_default]);cn_case_key=30;cn_case_caps=1;cn_case_suggested=1;sceneclock=0;state=CASE_NAME_PLUS;
 }
 static void cn_profile_name_finish(int cancel){
  if(cancel){cn_case_id=0;cn_case_dirty=0;cn_case_active_store();enter(MAIN_MENU_PLUS);return;}
@@ -148,7 +155,7 @@ static void cn_profiles_draw(void){
  cn_text("D-PAD: BROWSE    TRIGGER / START: OPEN    RELOAD: BACK",960,974,23,0xd6dccc,1);if(cn_case_error[0])cn_text(cn_case_error,960,1038,20,0xf2b4a0,1);
 }
 static void cn_profile_name_draw(void){
- cn_menu_shell("NAME YOUR CASE");char t[80];if(cn_case_suggested)snprintf(t,sizeof(t),"SUGGESTED CASE %02u / 50",cn_case_default+1);else snprintf(t,sizeof(t),"CUSTOM CASE / 24 CHARACTER LIMIT");cn_text(t,960,292,23,0xd2c5a6,1);
+ cn_menu_shell("NAME YOUR CASE");char t[80];if(cn_case_suggested)snprintf(t,sizeof(t),"SUGGESTED CASE");else snprintf(t,sizeof(t),"CUSTOM CASE / 24 CHARACTER LIMIT");cn_text(t,960,292,23,0xd2c5a6,1);
  if(cn_case_key==30){cn_rect(315,335,1290,69,0x37483d,210);cn_text("<",275,346,42,0xefdcad,1);cn_text(">",1645,346,42,0xefdcad,1);}
  cn_text(cn_case_draft[0]?cn_case_draft:"_",960,346,46,0xf0e5c8,1);cn_text("LEFT / RIGHT: SUGGESTIONS    TRIGGER: USE NAME    DOWN: TYPE YOUR OWN",960,425,19,0xd5d5bf,1);
  for(unsigned key=0;key<30;key++){char label[8];if(key<26){label[0]=(cn_case_caps?'A':'a')+key;label[1]=0;}else snprintf(label,sizeof(label),"%s",key==26?"BKSP":key==27?"SPACE":key==28?"DONE":"CAP");int x=430+key%6*210,y=525+key/6*84;

@@ -42,5 +42,11 @@ try:
  h.tap(key=8);check('Reload backspaces name',L.cn_test_case_text()==b'ab')
  h.tap(key=3);h.run(25);check('Start accepts custom name',h.get(0)==7)
  check('No missing menu audio/art',h.get(42)==0)
+ defaults=[]
+ for _ in range(20):
+  L.cn_test_action(4,0);defaults.append(L.cn_test_case_setting(1))
+ check('New cases randomize default suggestions',len(set(defaults))>8,defaults)
+ check('New cases avoid immediately repeated suggestions',all(a!=b for a,b in zip(defaults,defaults[1:])))
+ h.capture(out/'random-default-no-counter.png')
 finally:
  (out/'results.json').write_text(json.dumps(rows,indent=2));h.close()

@@ -1,32 +1,25 @@
-# Cryptid Nightfall Plus v0.1b progress
+# Cryptid Nightfall Plus v0.2 progress
 
-v0.1b is a focused feedback hotfix for the complete seven-chapter Plus campaign. It adds an OG-inspired comic damage graphic, removes duplicate legacy credit-loss text, tightens the message margins, and requires one second plus a fresh Reload press before recovery. The v0.1a campaign/menu improvements below are retained. The SNES main branch is unchanged.
+The complete campaign test candidate includes all approved v0.2 gameplay, artwork, sound and case-creation changes. See CHANGELOG-v0.2.md for the itemized list. The original SNES main branch remains unchanged.
 
-## v0.1b verification
+## Completed
 
-- Focused checks cover solo/P1/P2, simultaneous notices, expiry, early/held reloads, exact unlock timing and credit loss during boss sweeps.
-- The credit-loss deadline starts once; drawing or finishing a sweep never restarts it.
-- A retired co-op agent retains a native Out of Credits / Please Wait notice.
-- Updated captures: `qa/approval-v01b`.
-- All 404 automated scenario checks passed; Windows DLL and 43-page guide are built. Target Windows/Wiimote testing remains with the creator.
+- Corrected guard artwork and the approved feet-first baseball slide; direction-aware movement, fully offscreen entries and opposing highway co-op arrivals.
+- Continuous native-anchor lunges, completed water reveal, no lower puddle semicircle, and no water entries outside 3-1.
+- Stable boss foot registration, body-anchored target markers, no stray gold marker and higher projectile pressure.
+- Correct small saucer art and tighter three-ring volleys; all rings remain independently shootable.
+- Half-HP boss crate for Badge 3, three perimeter targets and collection on the last hit. Chapter 7 uses Vesperoth. Stage 1/2 keep badges 1/2.
+- Larger shared health pickups with one-third / one-half max-HP recovery, capped for living agents; none in Chapters 1-2.
+- Original weapon, player-damage and enemy sound edits. MG keeps five shots and five reports per burst.
+- SNES-referenced conversation and ending artwork, exact scene map, Chapter 6 crashed-UFO/hidden-entrance conversation and speaker line breaks.
+- Random initial case-name suggestion, no immediate repeat and no x/50 counter. D-pad browsing/custom typing retained.
+- All 616 automated gameplay/UI checks passed, including actual trigger-driven boss badges and the complete UFO defeat-to-dialogue route.
+- Windows x64 release DLL cross-built without the QA fixture exports. The full guide is 47 pages; the corrected Chapter 7 guide is 9 pages. Both PDFs were rendered and inspected.
 
-## Implemented
+## Final distribution checks
 
-- Registered enemy/boss animation cells and continuous boss movement, with no periodic floor snap. Guard slide retained.
-- Original-style D-pad menus, main menu, unlimited named cases, initials keyboard, CAP and 50 suggested names. Trigger selects; Reload goes back.
-- Reflowed dialogue, translucent HUD/dialogue panels, larger blast zones and damage/credit-loss feedback.
-- Original player/enemy damage sounds, dark menu/clear music and automatic credits after every ending.
-- Crates follow the 2D panorama; smaller world crates/badges, reserved crate-free final field viewport, waterline emergence and exploding barrels.
-- Original chapter rosters and weapon rules, opposing co-op arrivals, triple saucer rings and larger shootable projectiles.
-- Cheaper highway material sampling, restored signs/distant UFO and smoother entrance approach.
-- Retry Chapter restores the full allowance; Retry Checkpoint gives 2 solo / 4 co-op. Chapter-menu visits and resumed saves preserve the saved balance, including zero.
-- Post-boss results show per-agent chapter/game scores, accuracy, hits/shots and credits used, plus shared continues used. Pull Trigger to Continue is the only action. Usage totals are saved per chapter in each case; historical usage before this feature cannot be reconstructed.
+The finished package is validated against its actual asset set, all fourteen field sections, all boss forms and every chapter conversation. See VERIFICATION.md and the SHA256 sidecar for final distribution details and Linux CPU measurements.
 
-## Release checklist
+## Creator playtest
 
-1. **Complete:** 404 automated checks passed, including all 33 feedback/cooldown checks and retained campaign/UI regressions.
-2. **v0.1a timing baseline:** 14 uncontended CPU timing scenarios measured. Highway stage mean 6.02 ms vs 13.60 ms previously; Windows presentation remains unmeasured.
-3. **Complete:** Windows x64 DLL, 43-page illustrated guide, hotfix captures, licenses and updated controls are included in the v0.1b RetroBat package. Archive CRCs and 40 distribution/content checks are validated before upload.
-4. **Pending creator playtest:** Windows/RetroBat with physical Lichtknarre/vJoy Wiimotes and VirtualHere. No such hardware is available here.
-
-See VERIFICATION.md for all test counts, timings and limits. Approved menu/statistics captures are in `qa/approval-v01a`.
+Windows/RetroBat runtime, physical Lichtknarre/vJoy Wiimotes over VirtualHere, audio/presentation pacing on the target PC and a human campaign playthrough remain to be tested on the creator's setup. Automated scenario checks shorten encounters and cannot replace that playthrough. Preserve the named-case save directory when updating; development savestates can become incompatible.

@@ -1,0 +1,205 @@
+{
+  "baseline": "OG SNES v1.0.3 heroScene(), levelScene(), endingScene104()",
+  "chapters": [
+    {
+      "chapter": 1,
+      "field_scenes": [
+        0,
+        12
+      ],
+      "opening_and_midway_scene": 3,
+      "post_boss_scene": 6,
+      "opening_asset": "scene-snes-03",
+      "post_boss_asset": "scene-snes-06",
+      "opening_reference_sha256": {
+        "pic": "ceb9aa4da72c4a27934283aefed0b537f340ae08c23d2422ec6e100ebcf13d23",
+        "map": "b07e82fab26dc117cf1d68c6d872f24537aa8342682d88a447a05ac8b41adf22",
+        "pal": "05e456f330c155a4530427c0f05143ad9a5c9d953fe2b28ec1e97ce0de94c87c"
+      },
+      "post_boss_reference_sha256": {
+        "pic": "205756b4e930b94393f39d05311c7c577a48f533c0a819bd397371a8edd2fe7e",
+        "map": "3b015bb5eea9171da8bc19ad3841d0899c95c3668c2343331b6ad9fcd56bb398",
+        "pal": "58fb582dd2c652cfdba84754d9633a9501821f0cc5608f55a7e67db527a06758"
+      }
+    },
+    {
+      "chapter": 2,
+      "field_scenes": [
+        1,
+        13
+      ],
+      "opening_and_midway_scene": 4,
+      "post_boss_scene": 7,
+      "opening_asset": "scene-snes-04",
+      "post_boss_asset": "scene-snes-07",
+      "opening_reference_sha256": {
+        "pic": "a601244a0ab5a61b65c3c7fa6ab7ebfebf256a09101e78af5006603467f7567d",
+        "map": "afc7e36513d3c7f16bff260856e6be870ea2fbe28b7e720cf5aee960ce7c380a",
+        "pal": "07118e90934a9b954bd17dc09838ff221a48d1d9e4ac002908fca9fa6e9e4813"
+      },
+      "post_boss_reference_sha256": {
+        "pic": "ce04b82317a180ae51050b9c3ab0cd7e3feb92e1ebb11a0ac6deabc9c0c41dfa",
+        "map": "a4336b26c9dcc51a77f63e4bff9ef7138c08f3ebe39968149a8d680614b17b05",
+        "pal": "5dc396b0c181031fecb5c9ea7575a3d214753061c243ac24a44bf1bb6890fc21"
+      }
+    },
+    {
+      "chapter": 3,
+      "field_scenes": [
+        2,
+        14
+      ],
+      "opening_and_midway_scene": 5,
+      "post_boss_scene": 8,
+      "opening_asset": "scene-snes-05",
+      "post_boss_asset": "scene-snes-08",
+      "opening_reference_sha256": {
+        "pic": "833c806b8bce60e3004db1f5a30e9e9b4be231591df5803d5bb455ebcc3633c0",
+        "map": "7fb1aa5651187570dccbd87c5212417334c9afb29ca348eff179b8ac747402f9",
+        "pal": "4ec85d90a319775addbff9d891683fc4f69ebbd40218a646a00a680e190c6433"
+      },
+      "post_boss_reference_sha256": {
+        "pic": "4e3a5dd3b7e777ae8cd42b6138abf33de5507929a9ba0d3d3dc82191b896074a",
+        "map": "d10dda8a18bef56aa673eead046f61bf6f8f08579d0ed5b06c0cde0aa155e561",
+        "pal": "9b7c212bbf5d7b430231952855913b8237b9990c9a6bff16d25882441928a3cf"
+      }
+    },
+    {
+      "chapter": 4,
+      "field_scenes": [
+        20,
+        21
+      ],
+      "opening_and_midway_scene": 28,
+      "post_boss_scene": 29,
+      "opening_asset": "scene-snes-28",
+      "post_boss_asset": "scene-snes-29",
+      "opening_reference_sha256": {
+        "pic": "fc3b43181e894820318a95702957455eceb48e2f96a9b5a56725ad814f1540cd",
+        "map": "ae458e49d5b00299d4605739a1440fcd6872124b5cec96eff2e8d985e3cc1c32",
+        "pal": "0f1e1f7171cdddcfd29192cb8cf08be0fbc8c0324a7bee2bd68d0b1c7203ae66"
+      },
+      "post_boss_reference_sha256": {
+        "pic": "a3a1aa96a68092003efe99ec1901880cba46ebf314d91a67b25f23cea9d4c4ee",
+        "map": "8359b1f9a83f28a7daa3f4deb865363ba2cfbeda82c7530cb8f9ac2234b59ff0",
+        "pal": "15a668ff09604a26474bcc8067cd6f2d6f4dea01fa1e9ee6d5fda28596e55938"
+      }
+    },
+    {
+      "chapter": 5,
+      "field_scenes": [
+        22,
+        23
+      ],
+      "opening_and_midway_scene": 30,
+      "post_boss_scene": 31,
+      "opening_asset": "scene-snes-30",
+      "post_boss_asset": "scene-snes-31",
+      "opening_reference_sha256": {
+        "pic": "d23589a999fb1f6f91864d2578f02248184bc4ceb19a6760b8a966b2f28b8dc1",
+        "map": "f3b87b49a4b51e2109232af25d4ca2e11678f5648b91e67442d1d51fe6ae5f20",
+        "pal": "872e9def55cf5f16d92db15aef9d782fbfbf00c1a87520c8e69a7da389991f3d"
+      },
+      "post_boss_reference_sha256": {
+        "pic": "8f63837c28763e6f4fbad3f4cc7cfd8fe7e41e2ac15960f32090fdf80f467372",
+        "map": "e6925e3cc804582c17b0bb12271411d6be83159432ff8015ef59f881114c53a0",
+        "pal": "4714bf46042a97184fea0988628f00f878e5f6d7e7aa5a336f51fffaeda04c63"
+      }
+    },
+    {
+      "chapter": 6,
+      "field_scenes": [
+        24,
+        25
+      ],
+      "opening_and_midway_scene": 32,
+      "post_boss_scene": 33,
+      "opening_asset": "scene-snes-32",
+      "post_boss_asset": "scene-snes-33",
+      "opening_reference_sha256": {
+        "pic": "9f4122691cd6c2e44c02ad3f6cf4ed37321f693c1eea38562fa7509af0d3cb4f",
+        "map": "2f1f23dff21dc06402433bedd604fbe734a0dccaca3cd0f71aba2d21970185f1",
+        "pal": "92e92cb3704aba475df1fa9ceb8272a7a8a225950dea74bfe613fcad89f526df"
+      },
+      "post_boss_reference_sha256": {
+        "pic": "5901e7f1088f2606063fe4954ae073f4f441ab65b3c276222db2f1befa52a8ab",
+        "map": "99a35ffc881c17009f8930829113fe87ef3a4d95c7fc66982a6e9e713066be8c",
+        "pal": "e27909c3427a814ab235a2fa46b61e31091f4d61314bcec806f7a9ffad053ae1"
+      }
+    },
+    {
+      "chapter": 7,
+      "field_scenes": [
+        26,
+        27
+      ],
+      "opening_and_midway_scene": 34,
+      "post_boss_scene": 35,
+      "opening_asset": "scene-snes-34",
+      "post_boss_asset": "ending-03",
+      "opening_reference_sha256": {
+        "pic": "8d189c4a1d94251894f54dcfddbfd5b31ac364e08af6ad9c760015b7b3834075",
+        "map": "b2a74084220015da07dae8ad71ee262bb02c32ecd00ef439100b1b50e05cb315",
+        "pal": "9e547a0ca30cdba29686a17c0c8a46391e791ef243868c0cf06447d6ae370804"
+      },
+      "post_boss_reference_sha256": {
+        "pic": "4dd74d250cee88670f72bc073fe75e5554e19516fc81810d98fce3af97da0eac",
+        "map": "4808ccd25953a8430e92d57c16e88d06652b91b726d038eb9bb35b0ed5c45078",
+        "pal": "aa0d867f78838a0098fa8e8071520e77042db4c658f5ae2e5e363c7a1fcd82d4"
+      }
+    }
+  ],
+  "endings": [
+    {
+      "kind": 0,
+      "scene": 41,
+      "asset": "ending-00",
+      "reference_sha256": {
+        "pic": "9548ad94d407000c3fa2f276c0a950d0e3bf41b9abf680ed194f3e977fd146eb",
+        "map": "0a5950879684840cd40b416586d5036ac9cf7b117684352fc3b2438bc248d829",
+        "pal": "6cfe581ae93240cca21e1f8ba38dfa836969885a403607ff46f988fbbbaba61b"
+      }
+    },
+    {
+      "kind": 1,
+      "scene": 42,
+      "asset": "ending-01",
+      "reference_sha256": {
+        "pic": "8fd51ab5c53049fffa17a8abb0f3d126275bd1024d2b0373569577375bf30f97",
+        "map": "18bcb9ffd0eb14039308e1abb400456086875b0696fa73d10919f9b5f71503ab",
+        "pal": "ed1a895bf7262fbe8124c24fcf6fc157995a6b25c99370e0f65e349ec6be1b0f"
+      }
+    },
+    {
+      "kind": 2,
+      "scene": 43,
+      "asset": "ending-02",
+      "reference_sha256": {
+        "pic": "ba6d432a1cc427cd5810d50b9301c8a1d7e86e4b4aa51071c8f425fa35852f17",
+        "map": "737744f5beae42777e810e8b89fc6f6184852c633568c793017ed092dc34fe10",
+        "pal": "2e3c476f2cc99f9bff236bafe444a0c0de31f7ad6b5b8c14363495be9525d125"
+      }
+    },
+    {
+      "kind": 3,
+      "scene": 35,
+      "asset": "ending-03",
+      "reference_sha256": {
+        "pic": "4dd74d250cee88670f72bc073fe75e5554e19516fc81810d98fce3af97da0eac",
+        "map": "4808ccd25953a8430e92d57c16e88d06652b91b726d038eb9bb35b0ed5c45078",
+        "pal": "aa0d867f78838a0098fa8e8071520e77042db4c658f5ae2e5e363c7a1fcd82d4"
+      }
+    },
+    {
+      "kind": 4,
+      "scene": 40,
+      "asset": "ending-04",
+      "reference_sha256": {
+        "pic": "4d344e7328e2a956f87cd600441caf3db0bd9d3d6a4a9a601476eec3612a715f",
+        "map": "6a51abd97bc011c395ca7ce1983c0746e02734ad81fc6e7a9044cef622691c48",
+        "pal": "c80f8013912220caa29728a92d3c71123b48f5db94033f7b8b5bb964c3d6b1a2"
+      }
+    }
+  ],
+  "title_scene": 38
+}

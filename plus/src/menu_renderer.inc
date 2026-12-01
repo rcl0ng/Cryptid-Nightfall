@@ -76,9 +76,9 @@ static void cn_dialogue_draw(void){
  else if(state==REVEAL){t=resumeForm106?"VESPEROTH: No more human weakness!":stage==6?vesperTalk[bossIntroPage<3?bossIntroPage:0]:bossIntro096[stage];shown=stage==6&&!resumeForm106?bossTalkShown:strlen(t);}
  if(!t)return;char text[512];snprintf(text,sizeof(text),"%.*s",(int)shown,t);
  /* Original hard breaks are composed for a 256px display; reflow at HD width. */
- for(char *p=text;*p;p++)if(*p=='\n')*p=' ';
+ for(char *p=text;*p;p++)if(*p=='\n'){const char *next=t+(p-text)+1;while(*next==' ')next++;if(strncmp(next,"MERCER:",7)&&strncmp(next,"VALE:",5)&&strncmp(next,"VESPER:",7)&&strncmp(next,"VESPEROTH:",10))*p=' ';}
  int x=320,y=state==TRANSFORM||state==REVEAL?735:763,width=1280,height=state==TRANSFORM||state==REVEAL?43:50;char line[256]="",word[128];char *p=text;
- while(*p){int n=0;while(*p&&*p!=' '&&n<126)word[n++]=*p++;word[n]=0;while(*p==' ')p++;char candidate[384];snprintf(candidate,sizeof(candidate),"%s%s%s",line,line[0]?" ":"",word);
+ while(*p){if(*p=='\n'){if(line[0])cn_text(line,x,y,height,0xf1e8d3,0);line[0]=0;y+=height+14;p++;continue;}int n=0;while(*p&&*p!=' '&&*p!='\n'&&n<126)word[n++]=*p++;word[n]=0;while(*p==' ')p++;char candidate[384];snprintf(candidate,sizeof(candidate),"%s%s%s",line,line[0]?" ":"",word);
   if(line[0]&&cn_text_width(candidate,height)>width){cn_text(line,x,y,height,0xf1e8d3,0);y+=height+14;snprintf(line,sizeof(line),"%s",word);}else snprintf(line,sizeof(line),"%s",candidate);
  }
  if(line[0])cn_text(line,x,y,height,0xf1e8d3,0);

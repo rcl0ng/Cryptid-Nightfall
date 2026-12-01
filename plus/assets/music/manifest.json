@@ -426,9 +426,14 @@
     "deathroar",
     "splash",
     "laser",
-    "ufo"
+    "ufo",
+    "wolf",
+    "hiss",
+    "alien",
+    "impact"
   ],
   "soundfont": "FluidR3 GM",
   "sample_rate": 48000,
-  "channels": 2
+  "channels": 2,
+  "effects_source": "Preserved SNES v1.0.3 edited WAVs; original-weapon-sfx.json"
 }

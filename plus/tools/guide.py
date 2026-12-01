@@ -5,17 +5,20 @@ import re,json
 from PIL import Image
 from reportlab.pdfgen.canvas import Canvas
 from reportlab.lib.utils import ImageReader
+from reportlab.pdfbase import pdfmetrics
+from reportlab.pdfbase.ttfonts import TTFont
+pdfmetrics.registerFont(TTFont("GuideSans","/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf"))
 ROOT=Path(__file__).resolve().parents[1]
 rosters=[[0,3,4,5,6,7],[1,3,4,5,6,7],[2,3,5,6,7],[5,7,10,12,14],[8,9,10,11,13,14],[1,3,14,16],[8,9,10,11,13,16]]
 bosses=['Blackwood Brute','Mothman','River Monster','Sandstrider','Containment Warden','Strange Saucer','Dr Vesper','Vesperoth']
-out=ROOT/'docs/PLUS-GUIDE.pdf';c=Canvas(str(out),pagesize=(842,595));page=0
+out=ROOT/'docs/PLUS-GUIDE.pdf';c=Canvas(str(out),pagesize=(842,595));c.setTitle('Cryptid Nightfall Plus v0.2 - Complete field and animation guide');c.setAuthor('RC Long / Codex / GPT');page=0
 
 def text(s,x,y,size=12):
- c.setFillColorRGB(.88,.91,.90);c.setFont('Helvetica',size);c.drawString(x,y,s)
+ c.setFillColorRGB(.88,.91,.90);c.setFont('GuideSans',size);c.drawString(x,y,s)
 def new(title):
  global page
  if page:c.showPage()
- page+=1;c.setFillColorRGB(.025,.045,.065);c.rect(0,0,842,595,fill=1,stroke=0);text(title,34,555,22);text('Cryptid Nightfall Plus v0.1b  |  '+str(page),34,20,9)
+ page+=1;c.setFillColorRGB(.025,.045,.065);c.rect(0,0,842,595,fill=1,stroke=0);text(title,34,555,22);text('Cryptid Nightfall Plus v0.2  |  '+str(page),34,20,9)
 def art(name,x,y,w,h):
  p=ROOT/'assets/art'/(name+'.jpg');im=Image.open(p).convert('RGBA');alpha=p.with_name(name+'.alpha.png')
  if alpha.exists():im.putalpha(Image.open(alpha).convert('L'))
@@ -30,8 +33,10 @@ for i,s in enumerate(['Native 1920 x 1080 libretro campaign; 60 Hz target; 48 kH
  'Chapter artwork is prewarmed; Windows timing still needs target-machine testing.',
  'The animation sheets below are the actual shipped art, read left to right by row.',
  'Painted keys are combined with native motion; keys do not imply playback FPS.']):text(s,34,505-i*27)
-new('v0.1b feedback, menus and continues')
+new('v0.2 feedback, menus and continues')
 for i,s in enumerate(['RC Long - concept / direction / game design. Codex/ GPT - development.', 'SFX: freesound.org. Individual authors and licenses: SOUND-CREDITS.txt.', 'Every ending leads automatically to credits.', 'Retry Chapter after Game Over restores the normal full allowance (Agent: 3 solo / 6 co-op).', 'Retry Checkpoint remains 2 solo / 4 co-op. Chapter-menu visits preserve saved credits.', 'Damage and Lost A Credit panels appear on the affected side; centered in solo.', 'Barrels can be shot once to damage nearby enemies; players take no barrel damage.', 'Crates and world badges are 70 percent of their previous size.', 'Stage 2 field supplies are placed before the reserved final boss viewport.', 'Saucer attacks use three staggered shootable rings. Ordinary projectiles are larger.', 'Dark music plays in menus and chapter clears; celebratory music accompanies endings.']):text(s,34,510-i*37,11)
+new('v0.2 movement, scenes and boss badges')
+for i,s in enumerate(['All chapter story paintings follow the original SNES scene composition and setting.', 'Chapter 6 post-boss conversation shows the crashed UFO beside the hidden entrance.', 'Walking / flight faces actual travel; enemies enter fully from beyond the screen edges.', 'Water emergence completes at source age 60; lunges begin at the actual rendered anchor.', 'Boss target markers are anchored to the current rendered body; stray gold marker removed.', 'Boss projectiles occur more often; UFO / small saucers retain three staggered pale rings.', 'The third badge crate appears at half boss HP; shoot it, then clear three perimeter targets.', 'Chapter 7 places that crate during Vesperoth. Badge and boss target challenges stay separate.', 'Original SNES weapon sounds restored. MG still emits five shots and five sound events.', 'New case names start at a random suggestion; there is no x/50 counter.']):text(s,34,505-i*39,11)
 new('Approved controller menus')
 for i,(f,caption) in enumerate([('15-main-menu-trigger.png','Main menu: New Case / Load Case / Audio / Leaderboard.'),('17-saved-case-bottom.png','Saved case: full chapter name, Players / Chapters / Delete.')]):
  im=Image.open(ROOT/'qa/approval-v01a'/f).convert('RGB');im.thumbnail((1000,563));b=BytesIO();im.save(b,format='JPEG',quality=76);b.seek(0);c.drawImage(ImageReader(b),34,320-i*240,400,225)
@@ -42,7 +47,7 @@ im=Image.open(ROOT/'qa/approval-v01a/23-post-boss-trigger-only.png').convert('RG
 text('Pull Trigger to Continue: there are no menu buttons on this screen.',34,104,12)
 text('Credits used: individual lives spent in this chapter. Continues used: shared Game Over retries.',34,78,11)
 text('Totals survive case reloads; historical usage from older builds cannot be reconstructed.',34,52,11)
-new('v0.1b damage and credit-loss feedback')
+new('v0.2 damage and credit-loss feedback')
 for i,(f,caption) in enumerate([('01-damaged.png','OG-inspired comic impact burst; individual agent side.'),('02-lost-credit.png','One credit notice; no duplicated legacy text.')]):
  im=Image.open(ROOT/'qa/approval-v01b'/f).convert('RGB');im.thumbnail((1000,563));b=BytesIO();im.save(b,format='JPEG',quality=76);b.seek(0);c.drawImage(ImageReader(b),34,320-i*240,400,225)
  text(caption,450,410-i*240,10)
@@ -53,8 +58,8 @@ for i,r in enumerate(rosters):
  text(f'Chapter {i+1}: enemy kinds '+', '.join(map(str,r)),34,510-i*50,13)
  text('New weapons: '+('Shotgun, Rockets, Laser' if i==5 else 'Shotgun, MG, Rockets'+(', Laser' if i>=3 else '')),34,491-i*50,11)
 text('All HP removed awards 25 points per HP; regular kills retain a 100-point bonus.',34,115)
-text('Badge 1: direct collection. Badge 2/3: clear the 2/3 touching perimeter targets.',34,88)
-text('No health pickups in Chapters 1-2. Health pickups heal both living agents.',34,61)
+text('Badge 1: Stage 1. Badge 2: Stage 2. Badge 3: half-HP boss crate, then three targets.',34,88)
+text('No health in Chapters 1-2. Small / large health: one-third / one-half HP to both living agents.',34,61)
 new('Weapon art and combat rules');art('weapons',34,130,420,380)
 for i,s in enumerate(['Pistol: reloadable 12-round magazine.','Shotgun: compact buckshot splash.','MG: five individually aimed shots per trigger burst.','Rockets: broad splash damage.','Laser: rapid special weapon.','Weapon rewards are suppressed while a special','weapon is held or another weapon awaits pickup.','Trainer weapon rewards always grant rockets.']):text(s,480,480-i*32,12)
 for k in range(18):
@@ -76,5 +81,17 @@ new('Vesper to Vesperoth - 48 transformation keys')
 for i in range(3):art(f'morph-{i:02d}',25+i*272,160,260,330)
 text('The defeat trigger and dialogue gates precede the rise/transformation. Vesperoth has a separate checkpoint.',34,90,11)
 new('Armed guard slide and water emergence');art('guard-slide',25,120,390,390);art('water',430,120,390,390)
-text('Guard sidestep is retained. Water emergence follows chapter/section rules.',34,82)
+text('Approved feet-first baseball slide: 16 keys / 32 updates. Water reveals fully by update 60.',34,82)
+new('Original scene references - chapter conversations')
+scene_map=json.loads((ROOT/'docs/SCENE-MAP-v0.2.json').read_text())
+for i,scene in enumerate([3,4,5,28,30,32,34]):
+ name=f'scene-snes-{scene:02d}';art(name,30+(i%4)*202,305-(i//4)*180,190,107);text(f'Chapter {i+1} - SNES {scene}',30+(i%4)*202,285-(i//4)*180,10)
+text('Original scene IDs and source-file hashes: SCENE-MAP-v0.2.json.',34,75,11)
+new('Original scene references - post-boss conversations')
+for i,scene in enumerate([6,7,8,29,31,33,35]):
+ name='ending-03' if scene==35 else f'scene-snes-{scene:02d}';art(name,30+(i%4)*202,305-(i//4)*180,190,107);text(f'Chapter {i+1} - SNES {scene}',30+(i%4)*202,285-(i//4)*180,10)
+text('Opening and midway conversations share the same source scene, as in the SNES game.',34,75,11)
+new('Five original ending compositions')
+for i in range(5):
+ art(f'ending-{i:02d}',34+(i%3)*265,305-(i//3)*180,250,141);text(['Trainer','Rookie','Partial badges','Full Agent','Full Veteran'][i],34+(i%3)*265,285-(i//3)*180,11)
 c.save();print(out, out.stat().st_size)

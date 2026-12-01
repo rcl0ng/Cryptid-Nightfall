@@ -1,0 +1,60 @@
+{
+  "version": "0.2",
+  "total_checks": 616,
+  "suites": [
+    {
+      "file": "run-native/regression.json",
+      "checks": 74
+    },
+    {
+      "file": "run-bosses/results.json",
+      "checks": 70
+    },
+    {
+      "file": "run-release/results.json",
+      "checks": 119
+    },
+    {
+      "file": "run-v01a/results.json",
+      "checks": 71
+    },
+    {
+      "file": "run-cases-v01a/results.json",
+      "checks": 18
+    },
+    {
+      "file": "run-menu-routes/results.json",
+      "checks": 9
+    },
+    {
+      "file": "run-results-screen/results.json",
+      "checks": 12
+    },
+    {
+      "file": "run-feedback-v01b/results.json",
+      "checks": 33
+    },
+    {
+      "file": "run-v02/results.json",
+      "checks": 167
+    },
+    {
+      "file": "run-v02-continuity/results.json",
+      "checks": 39
+    },
+    {
+      "file": "run-v02-entrance/results.json",
+      "checks": 4
+    }
+  ],
+  "passed": true,
+  "platform": "Linux x86_64 headless libretro host",
+  "resolution": [
+    1920,
+    1080
+  ],
+  "audio_hz": 48000,
+  "simulation_hz": 60,
+  "windows_runtime_tested": false,
+  "physical_controller_tested": false
+}

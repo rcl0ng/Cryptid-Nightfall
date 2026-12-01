@@ -126,4 +126,4 @@ if __name__=='__main__':
  for theme in THEMES:
   if not a.only or theme[0] in a.only:
    item=render(lib,theme);report.append(item);print('Orchestrated',item['track'],round(item['seconds'],2),'seconds',flush=True)
- names=effects();(OUT/'manifest.json').write_text(json.dumps(dict(themes=report,effects=names,soundfont='FluidR3 GM',sample_rate=48000,channels=2),indent=2))
+ names=effects();original=__import__('original_weapon_sfx').restore();names=[r['effect'].replace('_','-') for r in original];(OUT/'manifest.json').write_text(json.dumps(dict(themes=report,effects=names,soundfont='FluidR3 GM',sample_rate=48000,channels=2),indent=2))
