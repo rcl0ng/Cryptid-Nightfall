@@ -6,6 +6,8 @@ A complete seven-chapter native PC/libretro remake of Cryptid Nightfall, using p
 
 [SHA256 checksum](Cryptid_Nightfall_Plus_v0.1b_RetroBat_Windows_x64.zip.sha256)
 
+[Chapter 7 enemy sprite review — PDF](plus/docs/CHAPTER7-ENEMY-SPRITE-GUIDE-v0.1b.pdf) — numbered current-build frames, facing references and guard slide; the incorrect guard in-between sheet is marked.
+
 [Previous v0.1a candidate](Cryptid_Nightfall_Plus_v0.1a_RetroBat_Windows_x64.zip) · [Earlier v0.0.1a1 candidate](Cryptid_Nightfall_Plus_v0.0.1a1_RetroBat_Windows_x64.zip) · [Earlier WIP snapshot](Cryptid_Nightfall_Plus_v0.0.1a1_RetroBat_Windows_x64_WIP.zip) · [Illustrated guide](plus/docs/PLUS-GUIDE.pdf) · [Verification and timings](plus/docs/VERIFICATION.md)
 
 The complete campaign is included. Automated Linux scenarios passed; Windows/RetroBat runtime, physical Wiimotes/VirtualHere and a human campaign playthrough remain to be verified. Read the included installation notes and verification report. The original SNES edition remains on [`main`](https://github.com/rcl0ng/Cryptid-Nightfall/tree/main).
