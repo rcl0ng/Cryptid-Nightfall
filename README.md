@@ -8,6 +8,8 @@ A complete seven-chapter native PC/libretro remake of Cryptid Nightfall, with pa
 
 v0.2 corrects guard identity and the baseball slide, offscreen entry, backwards movement, water emergence, lunges and boss target placement. It restores OG weapon sounds and SNES-referenced chapter scenes, including the Chapter 6 hidden entrance. Badge 3 now appears in a half-HP boss crate before its three-target challenge; Chapter 7 uses Vesperoth. Health variants restore one-third or one-half HP to both living agents. Saucer rings form a tighter group, and new case names start at a random suggestion without an x/50 counter.
 
+**616 gameplay/UI checks and 64 distribution checks passed.** Linux CPU means ranged from 2.91–5.60 ms per update; the simulation targets 60 Hz. See the timing report for outliers and measurement limits.
+
 The Windows x64 core is cross-built. Automated Linux scenarios and package checks are described in the verification report; Windows/RetroBat, physical Lichtknarre/vJoy Wiimotes over VirtualHere, and a human campaign playthrough remain to be verified. Copy the package's RetroBat folder contents into your existing RetroBat installation and retain your saves.
 
 - [Plus source and build instructions](plus/README.md)
