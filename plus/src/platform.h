@@ -9,6 +9,7 @@
 #include <math.h>
 #include <stdbool.h>
 #include "libretro.h"
+#include "version.h"
 typedef uint8_t u8;typedef int8_t s8;typedef uint16_t u16;typedef int16_t s16;typedef uint32_t u32;typedef int32_t s32;
 typedef struct {u32 address;u16 bank;} dmaMemory;
 static u8 native_registers[65536],native_sram[8192];
@@ -46,6 +47,11 @@ typedef struct {u32 magic,version,credits[3][7][2],continues[3][7],check;} CNUsa
 static CNUsage cn_usage;
 static s16 cn_actor_facing[4],cn_actor_remainder[4],cn_actor_last_x[4];
 static u16 cn_actor_turn[4];
+static u32 cn_walk_phase[4],cn_walk_phase_remainder[4],cn_boss_stride;
+static s16 cn_ufo_visible_x;static u16 cn_ufo_visible_frame,cn_damage_kind[2],cn_damage_frame[2];
+static int cn_breath_active;static double cn_breath_phase;
+static int cn_enemy_stride(unsigned i);static int cn_boss_center(void);static int cn_ufo_beam_x(unsigned elapsed);
+static void cn_boss_badge_begin(unsigned player);
 static s16 cn_lunge_x[4],cn_lunge_floor[4],cn_lunge_height[4];
 static u16 cn_boss_badge[7],cn_health_serial;
 static int cn_enemy_flip(unsigned i);static int cn_actor_visible(unsigned i);static int cn_water_spawn_safe(unsigned i);

@@ -1,4 +1,4 @@
-"""Create a review PDF of the six Chapter 7 regular enemies in v0.2."""
+"""Create a review PDF of the six Chapter 7 regular enemies in v0.3."""
 from pathlib import Path
 from io import BytesIO
 import re
@@ -10,13 +10,13 @@ from reportlab.pdfbase.ttfonts import TTFont
 pdfmetrics.registerFont(TTFont('ReviewSans','/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf'))
 
 ROOT = Path(__file__).resolve().parents[1]
-OUT = ROOT / 'docs/CHAPTER7-ENEMY-SPRITE-GUIDE-v0.2.pdf'
+OUT = ROOT / 'docs/CHAPTER7-ENEMY-SPRITE-GUIDE-v0.3.pdf'
 ROSTER = [8, 9, 10, 11, 13, 16]
 NAMES = {8:'Armed guard',9:'Brain alien',10:'Heavy armored gunner',11:'Red mutant',13:'Armored crawler',16:'Blue winged flyer'}
 ROLES = {8:'Projectile attacker; sliding defense',9:'Projectile attacker',10:'Projectile attacker',11:'Alternates projectile attacks and lunges',13:'Projectile attacker',16:'Flying projectile attacker'}
 W, H = 1191, 842
 c = Canvas(str(OUT), pagesize=(W,H))
-c.setTitle('Cryptid Nightfall Plus v0.2 - Chapter 7 enemy sprite review')
+c.setTitle('Cryptid Nightfall Plus v0.3 - Chapter 7 enemy sprite review')
 c.setAuthor('RC Long / Codex / GPT')
 page = 0
 
@@ -27,7 +27,7 @@ def new(title):
  if page:c.showPage()
  page+=1;c.setFillColor('#0b1219');c.rect(0,0,W,H,fill=1,stroke=0)
  label(title,32,H-45,25)
- label(f'v0.2 candidate artwork | Chapter 7 regular enemies | Page {page}',32,22,11,'#aab5b9')
+ label(f'v0.3 candidate artwork | Chapter 7 regular enemies | Page {page}',32,22,11,'#aab5b9')
 def texture(name):
  p=ROOT/'assets/art'/f'{name}.jpg';im=Image.open(p).convert('RGBA');a=p.with_name(name+'.alpha.png')
  if a.exists():im.putalpha(Image.open(a).convert('L'))
@@ -60,7 +60,7 @@ for n,k in enumerate(ROSTER):
  label(f'ID {k:02d} - {NAMES[k]}',x,y+16,18)
  label(ROLES[k],x,y-7,12)
 label('ID 08 corrected: both banks now show the human guard. Approved feet-first baseball slide: final page.',32,82,13,'#ffb3a7')
-label('Actual v0.2 candidate artwork: corrected guard identity, grounded slide and travel-based facing.',32,60,13)
+label('Actual v0.3 candidate artwork: corrected guard identity, grounded slide and travel-based facing.',32,60,13)
 
 for k in ROSTER:
  new(f'ID {k:02d} - {NAMES[k]}')

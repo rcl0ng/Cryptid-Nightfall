@@ -29,7 +29,7 @@ static void cn_menu_draw(void){
  if(state==FILEMENU){snprintf(line,sizeof(line),"%s  /  %u AGENT%s",diffs[difficulty],players,players==1?"":"S");cn_text(line,960,700,30,0xdfd2b0,1);}
  if(state==RESULTS||state==LOST){cn_text(names[stage],960,390,31,0xe7ddc3,1);snprintf(line,sizeof(line),"BADGES %u/3     SCORE %u",countBadges(stage),scoreP[0]+scoreP[1]);cn_text(line,960,495,30,0xe5dfce,1);}
  if(state==CREDITS){
-  const char *lines[]={"CONCEPT / DIRECTION / GAME DESIGN","RC Long","DEVELOPMENT","Codex/ GPT","SFX: freesound.org","THANK YOU FOR PLAYING"};
+  const char *lines[]={"CONCEPT / DIRECTION / GAME DESIGN",CN_CREATOR_CREDIT,"DEVELOPMENT","Codex/ GPT","SFX: freesound.org","THANK YOU FOR PLAYING"};
   for(int i=0;i<6;i++)cn_text(lines[i],960,490+i*67,i==1||i==3?42:27,0xe8dfc8,1);
   cn_text("TRIGGER / START: TITLE",960,968,24,0xc8cbbd,1);return;
  }

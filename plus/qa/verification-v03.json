@@ -1,0 +1,70 @@
+{
+  "version": "0.3",
+  "total_checks": 900,
+  "suites": [
+    {
+      "file": "run-native/regression.json",
+      "checks": 74
+    },
+    {
+      "file": "run-bosses/results.json",
+      "checks": 70
+    },
+    {
+      "file": "run-release/results.json",
+      "checks": 119
+    },
+    {
+      "file": "run-v01a/results.json",
+      "checks": 71
+    },
+    {
+      "file": "run-cases-v01a/results.json",
+      "checks": 18
+    },
+    {
+      "file": "run-menu-routes/results.json",
+      "checks": 9
+    },
+    {
+      "file": "run-results-screen/results.json",
+      "checks": 12
+    },
+    {
+      "file": "run-feedback-v01b/results.json",
+      "checks": 33
+    },
+    {
+      "file": "run-v02/results.json",
+      "checks": 167
+    },
+    {
+      "file": "run-v02-continuity/results.json",
+      "checks": 39
+    },
+    {
+      "file": "run-v02-entrance/results.json",
+      "checks": 4
+    },
+    {
+      "file": "run-v03/results.json",
+      "checks": 267
+    },
+    {
+      "file": "run-v03/join-results.json",
+      "checks": 9
+    },
+    {
+      "file": "run-v03/sweep-return-results.json",
+      "checks": 8
+    }
+  ],
+  "passed": true,
+  "simulation_hz": 60,
+  "resolution": [
+    1920,
+    1080
+  ],
+  "windows_runtime_tested": false,
+  "physical_controller_tested": false
+}

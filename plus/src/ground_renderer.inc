@@ -85,3 +85,5 @@ static int cn_barrel_hit(unsigned p){
 
 static int cn_supply_visible(unsigned i){NativeBody *b=cn_supplies+i;return i<8&&b->valid&&b->x+b->w>0&&b->x<1920;}
 static int cn_loot_visible(unsigned i){NativeBody *b=cn_loot+i;return i<4&&b->valid&&b->x+b->w>0&&b->x<1920;}
+
+static int cn_enemy_stride(unsigned i){int height=(int)(320*cn_ground_scale(pathBase[i]));return height*85/100>80?height*85/100:80;}

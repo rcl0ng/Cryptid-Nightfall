@@ -7,7 +7,7 @@ ROOT=Path(__file__).resolve().parents[1]
 def main():
  ap=argparse.ArgumentParser();ap.add_argument('--wip',action='store_true');ap.add_argument('--jpeg-quality',type=int,default=88);args=ap.parse_args()
  label='WIP' if args.wip else 'TEST CANDIDATE'
- version=re.search(r'#define CN_VERSION "([^"]+)"',(ROOT/'src/core.inc').read_text())[1]
+ version=re.search(r'#define CN_VERSION "([^"]+)"',(ROOT/'src/version.h').read_text())[1]
  name=f'Cryptid_Nightfall_Plus_v{version}_RetroBat_Windows_x64'+('_WIP' if args.wip else '')
  dest=ROOT/'dist'/name
  if dest.exists():shutil.rmtree(dest)
@@ -102,8 +102,15 @@ Every ending automatically leads to the credits: RC Long; Codex/ GPT; SFX: frees
 Retry Chapter restores the normal full allowance. Retry Checkpoint grants 2 solo / 4 co-op.
 Chapter-menu visits preserve the exact saved balance, including zero.
 
-v0.2: Badge 3 moves from Stage 2 into a half-HP boss crate. Shoot the crate, then its
-three perimeter targets; the last target collects. Chapter 7 uses Vesperoth.
+v0.3: Corrected werewolf facing and distance-driven strides, planted boss casts/recovery,
+calmer boss motion and breathing during target challenges. UFO ring impacts and its
+charged sweep have separate visual cues; sweep damage follows the visible beam.
+Badge 3 stays visible through boss challenges; opening it then queues its countdown.
+Boss HP rises 25-75% by chapter on every mode. Chapters 1-3 ease in, Chapter 4 is
+medium, and Chapters 5-7 increase encounter quotas and attack pressure.
+
+Badge 3 uses a half-HP boss crate. Shoot the crate, then its three perimeter targets;
+the last target collects. Chapter 7 uses Vesperoth.
 Original weapon sounds, approved baseball guard slide and SNES-referenced story scenes
 are restored. New cases randomize suggested names without an x/50 counter.
 Health pickups in Chapters 3-7 alternate one-third / one-half max HP for living players.
@@ -116,7 +123,7 @@ See Documentation/PROGRESS.md and the Plus branch for the latest source checkpoi
 https://github.com/rcl0ng/Cryptid-Nightfall/tree/plus
 '''
  (dest/'READ-ME-FIRST.txt').write_text(readme)
- for n in ['PLUS-GUIDE.pdf','VERIFICATION.md','PROGRESS.md','BASELINE-RULES.md','THIRD-PARTY.md','FluidR3-GM-LICENSE.txt','DejaVu-LICENSE.txt','stb-LICENSE.txt','libretro-LICENSE.txt','SOUND-CREDITS.txt','CASE-NAME-SUGGESTIONS.txt','CHAPTER7-ENEMY-SPRITE-GUIDE-v0.2.pdf','SCENE-MAP-v0.2.json','CHANGELOG-v0.2.md']:
+ for n in ['PLUS-GUIDE.pdf','VERIFICATION.md','PROGRESS.md','BASELINE-RULES.md','THIRD-PARTY.md','FluidR3-GM-LICENSE.txt','DejaVu-LICENSE.txt','stb-LICENSE.txt','libretro-LICENSE.txt','SOUND-CREDITS.txt','CASE-NAME-SUGGESTIONS.txt','CHAPTER7-ENEMY-SPRITE-GUIDE-v0.3.pdf','SCENE-MAP-v0.2.json','CHANGELOG-v0.3.md']:
   shutil.copy2(ROOT/'docs'/n,dest/'Documentation'/n)
  sha=lambda p:hashlib.sha256(p.read_bytes()).hexdigest()
  manifest=dict(version=version,status='work in progress; release checks pending' if args.wip else 'complete campaign test candidate; automated scenario checks passed; Windows/hardware playtest pending',source_commit=subprocess.check_output(['git','rev-parse','HEAD'],cwd=ROOT,text=True).strip(),source_has_changes=subprocess.run(['git','diff','--quiet','HEAD','--','src','tools','reference','assets','docs','Makefile','CryptidNightfallPlus.game','README.md'],cwd=ROOT).returncode!=0,core_sha256=sha(dll),resolution=[1920,1080],simulation_hz=60,audio_hz=48000,controller_device_id=5377,runtime_textures=len(meta['textures']),windows_runtime_tested=False)

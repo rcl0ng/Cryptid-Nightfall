@@ -1,25 +1,24 @@
-# Cryptid Nightfall Plus v0.2 progress
+# Cryptid Nightfall Plus v0.3 progress
 
-The complete campaign test candidate includes all approved v0.2 gameplay, artwork, sound and case-creation changes. See CHANGELOG-v0.2.md for the itemized list. The original SNES main branch remains unchanged.
+The complete campaign test candidate includes the approved v0.3 motion, boss endurance and pacing changes. See CHANGELOG-v0.3.md for details. The original SNES main branch remains unchanged.
 
 ## Completed
 
-- Corrected guard artwork and the approved feet-first baseball slide; direction-aware movement, fully offscreen entries and opposing highway co-op arrivals.
-- Continuous native-anchor lunges, completed water reveal, no lower puddle semicircle, and no water entries outside 3-1.
-- Stable boss foot registration, body-anchored target markers, no stray gold marker and higher projectile pressure.
-- Correct small saucer art and tighter three-ring volleys; all rings remain independently shootable.
-- Half-HP boss crate for Badge 3, three perimeter targets and collection on the last hit. Chapter 7 uses Vesperoth. Stage 1/2 keep badges 1/2.
-- Larger shared health pickups with one-third / one-half max-HP recovery, capped for living agents; none in Chapters 1-2.
-- Original weapon, player-damage and enemy sound edits. MG keeps five shots and five reports per burst.
-- SNES-referenced conversation and ending artwork, exact scene map, Chapter 6 crashed-UFO/hidden-entrance conversation and speaker line breaks.
-- Random initial case-name suggestion, no immediate repeat and no x/50 counter. D-pad browsing/custom typing retained.
-- All 616 automated gameplay/UI checks passed, including actual trigger-driven boss badges and the complete UFO defeat-to-dialogue route.
-- Windows x64 release DLL cross-built without the QA fixture exports. The full guide is 47 pages; the corrected Chapter 7 guide is 9 pages. Both PDFs were rendered and inspected.
+- Corrected Enemy 04 mixed-facing cells in both art banks; native ground strides follow distance. Approved guard baseball slide retained.
+- Calmer boss walking, planted cast/recovery/target poses, readable pose holds and smooth vertical sweep returns.
+- Target breathing with fixed feet and aiming geometry; UFO emitter pulse and hover.
+- Distinct compact three-ring volley and charged lateral beam. All rings remain independently shootable; sweep damage follows the visible pass over player lanes.
+- Persistent half-HP Badge 3 crate. Opening during a boss challenge queues the three-target countdown; Chapter 7 uses Vesperoth.
+- Progressively higher boss HP (+25–75% by chapter) on all modes and player counts. Target rewards use the earlier HP base. Easy Chapters 1–3, medium Chapter 4, rising encounter and attack pressure through Chapters 5–7.
+- Shared v0.3 title/core/package version and exact RC Long credit.
+- All 900 unique automated gameplay/UI checks passed. Moving animation audit: 15 scenarios, 15,220 frames, with focused final return-path checks for every boss form.
+- Windows x64 release DLL cross-built without fixture exports. Updated full guide: 49 pages; Chapter 7 sprite guide: 9 pages. Representative PDF pages and native title/credit/attack captures inspected.
+- Fourteen CPU timing scenarios complete: means 2.58–6.05 ms/update, all p95 values below 16.67 ms. Full table and measurement limits are in VERIFICATION.md.
 
-## Final distribution checks
+## Distribution checks
 
-The finished package is validated against its actual asset set, all fourteen field sections, all boss forms and every chapter conversation. See VERIFICATION.md and the SHA256 sidecar for final distribution details and Linux CPU measurements.
+The package checks its actual texture set across fourteen field sections, eight boss forms and every chapter conversation, plus Windows DLL exports/imports, manifest, XML, launcher, notices, version, SHA256 and ZIP integrity. Final package results are recorded in qa/distribution-v03.json after assembly.
 
 ## Creator playtest
 
-Windows/RetroBat runtime, physical Lichtknarre/vJoy Wiimotes over VirtualHere, audio/presentation pacing on the target PC and a human campaign playthrough remain to be tested on the creator's setup. Automated scenario checks shorten encounters and cannot replace that playthrough. Preserve the named-case save directory when updating; development savestates can become incompatible.
+Windows/RetroBat runtime, physical Lichtknarre/vJoy Wiimotes over VirtualHere, audio/presentation pacing on the target PC and a human campaign playthrough remain to be tested. Automated scenarios shorten encounters and cannot replace that playthrough. Preserve the named-case save directory when updating; development savestates can become incompatible.

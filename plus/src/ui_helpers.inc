@@ -31,6 +31,6 @@ static void cn_chapters_draw(void){
 
 }
 
-static void cn_title_draw(void){cn_rect(640,915,640,132,0x040a10,175);cn_rect(640,915,640,2,0xb27e40,230);cn_rect(640,1045,640,2,0xb27e40,230);cn_text("PRESS START",960,929,35,0xf2ead6,1);cn_text("SELECT / MINUS: LEADERBOARD",960,998,22,0xbfc9b6,1);cn_text("v0.1a",1830,1031,20,0x9dab9d,1);}
+static void cn_title_draw(void){cn_rect(640,915,640,132,0x040a10,175);cn_rect(640,915,640,2,0xb27e40,230);cn_rect(640,1045,640,2,0xb27e40,230);cn_text("PRESS START",960,929,35,0xf2ead6,1);cn_text("SELECT / MINUS: LEADERBOARD",960,998,22,0xbfc9b6,1);cn_text("v" CN_VERSION,1830,1031,20,0x9dab9d,1);}
 
 static void cn_health_draw(int x,int y,int size,unsigned large){cn_frame("props",2,x-size/2,y-size/2,size,size,0,255,large?0x4022b5a1:0);cn_text(large?"1/2 HP":"1/3 HP",x,y+size/2+2,20,0xf0ebce,1);}

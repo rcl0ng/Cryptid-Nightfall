@@ -1,4 +1,4 @@
-# v0.2 verification report
+# v0.3 verification report
 
 Tests use the final native Linux QA core at 1920×1080 with complete stereo audio and rendering. These accelerated scenarios shorten encounters; they do not replace a human campaign playthrough. The Windows x64 release DLL is cross-built from the same mechanics/renderer without the QA fixture API.
 
@@ -16,7 +16,13 @@ Tests use the final native Linux QA core at 1920×1080 with complete stereo audi
 - v0.2 full lunges/water attacks/flyer reversals/rendered boss centers/target geometry: **39 passed**.
 - Actual UFO defeat-to-hidden-entrance dialogue: **4 passed**.
 
-Total: **616 checks passed**. Machine-readable suite counts: `qa/verification-v02.json`.
+- v0.3 facing/stride/boss breathing/beam/pacing/badge scheduling: **267 passed**.
+- Co-op join encounter scaling: **9 passed**.
+- Smooth sweep return for all eight boss forms: **8 passed**.
+
+Total: **900 unique checks passed**. Machine-readable suite counts: `qa/verification-v03.json`.
+
+New tests verify both wolf art banks, distance-driven strides at two depths, all chapter/mode/player pacing combinations, planted casts/recovery, smooth boss walking, torso pixel changes with fixed feet, and queued boss badges through savestate restore. The UFO beam reaches each solo/co-op lane once after a visible pass in all three modes. Ring damage remains separately classified; retained projectile tests verify all three rings are independently shootable. Sweep return checks cover all eight forms. The retained boss suite was rerun after the final return-path adjustment.
 
 The new scenarios use real trigger input to open each half-HP boss crate and clear its three targets, verify collection/timeout and a live-countdown savestate round trip, and exclude the human Vesper phase. Badge 3 is absent from Stage 2. Tests cover fully offscreen arrivals at three camera positions, actual source water age 0→60→walking/attack, complete continuous lunges at different camera offsets, both highway travel directions, the approved baseball slide, all health strengths/difficulties, original story/ending scene IDs, compact independently shootable ring volleys, and five actual MG shots plus five sound events.
 
@@ -24,35 +30,35 @@ Retained scenarios cover MG-to-pistol recovery, both reload shortcuts, saved zer
 
 Original scene IDs and source hashes: `SCENE-MAP-v0.2.json`. Preserved sound edit/runtime hashes: `assets/music/original-weapon-sfx.json`. Scene and sprite PDFs were rendered and visually inspected; text bounds fit their pages.
 
-## Performance (v0.2)
+## Performance (v0.3)
 
-The simulation remains fixed at 60 Hz. Each 240-call sample advances exactly 240 updates and emits 192,000 stereo sample frames (800 per update). These are complete CPU render/audio/mechanics timings in a headless Linux host, measured without concurrent build or test jobs. They are not Windows presentation FPS, physical Wiimote latency or VirtualHere/network measurements. The cloud host can introduce scheduling variation.
+The simulation remains fixed at 60 Hz. Each 240-call sample advances exactly 240 updates and emits 192,000 stereo sample frames (800 per update). These are complete CPU render/audio/mechanics timings in a headless Linux host, measured without concurrent build, encoding or test jobs. They are not Windows presentation FPS, physical Wiimote latency or VirtualHere/network measurements. The cloud host can introduce scheduling variation.
 
 | Chapter | Scenario | Mean ms | p95 ms | p99 ms | Max ms |
 |---|---|---:|---:|---:|---:|
-| 1 | stage | 2.91 | 3.86 | 4.38 | 4.52 |
-| 1 | boss | 3.21 | 4.46 | 4.88 | 7.53 |
-| 2 | stage | 3.09 | 4.29 | 4.80 | 7.16 |
-| 2 | boss | 3.22 | 4.63 | 5.14 | 5.58 |
-| 3 | stage | 2.91 | 3.47 | 3.84 | 4.15 |
-| 3 | boss | 3.86 | 5.65 | 7.26 | 19.84 |
-| 4 | stage | 3.36 | 4.35 | 5.26 | 6.22 |
-| 4 | boss | 3.68 | 5.10 | 5.83 | 6.06 |
-| 5 | stage | 3.04 | 3.56 | 3.83 | 4.40 |
-| 5 | boss | 3.66 | 6.97 | 7.49 | 9.17 |
-| 6 | stage | 5.60 | 7.41 | 9.98 | 14.09 |
-| 6 | boss | 5.23 | 6.33 | 14.35 | 19.71 |
-| 7 | stage | 3.25 | 3.82 | 4.03 | 4.10 |
-| 7 | boss | 3.22 | 4.54 | 4.96 | 5.20 |
+| 1 | stage | 2.58 | 3.60 | 4.42 | 4.94 |
+| 1 | boss | 3.25 | 4.54 | 5.17 | 7.78 |
+| 2 | stage | 3.45 | 6.23 | 6.95 | 33.47 |
+| 2 | boss | 3.51 | 5.06 | 5.54 | 6.05 |
+| 3 | stage | 2.63 | 3.50 | 4.50 | 7.84 |
+| 3 | boss | 3.17 | 4.56 | 6.03 | 12.34 |
+| 4 | stage | 3.52 | 4.60 | 5.73 | 8.73 |
+| 4 | boss | 3.76 | 4.73 | 5.06 | 5.60 |
+| 5 | stage | 3.12 | 3.67 | 3.88 | 5.10 |
+| 5 | boss | 3.67 | 4.96 | 5.28 | 5.44 |
+| 6 | stage | 5.71 | 7.71 | 8.33 | 11.73 |
+| 6 | boss | 6.05 | 8.19 | 8.40 | 9.42 |
+| 7 | stage | 3.47 | 4.12 | 6.06 | 7.44 |
+| 7 | boss | 4.23 | 6.17 | 8.35 | 12.62 |
 
-All measured means and p95 values fit the 16.67 ms CPU-work budget; some individual calls exceed it. This indicates CPU headroom here, not a guarantee of hitch-free Windows presentation. Timings and platform details are recorded in `qa/performance-v02.json`.
+All measured means and p95 values fit the 16.67 ms CPU-work budget; one sampled Chapter 2 call exceeded it. This indicates CPU headroom here, not a guarantee of hitch-free Windows presentation. Timings and platform details are recorded in `qa/performance-v03.json`.
 
-| Highway CPU mean | v0.0.1a1 | v0.1a | v0.2 |
-|---|---:|---:|---:|
-| stage | 13.60 ms | 6.02 ms | 5.60 ms |
-| boss | 12.80 ms | 5.39 ms | 5.23 ms |
+| Highway CPU mean | v0.0.1a1 | v0.1a | v0.2 | v0.3 |
+|---|---:|---:|---:|---:|
+| stage | 13.60 ms | 6.02 ms | 5.60 ms | 5.71 ms |
+| boss | 12.80 ms | 5.39 ms | 5.23 ms | 6.05 ms |
 
-Historical measurements were taken in separate sessions and are indicative rather than a controlled same-run comparison. The road retains native-resolution actors, sky, HUD/effects and 2×2 material sampling. Original bends, signs and the distant UFO remain.
+Historical measurements were taken in separate sessions and are indicative rather than a controlled same-run comparison. The revised UFO beam and impact cue add rendering work. The road retains native-resolution actors, sky, HUD/effects and 2×2 material sampling. Original bends, signs and the distant UFO remain.
 
 ## Distribution validation and limits
 
@@ -87,7 +93,11 @@ Runtime HP below was read in Chapter 5 on Rookie / Agent / Veteran. Scenario-spe
 
 ## Visual review and remaining checks
 
-Reviewed representative native captures of all eight boss forms before/during/after sweeps, Vesper prone and transformation, UFO approach/crash/hidden-entrance dialogue, natural water emergence, the baseball slide, compact triple rings and approved controller/case/statistics screens. Rendered and inspected the revised 47-page illustrated guide and nine-page Chapter 7 guide. This is not frame-by-frame approval of every art cell or every possible overlap.
+A diagnostic audit recorded 15 scenarios and 15,220 simulated frames at 60 fps (960×540 captures from 1920×1080 output): Chapters 1/3/4/5, seven non-UFO boss forms, three UFO player/mode combinations and badge interruption. Crab/Warden/Vesper, co-op Agent UFO and badge interruption were recaptured after the final sweep-return adjustment; eight focused return tests cover every form. The earlier clips remain useful for unchanged field movement and target/cast timing. Fixture chapter selection and protected HP in non-UFO clips support uninterrupted observation; these are silent diagnostic recordings, not a Windows campaign playthrough.
+
+Enemy 04 now faces consistently through both eight-key walk banks. Sample ground cycles cover about one body length rather than several. Boss recovery uses dedicated held poses; horizontal movement stops during casts, recovery and targets. A subtle two-second torso breath preserves the lower body and aiming geometry. The beam is visibly charged before its lateral pass; ordinary ring hits use a separate concentric cue.
+
+Reviewed representative native captures of all eight boss forms before/during/after sweeps, Vesper prone and transformation, UFO approach/crash/hidden-entrance dialogue, natural water emergence, the baseball slide, compact triple rings and approved controller/case/statistics screens. Rendered and inspected the revised 49-page illustrated guide and nine-page Chapter 7 guide. This is not frame-by-frame approval of every art cell or every possible overlap.
 
 - Target Windows RetroBat launch/configuration recognition and audio/video pacing remain to be tested.
 - Physical Lichtknarre/vJoy Wiimote aim, VirtualHere transport and two-player latency remain to be tested.

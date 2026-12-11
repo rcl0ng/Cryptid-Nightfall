@@ -4,7 +4,7 @@ CFLAGS ?= -O3 -fwrapv -fno-strict-aliasing
 PORT_FLAGS = -std=c99 -fPIC -shared $(CFLAGS) -Wno-implicit-function-declaration -Wno-incompatible-pointer-types -Wno-pointer-to-int-cast -Wno-int-conversion
 .PHONY: all assets test clean windows package
 all: build/cryptid_nightfall_plus_libretro.so
-build/game.c: tools/port.py $(wildcard src/*.inc) src/platform.h $(wildcard reference/snes-v1.0.3/*.c reference/snes-v1.0.3/*.inc reference/snes-v1.0.3/*.h)
+build/game.c: tools/port.py $(wildcard src/*.inc) src/platform.h src/version.h $(wildcard reference/snes-v1.0.3/*.c reference/snes-v1.0.3/*.inc reference/snes-v1.0.3/*.h)
 	$(PYTHON) tools/port.py
 build/cryptid_nightfall_plus_libretro.so: build/game.c src/stb_image.h src/stb_vorbis.c
 	$(CC) $(PORT_FLAGS) $< -lm -Wl,--no-undefined -o $@

@@ -1,0 +1,225 @@
+{
+  "version": "0.3",
+  "baseline_commit": "6b1e70e119579345396d0d625a34c339a5611e72",
+  "scenarios": 15,
+  "frames": 15220,
+  "simulation_hz": 60,
+  "capture_resolution": [
+    960,
+    540
+  ],
+  "source_resolution": [
+    1920,
+    1080
+  ],
+  "clips": [
+    {
+      "scenario": "badge-interruption",
+      "frames": 700,
+      "fps": "60/1"
+    },
+    {
+      "scenario": "boss-0-natural",
+      "frames": 960,
+      "fps": "60/1"
+    },
+    {
+      "scenario": "boss-1-natural",
+      "frames": 960,
+      "fps": "60/1"
+    },
+    {
+      "scenario": "boss-2-natural",
+      "frames": 960,
+      "fps": "60/1"
+    },
+    {
+      "scenario": "boss-3-natural",
+      "frames": 960,
+      "fps": "60/1"
+    },
+    {
+      "scenario": "boss-4-natural",
+      "frames": 960,
+      "fps": "60/1"
+    },
+    {
+      "scenario": "boss-6-natural",
+      "frames": 960,
+      "fps": "60/1"
+    },
+    {
+      "scenario": "boss-7-natural",
+      "frames": 960,
+      "fps": "60/1"
+    },
+    {
+      "scenario": "chapter-1-natural",
+      "frames": 1200,
+      "fps": "60/1"
+    },
+    {
+      "scenario": "chapter-3-natural",
+      "frames": 1200,
+      "fps": "60/1"
+    },
+    {
+      "scenario": "chapter-4-natural",
+      "frames": 1200,
+      "fps": "60/1"
+    },
+    {
+      "scenario": "chapter-5-natural",
+      "frames": 1200,
+      "fps": "60/1"
+    },
+    {
+      "scenario": "ufo-1p-diff1",
+      "frames": 1000,
+      "fps": "60/1"
+    },
+    {
+      "scenario": "ufo-2p-diff1",
+      "frames": 1000,
+      "fps": "60/1"
+    },
+    {
+      "scenario": "ufo-2p-diff2",
+      "frames": 1000,
+      "fps": "60/1"
+    }
+  ],
+  "ufo_damage_events": [
+    {
+      "scenario": "ufo-1p-diff1",
+      "frame": 404,
+      "player": 1,
+      "kind": 2,
+      "sweep": 2,
+      "sweep_elapsed": 53,
+      "beam_tip": 1000
+    },
+    {
+      "scenario": "ufo-1p-diff1",
+      "frame": 635,
+      "player": 1,
+      "kind": 1,
+      "sweep": 0,
+      "sweep_elapsed": 100,
+      "beam_tip": 1820
+    },
+    {
+      "scenario": "ufo-1p-diff1",
+      "frame": 896,
+      "player": 1,
+      "kind": 2,
+      "sweep": 2,
+      "sweep_elapsed": 53,
+      "beam_tip": 1000
+    },
+    {
+      "scenario": "ufo-2p-diff1",
+      "frame": 311,
+      "player": 1,
+      "kind": 2,
+      "sweep": 2,
+      "sweep_elapsed": 41,
+      "beam_tip": 534
+    },
+    {
+      "scenario": "ufo-2p-diff1",
+      "frame": 336,
+      "player": 2,
+      "kind": 2,
+      "sweep": 2,
+      "sweep_elapsed": 66,
+      "beam_tip": 1488
+    },
+    {
+      "scenario": "ufo-2p-diff1",
+      "frame": 554,
+      "player": 1,
+      "kind": 1,
+      "sweep": 0,
+      "sweep_elapsed": 100,
+      "beam_tip": 1820
+    },
+    {
+      "scenario": "ufo-2p-diff1",
+      "frame": 884,
+      "player": 1,
+      "kind": 2,
+      "sweep": 2,
+      "sweep_elapsed": 41,
+      "beam_tip": 534
+    },
+    {
+      "scenario": "ufo-2p-diff1",
+      "frame": 909,
+      "player": 2,
+      "kind": 2,
+      "sweep": 2,
+      "sweep_elapsed": 66,
+      "beam_tip": 1488
+    },
+    {
+      "scenario": "ufo-2p-diff2",
+      "frame": 286,
+      "player": 1,
+      "kind": 2,
+      "sweep": 2,
+      "sweep_elapsed": 41,
+      "beam_tip": 534
+    },
+    {
+      "scenario": "ufo-2p-diff2",
+      "frame": 311,
+      "player": 2,
+      "kind": 2,
+      "sweep": 2,
+      "sweep_elapsed": 66,
+      "beam_tip": 1488
+    },
+    {
+      "scenario": "ufo-2p-diff2",
+      "frame": 513,
+      "player": 1,
+      "kind": 1,
+      "sweep": 0,
+      "sweep_elapsed": 100,
+      "beam_tip": 1820
+    },
+    {
+      "scenario": "ufo-2p-diff2",
+      "frame": 818,
+      "player": 1,
+      "kind": 2,
+      "sweep": 2,
+      "sweep_elapsed": 41,
+      "beam_tip": 534
+    },
+    {
+      "scenario": "ufo-2p-diff2",
+      "frame": 843,
+      "player": 2,
+      "kind": 2,
+      "sweep": 2,
+      "sweep_elapsed": 66,
+      "beam_tip": 1488
+    }
+  ],
+  "recaptured_after_final_sweep_return": [
+    "boss-3-natural",
+    "boss-4-natural",
+    "boss-6-natural",
+    "ufo-2p-diff1",
+    "badge-interruption"
+  ],
+  "notes": [
+    "Silent diagnostic captures, every simulated frame; fixture scene selection and protected HP outside UFO damage scenarios.",
+    "Field motion and cast/target timing in other clips are unchanged by final return interpolation. All eight forms have focused final sweep-return tests.",
+    "Runtime title and creator-credit screenshots, normalized wolf guide, torso/feet breathing comparison, beam charge/pass and return geometry were inspected.",
+    "No Windows runtime, physical controller/network or human full-campaign test."
+  ],
+  "windows_runtime_tested": false
+}

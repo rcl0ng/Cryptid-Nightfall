@@ -47,7 +47,7 @@ RETRO_API void cn_test_action(unsigned op,unsigned value){
 }
 RETRO_API int cn_test_body(unsigned index,unsigned field){NativeBody *b=index<4?cn_bodies+index:index>=8&&index<16?cn_supplies+index-8:index>=16&&index<19?cn_badges+index-16:&cn_boss_body;switch(field){case 0:return b->valid;case 1:return b->x;case 2:return b->y;case 3:return b->w;case 4:return b->h;case 5:return b->frame;default:return 0;}}
 
-RETRO_API void cn_test_single_enemy(unsigned kind){memset(foes,0,sizeof(foes));Enemy *e=foes;e->active=1;e->kind=kind%18;e->hp=enemyMaxHP(e->kind);e->ground=pathBase[0]=170;e->wx=camera+128;e->x=96;e->y=106;e->size=56;e->dir=1;e->pose=0;e->age=0;waterEntry[0]=0;entryAge[0]=0;entryActive098[0]=0;guardUntil108[0]=0;cn_actor_facing[0]=1;cn_actor_turn[0]=cn_actor_remainder[0]=0;cn_actor_last_x[0]=e->wx-camera;attackAt[0]=60000;actorShown[0]=NO_FRAME;drawActor(0);native_draw();}
+RETRO_API void cn_test_single_enemy(unsigned kind){memset(foes,0,sizeof(foes));Enemy *e=foes;e->active=1;e->kind=kind%18;e->hp=enemyMaxHP(e->kind);e->ground=pathBase[0]=170;e->wx=camera+128;e->x=96;e->y=106;e->size=56;e->dir=1;e->pose=0;e->age=0;waterEntry[0]=0;entryAge[0]=0;entryActive098[0]=0;guardUntil108[0]=0;cn_actor_facing[0]=1;cn_actor_turn[0]=cn_actor_remainder[0]=0;cn_walk_phase[0]=cn_walk_phase_remainder[0]=walkWanted097[0]=walkLoops098[0]=0;walkSeen097[0]=NO_FRAME;cn_actor_last_x[0]=e->wx-camera;attackAt[0]=60000;actorShown[0]=NO_FRAME;drawActor(0);native_draw();}
 RETRO_API void cn_test_initials(unsigned mask,unsigned next){stats108.ready[slot]&=~mask;memset(stats108.initials+slot*6,32,6);initialsOpen108(mask,0,next);tick=120;}
 RETRO_API void cn_test_begin(void){beginStage();}
 RETRO_API void cn_test_unlock(void){save.clear[slot]=127;writeSave();}
@@ -91,3 +91,12 @@ RETRO_API void cn_test_v02_step(void){moveEnemy(0);drawActor(0);native_draw();}
 RETRO_API const char *cn_test_v02_texture(unsigned i){return i<4?cn_bodies[i].texture:cn_boss_body.texture;}
 
 RETRO_API int cn_test_v02_ring(unsigned i,unsigned f){if(i>=6)return -1;return f==0?cn_x(bolts[i].x+16):f==1?cn_y(bolts[i].y+16):cn_projectile_radius(i);}
+
+RETRO_API const char *cn_test_version(void){return CN_VERSION;}
+RETRO_API int cn_test_v03(unsigned f,unsigned i){i%=4;switch(f){case 0:return cn_walk_phase[i];case 1:return cn_enemy_stride(i);case 2:return cn_boss_walk_tick;case 3:return cn_boss_stride;case 4:return cn_boss_center();case 5:return cn_ufo_visible_x;case 6:return cn_ufo_visible_frame;case 7:return cn_damage_kind[i%2];case 8:return cn_damage_frame[i%2];case 9:return bossHealthOriginalPlus(stage==6&&vesperForm);case 10:return nativeEnemyCapPlus();case 11:return pressurePercentPlus();case 12:return stageWait108(100);default:return 0;}}
+RETRO_API void cn_test_half_v03(void){bossHP=bossMaxHP/2;cn_boss_badge_step();native_draw();}
+RETRO_API u32 cn_test_texture_pixel(unsigned kind,unsigned extra,unsigned frame,unsigned x,unsigned y){char id[40];snprintf(id,sizeof(id),"enemy-%02u%s",kind,extra?"-extra":"");NativeTexture *t=cn_image(id);int cw=t->w/4,ch=t->h/4;return t->pixels[(frame/4*ch+y%ch)*t->w+frame%4*cw+x%cw];}
+RETRO_API unsigned cn_test_boss_bonus(unsigned tier){targetTier104=tier%3;cn_desperation_active=0;actingPlayer=0;targetSuccess103();return recoilBonus103;}
+RETRO_API void cn_test_ufo_latch_clear(void){cn_ufo_visible_frame=0;cn_ufo_visible_x=-100;}
+RETRO_API const char *cn_test_credit_name(void){return CN_CREATOR_CREDIT;}
+RETRO_API const void *cn_test_pixels(void){return native_video;}

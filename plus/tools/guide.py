@@ -2,7 +2,7 @@
 from pathlib import Path
 from io import BytesIO
 import re,json
-from PIL import Image
+from PIL import Image,ImageOps
 from reportlab.pdfgen.canvas import Canvas
 from reportlab.lib.utils import ImageReader
 from reportlab.pdfbase import pdfmetrics
@@ -11,17 +11,21 @@ pdfmetrics.registerFont(TTFont("GuideSans","/usr/share/fonts/truetype/dejavu/Dej
 ROOT=Path(__file__).resolve().parents[1]
 rosters=[[0,3,4,5,6,7],[1,3,4,5,6,7],[2,3,5,6,7],[5,7,10,12,14],[8,9,10,11,13,14],[1,3,14,16],[8,9,10,11,13,16]]
 bosses=['Blackwood Brute','Mothman','River Monster','Sandstrider','Containment Warden','Strange Saucer','Dr Vesper','Vesperoth']
-out=ROOT/'docs/PLUS-GUIDE.pdf';c=Canvas(str(out),pagesize=(842,595));c.setTitle('Cryptid Nightfall Plus v0.2 - Complete field and animation guide');c.setAuthor('RC Long / Codex / GPT');page=0
+out=ROOT/'docs/PLUS-GUIDE.pdf';c=Canvas(str(out),pagesize=(842,595));c.setTitle('Cryptid Nightfall Plus v0.3 - Complete field and animation guide');c.setAuthor('RC Long / Codex / GPT');page=0
 
 def text(s,x,y,size=12):
  c.setFillColorRGB(.88,.91,.90);c.setFont('GuideSans',size);c.drawString(x,y,s)
 def new(title):
  global page
  if page:c.showPage()
- page+=1;c.setFillColorRGB(.025,.045,.065);c.rect(0,0,842,595,fill=1,stroke=0);text(title,34,555,22);text('Cryptid Nightfall Plus v0.2  |  '+str(page),34,20,9)
+ page+=1;c.setFillColorRGB(.025,.045,.065);c.rect(0,0,842,595,fill=1,stroke=0);text(title,34,555,22);text('Cryptid Nightfall Plus v0.3  |  '+str(page),34,20,9)
 def art(name,x,y,w,h):
  p=ROOT/'assets/art'/(name+'.jpg');im=Image.open(p).convert('RGBA');alpha=p.with_name(name+'.alpha.png')
  if alpha.exists():im.putalpha(Image.open(alpha).convert('L'))
+ if name in ('enemy-04','enemy-04-extra'):
+  cw,ch=im.width//4,im.height//4
+  for f in range(4,8):
+   box=(f%4*cw,f//4*ch,(f%4+1)*cw,(f//4+1)*ch);im.paste(ImageOps.mirror(im.crop(box)),box)
  bg=Image.new('RGBA',im.size,(18,28,37,255));bg.alpha_composite(im);bg=bg.convert('RGB');bg.thumbnail((1000,700));b=BytesIO();bg.save(b,format='JPEG',quality=76);b.seek(0);c.drawImage(ImageReader(b),x,y,w,h,preserveAspectRatio=True,anchor='c')
 new('Field guide and verification notes')
 for i,s in enumerate(['Native 1920 x 1080 libretro campaign; 60 Hz target; 48 kHz stereo.',
@@ -33,10 +37,14 @@ for i,s in enumerate(['Native 1920 x 1080 libretro campaign; 60 Hz target; 48 kH
  'Chapter artwork is prewarmed; Windows timing still needs target-machine testing.',
  'The animation sheets below are the actual shipped art, read left to right by row.',
  'Painted keys are combined with native motion; keys do not imply playback FPS.']):text(s,34,505-i*27)
-new('v0.2 feedback, menus and continues')
+new('v0.3 feedback, menus and continues')
 for i,s in enumerate(['RC Long - concept / direction / game design. Codex/ GPT - development.', 'SFX: freesound.org. Individual authors and licenses: SOUND-CREDITS.txt.', 'Every ending leads automatically to credits.', 'Retry Chapter after Game Over restores the normal full allowance (Agent: 3 solo / 6 co-op).', 'Retry Checkpoint remains 2 solo / 4 co-op. Chapter-menu visits preserve saved credits.', 'Damage and Lost A Credit panels appear on the affected side; centered in solo.', 'Barrels can be shot once to damage nearby enemies; players take no barrel damage.', 'Crates and world badges are 70 percent of their previous size.', 'Stage 2 field supplies are placed before the reserved final boss viewport.', 'Saucer attacks use three staggered shootable rings. Ordinary projectiles are larger.', 'Dark music plays in menus and chapter clears; celebratory music accompanies endings.']):text(s,34,510-i*37,11)
-new('v0.2 movement, scenes and boss badges')
+new('v0.3 movement, scenes and boss badges')
 for i,s in enumerate(['All chapter story paintings follow the original SNES scene composition and setting.', 'Chapter 6 post-boss conversation shows the crashed UFO beside the hidden entrance.', 'Walking / flight faces actual travel; enemies enter fully from beyond the screen edges.', 'Water emergence completes at source age 60; lunges begin at the actual rendered anchor.', 'Boss target markers are anchored to the current rendered body; stray gold marker removed.', 'Boss projectiles occur more often; UFO / small saucers retain three staggered pale rings.', 'The third badge crate appears at half boss HP; shoot it, then clear three perimeter targets.', 'Chapter 7 places that crate during Vesperoth. Badge and boss target challenges stay separate.', 'Original SNES weapon sounds restored. MG still emits five shots and five sound events.', 'New case names start at a random suggestion; there is no x/50 counter.']):text(s,34,505-i*39,11)
+new('v0.3 motion, endurance and readable boss attacks')
+for i,s in enumerate(['Enemy 04 walk cells 4-7 are normalized before rendering and alpha-hit calculation.', 'Ground movement and walking phases follow travelled distance; feet retain their baseline.', 'Boss walking advances smoothly; casts, recovery and target challenges remain planted.', 'Recovery uses dedicated poses without two-frame neutral flashes; casts have readable holds.', 'Target breathing subtly deforms the upper torso while feet and aiming geometry stay fixed.', 'The UFO charges its emitter, then sweeps a bright core across the screen. Damage follows', 'the previously rendered beam crossing each player lane. Triple rings remain a distinct attack.', 'Boss Badge 3 stays visible. Opening it during a boss challenge queues its countdown.', 'Boss HP rises by chapter; target-success bonuses use the pre-endurance base HP.', 'Title, core and package share version 0.3. Creator credit: RC Long.']):text(s,34,505-i*39,11)
+new('Chapter pressure across Rookie / Agent / Veteran')
+for i,s in enumerate(['Chapter 1: easy opening, lighter enemy groups and generous attack spacing.', 'Chapter 2: easy, with a small increase in encounter pressure.', 'Chapter 3: easy, with gradual overlap and readable water entrances.', 'Chapter 4: medium, with three-enemy encounter capacity.', 'Chapter 5: increased quota and attack frequency.', 'Chapter 6: more sustained two-sided flying pressure within the highway actor budget.', 'Chapter 7: highest quota and attack pressure, preserving the original allowed roster.', 'Boss HP relative to v0.2: 125 / 130 / 135 / 145 / 155 / 165 / 175 percent by chapter.', 'These chapter multipliers apply on top of each mode and solo/co-op base values.', 'All per-hit scores, shared-health amounts, saved credits and existing weapon rules remain.']):text(s,34,505-i*39,11)
 new('Approved controller menus')
 for i,(f,caption) in enumerate([('15-main-menu-trigger.png','Main menu: New Case / Load Case / Audio / Leaderboard.'),('17-saved-case-bottom.png','Saved case: full chapter name, Players / Chapters / Delete.')]):
  im=Image.open(ROOT/'qa/approval-v01a'/f).convert('RGB');im.thumbnail((1000,563));b=BytesIO();im.save(b,format='JPEG',quality=76);b.seek(0);c.drawImage(ImageReader(b),34,320-i*240,400,225)
@@ -47,7 +55,7 @@ im=Image.open(ROOT/'qa/approval-v01a/23-post-boss-trigger-only.png').convert('RG
 text('Pull Trigger to Continue: there are no menu buttons on this screen.',34,104,12)
 text('Credits used: individual lives spent in this chapter. Continues used: shared Game Over retries.',34,78,11)
 text('Totals survive case reloads; historical usage from older builds cannot be reconstructed.',34,52,11)
-new('v0.2 damage and credit-loss feedback')
+new('v0.3 damage and credit-loss feedback')
 for i,(f,caption) in enumerate([('01-damaged.png','OG-inspired comic impact burst; individual agent side.'),('02-lost-credit.png','One credit notice; no duplicated legacy text.')]):
  im=Image.open(ROOT/'qa/approval-v01b'/f).convert('RGB');im.thumbnail((1000,563));b=BytesIO();im.save(b,format='JPEG',quality=76);b.seek(0);c.drawImage(ImageReader(b),34,320-i*240,400,225)
  text(caption,450,410-i*240,10)

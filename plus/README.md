@@ -1,4 +1,4 @@
-# Cryptid Nightfall Plus v0.2 — campaign test candidate
+# Cryptid Nightfall Plus v0.3 — campaign test candidate
 
 The complete seven-chapter game uses the preserved SNES v1.0.3 mechanics with native HD rendering and audio. Read [the progress report](docs/PROGRESS.md) and [verification report](docs/VERIFICATION.md) for measured checks and target-hardware limitations.
 
@@ -43,4 +43,4 @@ Rebuilding artwork requires Pillow, NumPy and SciPy: `make assets`. Rebuilding m
 
 See [third-party notices](docs/THIRD-PARTY.md), [FluidR3 license](docs/FluidR3-GM-LICENSE.txt), and [font license](docs/DejaVu-LICENSE.txt).
 
-The v0.2 changes are listed in [CHANGELOG-v0.2.md](docs/CHANGELOG-v0.2.md), with the revised [Chapter 7 sprite guide](docs/CHAPTER7-ENEMY-SPRITE-GUIDE-v0.2.pdf) and [original scene map](docs/SCENE-MAP-v0.2.json).
+The v0.3 changes are listed in [CHANGELOG-v0.3.md](docs/CHANGELOG-v0.3.md), with the revised [Chapter 7 sprite guide](docs/CHAPTER7-ENEMY-SPRITE-GUIDE-v0.3.pdf) and [original scene map](docs/SCENE-MAP-v0.2.json).

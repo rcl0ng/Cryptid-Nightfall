@@ -1,6 +1,6 @@
 /* Native content marker supplies the asset directory; save RAM is owned by
  * the frontend through the standard libretro memory interface. */
-#define CN_VERSION "0.2"
+/* Version is shared through version.h. */
 #define CN_HYBRID RETRO_DEVICE_SUBCLASS(RETRO_DEVICE_JOYPAD,20)
 #define CN_RELATIVE RETRO_DEVICE_SUBCLASS(RETRO_DEVICE_JOYPAD,21)
 static unsigned native_devices[2]={CN_HYBRID,CN_HYBRID};

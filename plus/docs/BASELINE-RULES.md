@@ -1,3 +1,21 @@
+# Plus v0.3 overrides (current)
+
+The chapter roster/weapon table and save-credit rules below are retained. These overrides supersede older movement/pace notes:
+
+| Chapter | Encounter quota vs base | Spawn/attack wait vs base | Boss HP vs v0.2 |
+|---|---:|---:|---:|
+| 1 | 85% | 120% | 125% |
+| 2 | 90% | 112% | 130% |
+| 3 | 100% | 105% | 135% |
+| 4 | 115% | 95% | 145% |
+| 5 | 135% | 82% | 155% |
+| 6 | 150% | 72% | 165% |
+| 7 | 165% | 62% | 175% |
+
+These factors apply across Rookie, Agent and Veteran. Early fields allow two active enemy slots; later fields allow three; highway keeps two with more sustained waves. Attack overlap ramps by chapter and mode. Player joining applies the same chapter quota factor as starting in co-op. Target rewards use pre-endurance boss HP.
+
+Ground strides follow distance and body scale. Boss casts/recovery/targets stay planted. Wolf 04 cells 4-7 are corrected at runtime before bounds/hit calculation. Boss target breathing keeps feet and aiming geometry fixed. The UFO's visible sweep crossing gates its damage; rings remain distinct. Boss Badge 3 is always visible while offered and can queue its countdown during a boss challenge.
+
 # Plus v0.2 overrides (current)
 
 These rules supersede the historical SNES notes below; original enemy and weapon allowances remain unchanged.

@@ -1,10 +1,10 @@
-"""Validate the v0.1b RetroBat distribution and load its actual assets on Linux."""
+"""Validate the versioned RetroBat distribution and load its actual assets on Linux."""
 from pathlib import Path
 import os,sys,json,hashlib,zipfile,subprocess,re,xml.etree.ElementTree as ET
 root=Path(__file__).resolve().parents[1]
 sys.path.insert(0,str(root/'qa'))
 from harness import Host
-version=re.search(r'#define CN_VERSION "([^"]+)"',(root/'src/core.inc').read_text())[1]
+version=re.search(r'#define CN_VERSION "([^"]+)"',(root/'src/version.h').read_text())[1]
 name=f'Cryptid_Nightfall_Plus_v{version}_RetroBat_Windows_x64'
 folder=root/'dist'/name
 archive=root/'dist'/(name+'.zip')
@@ -33,7 +33,7 @@ config=(rb/'emulators/retroarch/config/Cryptid Nightfall Plus/Cryptid Nightfall 
 check('Both ports use hybrid device 5377',all(f'input_libretro_device_p{p} = "5377"' in config for p in [1,2]))
 launcher=(rb/'Launch-Cryptid-Nightfall-Plus.cmd').read_bytes()
 check('Windows launcher uses CRLF and references included DLL',b'cryptid_nightfall_plus_libretro.dll' in launcher and b'\r\n' in launcher and b'\n' not in launcher.replace(b'\r\n',b''))
-for f in ['PLUS-GUIDE.pdf','VERIFICATION.md','PROGRESS.md','BASELINE-RULES.md','SOUND-CREDITS.txt','CASE-NAME-SUGGESTIONS.txt','CHAPTER7-ENEMY-SPRITE-GUIDE-v0.2.pdf','SCENE-MAP-v0.2.json','CHANGELOG-v0.2.md']:
+for f in ['PLUS-GUIDE.pdf','VERIFICATION.md','PROGRESS.md','BASELINE-RULES.md','SOUND-CREDITS.txt','CASE-NAME-SUGGESTIONS.txt','CHAPTER7-ENEMY-SPRITE-GUIDE-v0.3.pdf','SCENE-MAP-v0.2.json','CHANGELOG-v0.3.md']:
  check('Documentation '+f,(folder/'Documentation'/f).is_file())
 check('SHA256 sidecar matches final archive',archive.with_suffix('.zip.sha256').read_text().split()[0]==sha(archive))
 # package.py has already checked the complete ZIP CRC; inspect manifest paths too.
