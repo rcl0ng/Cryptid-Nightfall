@@ -1,0 +1,2015 @@
+{
+  "original_commit": "99f846242884388dea286837ef9746aab77b1909",
+  "note": "ROM/ZIP/PDF/image blobs are reused unchanged. navigation_updated marks Markdown/checksum content edits.",
+  "files": [
+    {
+      "original": ".gitattributes",
+      "current": ".gitattributes",
+      "original_blob": "d72fd520b1c12f276273f6d5b6cbc0c7f3bbf884",
+      "bytes": 13,
+      "navigation_updated": false
+    },
+    {
+      "original": "ART-REVIEW-v1.0-Revision-B-manifest.json",
+      "current": "archive/v1.0/ART-REVIEW-v1.0-Revision-B-manifest.json",
+      "original_blob": "040b9b64c804ba530c5b4de149cda40f577d5853",
+      "bytes": 62847,
+      "navigation_updated": false
+    },
+    {
+      "original": "ART-REVIEW-v1.0-Revision-B-validation.json",
+      "current": "archive/v1.0/ART-REVIEW-v1.0-Revision-B-validation.json",
+      "original_blob": "5a782905a7fa316a964f6c83087dd4c04193ca05",
+      "bytes": 485,
+      "navigation_updated": false
+    },
+    {
+      "original": "ART-REVIEW-v1.0-Revision-B.md",
+      "current": "archive/v1.0/ART-REVIEW-v1.0-Revision-B.md",
+      "original_blob": "387f6328cffa1ecc659bce9f04f9e5a070cc65f2",
+      "bytes": 3264,
+      "navigation_updated": false
+    },
+    {
+      "original": "ART-REVIEW-v1.0-manifest.json",
+      "current": "archive/v1.0/ART-REVIEW-v1.0-manifest.json",
+      "original_blob": "ebd160a7ca3ccace2a2fdd573c060cb0edec1fe9",
+      "bytes": 8935,
+      "navigation_updated": false
+    },
+    {
+      "original": "ART-REVIEW-v1.0-validation.json",
+      "current": "archive/v1.0/ART-REVIEW-v1.0-validation.json",
+      "original_blob": "0e36a7939c784ac4eee4452deb2c01158fc1f07c",
+      "bytes": 276,
+      "navigation_updated": false
+    },
+    {
+      "original": "ART-REVIEW-v1.0.md",
+      "current": "archive/v1.0/ART-REVIEW-v1.0.md",
+      "original_blob": "974912eed5efaa7b558ec8cbba6cdd879ae0ee79",
+      "bytes": 3357,
+      "navigation_updated": false
+    },
+    {
+      "original": "BALANCE-v0.9.88.txt",
+      "current": "archive/v0.9.88/BALANCE-v0.9.88.txt",
+      "original_blob": "11de82add3490845290f198cb211d4e5f65b4b72",
+      "bytes": 690,
+      "navigation_updated": false
+    },
+    {
+      "original": "BALANCE-v0.9.89.txt",
+      "current": "archive/v0.9.89/BALANCE-v0.9.89.txt",
+      "original_blob": "ff6042d54d86f20b1c1cbfca14fab5afa9ede5b2",
+      "bytes": 522,
+      "navigation_updated": false
+    },
+    {
+      "original": "BALANCE-v0.9.9.txt",
+      "current": "archive/v0.9.9/BALANCE-v0.9.9.txt",
+      "original_blob": "1d2e45650483bada11a027c3a78cdfe853074ecc",
+      "bytes": 676,
+      "navigation_updated": false
+    },
+    {
+      "original": "BOSS-SWEEP-ART-v1.0.0c.json",
+      "current": "archive/v1.0.0c/BOSS-SWEEP-ART-v1.0.0c.json",
+      "original_blob": "feb39aa82ead3b3bc31f32ffa0187310f7dd6d47",
+      "bytes": 58672,
+      "navigation_updated": false
+    },
+    {
+      "original": "CHANGES-v0.9.88.txt",
+      "current": "archive/v0.9.88/CHANGES-v0.9.88.txt",
+      "original_blob": "2bef64d4416a3ae1fdf4d10b4ed0b3f179ea208f",
+      "bytes": 1744,
+      "navigation_updated": false
+    },
+    {
+      "original": "CHANGES-v0.9.89.txt",
+      "current": "archive/v0.9.89/CHANGES-v0.9.89.txt",
+      "original_blob": "84b7d8b5c170438fc3be53ddc9ae03fefb8cfd62",
+      "bytes": 1424,
+      "navigation_updated": false
+    },
+    {
+      "original": "CHANGES-v0.9.9.txt",
+      "current": "archive/v0.9.9/CHANGES-v0.9.9.txt",
+      "original_blob": "6cb8726260d7b32697a0371465741ca67118431e",
+      "bytes": 977,
+      "navigation_updated": false
+    },
+    {
+      "original": "CHANGES-v1.0.0a.txt",
+      "current": "archive/v1.0.0a/CHANGES-v1.0.0a.txt",
+      "original_blob": "a72a0352113a18b50d7f3c5f282105178c04e93e",
+      "bytes": 2200,
+      "navigation_updated": false
+    },
+    {
+      "original": "CHANGES-v1.0.0b.txt",
+      "current": "archive/v1.0.0b/CHANGES-v1.0.0b.txt",
+      "original_blob": "cb4a1d5f87e27e23f060a610437a8c26e70b907a",
+      "bytes": 1937,
+      "navigation_updated": false
+    },
+    {
+      "original": "CHANGES-v1.0.0c.txt",
+      "current": "archive/v1.0.0c/CHANGES-v1.0.0c.txt",
+      "original_blob": "b976ac15db3fa073109762dd81f6fb9490bc858f",
+      "bytes": 1787,
+      "navigation_updated": false
+    },
+    {
+      "original": "CHANGES-v1.0.0d.txt",
+      "current": "archive/v1.0.0d/CHANGES-v1.0.0d.txt",
+      "original_blob": "1ad3dc2315a125156a6f60e35fb0032de83380c4",
+      "bytes": 2314,
+      "navigation_updated": false
+    },
+    {
+      "original": "CHANGES-v1.0.0e.txt",
+      "current": "archive/v1.0.0e/CHANGES-v1.0.0e.txt",
+      "original_blob": "1d03605fa19b3b68c519696e5f135f69048f8e80",
+      "bytes": 3322,
+      "navigation_updated": false
+    },
+    {
+      "original": "CHANGES-v1.0.1a.txt",
+      "current": "archive/v1.0.1a/CHANGES-v1.0.1a.txt",
+      "original_blob": "c362807fc1af06725ca53d72784d60ad2268ca50",
+      "bytes": 2180,
+      "navigation_updated": false
+    },
+    {
+      "original": "CHANGES-v1.0.1b.txt",
+      "current": "archive/v1.0.1b/CHANGES-v1.0.1b.txt",
+      "original_blob": "6f0170110fe410eda007cd58347efd8bedc68eca",
+      "bytes": 1931,
+      "navigation_updated": false
+    },
+    {
+      "original": "CHANGES-v1.0.2.txt",
+      "current": "archive/v1.0.2/CHANGES-v1.0.2.txt",
+      "original_blob": "dbff449560af14422b7b06971f005861731ee403",
+      "bytes": 2872,
+      "navigation_updated": false
+    },
+    {
+      "original": "CHANGES-v1.0.3.txt",
+      "current": "docs/CHANGES-v1.0.3.txt",
+      "original_blob": "8aac38c8bd6e0320b348b04244ad651e24282379",
+      "bytes": 3267,
+      "navigation_updated": false
+    },
+    {
+      "original": "CHAPTER-RULES-v0.9.88.md",
+      "current": "archive/v0.9.88/CHAPTER-RULES-v0.9.88.md",
+      "original_blob": "de398b670744ed6a78e0d0c635b729d83148cdd2",
+      "bytes": 2733,
+      "navigation_updated": true
+    },
+    {
+      "original": "CHAPTER-RULES-v0.9.89.md",
+      "current": "archive/v0.9.89/CHAPTER-RULES-v0.9.89.md",
+      "original_blob": "f3b5a5ff0eb3b1bb58f7c94b7b43d5c226df914f",
+      "bytes": 3009,
+      "navigation_updated": true
+    },
+    {
+      "original": "CHAPTER-RULES-v0.9.9.md",
+      "current": "archive/v0.9.9/CHAPTER-RULES-v0.9.9.md",
+      "original_blob": "d4837f59f05cb8242d809be6bce22f1ac5fb9cb2",
+      "bytes": 3007,
+      "navigation_updated": true
+    },
+    {
+      "original": "CHAPTER-RULES-v1.0.0a.md",
+      "current": "archive/v1.0.0a/CHAPTER-RULES-v1.0.0a.md",
+      "original_blob": "c07abc26da3667a1e6602bafcaf70b50ffcffdf5",
+      "bytes": 3009,
+      "navigation_updated": true
+    },
+    {
+      "original": "CHAPTER-RULES-v1.0.0b.md",
+      "current": "archive/v1.0.0b/CHAPTER-RULES-v1.0.0b.md",
+      "original_blob": "b9d2cc4d581c086cd3a1545cdd40c1fbd8f99c88",
+      "bytes": 3009,
+      "navigation_updated": true
+    },
+    {
+      "original": "CHAPTER-RULES-v1.0.0c.md",
+      "current": "archive/v1.0.0c/CHAPTER-RULES-v1.0.0c.md",
+      "original_blob": "65d6180ab8857f23575a75b83bdbc66a5f78e0f9",
+      "bytes": 3009,
+      "navigation_updated": true
+    },
+    {
+      "original": "CHAPTER-RULES-v1.0.0d.md",
+      "current": "archive/v1.0.0d/CHAPTER-RULES-v1.0.0d.md",
+      "original_blob": "06a7ed3d4300cde45281c63f6271d4cc2cb95ade",
+      "bytes": 3223,
+      "navigation_updated": true
+    },
+    {
+      "original": "CHAPTER-RULES-v1.0.0e.md",
+      "current": "archive/v1.0.0e/CHAPTER-RULES-v1.0.0e.md",
+      "original_blob": "8c58de9a85f143326f8dae4cf23e8fd02d2b6b49",
+      "bytes": 4301,
+      "navigation_updated": true
+    },
+    {
+      "original": "CHAPTER-RULES-v1.0.1a.md",
+      "current": "archive/v1.0.1a/CHAPTER-RULES-v1.0.1a.md",
+      "original_blob": "aca78e1cd6b30dbf12e0d7aacde2ed29a4b237c7",
+      "bytes": 4301,
+      "navigation_updated": true
+    },
+    {
+      "original": "CHAPTER-RULES-v1.0.1b.md",
+      "current": "archive/v1.0.1b/CHAPTER-RULES-v1.0.1b.md",
+      "original_blob": "cef39119604a3b81051698555c8a03aba6df1858",
+      "bytes": 5597,
+      "navigation_updated": true
+    },
+    {
+      "original": "CHAPTER-RULES-v1.0.2.md",
+      "current": "archive/v1.0.2/CHAPTER-RULES-v1.0.2.md",
+      "original_blob": "bea71345ed2314b1c21982a24e26958325f0cdb7",
+      "bytes": 7083,
+      "navigation_updated": true
+    },
+    {
+      "original": "CHAPTER-RULES-v1.0.3.md",
+      "current": "docs/CHAPTER-RULES-v1.0.3.md",
+      "original_blob": "eb270ed9f4326b330df03ca24335aae4a38aa307",
+      "bytes": 10327,
+      "navigation_updated": true
+    },
+    {
+      "original": "Cryptid-Nightfall-v1.0-Enemy-and-Boss-Art-Approval-Revision-B.pdf",
+      "current": "archive/v1.0/Cryptid-Nightfall-v1.0-Enemy-and-Boss-Art-Approval-Revision-B.pdf",
+      "original_blob": "5caf1c4754f74044bf72449999b4cfc9f1bb492e",
+      "bytes": 102183773,
+      "navigation_updated": false
+    },
+    {
+      "original": "Cryptid-Nightfall-v1.0-Enemy-and-Boss-Art-Approval.pdf",
+      "current": "archive/v1.0/Cryptid-Nightfall-v1.0-Enemy-and-Boss-Art-Approval.pdf",
+      "original_blob": "06d3d6f0c41171fc25e97abd68753124c73e6d31",
+      "bytes": 60446207,
+      "navigation_updated": false
+    },
+    {
+      "original": "Cryptid-Nightfall-v1.0.0c-Boss-Sweep-Art-Sources.zip",
+      "current": "archive/v1.0.0c/Cryptid-Nightfall-v1.0.0c-Boss-Sweep-Art-Sources.zip",
+      "original_blob": "5e2c635b2e854391c3b4934de3445c9f992e97f6",
+      "bytes": 34827385,
+      "navigation_updated": false
+    },
+    {
+      "original": "Cryptid-Nightfall-v1.0.0c-Boss-Sweeps-24-Frame-Approval.pdf",
+      "current": "archive/v1.0.0c/Cryptid-Nightfall-v1.0.0c-Boss-Sweeps-24-Frame-Approval.pdf",
+      "original_blob": "ed6156c4a1703833a1cdd63c139acc8327b03806",
+      "bytes": 35096564,
+      "navigation_updated": false
+    },
+    {
+      "original": "Cryptid_Nightfall_v0.9.0.zip",
+      "current": "archive/v0.9.0/Cryptid_Nightfall_v0.9.0.zip",
+      "original_blob": "a51df7a1652da9f7abb0f27f44b2670ac4fb3640",
+      "bytes": 11421258,
+      "navigation_updated": false
+    },
+    {
+      "original": "Cryptid_Nightfall_v0.9.1.zip",
+      "current": "archive/v0.9.1/Cryptid_Nightfall_v0.9.1.zip",
+      "original_blob": "74dfb74bce5557480e181b64356fcc0ab3755d2f",
+      "bytes": 16395482,
+      "navigation_updated": false
+    },
+    {
+      "original": "Cryptid_Nightfall_v0.9.2.zip",
+      "current": "archive/v0.9.2/Cryptid_Nightfall_v0.9.2.zip",
+      "original_blob": "bcc5f09f4b4a34271a6b7cf90087ba197c207ddc",
+      "bytes": 19330461,
+      "navigation_updated": false
+    },
+    {
+      "original": "Cryptid_Nightfall_v0.9.5.zip",
+      "current": "archive/v0.9.5/Cryptid_Nightfall_v0.9.5.zip",
+      "original_blob": "80cd75915787fe647bb9a0fbf0b54ea022ab80c0",
+      "bytes": 22900704,
+      "navigation_updated": false
+    },
+    {
+      "original": "Cryptid_Nightfall_v0.9.6.zip",
+      "current": "archive/v0.9.6/Cryptid_Nightfall_v0.9.6.zip",
+      "original_blob": "1466d9a5d2b13298d88aee86113b3149ab21f869",
+      "bytes": 25480584,
+      "navigation_updated": false
+    },
+    {
+      "original": "Cryptid_Nightfall_v0.9.62.zip",
+      "current": "archive/v0.9.62/Cryptid_Nightfall_v0.9.62.zip",
+      "original_blob": "cbc0cbbf685c5b412055c91b7e9f2001c7457bf1",
+      "bytes": 24916999,
+      "navigation_updated": false
+    },
+    {
+      "original": "Cryptid_Nightfall_v0.9.63.zip",
+      "current": "archive/v0.9.63/Cryptid_Nightfall_v0.9.63.zip",
+      "original_blob": "16e16d48aa85930ab60515021c961cb9f5ed9a52",
+      "bytes": 26530599,
+      "navigation_updated": false
+    },
+    {
+      "original": "Cryptid_Nightfall_v0.9.7.sfc",
+      "current": "archive/v0.9.7/Cryptid_Nightfall_v0.9.7.sfc",
+      "original_blob": "cb2ebb7a3b6516d56eeb3545fdf8384261eec377",
+      "bytes": 4194304,
+      "navigation_updated": false
+    },
+    {
+      "original": "Cryptid_Nightfall_v0.9.7.sfc.sha256",
+      "current": "archive/v0.9.7/Cryptid_Nightfall_v0.9.7.sfc.sha256",
+      "original_blob": "5fecb2995e28e49bdbc925ae2175afc930db34c0",
+      "bytes": 95,
+      "navigation_updated": false
+    },
+    {
+      "original": "Cryptid_Nightfall_v0.9.7.zip",
+      "current": "archive/v0.9.7/Cryptid_Nightfall_v0.9.7.zip",
+      "original_blob": "d492e21921c4034beb86332be219151a3e82a1ae",
+      "bytes": 26231305,
+      "navigation_updated": false
+    },
+    {
+      "original": "Cryptid_Nightfall_v0.9.8.sfc",
+      "current": "archive/v0.9.8/Cryptid_Nightfall_v0.9.8.sfc",
+      "original_blob": "493c500bd0db7d6dab644d4f3a8948d5db94aebd",
+      "bytes": 4194304,
+      "navigation_updated": false
+    },
+    {
+      "original": "Cryptid_Nightfall_v0.9.8.zip",
+      "current": "archive/v0.9.8/Cryptid_Nightfall_v0.9.8.zip",
+      "original_blob": "dd3f5602970dd30a3aeea8f1d5d63916e4e0de2b",
+      "bytes": 29949495,
+      "navigation_updated": false
+    },
+    {
+      "original": "Cryptid_Nightfall_v0.9.82.sfc",
+      "current": "archive/v0.9.82/Cryptid_Nightfall_v0.9.82.sfc",
+      "original_blob": "f8da9093d73f1daf476547046d7a45c0498e08d6",
+      "bytes": 4194304,
+      "navigation_updated": false
+    },
+    {
+      "original": "Cryptid_Nightfall_v0.9.82.sfc.sha256",
+      "current": "archive/v0.9.82/Cryptid_Nightfall_v0.9.82.sfc.sha256",
+      "original_blob": "24d393060f9986b9415cfd4fb5ce261314fcfce7",
+      "bytes": 96,
+      "navigation_updated": false
+    },
+    {
+      "original": "Cryptid_Nightfall_v0.9.82.zip",
+      "current": "archive/v0.9.82/Cryptid_Nightfall_v0.9.82.zip",
+      "original_blob": "c4e303d55c03f38797e7a2b0d5abe0e0f6c5ba5c",
+      "bytes": 34959390,
+      "navigation_updated": false
+    },
+    {
+      "original": "Cryptid_Nightfall_v0.9.85.sfc",
+      "current": "archive/v0.9.85/Cryptid_Nightfall_v0.9.85.sfc",
+      "original_blob": "fc981d4240b9b11ae4ccc3304779ad15a478700b",
+      "bytes": 4194304,
+      "navigation_updated": false
+    },
+    {
+      "original": "Cryptid_Nightfall_v0.9.85.sfc.sha256",
+      "current": "archive/v0.9.85/Cryptid_Nightfall_v0.9.85.sfc.sha256",
+      "original_blob": "4ea463835a05bd8efa99537f0cb7f3db802ae249",
+      "bytes": 96,
+      "navigation_updated": false
+    },
+    {
+      "original": "Cryptid_Nightfall_v0.9.85.zip",
+      "current": "archive/v0.9.85/Cryptid_Nightfall_v0.9.85.zip",
+      "original_blob": "42d17749436b051f2e3ca617f589ec3a15aa4bdf",
+      "bytes": 35118657,
+      "navigation_updated": false
+    },
+    {
+      "original": "Cryptid_Nightfall_v0.9.87.sfc",
+      "current": "archive/v0.9.87/Cryptid_Nightfall_v0.9.87.sfc",
+      "original_blob": "ef3d4ce91b1dd5181aad3b993421ddaf5b89192f",
+      "bytes": 4194304,
+      "navigation_updated": false
+    },
+    {
+      "original": "Cryptid_Nightfall_v0.9.87.sfc.sha256",
+      "current": "archive/v0.9.87/Cryptid_Nightfall_v0.9.87.sfc.sha256",
+      "original_blob": "caf9b1a6c41badb5f6485b517079a8f57d177ba2",
+      "bytes": 96,
+      "navigation_updated": false
+    },
+    {
+      "original": "Cryptid_Nightfall_v0.9.87.zip",
+      "current": "archive/v0.9.87/Cryptid_Nightfall_v0.9.87.zip",
+      "original_blob": "72536409abf2da9211dd7943517e321272e92505",
+      "bytes": 35839816,
+      "navigation_updated": false
+    },
+    {
+      "original": "Cryptid_Nightfall_v0.9.88.sfc",
+      "current": "archive/v0.9.88/Cryptid_Nightfall_v0.9.88.sfc",
+      "original_blob": "8abcb6bd6c4bc82c370ba0aa42d82ec7c98177e2",
+      "bytes": 4194304,
+      "navigation_updated": false
+    },
+    {
+      "original": "Cryptid_Nightfall_v0.9.88.zip",
+      "current": "archive/v0.9.88/Cryptid_Nightfall_v0.9.88.zip",
+      "original_blob": "2302aaea872054e1b0bb50ce4a80cc3d5f0ba45b",
+      "bytes": 38533303,
+      "navigation_updated": false
+    },
+    {
+      "original": "Cryptid_Nightfall_v0.9.89.sfc",
+      "current": "archive/v0.9.89/Cryptid_Nightfall_v0.9.89.sfc",
+      "original_blob": "32a5080c78751fe52511b2c27216e51f6fb6de24",
+      "bytes": 4194304,
+      "navigation_updated": false
+    },
+    {
+      "original": "Cryptid_Nightfall_v0.9.89.zip",
+      "current": "archive/v0.9.89/Cryptid_Nightfall_v0.9.89.zip",
+      "original_blob": "6170d2256e3d8e501d3ef537b1b38a14253d76fc",
+      "bytes": 38755541,
+      "navigation_updated": false
+    },
+    {
+      "original": "Cryptid_Nightfall_v0.9.9.sfc",
+      "current": "archive/v0.9.9/Cryptid_Nightfall_v0.9.9.sfc",
+      "original_blob": "af64c34c138b13ccdf013c9fa2fe91ffcf3978fe",
+      "bytes": 4194304,
+      "navigation_updated": false
+    },
+    {
+      "original": "Cryptid_Nightfall_v0.9.9.zip",
+      "current": "archive/v0.9.9/Cryptid_Nightfall_v0.9.9.zip",
+      "original_blob": "80e0469a4e121ab12b5b507f1a3e164547440383",
+      "bytes": 38713186,
+      "navigation_updated": false
+    },
+    {
+      "original": "Cryptid_Nightfall_v1.0.0a.sfc",
+      "current": "archive/v1.0.0a/Cryptid_Nightfall_v1.0.0a.sfc",
+      "original_blob": "7d286334d36f848c8e77995fac25c9db8bbe15fa",
+      "bytes": 4194304,
+      "navigation_updated": false
+    },
+    {
+      "original": "Cryptid_Nightfall_v1.0.0a.zip",
+      "current": "archive/v1.0.0a/Cryptid_Nightfall_v1.0.0a.zip",
+      "original_blob": "4dbd7bbbe06fb812c28039ba59ec00f737e19be7",
+      "bytes": 57558580,
+      "navigation_updated": false
+    },
+    {
+      "original": "Cryptid_Nightfall_v1.0.0b.sfc",
+      "current": "archive/v1.0.0b/Cryptid_Nightfall_v1.0.0b.sfc",
+      "original_blob": "ac6d410b38db6760ba05d69b562d73b804e9ab43",
+      "bytes": 4194304,
+      "navigation_updated": false
+    },
+    {
+      "original": "Cryptid_Nightfall_v1.0.0b.zip",
+      "current": "archive/v1.0.0b/Cryptid_Nightfall_v1.0.0b.zip",
+      "original_blob": "963fdf15e3565743770ccefc48964f408d0c1070",
+      "bytes": 66211148,
+      "navigation_updated": false
+    },
+    {
+      "original": "Cryptid_Nightfall_v1.0.0c.sfc",
+      "current": "archive/v1.0.0c/Cryptid_Nightfall_v1.0.0c.sfc",
+      "original_blob": "a361cb75191dcc9d8c88f5f593a38bd117c3e744",
+      "bytes": 6291456,
+      "navigation_updated": false
+    },
+    {
+      "original": "Cryptid_Nightfall_v1.0.0c.zip",
+      "current": "archive/v1.0.0c/Cryptid_Nightfall_v1.0.0c.zip",
+      "original_blob": "eb71d5b51b7a1ff8cbd254edf6bbd01bf1483fdd",
+      "bytes": 55992450,
+      "navigation_updated": false
+    },
+    {
+      "original": "Cryptid_Nightfall_v1.0.0d.sfc",
+      "current": "archive/v1.0.0d/Cryptid_Nightfall_v1.0.0d.sfc",
+      "original_blob": "42ded744a288246bebd444e0aa112b4492a349fb",
+      "bytes": 6291456,
+      "navigation_updated": false
+    },
+    {
+      "original": "Cryptid_Nightfall_v1.0.0d.zip",
+      "current": "archive/v1.0.0d/Cryptid_Nightfall_v1.0.0d.zip",
+      "original_blob": "2fc1535a7c661740d62376f3af0ec6cf55c4b8de",
+      "bytes": 66258337,
+      "navigation_updated": false
+    },
+    {
+      "original": "Cryptid_Nightfall_v1.0.0e.sfc",
+      "current": "archive/v1.0.0e/Cryptid_Nightfall_v1.0.0e.sfc",
+      "original_blob": "f91a565f9f62255e8f904d84f4cbe39bc048da19",
+      "bytes": 6291456,
+      "navigation_updated": false
+    },
+    {
+      "original": "Cryptid_Nightfall_v1.0.0e.zip",
+      "current": "archive/v1.0.0e/Cryptid_Nightfall_v1.0.0e.zip",
+      "original_blob": "d7c2463af1a97f9785d22b06502572b80287891c",
+      "bytes": 76842060,
+      "navigation_updated": false
+    },
+    {
+      "original": "Cryptid_Nightfall_v1.0.1a.sfc",
+      "current": "archive/v1.0.1a/Cryptid_Nightfall_v1.0.1a.sfc",
+      "original_blob": "b2b76609d76bf77ad14b19a7f13ff0d56b6f908a",
+      "bytes": 6291456,
+      "navigation_updated": false
+    },
+    {
+      "original": "Cryptid_Nightfall_v1.0.1a.zip",
+      "current": "archive/v1.0.1a/Cryptid_Nightfall_v1.0.1a.zip",
+      "original_blob": "b9b3ccd721d1d3de2cf6d6b3b7f3dc5039efb9c1",
+      "bytes": 77383305,
+      "navigation_updated": false
+    },
+    {
+      "original": "Cryptid_Nightfall_v1.0.1b.sfc",
+      "current": "archive/v1.0.1b/Cryptid_Nightfall_v1.0.1b.sfc",
+      "original_blob": "7928c557836e10e466042886992cc80ce89a6317",
+      "bytes": 6291456,
+      "navigation_updated": false
+    },
+    {
+      "original": "Cryptid_Nightfall_v1.0.1b.zip",
+      "current": "archive/v1.0.1b/Cryptid_Nightfall_v1.0.1b.zip",
+      "original_blob": "8d50a1648d343e2d0944cf522fd627f79e2d9dc3",
+      "bytes": 79998545,
+      "navigation_updated": false
+    },
+    {
+      "original": "Cryptid_Nightfall_v1.0.2.sfc",
+      "current": "archive/v1.0.2/Cryptid_Nightfall_v1.0.2.sfc",
+      "original_blob": "2230523f1c8f2c6c762dfd9d18d0da1b076b5233",
+      "bytes": 6291456,
+      "navigation_updated": false
+    },
+    {
+      "original": "Cryptid_Nightfall_v1.0.2.zip",
+      "current": "archive/v1.0.2/Cryptid_Nightfall_v1.0.2.zip",
+      "original_blob": "f5c7f42c4044edaa7fb7e35936d1d51395196db5",
+      "bytes": 84326525,
+      "navigation_updated": false
+    },
+    {
+      "original": "Cryptid_Nightfall_v1.0.3.sfc",
+      "current": "Cryptid_Nightfall_v1.0.3.sfc",
+      "original_blob": "18e8468b4d2864a11cf0e43fca132d3b6374bafb",
+      "bytes": 6291456,
+      "navigation_updated": false
+    },
+    {
+      "original": "Cryptid_Nightfall_v1.0.3.zip",
+      "current": "Cryptid_Nightfall_v1.0.3.zip",
+      "original_blob": "1161bbd5162fdd4eb42c3848a00318b3a2a9723b",
+      "bytes": 87222282,
+      "navigation_updated": false
+    },
+    {
+      "original": "OVERCLOCK-BENCHMARKS-v1.0.0a.md",
+      "current": "archive/v1.0.0a/OVERCLOCK-BENCHMARKS-v1.0.0a.md",
+      "original_blob": "0f42ccd8a96dd279422c51b35b38241509a03311",
+      "bytes": 1913,
+      "navigation_updated": false
+    },
+    {
+      "original": "OVERCLOCK-BENCHMARKS-v1.0.0a.pdf",
+      "current": "archive/v1.0.0a/OVERCLOCK-BENCHMARKS-v1.0.0a.pdf",
+      "original_blob": "5435bcddab95394637d23c5478a58c82b625591d",
+      "bytes": 94556,
+      "navigation_updated": false
+    },
+    {
+      "original": "OVERCLOCK-BENCHMARKS-v1.0.0b.md",
+      "current": "archive/v1.0.0b/OVERCLOCK-BENCHMARKS-v1.0.0b.md",
+      "original_blob": "5d5c3d7947924d891e3f75a7df59b6a5dabd0f8c",
+      "bytes": 1913,
+      "navigation_updated": false
+    },
+    {
+      "original": "OVERCLOCK-BENCHMARKS-v1.0.0b.pdf",
+      "current": "archive/v1.0.0b/OVERCLOCK-BENCHMARKS-v1.0.0b.pdf",
+      "original_blob": "c5d80af2f304f0c76eb7868b3c7274bf3d9facbe",
+      "bytes": 92482,
+      "navigation_updated": false
+    },
+    {
+      "original": "OVERCLOCK-BENCHMARKS-v1.0.0c.md",
+      "current": "archive/v1.0.0c/OVERCLOCK-BENCHMARKS-v1.0.0c.md",
+      "original_blob": "a329040ff41f6cc604d7b6b7a3846438cb707a2e",
+      "bytes": 1913,
+      "navigation_updated": false
+    },
+    {
+      "original": "OVERCLOCK-BENCHMARKS-v1.0.0c.pdf",
+      "current": "archive/v1.0.0c/OVERCLOCK-BENCHMARKS-v1.0.0c.pdf",
+      "original_blob": "2bc4b04232cefe2f989fc0fb78e72bc781383a18",
+      "bytes": 89214,
+      "navigation_updated": false
+    },
+    {
+      "original": "OVERCLOCK-BENCHMARKS-v1.0.0d.md",
+      "current": "archive/v1.0.0d/OVERCLOCK-BENCHMARKS-v1.0.0d.md",
+      "original_blob": "005b810aa8a10ecc9df6b98e20bc83246a0d189d",
+      "bytes": 1913,
+      "navigation_updated": false
+    },
+    {
+      "original": "OVERCLOCK-BENCHMARKS-v1.0.0d.pdf",
+      "current": "archive/v1.0.0d/OVERCLOCK-BENCHMARKS-v1.0.0d.pdf",
+      "original_blob": "ed45b69ee856dee543b7c3a0b2f535da06b215bd",
+      "bytes": 88512,
+      "navigation_updated": false
+    },
+    {
+      "original": "OVERCLOCK-BENCHMARKS-v1.0.0e.md",
+      "current": "archive/v1.0.0e/OVERCLOCK-BENCHMARKS-v1.0.0e.md",
+      "original_blob": "23278866713f5f4e4b30b1a0ba2971f9b2464b2e",
+      "bytes": 1913,
+      "navigation_updated": false
+    },
+    {
+      "original": "OVERCLOCK-BENCHMARKS-v1.0.0e.pdf",
+      "current": "archive/v1.0.0e/OVERCLOCK-BENCHMARKS-v1.0.0e.pdf",
+      "original_blob": "163d98d4832d3dd1a38a948bc0183e39abc2b03b",
+      "bytes": 87579,
+      "navigation_updated": false
+    },
+    {
+      "original": "OVERCLOCK-BENCHMARKS-v1.0.1a.md",
+      "current": "archive/v1.0.1a/OVERCLOCK-BENCHMARKS-v1.0.1a.md",
+      "original_blob": "b00dc45989a3983c6a8ebaa9a3a92bf505634e40",
+      "bytes": 1913,
+      "navigation_updated": false
+    },
+    {
+      "original": "OVERCLOCK-BENCHMARKS-v1.0.1a.pdf",
+      "current": "archive/v1.0.1a/OVERCLOCK-BENCHMARKS-v1.0.1a.pdf",
+      "original_blob": "4c337ff590d061a1aa569ff5a4a56383e9631fb0",
+      "bytes": 92351,
+      "navigation_updated": false
+    },
+    {
+      "original": "OVERCLOCK-BENCHMARKS-v1.0.1b.md",
+      "current": "archive/v1.0.1b/OVERCLOCK-BENCHMARKS-v1.0.1b.md",
+      "original_blob": "4128ea71e84f69be10007b556611baa4e1ee0f2f",
+      "bytes": 1913,
+      "navigation_updated": false
+    },
+    {
+      "original": "OVERCLOCK-BENCHMARKS-v1.0.1b.pdf",
+      "current": "archive/v1.0.1b/OVERCLOCK-BENCHMARKS-v1.0.1b.pdf",
+      "original_blob": "8908fbfa17e59c91c207ba8c435dbdf094a22180",
+      "bytes": 91180,
+      "navigation_updated": false
+    },
+    {
+      "original": "OVERCLOCK-BENCHMARKS-v1.0.2.md",
+      "current": "archive/v1.0.2/OVERCLOCK-BENCHMARKS-v1.0.2.md",
+      "original_blob": "aec71c7cd1b222b81b787f38c8f60ad0329070f3",
+      "bytes": 1908,
+      "navigation_updated": false
+    },
+    {
+      "original": "OVERCLOCK-BENCHMARKS-v1.0.2.pdf",
+      "current": "archive/v1.0.2/OVERCLOCK-BENCHMARKS-v1.0.2.pdf",
+      "original_blob": "f7cc5a1ea946c34197ceea94baed221a38dd2f50",
+      "bytes": 93171,
+      "navigation_updated": false
+    },
+    {
+      "original": "OVERCLOCK-BENCHMARKS-v1.0.3.md",
+      "current": "docs/OVERCLOCK-BENCHMARKS-v1.0.3.md",
+      "original_blob": "04542d05101868feb7b231dea8cf3a3d2a1abb88",
+      "bytes": 1908,
+      "navigation_updated": false
+    },
+    {
+      "original": "OVERCLOCK-BENCHMARKS-v1.0.3.pdf",
+      "current": "docs/OVERCLOCK-BENCHMARKS-v1.0.3.pdf",
+      "original_blob": "b54f8675e365cf2b98e0933fe43265c994f42ecf",
+      "bytes": 92162,
+      "navigation_updated": false
+    },
+    {
+      "original": "OVERCLOCK-QA-v1.0.0a.json",
+      "current": "archive/v1.0.0a/OVERCLOCK-QA-v1.0.0a.json",
+      "original_blob": "260e867f38c0314267bc3542ea111d56e3d1b3a1",
+      "bytes": 29766,
+      "navigation_updated": false
+    },
+    {
+      "original": "OVERCLOCK-QA-v1.0.0b.json",
+      "current": "archive/v1.0.0b/OVERCLOCK-QA-v1.0.0b.json",
+      "original_blob": "466b31040e8f0a4f1b86b6e048f2d99ea5d13d07",
+      "bytes": 29922,
+      "navigation_updated": false
+    },
+    {
+      "original": "OVERCLOCK-QA-v1.0.0c.json",
+      "current": "archive/v1.0.0c/OVERCLOCK-QA-v1.0.0c.json",
+      "original_blob": "5e5f02caeebd4052962d257728617f11d9ea9631",
+      "bytes": 29911,
+      "navigation_updated": false
+    },
+    {
+      "original": "OVERCLOCK-QA-v1.0.0d.json",
+      "current": "archive/v1.0.0d/OVERCLOCK-QA-v1.0.0d.json",
+      "original_blob": "287955b07d2eabd8df83118be946341831e0f109",
+      "bytes": 29847,
+      "navigation_updated": false
+    },
+    {
+      "original": "OVERCLOCK-QA-v1.0.0e.json",
+      "current": "archive/v1.0.0e/OVERCLOCK-QA-v1.0.0e.json",
+      "original_blob": "ff92536bab310e69ffd2ab74fb0c57b889a4e3a3",
+      "bytes": 30069,
+      "navigation_updated": false
+    },
+    {
+      "original": "OVERCLOCK-QA-v1.0.1a.json",
+      "current": "archive/v1.0.1a/OVERCLOCK-QA-v1.0.1a.json",
+      "original_blob": "631d98b2034edcfad1a4767112dd5fb8c472a013",
+      "bytes": 30047,
+      "navigation_updated": false
+    },
+    {
+      "original": "OVERCLOCK-QA-v1.0.1b.json",
+      "current": "archive/v1.0.1b/OVERCLOCK-QA-v1.0.1b.json",
+      "original_blob": "9b79180bf2dc9e835f4779e2bc1f9a65be53c737",
+      "bytes": 29816,
+      "navigation_updated": false
+    },
+    {
+      "original": "OVERCLOCK-QA-v1.0.2.json",
+      "current": "archive/v1.0.2/OVERCLOCK-QA-v1.0.2.json",
+      "original_blob": "fa6b618674403845b14dc443b1ebf3edefedbbf3",
+      "bytes": 29896,
+      "navigation_updated": false
+    },
+    {
+      "original": "OVERCLOCK-QA-v1.0.3.json",
+      "current": "docs/OVERCLOCK-QA-v1.0.3.json",
+      "original_blob": "99f533c4ba5901bad5d88e35c6635efc8e722738",
+      "bytes": 30060,
+      "navigation_updated": false
+    },
+    {
+      "original": "PACKAGE-v1.0.0c.json",
+      "current": "archive/v1.0.0c/PACKAGE-v1.0.0c.json",
+      "original_blob": "d94386cab02fae0c65e1bed4de8aec9433569382",
+      "bytes": 395,
+      "navigation_updated": false
+    },
+    {
+      "original": "PACKAGE-v1.0.0d.json",
+      "current": "archive/v1.0.0d/PACKAGE-v1.0.0d.json",
+      "original_blob": "30ed6b8c5d22273b6c260b4c3fac3aa49be5de44",
+      "bytes": 395,
+      "navigation_updated": false
+    },
+    {
+      "original": "PACKAGE-v1.0.0e.json",
+      "current": "archive/v1.0.0e/PACKAGE-v1.0.0e.json",
+      "original_blob": "cd667081588f268d4ee42466f5bfab4985fd69c3",
+      "bytes": 396,
+      "navigation_updated": false
+    },
+    {
+      "original": "PACKAGE-v1.0.1a.json",
+      "current": "archive/v1.0.1a/PACKAGE-v1.0.1a.json",
+      "original_blob": "51b263b532853e33bb5055170d9cd53ef4dd07f6",
+      "bytes": 396,
+      "navigation_updated": false
+    },
+    {
+      "original": "PACKAGE-v1.0.1b.json",
+      "current": "archive/v1.0.1b/PACKAGE-v1.0.1b.json",
+      "original_blob": "20e76fbc05b3295b178041e8c3a4d78f883ec07e",
+      "bytes": 396,
+      "navigation_updated": false
+    },
+    {
+      "original": "PACKAGE-v1.0.2.json",
+      "current": "archive/v1.0.2/PACKAGE-v1.0.2.json",
+      "original_blob": "0095e41ca87870d888de3e03ddf65acb69991543",
+      "bytes": 394,
+      "navigation_updated": false
+    },
+    {
+      "original": "PACKAGE-v1.0.3.json",
+      "current": "docs/PACKAGE-v1.0.3.json",
+      "original_blob": "07083dbbfee67b0ecd3813ccd1090558c5ef89ad",
+      "bytes": 394,
+      "navigation_updated": false
+    },
+    {
+      "original": "PERFORMANCE-COMPARISON-v1.0.1a.md",
+      "current": "archive/v1.0.1a/PERFORMANCE-COMPARISON-v1.0.1a.md",
+      "original_blob": "5da0938296ab4de2349c37390c4df38412efadc8",
+      "bytes": 3004,
+      "navigation_updated": false
+    },
+    {
+      "original": "PERFORMANCE-COMPARISON-v1.0.1a.pdf",
+      "current": "archive/v1.0.1a/PERFORMANCE-COMPARISON-v1.0.1a.pdf",
+      "original_blob": "a115866a2ab77ed00cd0e539ef597baac027c5a2",
+      "bytes": 5810,
+      "navigation_updated": false
+    },
+    {
+      "original": "PERFORMANCE-COMPARISON-v1.0.1b.md",
+      "current": "archive/v1.0.1b/PERFORMANCE-COMPARISON-v1.0.1b.md",
+      "original_blob": "0b35e8520c944b5a926e681839a2fce5e4ff905d",
+      "bytes": 1687,
+      "navigation_updated": false
+    },
+    {
+      "original": "PERFORMANCE-COMPARISON-v1.0.1b.pdf",
+      "current": "archive/v1.0.1b/PERFORMANCE-COMPARISON-v1.0.1b.pdf",
+      "original_blob": "f7144f3a12212bb8b239058dee3d758e3cd0d1a9",
+      "bytes": 4620,
+      "navigation_updated": false
+    },
+    {
+      "original": "PERFORMANCE-COMPARISON-v1.0.2.md",
+      "current": "archive/v1.0.2/PERFORMANCE-COMPARISON-v1.0.2.md",
+      "original_blob": "8601ac7307e6293423bf44c5779a743ab810916b",
+      "bytes": 2425,
+      "navigation_updated": false
+    },
+    {
+      "original": "PERFORMANCE-COMPARISON-v1.0.2.pdf",
+      "current": "archive/v1.0.2/PERFORMANCE-COMPARISON-v1.0.2.pdf",
+      "original_blob": "26457d83a08e4ff39ee7148c9f67be2cfb21f5d3",
+      "bytes": 6015,
+      "navigation_updated": false
+    },
+    {
+      "original": "PERFORMANCE-COMPARISON-v1.0.3.md",
+      "current": "docs/PERFORMANCE-COMPARISON-v1.0.3.md",
+      "original_blob": "44b5652d392d318cd814874be02a4954ffefe7c4",
+      "bytes": 2474,
+      "navigation_updated": false
+    },
+    {
+      "original": "PERFORMANCE-COMPARISON-v1.0.3.pdf",
+      "current": "docs/PERFORMANCE-COMPARISON-v1.0.3.pdf",
+      "original_blob": "3911bb63a0404ddfe74a34b61ba05a791d6a055d",
+      "bytes": 6055,
+      "navigation_updated": false
+    },
+    {
+      "original": "PERFORMANCE-HISTORY-v1.0.0a.md",
+      "current": "archive/v1.0.0a/PERFORMANCE-HISTORY-v1.0.0a.md",
+      "original_blob": "5bec75ad435a575738d80a80cb3ac694d4b4e6df",
+      "bytes": 1810,
+      "navigation_updated": false
+    },
+    {
+      "original": "PERFORMANCE-HISTORY-v1.0.0b.md",
+      "current": "archive/v1.0.0b/PERFORMANCE-HISTORY-v1.0.0b.md",
+      "original_blob": "8225e844ec22398cc4c9c5f3f28d8df26e6957c0",
+      "bytes": 1875,
+      "navigation_updated": false
+    },
+    {
+      "original": "PERFORMANCE-HISTORY-v1.0.0c.md",
+      "current": "archive/v1.0.0c/PERFORMANCE-HISTORY-v1.0.0c.md",
+      "original_blob": "5a115e86bf319257d897aa9946a90c890c8ab120",
+      "bytes": 1923,
+      "navigation_updated": false
+    },
+    {
+      "original": "PERFORMANCE-HISTORY-v1.0.0d.md",
+      "current": "archive/v1.0.0d/PERFORMANCE-HISTORY-v1.0.0d.md",
+      "original_blob": "bb6fbbf8c2d9286334cdbe82fd2bd404b356cba2",
+      "bytes": 1988,
+      "navigation_updated": false
+    },
+    {
+      "original": "PERFORMANCE-HISTORY-v1.0.0e.md",
+      "current": "archive/v1.0.0e/PERFORMANCE-HISTORY-v1.0.0e.md",
+      "original_blob": "5cc9e0f9080dc9afa06abc1768cd618126899244",
+      "bytes": 2053,
+      "navigation_updated": false
+    },
+    {
+      "original": "PERFORMANCE-HISTORY-v1.0.1a.md",
+      "current": "archive/v1.0.1a/PERFORMANCE-HISTORY-v1.0.1a.md",
+      "original_blob": "28f0b166b2b4116e2ff5584fbcb48031e4d28a4f",
+      "bytes": 2099,
+      "navigation_updated": false
+    },
+    {
+      "original": "PERFORMANCE-HISTORY-v1.0.1b.md",
+      "current": "archive/v1.0.1b/PERFORMANCE-HISTORY-v1.0.1b.md",
+      "original_blob": "3f3b3871827bcedd7cd57d928adb9a70bfd2461e",
+      "bytes": 2164,
+      "navigation_updated": false
+    },
+    {
+      "original": "PERFORMANCE-HISTORY-v1.0.2.md",
+      "current": "archive/v1.0.2/PERFORMANCE-HISTORY-v1.0.2.md",
+      "original_blob": "c0b992af865b06bc1e444e8dee1d8c6164826572",
+      "bytes": 2327,
+      "navigation_updated": false
+    },
+    {
+      "original": "PERFORMANCE-HISTORY-v1.0.3.md",
+      "current": "docs/PERFORMANCE-HISTORY-v1.0.3.md",
+      "original_blob": "f5862b4735c528a90635c9943222415015a443e6",
+      "bytes": 2391,
+      "navigation_updated": false
+    },
+    {
+      "original": "PERFORMANCE-TABLES-v0.9.89.pdf",
+      "current": "archive/v0.9.89/PERFORMANCE-TABLES-v0.9.89.pdf",
+      "original_blob": "3f0f9ccc7a4b9348a7c1701fab5b3be9112c0376",
+      "bytes": 150393,
+      "navigation_updated": false
+    },
+    {
+      "original": "PERFORMANCE-TABLES-v0.9.9.pdf",
+      "current": "archive/v0.9.9/PERFORMANCE-TABLES-v0.9.9.pdf",
+      "original_blob": "f269bc5592b9715cde4e0888e9d01cab4e7c0f8b",
+      "bytes": 114469,
+      "navigation_updated": false
+    },
+    {
+      "original": "PERFORMANCE-TABLES-v1.0.0a.pdf",
+      "current": "archive/v1.0.0a/PERFORMANCE-TABLES-v1.0.0a.pdf",
+      "original_blob": "fb80ab2ff8ca4f1f29db70ca70328bbf2afbff08",
+      "bytes": 113888,
+      "navigation_updated": false
+    },
+    {
+      "original": "PERFORMANCE-TABLES-v1.0.0b.pdf",
+      "current": "archive/v1.0.0b/PERFORMANCE-TABLES-v1.0.0b.pdf",
+      "original_blob": "e8b08b4b3592ab7d4622575229789b3c8ef48d0e",
+      "bytes": 117950,
+      "navigation_updated": false
+    },
+    {
+      "original": "PERFORMANCE-TABLES-v1.0.0c.pdf",
+      "current": "archive/v1.0.0c/PERFORMANCE-TABLES-v1.0.0c.pdf",
+      "original_blob": "5e39c18119e08f553bab52d12e76bc40a42dc3d4",
+      "bytes": 121066,
+      "navigation_updated": false
+    },
+    {
+      "original": "PERFORMANCE-TABLES-v1.0.0d.pdf",
+      "current": "archive/v1.0.0d/PERFORMANCE-TABLES-v1.0.0d.pdf",
+      "original_blob": "0828fe1509afc6da1968fe6606889e0b95cf9c54",
+      "bytes": 124845,
+      "navigation_updated": false
+    },
+    {
+      "original": "PERFORMANCE-TABLES-v1.0.0e.pdf",
+      "current": "archive/v1.0.0e/PERFORMANCE-TABLES-v1.0.0e.pdf",
+      "original_blob": "2dbabb027155d87733f45268cfc5bc4d1a6081be",
+      "bytes": 124748,
+      "navigation_updated": false
+    },
+    {
+      "original": "PERFORMANCE-TABLES-v1.0.1a.pdf",
+      "current": "archive/v1.0.1a/PERFORMANCE-TABLES-v1.0.1a.pdf",
+      "original_blob": "8a06f1acdc1fb0b5ac6297b50153b9d1cb8ab4db",
+      "bytes": 126125,
+      "navigation_updated": false
+    },
+    {
+      "original": "PERFORMANCE-TABLES-v1.0.1b.pdf",
+      "current": "archive/v1.0.1b/PERFORMANCE-TABLES-v1.0.1b.pdf",
+      "original_blob": "79662c234b4606f8b78f3a0e2204807fb167a8bf",
+      "bytes": 126836,
+      "navigation_updated": false
+    },
+    {
+      "original": "PERFORMANCE-TABLES-v1.0.2.pdf",
+      "current": "archive/v1.0.2/PERFORMANCE-TABLES-v1.0.2.pdf",
+      "original_blob": "8e04983c9597f694537bc48ebe020a8657f50da7",
+      "bytes": 128676,
+      "navigation_updated": false
+    },
+    {
+      "original": "PERFORMANCE-TABLES-v1.0.3.pdf",
+      "current": "docs/PERFORMANCE-TABLES-v1.0.3.pdf",
+      "original_blob": "4c8e5fbc6fc62b6b08ada65e9ed08f3837df07ad",
+      "bytes": 128759,
+      "navigation_updated": false
+    },
+    {
+      "original": "PERFORMANCE-v0.9.82.txt",
+      "current": "archive/v0.9.82/PERFORMANCE-v0.9.82.txt",
+      "original_blob": "550634f72066205e24eb0ce9f430b14739010561",
+      "bytes": 2341,
+      "navigation_updated": false
+    },
+    {
+      "original": "PERFORMANCE-v0.9.85.txt",
+      "current": "archive/v0.9.85/PERFORMANCE-v0.9.85.txt",
+      "original_blob": "cffc83611eade923c23214d8963251f5ce51ff56",
+      "bytes": 1544,
+      "navigation_updated": false
+    },
+    {
+      "original": "PERFORMANCE-v0.9.87.txt",
+      "current": "archive/v0.9.87/PERFORMANCE-v0.9.87.txt",
+      "original_blob": "36def93905a6e0707e309b28db14b18dd6e27157",
+      "bytes": 1961,
+      "navigation_updated": false
+    },
+    {
+      "original": "PERFORMANCE-v0.9.88.txt",
+      "current": "archive/v0.9.88/PERFORMANCE-v0.9.88.txt",
+      "original_blob": "bfbf341246c287894ebabdd64b8c57037ae2088c",
+      "bytes": 1105,
+      "navigation_updated": false
+    },
+    {
+      "original": "PERFORMANCE-v0.9.89.txt",
+      "current": "archive/v0.9.89/PERFORMANCE-v0.9.89.txt",
+      "original_blob": "61e84f703d2bac5ec5d6b7435b26c2d43bd79743",
+      "bytes": 2150,
+      "navigation_updated": false
+    },
+    {
+      "original": "PERFORMANCE-v0.9.9.txt",
+      "current": "archive/v0.9.9/PERFORMANCE-v0.9.9.txt",
+      "original_blob": "da9cd31f070fbdc126ed518bc2efafa36df308d6",
+      "bytes": 1784,
+      "navigation_updated": false
+    },
+    {
+      "original": "QA-v0.9.8.txt",
+      "current": "archive/v0.9.8/QA-v0.9.8.txt",
+      "original_blob": "3047b974626bd20af66677109a24b76a7c89185e",
+      "bytes": 2036,
+      "navigation_updated": false
+    },
+    {
+      "original": "QA-v0.9.82.txt",
+      "current": "archive/v0.9.82/QA-v0.9.82.txt",
+      "original_blob": "bb085a5b4d4bd128b46aab2939fb8a070e6af222",
+      "bytes": 2089,
+      "navigation_updated": false
+    },
+    {
+      "original": "QA-v0.9.85.txt",
+      "current": "archive/v0.9.85/QA-v0.9.85.txt",
+      "original_blob": "53d3b333161d94740065ab1796cf19eda090258f",
+      "bytes": 1051,
+      "navigation_updated": false
+    },
+    {
+      "original": "QA-v0.9.87.txt",
+      "current": "archive/v0.9.87/QA-v0.9.87.txt",
+      "original_blob": "96fd8df27ba04c9c726d2d8e9d4c4db5f2448476",
+      "bytes": 1635,
+      "navigation_updated": false
+    },
+    {
+      "original": "QA-v0.9.88.txt",
+      "current": "archive/v0.9.88/QA-v0.9.88.txt",
+      "original_blob": "a6de2a2d6cdc049f32dd4eac8feca7a14f23ff70",
+      "bytes": 1435,
+      "navigation_updated": false
+    },
+    {
+      "original": "QA-v0.9.89.txt",
+      "current": "archive/v0.9.89/QA-v0.9.89.txt",
+      "original_blob": "c6a52ad28f7bf457b61e50c37234edc1db08b8cd",
+      "bytes": 1271,
+      "navigation_updated": false
+    },
+    {
+      "original": "QA-v0.9.9.txt",
+      "current": "archive/v0.9.9/QA-v0.9.9.txt",
+      "original_blob": "352e681255d92a47515bcd45a564c25b5158801d",
+      "bytes": 1492,
+      "navigation_updated": false
+    },
+    {
+      "original": "QA-v1.0.0a.json",
+      "current": "archive/v1.0.0a/QA-v1.0.0a.json",
+      "original_blob": "994c8509f221645def3e06bc414671bad2911b4d",
+      "bytes": 772,
+      "navigation_updated": false
+    },
+    {
+      "original": "QA-v1.0.0a.txt",
+      "current": "archive/v1.0.0a/QA-v1.0.0a.txt",
+      "original_blob": "e31ef27f5952884ccf35ffd5fccb9b848e7c3737",
+      "bytes": 2752,
+      "navigation_updated": false
+    },
+    {
+      "original": "QA-v1.0.0b.json",
+      "current": "archive/v1.0.0b/QA-v1.0.0b.json",
+      "original_blob": "bacbb36384c4be2c4b6a4b712258e8b322d01674",
+      "bytes": 772,
+      "navigation_updated": false
+    },
+    {
+      "original": "QA-v1.0.0b.txt",
+      "current": "archive/v1.0.0b/QA-v1.0.0b.txt",
+      "original_blob": "82339e50a7aefeaa46434a9a9253d0e7a8f643b9",
+      "bytes": 1674,
+      "navigation_updated": false
+    },
+    {
+      "original": "QA-v1.0.0c.json",
+      "current": "archive/v1.0.0c/QA-v1.0.0c.json",
+      "original_blob": "5c2a059a7030de350a6620211917cef71de49ce5",
+      "bytes": 5350,
+      "navigation_updated": false
+    },
+    {
+      "original": "QA-v1.0.0c.txt",
+      "current": "archive/v1.0.0c/QA-v1.0.0c.txt",
+      "original_blob": "13e4ce633f24e92c1b946ffeb982c7bd613ae4b5",
+      "bytes": 2487,
+      "navigation_updated": false
+    },
+    {
+      "original": "QA-v1.0.0d.json",
+      "current": "archive/v1.0.0d/QA-v1.0.0d.json",
+      "original_blob": "c5a6660f2fe5f27f44fc2c82ac6c6b3f5992a3fa",
+      "bytes": 8819,
+      "navigation_updated": false
+    },
+    {
+      "original": "QA-v1.0.0d.txt",
+      "current": "archive/v1.0.0d/QA-v1.0.0d.txt",
+      "original_blob": "392345e0fb2f2d9c28a985a2828080c8bfcc9eba",
+      "bytes": 2838,
+      "navigation_updated": false
+    },
+    {
+      "original": "QA-v1.0.0e.json",
+      "current": "archive/v1.0.0e/QA-v1.0.0e.json",
+      "original_blob": "fe57d0a15fea0f637251508e4600576ce1778bd0",
+      "bytes": 13469,
+      "navigation_updated": false
+    },
+    {
+      "original": "QA-v1.0.0e.txt",
+      "current": "archive/v1.0.0e/QA-v1.0.0e.txt",
+      "original_blob": "6661dcb0d6365fe9da1a1d8018ee082c1b3a31cf",
+      "bytes": 3601,
+      "navigation_updated": false
+    },
+    {
+      "original": "QA-v1.0.1a.json",
+      "current": "archive/v1.0.1a/QA-v1.0.1a.json",
+      "original_blob": "4b45ec6ae9cae90845f6d1a4904eae7922a537eb",
+      "bytes": 14278,
+      "navigation_updated": false
+    },
+    {
+      "original": "QA-v1.0.1a.txt",
+      "current": "archive/v1.0.1a/QA-v1.0.1a.txt",
+      "original_blob": "68e34ab327a2aa171b6bceb4d7ded55d29ee24f1",
+      "bytes": 4422,
+      "navigation_updated": false
+    },
+    {
+      "original": "QA-v1.0.1b.json",
+      "current": "archive/v1.0.1b/QA-v1.0.1b.json",
+      "original_blob": "7cb2aed62cf0541f48fb2b61f4035e536c12878d",
+      "bytes": 16412,
+      "navigation_updated": false
+    },
+    {
+      "original": "QA-v1.0.1b.txt",
+      "current": "archive/v1.0.1b/QA-v1.0.1b.txt",
+      "original_blob": "8a7e4386761eab28d6c0cc3e66b77469567f7c50",
+      "bytes": 3901,
+      "navigation_updated": false
+    },
+    {
+      "original": "QA-v1.0.2.json",
+      "current": "archive/v1.0.2/QA-v1.0.2.json",
+      "original_blob": "eff10ff96f8c93263ed03c4789d3092ef90a9a2f",
+      "bytes": 17332,
+      "navigation_updated": false
+    },
+    {
+      "original": "QA-v1.0.2.txt",
+      "current": "archive/v1.0.2/QA-v1.0.2.txt",
+      "original_blob": "aa80352fd78be6b931bade0774f47997a6506317",
+      "bytes": 5194,
+      "navigation_updated": false
+    },
+    {
+      "original": "QA-v1.0.3.json",
+      "current": "docs/QA-v1.0.3.json",
+      "original_blob": "f70059604d67c62bd7a2198064a7227f8792d991",
+      "bytes": 18881,
+      "navigation_updated": false
+    },
+    {
+      "original": "QA-v1.0.3.txt",
+      "current": "docs/QA-v1.0.3.txt",
+      "original_blob": "5f09a2a33530019d9086d0f8e85ed7e2c0d16bae",
+      "bytes": 7509,
+      "navigation_updated": false
+    },
+    {
+      "original": "README.md",
+      "current": "README.md",
+      "original_blob": "ea2bcf8724d976253a93556019162e04325f3011",
+      "bytes": 82509,
+      "navigation_updated": true
+    },
+    {
+      "original": "REBUILD-v1.0.0c.json",
+      "current": "archive/v1.0.0c/REBUILD-v1.0.0c.json",
+      "original_blob": "0ac804a7444b19cc32393e28ed1563c0366c1013",
+      "bytes": 162752,
+      "navigation_updated": false
+    },
+    {
+      "original": "REBUILD-v1.0.0d.json",
+      "current": "archive/v1.0.0d/REBUILD-v1.0.0d.json",
+      "original_blob": "9445b4c202656afaa06dad21b4af9c6866e35b72",
+      "bytes": 166571,
+      "navigation_updated": false
+    },
+    {
+      "original": "REBUILD-v1.0.0e.json",
+      "current": "archive/v1.0.0e/REBUILD-v1.0.0e.json",
+      "original_blob": "bf542dd28ae46b1d5f2f6aca66e80d74c3c89fef",
+      "bytes": 167962,
+      "navigation_updated": false
+    },
+    {
+      "original": "REBUILD-v1.0.1a.json",
+      "current": "archive/v1.0.1a/REBUILD-v1.0.1a.json",
+      "original_blob": "50694599f2294f59dc7af04bd84d293fe88ea9e1",
+      "bytes": 168800,
+      "navigation_updated": false
+    },
+    {
+      "original": "REBUILD-v1.0.1b.json",
+      "current": "archive/v1.0.1b/REBUILD-v1.0.1b.json",
+      "original_blob": "f0bdc5815f003ea977aadf9a9931fa3291839170",
+      "bytes": 169740,
+      "navigation_updated": false
+    },
+    {
+      "original": "REBUILD-v1.0.2.json",
+      "current": "archive/v1.0.2/REBUILD-v1.0.2.json",
+      "original_blob": "83e591fb25cdff6367c51731daf1b3f00fc2838f",
+      "bytes": 171393,
+      "navigation_updated": false
+    },
+    {
+      "original": "REBUILD-v1.0.3.json",
+      "current": "docs/REBUILD-v1.0.3.json",
+      "original_blob": "f7070d3311da02b57db23478a3746e3bfce37c48",
+      "bytes": 173851,
+      "navigation_updated": false
+    },
+    {
+      "original": "SHA256SUMS.txt",
+      "current": "SHA256SUMS.txt",
+      "original_blob": "24a93bb56cf5dee471151abfdc49342778f2f125",
+      "bytes": 22513,
+      "navigation_updated": true
+    },
+    {
+      "original": "SPRITE-AND-LEVEL-GUIDE-v0.9.88.pdf",
+      "current": "archive/v0.9.88/SPRITE-AND-LEVEL-GUIDE-v0.9.88.pdf",
+      "original_blob": "47d3656fa977b532282ee11153894ef75a3e1d36",
+      "bytes": 2691268,
+      "navigation_updated": false
+    },
+    {
+      "original": "SPRITE-AND-LEVEL-GUIDE-v0.9.89.pdf",
+      "current": "archive/v0.9.89/SPRITE-AND-LEVEL-GUIDE-v0.9.89.pdf",
+      "original_blob": "58b4ecd61ad24e3dc6e485ccdc97ca32357c9731",
+      "bytes": 2826737,
+      "navigation_updated": false
+    },
+    {
+      "original": "SPRITE-AND-LEVEL-GUIDE-v0.9.9.pdf",
+      "current": "archive/v0.9.9/SPRITE-AND-LEVEL-GUIDE-v0.9.9.pdf",
+      "original_blob": "2537a2dad320b81993eee90bb2961c0ea01cb42b",
+      "bytes": 2793464,
+      "navigation_updated": false
+    },
+    {
+      "original": "SPRITE-AND-LEVEL-GUIDE-v1.0.0a.pdf",
+      "current": "archive/v1.0.0a/SPRITE-AND-LEVEL-GUIDE-v1.0.0a.pdf",
+      "original_blob": "fdaf827f36dfc103df31181db30f97c2954fd118",
+      "bytes": 5278920,
+      "navigation_updated": false
+    },
+    {
+      "original": "SPRITE-AND-LEVEL-GUIDE-v1.0.0b.pdf",
+      "current": "archive/v1.0.0b/SPRITE-AND-LEVEL-GUIDE-v1.0.0b.pdf",
+      "original_blob": "5a9a77330e213836bb99d50bc697c050461dec0a",
+      "bytes": 5317213,
+      "navigation_updated": false
+    },
+    {
+      "original": "SPRITE-AND-LEVEL-GUIDE-v1.0.0c.pdf",
+      "current": "archive/v1.0.0c/SPRITE-AND-LEVEL-GUIDE-v1.0.0c.pdf",
+      "original_blob": "afced7ab9dd9f88229be26968f20c7e0d8d4b62f",
+      "bytes": 8682789,
+      "navigation_updated": false
+    },
+    {
+      "original": "SPRITE-AND-LEVEL-GUIDE-v1.0.0d.pdf",
+      "current": "archive/v1.0.0d/SPRITE-AND-LEVEL-GUIDE-v1.0.0d.pdf",
+      "original_blob": "57f83d9d0a2cc5211df37ad4bccafeafd06e9d14",
+      "bytes": 8937980,
+      "navigation_updated": false
+    },
+    {
+      "original": "SPRITE-AND-LEVEL-GUIDE-v1.0.0e.pdf",
+      "current": "archive/v1.0.0e/SPRITE-AND-LEVEL-GUIDE-v1.0.0e.pdf",
+      "original_blob": "41a5639589de2bf93bdfc3e7ac07ed79529f6637",
+      "bytes": 8945520,
+      "navigation_updated": false
+    },
+    {
+      "original": "SPRITE-AND-LEVEL-GUIDE-v1.0.1a.pdf",
+      "current": "archive/v1.0.1a/SPRITE-AND-LEVEL-GUIDE-v1.0.1a.pdf",
+      "original_blob": "7b81eef4fbaa82c0bd3b9d0caf63a85a586277d1",
+      "bytes": 8945495,
+      "navigation_updated": false
+    },
+    {
+      "original": "SPRITE-AND-LEVEL-GUIDE-v1.0.1b.pdf",
+      "current": "archive/v1.0.1b/SPRITE-AND-LEVEL-GUIDE-v1.0.1b.pdf",
+      "original_blob": "6932288a1a6ca722f2ec07b32e3605a4df6505d7",
+      "bytes": 8948487,
+      "navigation_updated": false
+    },
+    {
+      "original": "SPRITE-AND-LEVEL-GUIDE-v1.0.2.pdf",
+      "current": "archive/v1.0.2/SPRITE-AND-LEVEL-GUIDE-v1.0.2.pdf",
+      "original_blob": "370589ecb7cec077085017156c072b8ce3a92314",
+      "bytes": 9047151,
+      "navigation_updated": false
+    },
+    {
+      "original": "SPRITE-AND-LEVEL-GUIDE-v1.0.3.pdf",
+      "current": "docs/SPRITE-AND-LEVEL-GUIDE-v1.0.3.pdf",
+      "original_blob": "a0b850402cb4bed6ddbceb39a8a76e7eb62124f8",
+      "bytes": 9159507,
+      "navigation_updated": false
+    },
+    {
+      "original": "UFO-beam-v0.9.87.png",
+      "current": "media/v0.9.87/UFO-beam-v0.9.87.png",
+      "original_blob": "11d509eacc113d8c871db894c31b20be63583231",
+      "bytes": 12863,
+      "navigation_updated": false
+    },
+    {
+      "original": "UFO-defeated-v1.0.3.png",
+      "current": "media/v1.0.3/UFO-defeated-v1.0.3.png",
+      "original_blob": "38bd576e0d5500f65950f04ae21130805d1891be",
+      "bytes": 19533,
+      "navigation_updated": false
+    },
+    {
+      "original": "UPDATES-HISTORY.md",
+      "current": "archive/history/UPDATES-HISTORY.md",
+      "original_blob": "3f3b3871827bcedd7cd57d928adb9a70bfd2461e",
+      "bytes": 2164,
+      "navigation_updated": false
+    },
+    {
+      "original": "Vesper-collapse-v1.0.0a.png",
+      "current": "media/v1.0.0a/Vesper-collapse-v1.0.0a.png",
+      "original_blob": "b70eb2e19c4488f099f774fa728be6903ea9cb8c",
+      "bytes": 34592,
+      "navigation_updated": false
+    },
+    {
+      "original": "Vesper-collapse-v1.0.0e.png",
+      "current": "media/v1.0.0e/Vesper-collapse-v1.0.0e.png",
+      "original_blob": "3adb9e35ee54ef3823ae3cb656a58dedb6c52b67",
+      "bytes": 26249,
+      "navigation_updated": false
+    },
+    {
+      "original": "Vesper-collapse-v1.0.1a.png",
+      "current": "media/v1.0.1a/Vesper-collapse-v1.0.1a.png",
+      "original_blob": "3adb9e35ee54ef3823ae3cb656a58dedb6c52b67",
+      "bytes": 26249,
+      "navigation_updated": false
+    },
+    {
+      "original": "Vesper-collapse-v1.0.1b.png",
+      "current": "media/v1.0.1b/Vesper-collapse-v1.0.1b.png",
+      "original_blob": "3adb9e35ee54ef3823ae3cb656a58dedb6c52b67",
+      "bytes": 26249,
+      "navigation_updated": false
+    },
+    {
+      "original": "Vesper-collapse-v1.0.2.png",
+      "current": "media/v1.0.2/Vesper-collapse-v1.0.2.png",
+      "original_blob": "3adb9e35ee54ef3823ae3cb656a58dedb6c52b67",
+      "bytes": 26249,
+      "navigation_updated": false
+    },
+    {
+      "original": "Vesperoth-size-v1.0.2.png",
+      "current": "media/v1.0.2/Vesperoth-size-v1.0.2.png",
+      "original_blob": "92bc8c82dca02c2b10934de46d325233c6519809",
+      "bytes": 21935,
+      "navigation_updated": false
+    },
+    {
+      "original": "accuracy-scorecard-v1.0.3.png",
+      "current": "media/v1.0.3/accuracy-scorecard-v1.0.3.png",
+      "original_blob": "4e1e2eef752795bfe6924e5f7d723d086b5ebcd8",
+      "bytes": 30749,
+      "navigation_updated": false
+    },
+    {
+      "original": "armed-guard-v1.0.0e.png",
+      "current": "media/v1.0.0e/armed-guard-v1.0.0e.png",
+      "original_blob": "19173035e6859f943427ee1612f821e422d2b9aa",
+      "bytes": 18253,
+      "navigation_updated": false
+    },
+    {
+      "original": "armed-guard-v1.0.1a.png",
+      "current": "media/v1.0.1a/armed-guard-v1.0.1a.png",
+      "original_blob": "19173035e6859f943427ee1612f821e422d2b9aa",
+      "bytes": 18253,
+      "navigation_updated": false
+    },
+    {
+      "original": "armed-guard-v1.0.1b.png",
+      "current": "media/v1.0.1b/armed-guard-v1.0.1b.png",
+      "original_blob": "19173035e6859f943427ee1612f821e422d2b9aa",
+      "bytes": 18253,
+      "navigation_updated": false
+    },
+    {
+      "original": "armed-guard-v1.0.2.png",
+      "current": "media/v1.0.2/armed-guard-v1.0.2.png",
+      "original_blob": "19173035e6859f943427ee1612f821e422d2b9aa",
+      "bytes": 18253,
+      "navigation_updated": false
+    },
+    {
+      "original": "badge-native-v1.0.3.png",
+      "current": "media/v1.0.3/badge-native-v1.0.3.png",
+      "original_blob": "5a1be025e6ca20fe9417e3027b44e60ac5178fb6",
+      "bytes": 3616,
+      "navigation_updated": false
+    },
+    {
+      "original": "badge-targets-v1.0.2.png",
+      "current": "media/v1.0.2/badge-targets-v1.0.2.png",
+      "original_blob": "c2467466ac4777669789d6b6df663646342c3d5d",
+      "bytes": 9773,
+      "navigation_updated": false
+    },
+    {
+      "original": "badge-targets-v1.0.3.png",
+      "current": "media/v1.0.3/badge-targets-v1.0.3.png",
+      "original_blob": "8ac7cf3c16e8a6898888d5232639fed1bd2b14e0",
+      "bytes": 41261,
+      "navigation_updated": false
+    },
+    {
+      "original": "boss-recoil-v1.0.0d.png",
+      "current": "media/v1.0.0d/boss-recoil-v1.0.0d.png",
+      "original_blob": "55133923f6cc2902ba2ee3393f64be4f819c89f7",
+      "bytes": 196570,
+      "navigation_updated": false
+    },
+    {
+      "original": "boss-sweeps-v1.0.0c.png",
+      "current": "media/v1.0.0c/boss-sweeps-v1.0.0c.png",
+      "original_blob": "2f3eeebd5ee0f6867da0bf8f27f60cdd92c33c17",
+      "bytes": 181568,
+      "navigation_updated": false
+    },
+    {
+      "original": "boss-targets-v1.0.0d.png",
+      "current": "media/v1.0.0d/boss-targets-v1.0.0d.png",
+      "original_blob": "e119b65eb262005fef7075f15e0e217aaa6d865d",
+      "bytes": 34080,
+      "navigation_updated": false
+    },
+    {
+      "original": "buckshot-v0.9.9.png",
+      "current": "media/v0.9.9/buckshot-v0.9.9.png",
+      "original_blob": "9d77b04b968ad631079847762e1e92509bc3046a",
+      "bytes": 42210,
+      "navigation_updated": false
+    },
+    {
+      "original": "chapter6-loadouts-v0.9.89.csv",
+      "current": "archive/v0.9.89/chapter6-loadouts-v0.9.89.csv",
+      "original_blob": "62193a382b65f8d2cdab6246684556f06371b623",
+      "bytes": 278,
+      "navigation_updated": false
+    },
+    {
+      "original": "chapter6-loadouts-v0.9.9.csv",
+      "current": "archive/v0.9.9/chapter6-loadouts-v0.9.9.csv",
+      "original_blob": "77788c9324b59cc39a2b5b121a8727eb05b279e7",
+      "bytes": 237,
+      "navigation_updated": false
+    },
+    {
+      "original": "chapter6-loadouts-v1.0.0a.csv",
+      "current": "archive/v1.0.0a/chapter6-loadouts-v1.0.0a.csv",
+      "original_blob": "d367aa43b4b86953a75880a89c7b0412d0af553a",
+      "bytes": 149,
+      "navigation_updated": false
+    },
+    {
+      "original": "chapter6-loadouts-v1.0.0b.csv",
+      "current": "archive/v1.0.0b/chapter6-loadouts-v1.0.0b.csv",
+      "original_blob": "3c1528d29386552b5cebf2c33f33da019c2ed4e4",
+      "bytes": 150,
+      "navigation_updated": false
+    },
+    {
+      "original": "chapter6-loadouts-v1.0.0c.csv",
+      "current": "archive/v1.0.0c/chapter6-loadouts-v1.0.0c.csv",
+      "original_blob": "52015353b75b682a86be825cf348e6f4ee444880",
+      "bytes": 150,
+      "navigation_updated": false
+    },
+    {
+      "original": "chapter6-loadouts-v1.0.0d.csv",
+      "current": "archive/v1.0.0d/chapter6-loadouts-v1.0.0d.csv",
+      "original_blob": "c91c09a8e8d2411977964aea1fa63b2950e274d4",
+      "bytes": 150,
+      "navigation_updated": false
+    },
+    {
+      "original": "chapter6-loadouts-v1.0.0e.csv",
+      "current": "archive/v1.0.0e/chapter6-loadouts-v1.0.0e.csv",
+      "original_blob": "b4209d34dbd600411396f3c3e96187c35f87b19e",
+      "bytes": 150,
+      "navigation_updated": false
+    },
+    {
+      "original": "chapter6-loadouts-v1.0.1a.csv",
+      "current": "archive/v1.0.1a/chapter6-loadouts-v1.0.1a.csv",
+      "original_blob": "9d5dfbe4a5d4481e6dc662a18611a12175f78028",
+      "bytes": 150,
+      "navigation_updated": false
+    },
+    {
+      "original": "chapter6-loadouts-v1.0.1b.csv",
+      "current": "archive/v1.0.1b/chapter6-loadouts-v1.0.1b.csv",
+      "original_blob": "88140a83956f9daf586fc7b5100eb6cdf85da936",
+      "bytes": 150,
+      "navigation_updated": false
+    },
+    {
+      "original": "chapter6-loadouts-v1.0.2.csv",
+      "current": "archive/v1.0.2/chapter6-loadouts-v1.0.2.csv",
+      "original_blob": "193071910936773e43244512d40dbc183ce12473",
+      "bytes": 149,
+      "navigation_updated": false
+    },
+    {
+      "original": "chapter6-loadouts-v1.0.3.csv",
+      "current": "docs/chapter6-loadouts-v1.0.3.csv",
+      "original_blob": "7dbf12729e74133943f4c306cd6e3adf633e03ca",
+      "bytes": 149,
+      "navigation_updated": false
+    },
+    {
+      "original": "enemy-roster-v0.9.88.png",
+      "current": "media/v0.9.88/enemy-roster-v0.9.88.png",
+      "original_blob": "c8eb056ebe23f3204010fa6d10cb2ba6fea15b74",
+      "bytes": 36852,
+      "navigation_updated": false
+    },
+    {
+      "original": "enemy-roster-v0.9.89.png",
+      "current": "media/v0.9.89/enemy-roster-v0.9.89.png",
+      "original_blob": "c8eb056ebe23f3204010fa6d10cb2ba6fea15b74",
+      "bytes": 36852,
+      "navigation_updated": false
+    },
+    {
+      "original": "enemy-roster-v0.9.9.png",
+      "current": "media/v0.9.9/enemy-roster-v0.9.9.png",
+      "original_blob": "c8eb056ebe23f3204010fa6d10cb2ba6fea15b74",
+      "bytes": 36852,
+      "navigation_updated": false
+    },
+    {
+      "original": "enemy-roster-v1.0.0a.png",
+      "current": "media/v1.0.0a/enemy-roster-v1.0.0a.png",
+      "original_blob": "553cfe9206c0e4b9fc0e71d493360336b1493999",
+      "bytes": 53074,
+      "navigation_updated": false
+    },
+    {
+      "original": "enemy-roster-v1.0.0b.png",
+      "current": "media/v1.0.0b/enemy-roster-v1.0.0b.png",
+      "original_blob": "70cecfe37ba203205605b8fcc8b1566b913d0210",
+      "bytes": 61623,
+      "navigation_updated": false
+    },
+    {
+      "original": "enemy-roster-v1.0.0c.png",
+      "current": "media/v1.0.0c/enemy-roster-v1.0.0c.png",
+      "original_blob": "70cecfe37ba203205605b8fcc8b1566b913d0210",
+      "bytes": 61623,
+      "navigation_updated": false
+    },
+    {
+      "original": "enemy-roster-v1.0.0d.png",
+      "current": "media/v1.0.0d/enemy-roster-v1.0.0d.png",
+      "original_blob": "70cecfe37ba203205605b8fcc8b1566b913d0210",
+      "bytes": 61623,
+      "navigation_updated": false
+    },
+    {
+      "original": "enemy-roster-v1.0.0e.png",
+      "current": "media/v1.0.0e/enemy-roster-v1.0.0e.png",
+      "original_blob": "70cecfe37ba203205605b8fcc8b1566b913d0210",
+      "bytes": 61623,
+      "navigation_updated": false
+    },
+    {
+      "original": "enemy-roster-v1.0.1a.png",
+      "current": "media/v1.0.1a/enemy-roster-v1.0.1a.png",
+      "original_blob": "70cecfe37ba203205605b8fcc8b1566b913d0210",
+      "bytes": 61623,
+      "navigation_updated": false
+    },
+    {
+      "original": "enemy-roster-v1.0.1b.png",
+      "current": "media/v1.0.1b/enemy-roster-v1.0.1b.png",
+      "original_blob": "70cecfe37ba203205605b8fcc8b1566b913d0210",
+      "bytes": 61623,
+      "navigation_updated": false
+    },
+    {
+      "original": "enemy-roster-v1.0.2.png",
+      "current": "media/v1.0.2/enemy-roster-v1.0.2.png",
+      "original_blob": "70cecfe37ba203205605b8fcc8b1566b913d0210",
+      "bytes": 61623,
+      "navigation_updated": false
+    },
+    {
+      "original": "enemy-roster-v1.0.3.png",
+      "current": "media/v1.0.3/enemy-roster-v1.0.3.png",
+      "original_blob": "70cecfe37ba203205605b8fcc8b1566b913d0210",
+      "bytes": 61623,
+      "navigation_updated": false
+    },
+    {
+      "original": "initials-grid-v1.0.3.png",
+      "current": "media/v1.0.3/initials-grid-v1.0.3.png",
+      "original_blob": "62dcc0501214b0e0a789cade369b74a58a99d7c3",
+      "bytes": 42452,
+      "navigation_updated": false
+    },
+    {
+      "original": "overclock-benchmarks-v1.0.0a.csv",
+      "current": "archive/v1.0.0a/overclock-benchmarks-v1.0.0a.csv",
+      "original_blob": "250469d98de65e49a3d27137abec27a0833813a0",
+      "bytes": 590,
+      "navigation_updated": false
+    },
+    {
+      "original": "overclock-benchmarks-v1.0.0a.png",
+      "current": "media/v1.0.0a/overclock-benchmarks-v1.0.0a.png",
+      "original_blob": "1d196924203500af52fc3965dd9884533e8ef157",
+      "bytes": 48450,
+      "navigation_updated": false
+    },
+    {
+      "original": "overclock-benchmarks-v1.0.0b.csv",
+      "current": "archive/v1.0.0b/overclock-benchmarks-v1.0.0b.csv",
+      "original_blob": "6562b00e7ddfbb49d3e5056821e12881ef0379e1",
+      "bytes": 587,
+      "navigation_updated": false
+    },
+    {
+      "original": "overclock-benchmarks-v1.0.0b.png",
+      "current": "media/v1.0.0b/overclock-benchmarks-v1.0.0b.png",
+      "original_blob": "b51b30d01f2c4a1760f59fea09325834cb9efabd",
+      "bytes": 48081,
+      "navigation_updated": false
+    },
+    {
+      "original": "overclock-benchmarks-v1.0.0c.csv",
+      "current": "archive/v1.0.0c/overclock-benchmarks-v1.0.0c.csv",
+      "original_blob": "ddb65489a8a8cdb327cb144d5d249902e7f7f49d",
+      "bytes": 590,
+      "navigation_updated": false
+    },
+    {
+      "original": "overclock-benchmarks-v1.0.0c.png",
+      "current": "media/v1.0.0c/overclock-benchmarks-v1.0.0c.png",
+      "original_blob": "ebde18ca37089c94de8da1e1461bea6324141a5f",
+      "bytes": 47610,
+      "navigation_updated": false
+    },
+    {
+      "original": "overclock-benchmarks-v1.0.0d.csv",
+      "current": "archive/v1.0.0d/overclock-benchmarks-v1.0.0d.csv",
+      "original_blob": "1e58bb5a9bc324bf0617266e8114e8757fdba650",
+      "bytes": 595,
+      "navigation_updated": false
+    },
+    {
+      "original": "overclock-benchmarks-v1.0.0d.png",
+      "current": "media/v1.0.0d/overclock-benchmarks-v1.0.0d.png",
+      "original_blob": "da23f9441248c2193f9b577d555943e2d7cd194c",
+      "bytes": 47545,
+      "navigation_updated": false
+    },
+    {
+      "original": "overclock-benchmarks-v1.0.0e.csv",
+      "current": "archive/v1.0.0e/overclock-benchmarks-v1.0.0e.csv",
+      "original_blob": "6454ac775e7935f421b30e39a371c9b5c9c68031",
+      "bytes": 593,
+      "navigation_updated": false
+    },
+    {
+      "original": "overclock-benchmarks-v1.0.0e.png",
+      "current": "media/v1.0.0e/overclock-benchmarks-v1.0.0e.png",
+      "original_blob": "6bbd13fbd0daede271c896f32b2014e23f800444",
+      "bytes": 47535,
+      "navigation_updated": false
+    },
+    {
+      "original": "overclock-benchmarks-v1.0.1a.csv",
+      "current": "archive/v1.0.1a/overclock-benchmarks-v1.0.1a.csv",
+      "original_blob": "b044da2c496e785692a9a693bf3101a8443201c5",
+      "bytes": 593,
+      "navigation_updated": false
+    },
+    {
+      "original": "overclock-benchmarks-v1.0.1a.png",
+      "current": "media/v1.0.1a/overclock-benchmarks-v1.0.1a.png",
+      "original_blob": "040d053e0c334c19725b5c72b7542f1c7962f00d",
+      "bytes": 47924,
+      "navigation_updated": false
+    },
+    {
+      "original": "overclock-benchmarks-v1.0.1b.csv",
+      "current": "archive/v1.0.1b/overclock-benchmarks-v1.0.1b.csv",
+      "original_blob": "f9ec6f186537025744143a43eedca63caa5efde2",
+      "bytes": 591,
+      "navigation_updated": false
+    },
+    {
+      "original": "overclock-benchmarks-v1.0.1b.png",
+      "current": "media/v1.0.1b/overclock-benchmarks-v1.0.1b.png",
+      "original_blob": "38f44aa13e40f14b6d849acad1a0ebbdb2554ac9",
+      "bytes": 47847,
+      "navigation_updated": false
+    },
+    {
+      "original": "overclock-benchmarks-v1.0.2.csv",
+      "current": "archive/v1.0.2/overclock-benchmarks-v1.0.2.csv",
+      "original_blob": "1ace6d2400cbf044525748fb659925349287962d",
+      "bytes": 586,
+      "navigation_updated": false
+    },
+    {
+      "original": "overclock-benchmarks-v1.0.2.png",
+      "current": "media/v1.0.2/overclock-benchmarks-v1.0.2.png",
+      "original_blob": "3834dd9a8434508142c637648b24f76f72c98c04",
+      "bytes": 49847,
+      "navigation_updated": false
+    },
+    {
+      "original": "overclock-benchmarks-v1.0.3.csv",
+      "current": "docs/overclock-benchmarks-v1.0.3.csv",
+      "original_blob": "667ace1930f2696e5f308f14dd831b4eaaa7cbb7",
+      "bytes": 586,
+      "navigation_updated": false
+    },
+    {
+      "original": "overclock-benchmarks-v1.0.3.png",
+      "current": "media/v1.0.3/overclock-benchmarks-v1.0.3.png",
+      "original_blob": "c10e2b4aed5c826f6068cb43e2ec9ca21cfa9f07",
+      "bytes": 49857,
+      "navigation_updated": false
+    },
+    {
+      "original": "performance-comparison-v1.0.1a.csv",
+      "current": "archive/v1.0.1a/performance-comparison-v1.0.1a.csv",
+      "original_blob": "2686fe2c6ca9f1ec0808ae78ef310d020e289199",
+      "bytes": 671,
+      "navigation_updated": false
+    },
+    {
+      "original": "performance-comparison-v1.0.1b.csv",
+      "current": "archive/v1.0.1b/performance-comparison-v1.0.1b.csv",
+      "original_blob": "101877fc46479b3cb1abe8c5106e1bfa2d13e8c5",
+      "bytes": 670,
+      "navigation_updated": false
+    },
+    {
+      "original": "performance-comparison-v1.0.2.csv",
+      "current": "archive/v1.0.2/performance-comparison-v1.0.2.csv",
+      "original_blob": "37763a718bbd007b1d23e9a49f4e4073eccbf7bf",
+      "bytes": 680,
+      "navigation_updated": false
+    },
+    {
+      "original": "performance-comparison-v1.0.3.csv",
+      "current": "docs/performance-comparison-v1.0.3.csv",
+      "original_blob": "548143951bfb639d7ddaf5cd430288b12fb80058",
+      "bytes": 685,
+      "navigation_updated": false
+    },
+    {
+      "original": "rural-road-v1.0.3.png",
+      "current": "media/v1.0.3/rural-road-v1.0.3.png",
+      "original_blob": "ceced37c8867399383d82045e38cc264ab823e51",
+      "bytes": 9928,
+      "navigation_updated": false
+    },
+    {
+      "original": "sprite-depth-v1.0.0a.png",
+      "current": "media/v1.0.0a/sprite-depth-v1.0.0a.png",
+      "original_blob": "c34b4c0a613160b0e718cd967f9004eaf211a1eb",
+      "bytes": 43528,
+      "navigation_updated": false
+    },
+    {
+      "original": "sprite-repair-v1.0.0b.png",
+      "current": "media/v1.0.0b/sprite-repair-v1.0.0b.png",
+      "original_blob": "a5e1229db06e1ce9ecf0d484c5de87130d5cd65e",
+      "bytes": 42674,
+      "navigation_updated": false
+    },
+    {
+      "original": "swamp-water-v0.9.87.png",
+      "current": "media/v0.9.87/swamp-water-v0.9.87.png",
+      "original_blob": "b9f15135f1ceb4535c04170d295da9c6a7e04d52",
+      "bytes": 44049,
+      "navigation_updated": false
+    },
+    {
+      "original": "updates-history-v1.0.0c.csv",
+      "current": "archive/v1.0.0c/updates-history-v1.0.0c.csv",
+      "original_blob": "2b6508bc3b3e85b4723ed9dbb6c24e27d92a9463",
+      "bytes": 542,
+      "navigation_updated": false
+    },
+    {
+      "original": "updates-history-v1.0.0c.png",
+      "current": "media/v1.0.0c/updates-history-v1.0.0c.png",
+      "original_blob": "c044b1e90aeb4bdbf72582f71f7280dd4fe7a05e",
+      "bytes": 118565,
+      "navigation_updated": false
+    },
+    {
+      "original": "updates-history-v1.0.0d.csv",
+      "current": "archive/v1.0.0d/updates-history-v1.0.0d.csv",
+      "original_blob": "0b0e181158db7bca5ad0c1a5af721e43ad0531b5",
+      "bytes": 591,
+      "navigation_updated": false
+    },
+    {
+      "original": "updates-history-v1.0.0d.png",
+      "current": "media/v1.0.0d/updates-history-v1.0.0d.png",
+      "original_blob": "736eb26c3d851460e4a830c736540ed2db470a7d",
+      "bytes": 121071,
+      "navigation_updated": false
+    },
+    {
+      "original": "updates-history-v1.0.0e.csv",
+      "current": "archive/v1.0.0e/updates-history-v1.0.0e.csv",
+      "original_blob": "321ffa41f5dad2e155657d382f47d540f51b7d4c",
+      "bytes": 640,
+      "navigation_updated": false
+    },
+    {
+      "original": "updates-history-v1.0.0e.png",
+      "current": "media/v1.0.0e/updates-history-v1.0.0e.png",
+      "original_blob": "4953980fe54dc2997bcf2070b03ef35b010d7f40",
+      "bytes": 121336,
+      "navigation_updated": false
+    },
+    {
+      "original": "updates-history-v1.0.1a.csv",
+      "current": "archive/v1.0.1a/updates-history-v1.0.1a.csv",
+      "original_blob": "66d3f8fb0eddcb2d90da9e3e9342e2bccc914e48",
+      "bytes": 670,
+      "navigation_updated": false
+    },
+    {
+      "original": "updates-history-v1.0.1a.png",
+      "current": "media/v1.0.1a/updates-history-v1.0.1a.png",
+      "original_blob": "a1319b2d0ff3f1e4b5fda2992de99a0a8cc15ce5",
+      "bytes": 123405,
+      "navigation_updated": false
+    },
+    {
+      "original": "updates-history-v1.0.1b.csv",
+      "current": "archive/v1.0.1b/updates-history-v1.0.1b.csv",
+      "original_blob": "b19dbda84b8e4cb0e0825e860dd0a1603a5ba7f6",
+      "bytes": 719,
+      "navigation_updated": false
+    },
+    {
+      "original": "updates-history-v1.0.1b.png",
+      "current": "media/v1.0.1b/updates-history-v1.0.1b.png",
+      "original_blob": "4923fc58583caeecf73a2ebc89b97f8289f76d3b",
+      "bytes": 124680,
+      "navigation_updated": false
+    },
+    {
+      "original": "updates-history-v1.0.2.csv",
+      "current": "archive/v1.0.2/updates-history-v1.0.2.csv",
+      "original_blob": "e28e7a0fd85a2810b692bef0df96640d3f9c3f5c",
+      "bytes": 768,
+      "navigation_updated": false
+    },
+    {
+      "original": "updates-history-v1.0.2.png",
+      "current": "media/v1.0.2/updates-history-v1.0.2.png",
+      "original_blob": "bb329400d34ad441ad245967199b6900abac10e5",
+      "bytes": 126502,
+      "navigation_updated": false
+    },
+    {
+      "original": "updates-history-v1.0.3.csv",
+      "current": "docs/updates-history-v1.0.3.csv",
+      "original_blob": "d59ed525aa5a017a85a55fb69930f477bf68470b",
+      "bytes": 816,
+      "navigation_updated": false
+    },
+    {
+      "original": "updates-history-v1.0.3.png",
+      "current": "media/v1.0.3/updates-history-v1.0.3.png",
+      "original_blob": "1973562477a2d54f38b1e33a3c90dab8a01078b3",
+      "bytes": 127264,
+      "navigation_updated": false
+    },
+    {
+      "original": "updates-history.csv",
+      "current": "archive/history/updates-history.csv",
+      "original_blob": "b19dbda84b8e4cb0e0825e860dd0a1603a5ba7f6",
+      "bytes": 719,
+      "navigation_updated": false
+    },
+    {
+      "original": "updates-history.pdf",
+      "current": "archive/history/updates-history.pdf",
+      "original_blob": "79662c234b4606f8b78f3a0e2204807fb167a8bf",
+      "bytes": 126836,
+      "navigation_updated": false
+    },
+    {
+      "original": "updates-history.png",
+      "current": "media/history/updates-history.png",
+      "original_blob": "4923fc58583caeecf73a2ebc89b97f8289f76d3b",
+      "bytes": 124680,
+      "navigation_updated": false
+    },
+    {
+      "original": "water-pool-v1.0.0b.png",
+      "current": "media/v1.0.0b/water-pool-v1.0.0b.png",
+      "original_blob": "5187a66114e049302a35fb195bb748c856a965ae",
+      "bytes": 47000,
+      "navigation_updated": false
+    }
+  ]
+}
