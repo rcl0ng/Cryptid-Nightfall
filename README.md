@@ -1,6 +1,22 @@
 # Cryptid: Nightfall
 
-**Latest playable build: v1.0.3 — approved dark badges, lightgun initials, shot accuracy and modest difficulty progression.**
+**Latest Plus build: v0.3 — smoother movement, clearer UFO attacks, longer boss fights and chapter difficulty progression.**
+
+[Download Plus v0.3 for RetroBat / Windows x64](https://github.com/rcl0ng/Cryptid-Nightfall/blob/plus/Cryptid_Nightfall_Plus_v0.3_RetroBat_Windows_x64.zip) ·
+[SHA256 checksum](https://github.com/rcl0ng/Cryptid-Nightfall/blob/plus/Cryptid_Nightfall_Plus_v0.3_RetroBat_Windows_x64.zip.sha256) ·
+[Plus source and build notes](https://github.com/rcl0ng/Cryptid-Nightfall/tree/plus)
+
+Cryptid Nightfall Plus is the native 1920×1080 PC/libretro remake, with painted horror artwork, richer stereo music and independent hybrid aiming for two players. Plus development and downloads are on the **`plus` branch**; the original SNES edition is on **`main`**. Their version numbers are separate.
+
+Plus v0.3 passed **900 gameplay/UI checks and 64 package checks** on the Linux test host. The Windows x64 DLL is cross-built; Windows/RetroBat, physical Wiimotes and a human campaign playthrough still need creator testing.
+
+[Plus illustrated guide](https://github.com/rcl0ng/Cryptid-Nightfall/blob/plus/plus/docs/PLUS-GUIDE.pdf) ·
+[Plus changes](https://github.com/rcl0ng/Cryptid-Nightfall/blob/plus/plus/docs/CHANGELOG-v0.3.md) ·
+[Verification and timings](https://github.com/rcl0ng/Cryptid-Nightfall/blob/plus/plus/docs/VERIFICATION.md)
+
+## Original SNES edition
+
+**Latest SNES build: v1.0.3 — approved dark badges, lightgun initials, shot accuracy and modest difficulty progression.**
 
 [Download ROM](Cryptid_Nightfall_v1.0.3.sfc?raw=true) ·
 [Download complete source/assets ZIP](Cryptid_Nightfall_v1.0.3.zip?raw=true) ·
