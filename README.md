@@ -8,7 +8,7 @@ A complete seven-chapter native PC/libretro remake with painted horror artwork, 
 
 v0.3 corrects Enemy 04's mixed-facing walk cycle, ties ground strides to distance and plants bosses during casts/recovery. Boss targets have subtle breathing. The UFO's charged lateral beam is distinct from its compact triple-ring volley, and sweep damage follows the visible beam crossing each player lane. The boss badge crate remains visible and can queue its three-target challenge. Boss HP increases progressively by chapter, with target rewards based on the prior HP scale. Chapters 1–3 are easier, Chapter 4 is medium and pressure rises through Chapters 5–7 across Rookie, Agent and Veteran. The shared title/core/package version is 0.3; creator credit is RC Long.
 
-The Windows x64 DLL is cross-built. Linux automated scenarios, moving captures and package checks are documented in the verification report. Windows/RetroBat, physical Lichtknarre/vJoy Wiimotes over VirtualHere and a human campaign playthrough still need creator testing. Preserve the named-case save directory when updating.
+The Windows x64 DLL is cross-built. **900 gameplay/UI checks and 64 package checks passed.** Fourteen Linux CPU samples averaged 2.58–6.05 ms/update at a fixed 60 Hz simulation; these measurements do not measure Windows presentation FPS. Moving captures and detailed results are documented in the verification report. Windows/RetroBat, physical Lichtknarre/vJoy Wiimotes over VirtualHere and a human campaign playthrough still need creator testing. Preserve the named-case save directory when updating.
 
 - [Plus source and build instructions](plus/README.md)
 - [Progress report](plus/docs/PROGRESS.md)
