@@ -8,7 +8,7 @@ A complete seven-chapter native PC/libretro remake with painted horror artwork, 
 
 v0.4 replaces distance-linked walking with a steady animation clock, resumes movement after attacks, calms boss intro animation and adds visible target breathing. Ground enemies move faster and begin attacks sooner once fully visible; quotas and boss endurance rise through the later chapters on every mode. Weapons and low-HP healing now come from enemy kills, with quarter/third/half healing and original chapter restrictions. The half-HP boss badge can open and be collected during targets **and sweeps**. The UFO beam has a cheaper compositor, and a new entrance facade emerges over the road crest and approaches at road scale. Title, core and package share 0.4; creator credit is RC Long.
 
-The Windows x64 DLL is cross-built. **1,114 gameplay/UI checks passed.** Continuous diagnostic captures and Linux CPU measurements are documented in the [verification report](plus/docs/VERIFICATION.md). **Windows/RetroBat, physical Lichtknarre/vJoy Wiimotes over VirtualHere and a human campaign playthrough still need creator testing.** Preserve the named-case save directory when updating.
+The Windows x64 DLL is cross-built. **1,114 gameplay/UI checks and 71 package checks passed.** Continuous diagnostic captures and Linux CPU measurements are documented in the [verification report](plus/docs/VERIFICATION.md). **Windows/RetroBat, physical Lichtknarre/vJoy Wiimotes over VirtualHere and a human campaign playthrough still need creator testing.** Preserve the named-case save directory when updating.
 
 - [Plus source and build instructions](plus/README.md)
 - [Progress report](plus/docs/PROGRESS.md)
