@@ -128,8 +128,8 @@ https://github.com/rcl0ng/Cryptid-Nightfall/tree/plus
  (dest/'READ-ME-FIRST.txt').write_text(readme)
  for n in ['PLUS-GUIDE.pdf','VERIFICATION.md','PROGRESS.md','BASELINE-RULES.md','THIRD-PARTY.md','FluidR3-GM-LICENSE.txt','DejaVu-LICENSE.txt','stb-LICENSE.txt','libretro-LICENSE.txt','SOUND-CREDITS.txt','CASE-NAME-SUGGESTIONS.txt','CHAPTER7-ENEMY-SPRITE-GUIDE-v0.4.pdf','SCENE-MAP-v0.2.json','ENTRANCE-v0.4.json','CHANGELOG-v0.4.md']:
   shutil.copy2(ROOT/'docs'/n,dest/'Documentation'/n)
- for source,name in [('reports-v04.json','QA-RESULTS-v0.4.json'),('performance-v04.json','CPU-TIMINGS-v0.4.json'),('sweep-performance-v04.json','UFO-SWEEP-TIMINGS-v0.4.json')]:
-  shutil.copy2(ROOT/'qa'/source,dest/'Documentation'/name)
+ for source,report_name in [('reports-v04.json','QA-RESULTS-v0.4.json'),('performance-v04.json','CPU-TIMINGS-v0.4.json'),('sweep-performance-v04.json','UFO-SWEEP-TIMINGS-v0.4.json')]:
+  shutil.copy2(ROOT/'qa'/source,dest/'Documentation'/report_name)
  sha=lambda p:hashlib.sha256(p.read_bytes()).hexdigest()
  manifest=dict(version=version,status='work in progress; release checks pending' if args.wip else 'complete campaign test candidate; automated scenario checks passed; Windows/hardware playtest pending',source_commit=subprocess.check_output(['git','rev-parse','HEAD'],cwd=ROOT,text=True).strip(),source_has_changes=subprocess.run(['git','diff','--quiet','HEAD','--','src','tools','reference','assets','docs','Makefile','CryptidNightfallPlus.game','README.md'],cwd=ROOT).returncode!=0,core_sha256=sha(dll),resolution=[1920,1080],simulation_hz=60,audio_hz=48000,controller_device_id=5377,runtime_textures=len(meta['textures']),windows_runtime_tested=False)
  (dest/'BUILD.json').write_text(json.dumps(manifest,indent=2))
