@@ -1,17 +1,20 @@
 # Cryptid: Nightfall
 
-**Latest Plus build: v0.3 — smoother movement, clearer UFO attacks, longer boss fights and chapter difficulty progression.**
+**Latest Plus build: v0.4 — steady movement animation, enemy weapon/health drops, live boss badges during sweeps and a rebuilt secret entrance.**
 
-[Download Plus v0.3 for RetroBat / Windows x64](https://github.com/rcl0ng/Cryptid-Nightfall/blob/plus/Cryptid_Nightfall_Plus_v0.3_RetroBat_Windows_x64.zip) ·
-[SHA256 checksum](https://github.com/rcl0ng/Cryptid-Nightfall/blob/plus/Cryptid_Nightfall_Plus_v0.3_RetroBat_Windows_x64.zip.sha256) ·
+[Download Plus v0.4 for RetroBat / Windows x64](https://github.com/rcl0ng/Cryptid-Nightfall/blob/plus/Cryptid_Nightfall_Plus_v0.4_RetroBat_Windows_x64.zip) ·
+[SHA256 checksum](https://github.com/rcl0ng/Cryptid-Nightfall/blob/plus/Cryptid_Nightfall_Plus_v0.4_RetroBat_Windows_x64.zip.sha256) ·
 [Plus source and build notes](https://github.com/rcl0ng/Cryptid-Nightfall/tree/plus)
 
 Cryptid Nightfall Plus is the native 1920×1080 PC/libretro remake, with painted horror artwork, richer stereo music and independent hybrid aiming for two players. Plus development and downloads are on the **`plus` branch**; the original SNES edition is on **`main`**. Their version numbers are separate.
 
-Plus v0.3 passed **900 gameplay/UI checks and 64 package checks** on the Linux test host. The Windows x64 DLL is cross-built; Windows/RetroBat, physical Wiimotes and a human campaign playthrough still need creator testing.
+v0.4 adds time-based walking/recovery, calm boss intros and target breathing, faster enemy attacks and progressive boss endurance across all modes. Weapons and conditional quarter/third/half healing drop from enemies under the original chapter allowances. Boss badge crates and targets stay usable during both challenges and sweeps. The UFO/road renderer is optimized and the secret entrance approaches from the road crest. The opening/title/core version is 0.4; creator credit is RC Long.
+
+Plus v0.4 passed **1,114 gameplay/UI checks and 71 package checks** on Linux, with 150 rendered-frame parity checks and three entrance import checks. A controlled full UFO sweep used about **10.5% less CPU time** than v0.3 on the test host. The Windows x64 DLL is cross-built; Windows/RetroBat, physical Wiimotes and a human campaign playthrough still need creator testing. Both PDFs and detailed test/timing reports are included in the 97.4 MiB package.
 
 [Plus illustrated guide](https://github.com/rcl0ng/Cryptid-Nightfall/blob/plus/plus/docs/PLUS-GUIDE.pdf) ·
-[Plus changes](https://github.com/rcl0ng/Cryptid-Nightfall/blob/plus/plus/docs/CHANGELOG-v0.3.md) ·
+[Chapter 7 sprite guide](https://github.com/rcl0ng/Cryptid-Nightfall/blob/plus/plus/docs/CHAPTER7-ENEMY-SPRITE-GUIDE-v0.4.pdf) ·
+[Plus changes](https://github.com/rcl0ng/Cryptid-Nightfall/blob/plus/plus/docs/CHANGELOG-v0.4.md) ·
 [Verification and timings](https://github.com/rcl0ng/Cryptid-Nightfall/blob/plus/plus/docs/VERIFICATION.md)
 
 [Older builds and archive index](archive/README.md) · [Current SNES documentation](docs/README.md) · [Screenshots and charts](media/README.md)
