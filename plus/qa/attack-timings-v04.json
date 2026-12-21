@@ -1,0 +1,65 @@
+[
+  {
+    "chapter": 1,
+    "mode": 0,
+    "fully_visible": 106,
+    "attack": 186,
+    "wait_after_visible": 80
+  },
+  {
+    "chapter": 4,
+    "mode": 0,
+    "fully_visible": 244,
+    "attack": 304,
+    "wait_after_visible": 60
+  },
+  {
+    "chapter": 7,
+    "mode": 0,
+    "fully_visible": 237,
+    "attack": 290,
+    "wait_after_visible": 53
+  },
+  {
+    "chapter": 1,
+    "mode": 1,
+    "fully_visible": 52,
+    "attack": 112,
+    "wait_after_visible": 60
+  },
+  {
+    "chapter": 4,
+    "mode": 1,
+    "fully_visible": 108,
+    "attack": 148,
+    "wait_after_visible": 40
+  },
+  {
+    "chapter": 7,
+    "mode": 1,
+    "fully_visible": 132,
+    "attack": 158,
+    "wait_after_visible": 26
+  },
+  {
+    "chapter": 1,
+    "mode": 2,
+    "fully_visible": 52,
+    "attack": 100,
+    "wait_after_visible": 48
+  },
+  {
+    "chapter": 4,
+    "mode": 2,
+    "fully_visible": 150,
+    "attack": 183,
+    "wait_after_visible": 33
+  },
+  {
+    "chapter": 7,
+    "mode": 2,
+    "fully_visible": 132,
+    "attack": 150,
+    "wait_after_visible": 18
+  }
+]

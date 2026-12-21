@@ -1,0 +1,104 @@
+{
+  "version": "0.4",
+  "total_checks": 1114,
+  "all_passed": true,
+  "suites": [
+    {
+      "suite": "controller_pickup_badge",
+      "checks": 74,
+      "passed": true,
+      "report": "run-native/regression.json"
+    },
+    {
+      "suite": "boss_transform_entrance",
+      "checks": 70,
+      "passed": true,
+      "report": "run-bosses/results.json"
+    },
+    {
+      "suite": "release_regressions",
+      "checks": 119,
+      "passed": true,
+      "report": "run-release/results.json"
+    },
+    {
+      "suite": "v01a",
+      "checks": 71,
+      "passed": true,
+      "report": "run-v01a/results.json"
+    },
+    {
+      "suite": "case_names",
+      "checks": 18,
+      "passed": true,
+      "report": "run-cases-v01a/results.json"
+    },
+    {
+      "suite": "menu_routes",
+      "checks": 9,
+      "passed": true,
+      "report": "run-menu-routes/results.json"
+    },
+    {
+      "suite": "results_screen",
+      "checks": 12,
+      "passed": true,
+      "report": "run-results-screen/results.json"
+    },
+    {
+      "suite": "feedback_v01b",
+      "checks": 33,
+      "passed": true,
+      "report": "run-feedback-v01b/results.json"
+    },
+    {
+      "suite": "v02",
+      "checks": 167,
+      "passed": true,
+      "report": "run-v02/results.json"
+    },
+    {
+      "suite": "v02_continuity",
+      "checks": 39,
+      "passed": true,
+      "report": "run-v02-continuity/results.json"
+    },
+    {
+      "suite": "v02_entrance",
+      "checks": 4,
+      "passed": true,
+      "report": "run-v02-entrance/results.json"
+    },
+    {
+      "suite": "v04",
+      "checks": 448,
+      "passed": true,
+      "report": "run-v04/results.json"
+    },
+    {
+      "suite": "v04_join",
+      "checks": 21,
+      "passed": true,
+      "report": "run-v04/join-results.json"
+    },
+    {
+      "suite": "v04_attack",
+      "checks": 21,
+      "passed": true,
+      "report": "run-v04/attack-results.json"
+    },
+    {
+      "suite": "sweep_return",
+      "checks": 8,
+      "passed": true,
+      "report": "run-v03/sweep-return-results.json"
+    }
+  ],
+  "supplemental_checks": {
+    "rendered_frame_parity": 150,
+    "entrance_import": 3
+  },
+  "windows_runtime_tested": false,
+  "qa_core_sha256": "c0f578193f54206e843e0659e62a38923a94e1edd84c1869a8ff50afcd907e5c",
+  "windows_core_sha256": "44443ae13463a671cc531362f1e6eb33c0a6a052d7851237d199a23c936610e1"
+}

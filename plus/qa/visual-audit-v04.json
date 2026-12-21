@@ -1,0 +1,227 @@
+{
+  "resolution": [
+    960,
+    540
+  ],
+  "capture_hz": 60,
+  "silent": true,
+  "diagnostic_fixtures": true,
+  "scenarios": [
+    {
+      "clip": "recovery-2-2",
+      "updates": 360,
+      "video": {
+        "r_frame_rate": "60/1",
+        "nb_frames": "360"
+      },
+      "rendered_key_pairs": 16
+    },
+    {
+      "clip": "recovery-3-1",
+      "updates": 360,
+      "video": {
+        "r_frame_rate": "60/1",
+        "nb_frames": "360"
+      },
+      "rendered_key_pairs": 15
+    },
+    {
+      "clip": "recovery-3-2",
+      "updates": 360,
+      "video": {
+        "r_frame_rate": "60/1",
+        "nb_frames": "360"
+      },
+      "rendered_key_pairs": 16
+    },
+    {
+      "clip": "recovery-5-2",
+      "updates": 360,
+      "video": {
+        "r_frame_rate": "60/1",
+        "nb_frames": "360"
+      },
+      "rendered_key_pairs": 16
+    },
+    {
+      "clip": "wolf-direction-0",
+      "updates": 144,
+      "video": {
+        "r_frame_rate": "60/1",
+        "nb_frames": "144"
+      },
+      "rendered_key_pairs": 8
+    },
+    {
+      "clip": "wolf-direction-1",
+      "updates": 144,
+      "video": {
+        "r_frame_rate": "60/1",
+        "nb_frames": "144"
+      },
+      "rendered_key_pairs": 8
+    },
+    {
+      "clip": "boss-0-intro",
+      "updates": 180,
+      "video": {
+        "r_frame_rate": "60/1",
+        "nb_frames": "180"
+      },
+      "rendered_key_pairs": 8
+    },
+    {
+      "clip": "boss-0-breathing",
+      "updates": 120,
+      "video": {
+        "r_frame_rate": "60/1",
+        "nb_frames": "120"
+      },
+      "rendered_key_pairs": 6
+    },
+    {
+      "clip": "boss-1-intro",
+      "updates": 180,
+      "video": {
+        "r_frame_rate": "60/1",
+        "nb_frames": "180"
+      },
+      "rendered_key_pairs": 8
+    },
+    {
+      "clip": "boss-1-breathing",
+      "updates": 120,
+      "video": {
+        "r_frame_rate": "60/1",
+        "nb_frames": "120"
+      },
+      "rendered_key_pairs": 6
+    },
+    {
+      "clip": "boss-2-intro",
+      "updates": 180,
+      "video": {
+        "r_frame_rate": "60/1",
+        "nb_frames": "180"
+      },
+      "rendered_key_pairs": 8
+    },
+    {
+      "clip": "boss-2-breathing",
+      "updates": 120,
+      "video": {
+        "r_frame_rate": "60/1",
+        "nb_frames": "120"
+      },
+      "rendered_key_pairs": 6
+    },
+    {
+      "clip": "boss-3-intro",
+      "updates": 180,
+      "video": {
+        "r_frame_rate": "60/1",
+        "nb_frames": "180"
+      },
+      "rendered_key_pairs": 8
+    },
+    {
+      "clip": "boss-3-breathing",
+      "updates": 120,
+      "video": {
+        "r_frame_rate": "60/1",
+        "nb_frames": "120"
+      },
+      "rendered_key_pairs": 6
+    },
+    {
+      "clip": "boss-4-intro",
+      "updates": 180,
+      "video": {
+        "r_frame_rate": "60/1",
+        "nb_frames": "180"
+      },
+      "rendered_key_pairs": 8
+    },
+    {
+      "clip": "boss-4-breathing",
+      "updates": 120,
+      "video": {
+        "r_frame_rate": "60/1",
+        "nb_frames": "120"
+      },
+      "rendered_key_pairs": 6
+    },
+    {
+      "clip": "boss-5-intro",
+      "updates": 180,
+      "video": {
+        "r_frame_rate": "60/1",
+        "nb_frames": "180"
+      },
+      "rendered_key_pairs": 8
+    },
+    {
+      "clip": "boss-5-breathing",
+      "updates": 120,
+      "video": {
+        "r_frame_rate": "60/1",
+        "nb_frames": "120"
+      },
+      "rendered_key_pairs": 6
+    },
+    {
+      "clip": "boss-6-intro",
+      "updates": 180,
+      "video": {
+        "r_frame_rate": "60/1",
+        "nb_frames": "180"
+      },
+      "rendered_key_pairs": 8
+    },
+    {
+      "clip": "boss-6-breathing",
+      "updates": 120,
+      "video": {
+        "r_frame_rate": "60/1",
+        "nb_frames": "120"
+      },
+      "rendered_key_pairs": 6
+    },
+    {
+      "clip": "boss-7-intro",
+      "updates": 180,
+      "video": {
+        "r_frame_rate": "60/1",
+        "nb_frames": "180"
+      },
+      "rendered_key_pairs": 8
+    },
+    {
+      "clip": "boss-7-breathing",
+      "updates": 120,
+      "video": {
+        "r_frame_rate": "60/1",
+        "nb_frames": "120"
+      },
+      "rendered_key_pairs": 6
+    },
+    {
+      "clip": "ufo-sweep-live-badge",
+      "updates": 120,
+      "video": {
+        "r_frame_rate": "60/1",
+        "nb_frames": "120"
+      },
+      "rendered_key_pairs": 10
+    },
+    {
+      "clip": "entrance-continuous",
+      "updates": 600,
+      "video": {
+        "r_frame_rate": "60/1",
+        "nb_frames": "600"
+      },
+      "rendered_key_pairs": 1
+    }
+  ]
+}

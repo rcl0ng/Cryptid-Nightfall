@@ -45,9 +45,9 @@ RETRO_API void cn_test_action(unsigned op,unsigned value){
  case 20:clockn=value;break;case 21:credits=value;creditStore106();break;case 22:grantSupply(value,0);break;case 23:inv[0]=inv[1]=60000;break;case 24:bossHP=1;break;case 25:nextSpawn=value;break;case 26:hp[0]=hp[1]=maxHP;break;case 27:case 28:targetHP097[value%4]=0;break;case 29:cn_case_selected=value;break;case 30:targetState097=0;bossHP=0;startBossDeath();break;case 36:bossHP=bossMaxHP/5;break;case 32:inv[0]=inv[1]=0;break;case 31:for(unsigned i=0;i<4;i++)if(foes[i].active==1){actingPlayer=0;killEnemy(i);}break;
  }
 }
-RETRO_API int cn_test_body(unsigned index,unsigned field){NativeBody *b=index<4?cn_bodies+index:index>=8&&index<16?cn_supplies+index-8:index>=16&&index<19?cn_badges+index-16:&cn_boss_body;switch(field){case 0:return b->valid;case 1:return b->x;case 2:return b->y;case 3:return b->w;case 4:return b->h;case 5:return b->frame;default:return 0;}}
+RETRO_API int cn_test_body(unsigned index,unsigned field){NativeBody *b=index<4?cn_bodies+index:index>=8&&index<16?cn_supplies+index-8:index>=16&&index<19?cn_badges+index-16:index>=20&&index<24?cn_loot+index-20:&cn_boss_body;switch(field){case 0:return b->valid;case 1:return b->x;case 2:return b->y;case 3:return b->w;case 4:return b->h;case 5:return b->frame;default:return 0;}}
 
-RETRO_API void cn_test_single_enemy(unsigned kind){memset(foes,0,sizeof(foes));Enemy *e=foes;e->active=1;e->kind=kind%18;e->hp=enemyMaxHP(e->kind);e->ground=pathBase[0]=170;e->wx=camera+128;e->x=96;e->y=106;e->size=56;e->dir=1;e->pose=0;e->age=0;waterEntry[0]=0;entryAge[0]=0;entryActive098[0]=0;guardUntil108[0]=0;cn_actor_facing[0]=1;cn_actor_turn[0]=cn_actor_remainder[0]=0;cn_walk_phase[0]=cn_walk_phase_remainder[0]=walkWanted097[0]=walkLoops098[0]=0;walkSeen097[0]=NO_FRAME;cn_actor_last_x[0]=e->wx-camera;attackAt[0]=60000;actorShown[0]=NO_FRAME;drawActor(0);native_draw();}
+RETRO_API void cn_test_single_enemy(unsigned kind){memset(foes,0,sizeof(foes));Enemy *e=foes;e->active=1;e->kind=kind%18;e->hp=enemyMaxHP(e->kind);e->ground=pathBase[0]=170;e->wx=camera+128;e->x=96;e->y=106;e->size=56;e->dir=1;e->pose=0;e->age=0;waterEntry[0]=0;entryAge[0]=0;entryActive098[0]=0;guardUntil108[0]=0;cn_actor_facing[0]=1;cn_actor_turn[0]=cn_actor_remainder[0]=0;cn_walk_phase[0]=cn_walk_clock[0]=walkWanted097[0]=walkLoops098[0]=0;cn_actor_moving[0]=1;attackSent[0]=enemyAttackPose100[0]=0;walkSeen097[0]=NO_FRAME;cn_actor_last_x[0]=e->wx-camera;attackAt[0]=60000;actorShown[0]=NO_FRAME;drawActor(0);native_draw();}
 RETRO_API void cn_test_initials(unsigned mask,unsigned next){stats108.ready[slot]&=~mask;memset(stats108.initials+slot*6,32,6);initialsOpen108(mask,0,next);tick=120;}
 RETRO_API void cn_test_begin(void){beginStage();}
 RETRO_API void cn_test_unlock(void){save.clear[slot]=127;writeSave();}
@@ -60,7 +60,7 @@ RETRO_API unsigned cn_test_detail(unsigned kind,unsigned i){switch(kind){case 0:
 RETRO_API void cn_test_static_pose(unsigned f,unsigned age){frameShown=(stage==6&&vesperForm?7:stage)*64+f;bossVisiblePose063=frameShown;bossVisibleSince063=videoFrames-age;native_draw();}
 RETRO_API int cn_test_barrel(unsigned i,unsigned f){NativeBody *b=cn_covers+i;switch(f){case 0:return b->valid;case 1:return b->x;case 2:return b->y;case 3:return b->w;case 4:return b->h;default:return 0;}}
 RETRO_API unsigned cn_test_barrel_shot(int x,int y){ax[0]=x;ay[0]=y;return cn_barrel_hit(0);}
-RETRO_API void cn_test_drop_near_barrel(unsigned i){cn_test_single_enemy(8);NativeBody *b=cn_covers+i;foes[0].wx=coverWX[i];foes[0].ground=pathBase[0]=coverY[i];native_draw();}
+RETRO_API void cn_test_drop_near_barrel(unsigned i){cn_test_single_enemy(8);NativeBody *b=cn_covers+i;foes[0].wx=cn_barrel_world[i];foes[0].ground=pathBase[0]=cn_barrel_floor[i];native_draw();}
 RETRO_API void cn_test_loss_menu(void){enter(LOST);tick=120;}
 RETRO_API void cn_test_chapters(void){enter(CHAPTERS);tick=120;}
 RETRO_API void cn_test_win_result(unsigned kind){endingKind=kind%5;state=RESULTS;stage=6;}
@@ -100,3 +100,13 @@ RETRO_API unsigned cn_test_boss_bonus(unsigned tier){targetTier104=tier%3;cn_des
 RETRO_API void cn_test_ufo_latch_clear(void){cn_ufo_visible_frame=0;cn_ufo_visible_x=-100;}
 RETRO_API const char *cn_test_credit_name(void){return CN_CREATOR_CREDIT;}
 RETRO_API const void *cn_test_pixels(void){return native_video;}
+RETRO_API void cn_test_v04_hp(unsigned p,unsigned value){if(p<2)hp[p]=value>maxHP?maxHP:value;}
+RETRO_API void cn_test_v04_clear_props(void){for(unsigned i=0;i<8;i++){crate[i]=2;cn_barrel_used[i]=1;cn_barrel_born[i]=videoFrames-60;}native_draw();}
+RETRO_API void cn_test_v04_clear_drops(void){memset(lootActive096,0,sizeof(lootActive096));}
+RETRO_API void cn_test_v04_trainer(unsigned enabled){cheat=!!enabled;}
+RETRO_API void cn_test_v04_attack(void){attackAt[0]=20;foes[0].age=20;walkLoops098[0]=1;visibleAge062[0]=200;attackSent[0]=0;enemyAttackPose100[0]=8;}
+RETRO_API void cn_test_v04_flash(void){foes[0].flash=8;}
+RETRO_API void cn_test_v04_intro(void){u16 form=vesperForm;startBoss097(0);if(stage==6&&form){vesperForm=resumeForm106=1;bossHP=bossMaxHP=bossHealth063(1);}drawBoss();}
+RETRO_API void cn_test_v04_progress(unsigned percent){wave=sectionQuota*percent/100;native_draw();}
+RETRO_API void cn_test_v04_entrance(unsigned t){state=BOSSDEATH;deathClock=t;native_draw();}
+RETRO_API int cn_test_v04(unsigned f,unsigned i){i%=8;switch(f){case 0:return cn_actor_moving[i%4];case 1:return cn_weapon_drop_at;case 2:return cn_health_drop_due;case 3:return cn_health_drops;case 4:return healthNeededPlus();case 5:return lootActive096[i%4];case 6:return lootType096[i%4];case 7:return lootAge096[i%4];case 8:return cn_barrel_world[i];case 9:return cn_barrel_floor[i];case 10:return cn_barrel_start[i];case 11:return cn_supply_start[i];case 12:return cn_entrance_geometry[i%6];case 13:return cn_road_width_at(cn_entrance_geometry[4]);case 14:return cn_actor_turn[i%4];case 15:return enemyAttackPose100[i%4];case 16:return bossIdleKey098;default:return 0;}}

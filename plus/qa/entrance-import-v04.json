@@ -1,0 +1,14 @@
+[
+  {
+    "test": "Rebuild bunker-entry.jpg",
+    "passed": true
+  },
+  {
+    "test": "Rebuild bunker-entry.alpha.png",
+    "passed": true
+  },
+  {
+    "test": "Rebuilt entrance metadata matches runtime manifest",
+    "passed": true
+  }
+]

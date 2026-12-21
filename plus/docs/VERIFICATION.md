@@ -1,74 +1,87 @@
-# v0.3 verification report
+# v0.4 verification report
 
-Tests use the final native Linux QA core at 1920×1080 with complete stereo audio and rendering. These accelerated scenarios shorten encounters; they do not replace a human campaign playthrough. The Windows x64 release DLL is cross-built from the same mechanics/renderer without the QA fixture API.
+The native Linux QA core renders 1920×1080 and complete 48 kHz stereo audio. The Windows x64 release DLL is cross-built from the same source without QA fixture exports. Accelerated scenarios and diagnostic recordings do not replace a human campaign playthrough.
 
 ## Automated results
 
-- Controller/pickup/badge: **74 passed**.
-- Boss/transform/entrance: **70 passed**.
-- Persistence/ending/hitbox/melt: **119 passed**.
-- Retained v0.1a corrections and continuous boss motion: **71 passed**.
-- Case-name keyboard/creation/random suggestions: **18 passed**.
-- Main-menu routes: **9 passed**.
-- Post-boss statistics and usage persistence: **12 passed**.
-- v0.1b feedback/reload cooldown: **33 passed**.
-- v0.2 movement/health/scenes/boss badges/OG sounds: **167 passed**.
-- v0.2 full lunges/water attacks/flyer reversals/rendered boss centers/target geometry: **39 passed**.
-- Actual UFO defeat-to-hidden-entrance dialogue: **4 passed**.
+**1,114 gameplay/UI checks passed on the final optimized QA core.** Machine-readable counts: `qa/verification-v04.json`; individual assertions: `qa/reports-v04.json`.
 
-- v0.3 facing/stride/boss breathing/beam/pacing/badge scheduling: **267 passed**.
-- Co-op join encounter scaling: **9 passed**.
-- Smooth sweep return for all eight boss forms: **8 passed**.
+| Suite | Passed |
+|---|---:|
+| controller_pickup_badge | 74 |
+| boss_transform_entrance | 70 |
+| release_regressions | 119 |
+| v01a | 71 |
+| case_names | 18 |
+| menu_routes | 9 |
+| results_screen | 12 |
+| feedback_v01b | 33 |
+| v02 | 167 |
+| v02_continuity | 39 |
+| v02_entrance | 4 |
+| v04 | 448 |
+| v04_join | 21 |
+| v04_attack | 21 |
+| sweep_return | 8 |
 
-Total: **900 unique checks passed**. Machine-readable suite counts: `qa/verification-v03.json`.
+New checks cover all 18 movement banks in both directions, hit-flash recovery, real attack-to-walk recovery in 2-2/3-1/3-2/5-2, depth-independent cadence, calm boss intros, visible breathing with fixed feet/aiming geometry, every chapter/mode/player endurance curve and live co-op joining. Natural arrivals verify full visibility before attacks and bounded, decreasing first-attack waits across Chapters 1/4/7 on all modes. Agent samples waited 60/40/26 updates after full visibility; Rookie 80/60/53; Veteran 48/33/18.
 
-New tests verify both wolf art banks, distance-driven strides at two depths, all chapter/mode/player pacing combinations, planted casts/recovery, smooth boss walking, torso pixel changes with fixed feet, and queued boss badges through savestate restore. The UFO beam reaches each solo/co-op lane once after a visible pass in all three modes. Ring damage remains separately classified; retained projectile tests verify all three rings are independently shootable. Sweep return checks cover all eight forms. The retained boss suite was rerun after the final return-path adjustment.
+Earned-drop checks cover actual weapon pickups in all chapter rosters, trainer rockets, pending/loaded-special suppression, low-HP-only healing, quarter/third/half shared amounts, cooldown and stage cap. Boss-badge tests use actual P1/P2 trigger input to open and clear three targets during both boss challenges and sweeps for every eligible form and mode. Human Vesper correctly reserves Badge 3 for Vesperoth. UFO lane damage is gated by the visible beam, once per lane, and triple rings remain separately classified.
 
-The new scenarios use real trigger input to open each half-HP boss crate and clear its three targets, verify collection/timeout and a live-countdown savestate round trip, and exclude the human Vesper phase. Badge 3 is absent from Stage 2. Tests cover fully offscreen arrivals at three camera positions, actual source water age 0→60→walking/attack, complete continuous lunges at different camera offsets, both highway travel directions, the approved baseball slide, all health strengths/difficulties, original story/ending scene IDs, compact independently shootable ring volleys, and five actual MG shots plus five sound events.
+Retained scenarios cover MG exhaustion to pistol, reload/credit-loss shortcuts, one-second fresh-edge revive, case/credit persistence, both Game Over retry allowances, five actual-badge ending gates, completion cards, original rosters and sounds, alpha hitboxes, water only in 3-1, continuous lunges, guard slide, signs, crate-free final approaches, fixed-width melts, eight sweep returns and Vesper collapse/transformation/checkpoint. The actual UFO defeat reaches the hidden-entrance dialogue.
 
-Retained scenarios cover MG-to-pistol recovery, both reload shortcuts, saved zero credits, chapter-menu credit preservation, both Game Over retry allowances, all five ending gates, fourteen completion cards, eighteen enemy alpha hitboxes, fixed-width melts, normal/desperation sweeps, Vesper collapse/transformation/checkpoint, original rosters, highway signs and crate-free final approaches. Boss markers are checked against the actual rendered body for all three tiers and all eight boss forms. Crab/Warden/Vesper rendered-center traces exclude target/sweep choreography and show no erratic position snaps.
+## Visual review
 
-Original scene IDs and source hashes: `SCENE-MAP-v0.2.json`. Preserved sound edit/runtime hashes: `assets/music/original-weapon-sfx.json`. Scene and sprite PDFs were rendered and visually inspected; text bounds fit their pages.
+Recorded **24 continuous silent diagnostic clips / 4,848 updates** at 60 captured frames/sec, downsampled to 960×540 from native output. Coverage: the four reported recovery stages, both wolf directions, all eight boss intros and target poses, UFO sweep with a live badge, and the full entrance approach. Reviewed sampled contact sheets and denser movement strips. These use fixtures and protected HP for uninterrupted observation, not a Windows playthrough.
 
-## Performance (v0.3)
+After the final clipping/road optimization, **150 sampled rendered frames are bit-identical** to the earlier working v0.4 renderer (`qa/render-parity-v04.json`). This includes regular fields, both road sections, UFO sweep/badge rendering and 35 entrance positions. Three additional import checks rebuild the facade JPEG, alpha and metadata byte-for-byte from source (`qa/entrance-import-v04.json`). The optimization keeps door clipping separate from the common sprite path and shades repeating road material strips once per row. Artwork, projection and road animation are preserved.
 
-The simulation remains fixed at 60 Hz. Each 240-call sample advances exactly 240 updates and emits 192,000 stereo sample frames (800 per update). These are complete CPU render/audio/mechanics timings in a headless Linux host, measured without concurrent build, encoding or test jobs. They are not Windows presentation FPS, physical Wiimote latency or VirtualHere/network measurements. The cloud host can introduce scheduling variation.
+Opening v0.4 title, three healing labels, entrance crest/arrival/doors, native boss and controller captures were inspected. The full illustrated guide has 51 pages; Chapter 7 guide has nine. PDF text bounds fit the pages and representative revised pages were rendered and inspected. This is not approval of every possible sprite overlap or every art cell.
+
+## Complete-update CPU timings
+
+Simulation remains **60 Hz**; every 240-call sample advances 240 updates and emits 192,000 stereo sample frames. These isolated Linux timings include CPU rendering, mechanics and audio, with no concurrent build/encoding/test jobs. They are **not Windows presentation FPS, physical-controller latency or guaranteed minimum throughput**. Cloud scheduling can create long outliers.
 
 | Chapter | Scenario | Mean ms | p95 ms | p99 ms | Max ms |
 |---|---|---:|---:|---:|---:|
-| 1 | stage | 2.58 | 3.60 | 4.42 | 4.94 |
-| 1 | boss | 3.25 | 4.54 | 5.17 | 7.78 |
-| 2 | stage | 3.45 | 6.23 | 6.95 | 33.47 |
-| 2 | boss | 3.51 | 5.06 | 5.54 | 6.05 |
-| 3 | stage | 2.63 | 3.50 | 4.50 | 7.84 |
-| 3 | boss | 3.17 | 4.56 | 6.03 | 12.34 |
-| 4 | stage | 3.52 | 4.60 | 5.73 | 8.73 |
-| 4 | boss | 3.76 | 4.73 | 5.06 | 5.60 |
-| 5 | stage | 3.12 | 3.67 | 3.88 | 5.10 |
-| 5 | boss | 3.67 | 4.96 | 5.28 | 5.44 |
-| 6 | stage | 5.71 | 7.71 | 8.33 | 11.73 |
-| 6 | boss | 6.05 | 8.19 | 8.40 | 9.42 |
-| 7 | stage | 3.47 | 4.12 | 6.06 | 7.44 |
-| 7 | boss | 4.23 | 6.17 | 8.35 | 12.62 |
+| 1 | stage | 3.82 | 5.84 | 8.84 | 32.31 |
+| 1 | boss | 5.33 | 7.03 | 12.04 | 28.63 |
+| 2 | stage | 4.29 | 7.30 | 8.94 | 11.70 |
+| 2 | boss | 4.79 | 6.86 | 8.85 | 12.87 |
+| 3 | stage | 3.27 | 4.45 | 5.09 | 11.11 |
+| 3 | boss | 5.06 | 7.73 | 9.15 | 11.71 |
+| 4 | stage | 3.73 | 5.48 | 6.65 | 8.35 |
+| 4 | boss | 5.46 | 7.40 | 11.54 | 23.45 |
+| 5 | stage | 3.94 | 5.03 | 5.86 | 8.82 |
+| 5 | boss | 4.81 | 6.83 | 7.80 | 10.19 |
+| 6 | stage | 6.53 | 9.56 | 11.23 | 12.35 |
+| 6 | boss | 6.80 | 8.95 | 10.11 | 10.93 |
+| 7 | stage | 4.26 | 5.25 | 6.53 | 8.19 |
+| 7 | boss | 5.22 | 6.74 | 9.32 | 13.16 |
 
-All measured means and p95 values fit the 16.67 ms CPU-work budget; one sampled Chapter 2 call exceeded it. This indicates CPU headroom here, not a guarantee of hitch-free Windows presentation. Timings and platform details are recorded in `qa/performance-v03.json`.
+Chapter 7's generic boss sample is human Vesper; Vesperoth is covered in functional/visual tests. Raw timings/platform: `qa/performance-v04.json`. Means and percentiles characterize these bounded encounters; they do not prove a hitch-free campaign.
 
-| Highway CPU mean | v0.0.1a1 | v0.1a | v0.2 | v0.3 |
-|---|---:|---:|---:|---:|
-| stage | 13.60 ms | 6.02 ms | 5.60 ms | 5.71 ms |
-| boss | 12.80 ms | 5.39 ms | 5.23 ms | 6.05 ms |
+## Controlled full UFO sweep comparison
 
-Historical measurements were taken in separate sessions and are indicative rather than a controlled same-run comparison. The revised UFO beam and impact cue add rendering work. The road retains native-resolution actors, sky, HUD/effects and 2×2 material sampling. Original bends, signs and the distant UFO remain.
+Same host, interleaved v0.3 / v0.4 / v0.4-live-badge runs, 12 rounds after warmup. Each round measures the whole 100-update sweep, with complete rendering/audio and 80,000 stereo samples. The live-badge variant keeps all three badge targets active throughout. The old and new cores use the same unchanged UFO/road source textures. No texture-loading or frontend presentation time is included.
 
-## Distribution validation and limits
+| Core / scenario | Mean ms | p95 ms | p99 ms | Max ms | Calls over 16.67 ms |
+|---|---:|---:|---:|---:|---:|
+| v0.3 | 7.11 | 10.70 | 15.45 | 62.28 | 9 / 1200 |
+| v0.4 | 6.36 | 8.58 | 11.89 | 43.09 | 3 / 1200 |
+| v0.4-live-badge | 7.15 | 11.07 | 16.89 | 45.65 | 13 / 1200 |
 
-The package is checked for ZIP CRC integrity and SHA256, manifest/core version, a clean recorded source commit, Windows x64 imports/exports, CRLF launcher, both hybrid device IDs (5377), XML, illustrated guides and required notices. Its actual downloaded texture set is loaded through every field section, boss form and chapter story scene on Linux. Unused development highway/sweep paintings and generic dialogue-01..06 images are omitted; original-referenced story assets replace them. Download JPEG encoding is recorded in the artwork manifest; transparency remains lossless PNG.
+The no-badge v0.4 sweep mean is 10.5% lower than v0.3 in this controlled run. Outliers are reported rather than hidden; target-PC playtesting remains necessary. The optimized beam composites non-overlapping bands once, while visible crossing still controls damage. Data and per-round samples: `qa/sweep-performance-v04.json`.
 
-Windows/RetroBat runtime, physical Lichtknarre/vJoy Wiimotes over VirtualHere, target-PC audio/presentation pacing and a human start-to-finish campaign remain untested here. New development savestates can be incompatible with older native cores; preserve the named-case save directory and keep per-version backups.
+## Distribution validation
+
+The distribution checker validates the ZIP CRC and SHA256, version/clean source metadata, Windows x64 imports/exports, CRLF launcher, hybrid device 5377 on both ports, XML and required guides/licenses. It loads the actual download's encoded artwork through every field, boss and story scene, plus the new facade/door and UFO sweep routes on Linux. The unused entrance-01 development sheet is omitted; entrance-00 door panels and the new lossless-alpha facade remain. Packaging results are recorded separately in `qa/package-verification-v04.json` after assembly. The package also includes QA-RESULTS-v0.4.json, CPU-TIMINGS-v0.4.json and UFO-SWEEP-TIMINGS-v0.4.json in Documentation for offline review.
+
+The package records a source commit in BUILD.json. Source texture colors are download-encoded as JPEG quality 86; transparency remains lossless PNG. Original story IDs/hashes are in SCENE-MAP-v0.2.json, entrance provenance in ENTRANCE-v0.4.json and original SFX edit/runtime hashes in the music manifest and sound credits.
 
 ## Enemy HP and scoring
 
-Runtime HP below was read in Chapter 5 on Rookie / Agent / Veteran. Scenario-specific rules may alter encounter behavior. All actual HP removed earns 25 points per HP; ordinary kills retain 100 bonus points. Kind IDs correspond to the illustrated guide.
+HP values below are read in Chapter 5 as Rookie / Agent / Veteran (scenario rules can affect behavior). All actual HP removed awards 25 points per HP; ordinary kills retain 100 bonus points. Kind IDs match the illustrated guide.
 
 | Kind | Rookie | Agent | Veteran |
 |---|---:|---:|---:|
@@ -86,22 +99,11 @@ Runtime HP below was read in Chapter 5 on Rookie / Agent / Veteran. Scenario-spe
 | 11 | 3 | 3 | 4 |
 | 12 | 2 | 2 | 3 |
 | 13 | 2 | 3 | 4 |
-| 14 | 1 | 1 | 1 |
+| 14 | 2 | 3 | 4 |
 | 15 | 1 | 1 | 1 |
 | 16 | 1 | 1 | 1 |
 | 17 | 1 | 1 | 1 |
 
-## Visual review and remaining checks
+## Creator testing remaining
 
-A diagnostic audit recorded 15 scenarios and 15,220 simulated frames at 60 fps (960×540 captures from 1920×1080 output): Chapters 1/3/4/5, seven non-UFO boss forms, three UFO player/mode combinations and badge interruption. Crab/Warden/Vesper, co-op Agent UFO and badge interruption were recaptured after the final sweep-return adjustment; eight focused return tests cover every form. The earlier clips remain useful for unchanged field movement and target/cast timing. Fixture chapter selection and protected HP in non-UFO clips support uninterrupted observation; these are silent diagnostic recordings, not a Windows campaign playthrough.
-
-Enemy 04 now faces consistently through both eight-key walk banks. Sample ground cycles cover about one body length rather than several. Boss recovery uses dedicated held poses; horizontal movement stops during casts, recovery and targets. A subtle two-second torso breath preserves the lower body and aiming geometry. The beam is visibly charged before its lateral pass; ordinary ring hits use a separate concentric cue.
-
-Reviewed representative native captures of all eight boss forms before/during/after sweeps, Vesper prone and transformation, UFO approach/crash/hidden-entrance dialogue, natural water emergence, the baseball slide, compact triple rings and approved controller/case/statistics screens. Rendered and inspected the revised 49-page illustrated guide and nine-page Chapter 7 guide. This is not frame-by-frame approval of every art cell or every possible overlap.
-
-- Target Windows RetroBat launch/configuration recognition and audio/video pacing remain to be tested.
-- Physical Lichtknarre/vJoy Wiimote aim, VirtualHere transport and two-player latency remain to be tested.
-- A human full-campaign balance/credit progression playthrough and long-duration stability remain to be tested.
-- Exhaustive sprite overlap/occlusion permutations remain outside these scenario checks.
-
-The package validation uses the Linux QA host with the actual download assets; it does not execute the Windows DLL or RetroBat.
+Windows/RetroBat launch and target-PC audio/video pacing; physical Lichtknarre/vJoy Wiimotes over VirtualHere; a human full-campaign balance/credit playthrough; longer stability and unusual overlap combinations. The Linux package checks do not execute the Windows DLL. Preserve named-case files and per-version backups; development savestates may be incompatible with earlier cores.

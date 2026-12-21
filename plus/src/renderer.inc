@@ -14,7 +14,7 @@ typedef struct {char id[64];u32 *pixels;int w,h,cols,rows,failed;unsigned age;in
 static NativeTexture cn_textures[28];static unsigned cn_texture_age;
 typedef struct {int x,y,w,h,frame,valid,clip_y;char texture[48];} NativeBody;
 static NativeBody cn_bodies[4];
-static int cn_clip_bottom=CN_H;
+static int cn_clip_bottom=CN_H,cn_clip_top=0,cn_clip_left=0,cn_clip_right=CN_W;
 static int cn_body_hit(NativeBody *b,int x,int y,int flip);
 static int cn_x(s16 x){return x*15/2;}static int cn_y(s16 y){return y*135/28;}
 static int cn_clamp(int n,int lo,int hi){return n<lo?lo:n>hi?hi:n;}
@@ -42,9 +42,16 @@ static NativeTexture *cn_image(const char *id){
  if(!strcmp(id,"enemy-04")||!strcmp(id,"enemy-04-extra")){int cw=t->w/4,ch=t->h/4;for(int f=4;f<8;f++)for(int y=0;y<ch;y++)for(int x=0;x<cw/2;x++){int a=(f/4*ch+y)*t->w+(f%4*cw+x),b=(f/4*ch+y)*t->w+f%4*cw+cw-1-x;u32 v=t->pixels[a];t->pixels[a]=t->pixels[b];t->pixels[b]=v;}}
  if(!strcmp(id,"font")){t->cols=16;t->rows=6;}if(!strcmp(id,"score-digits")){t->cols=12;t->rows=1;}cn_bounds(t);int heights[16],limit=(!strncmp(id,"enemy-",6)||!strncmp(id,"boss-",5))?8:16,count=t->cols*t->rows<limit?t->cols*t->rows:limit;for(int j=0;j<count;j++)heights[j]=t->bounds[j][3]-t->bounds[j][1];for(int j=1;j<count;j++){int v=heights[j],i=j;while(i&&heights[i-1]>v){heights[i]=heights[i-1];i--;}heights[i]=v;}t->reference_h=count?heights[count/2]:t->h;if(!strcmp(id,"guard-slide"))t->reference_h=t->bounds[0][3]-t->bounds[0][1];return t;
 }
+/* Keep fixed horizontal bounds in the common sprite loop. Dynamic door
+ * clipping otherwise prevents the compiler simplifying per-pixel checks. */
+static void cn_blit_clipped(NativeTexture *t,int sx,int sy,int sw,int sh,int x,int y,int w,int h,int flip,unsigned opacity,u32 tint){
+ if(!t||w<1||h<1||sw<1||sh<1)return;int x0=cn_clamp(cn_clamp(x,cn_clip_left,cn_clip_right),0,CN_W),x1=cn_clamp(cn_clamp(x+w,cn_clip_left,cn_clip_right),0,CN_W),y0=cn_clamp(cn_clamp(y,cn_clip_top,CN_H),0,CN_H),y1=cn_clamp(cn_clamp(y+h,0,cn_clip_bottom),0,CN_H);int effect=!strcmp(t->id,"effects");int64_t dx=((int64_t)sw<<16)/w,dy=((int64_t)sh<<16)/h;
+#include "blit_pixels.inc"
+}
 static void cn_blit(NativeTexture *t,int sx,int sy,int sw,int sh,int x,int y,int w,int h,int flip,unsigned opacity,u32 tint){
+ if(cn_clip_left||cn_clip_right!=CN_W||cn_clip_top){cn_blit_clipped(t,sx,sy,sw,sh,x,y,w,h,flip,opacity,tint);return;}
  if(!t||w<1||h<1||sw<1||sh<1)return;int x0=cn_clamp(x,0,CN_W),x1=cn_clamp(x+w,0,CN_W),y0=cn_clamp(y,0,CN_H),y1=cn_clamp(y+h,0,cn_clip_bottom);int effect=!strcmp(t->id,"effects");int64_t dx=((int64_t)sw<<16)/w,dy=((int64_t)sh<<16)/h;
- for(int yy=y0;yy<y1;yy++){int syy=sy+(((int64_t)(yy-y)*dy)>>16);double breath=cn_breath_active?cn_breath_phase:0;double row=(double)(yy-y)/h,weight=cn_breath_active&&row<.65?sin(row*3.14159265/.65):0;if((unsigned)syy>=(unsigned)t->h)continue;int64_t u=(int64_t)(x0-x)*dx;for(int xx=x0;xx<x1;xx++,u+=dx){int ix=u>>16;unsigned breath_lerp=0;if(cn_breath_active&&weight>0){double stretch=1-.006*(1-breath)*weight,fx=sw*.5+((double)u/65536-sw*.5)/stretch;ix=(int)floor(fx);breath_lerp=(unsigned)((fx-ix)*256);}if((unsigned)ix>=(unsigned)sw)continue;if(flip)ix=sw-1-ix;ix+=sx;if((unsigned)ix>=(unsigned)t->w)continue;u32 p=t->pixels[syy*t->w+ix];if(breath_lerp){int adjacent=ix+(flip?-1:1);if(adjacent>=sx&&adjacent<sx+sw){u32 next=t->pixels[syy*t->w+adjacent],mixed=0;for(unsigned shift=0;shift<32;shift+=8)mixed|=((((p>>shift)&255)*(256-breath_lerp)+((next>>shift)&255)*breath_lerp)>>8)<<shift;p=mixed;}}unsigned a=(p>>24)*opacity/255;if(effect){double vx=(xx-x+.5)*2.0/w-1,vy=(yy-y+.5)*2.0/h-1,r2=vx*vx+vy*vy;if(r2>=1)continue;if(r2>.5)a=(unsigned)(a*(1-r2)*2);}if(!a)continue;u32 color=p&0xffffff;if(tint){unsigned z=tint>>24,r=((p>>16&255)*(255-z)+(tint>>16&255)*z)/255,g=((p>>8&255)*(255-z)+(tint>>8&255)*z)/255,b=((p&255)*(255-z)+(tint&255)*z)/255;color=(r<<16)|(g<<8)|b;}cn_pixel(xx,yy,color,a);}}
+#include "blit_pixels.inc"
 }
 static void cn_frame(const char *id,int f,int x,int y,int w,int h,int flip,unsigned opacity,u32 tint){NativeTexture *t=cn_image(id);if(!t)return;f=cn_clamp(f,0,t->cols*t->rows-1);int *b=t->bounds[f];cn_blit(t,f%t->cols*(t->w/t->cols)+b[0],f/t->cols*(t->h/t->rows)+b[1],b[2]-b[0],b[3]-b[1],x,y,w,h,flip,opacity,tint);}
 /* Keep the authored cell baseline and scale fixed across pose keys. */
@@ -121,7 +128,7 @@ static void cn_supply(int i){itemPosition(1,i);if(!itemSize||crate[i]>=2||itemX<
 static int cn_projectile_radius(unsigned i){return cn_clamp(40+bolts[i].age/3,40,105);}
 static void cn_world(void){
  if(state==COMPLETE106){if(stage==5&&completeNext106==2)cn_entrance_draw();return;}if(stage==5&&state==BOSSDEATH){cn_entrance_draw();return;}if(stage==5)cn_road_props_collect();NativeDrawItem items[40];int n=0;memset(cn_bodies,0,sizeof(cn_bodies));memset(cn_supplies,0,sizeof(cn_supplies));memset(cn_badges,0,sizeof(cn_badges));memset(cn_covers,0,sizeof(cn_covers));
- if(!boss){if(stage==5)for(int i=0;i<cn_road_count;i++)items[n++]=(NativeDrawItem){cn_road_depth[i],4,i};for(int i=0;i<4;i++)if(foes[i].active==1)items[n++]=(NativeDrawItem){floorDepth103(i),0,i};if(!finalBoxArea106()){for(int i=0;i<8;i++)if(!chaseActive&&coverKind[i]==0&&!cn_barrel_used[i])items[n++]=(NativeDrawItem){coverY[i],1,i};for(int i=0;i<8;i++){itemPosition(1,i);if((!chaseActive||itemSize)&&crate[i]<2)items[n++]=(NativeDrawItem){chaseActive?itemY+itemSize:supplyWY[i]+32,2,i};}for(int i=0;i<2;i++)if((section?i!=0:i==0)&&!badgeCollected(i)&&badgeOpen[i]!=2&&(!cn_badge_crates[i]||i==0)){itemPosition(0,i);if(itemSize)items[n++]=(NativeDrawItem){itemY+32,3,i};}}
+ if(!boss){if(stage==5)for(int i=0;i<cn_road_count;i++)items[n++]=(NativeDrawItem){cn_road_depth[i],4,i};for(int i=0;i<4;i++)if(foes[i].active==1)items[n++]=(NativeDrawItem){floorDepth103(i),0,i};if(!finalBoxArea106()){for(int i=0;i<8;i++)if(!chaseActive&&i<6&&!cn_barrel_used[i]&&cn_scenery_ready(cn_barrel_start[i]))items[n++]=(NativeDrawItem){cn_barrel_floor[i],1,i};for(int i=0;i<8;i++){itemPosition(1,i);if((!chaseActive||itemSize)&&crate[i]<2&&cn_scenery_ready(cn_supply_start[i]))items[n++]=(NativeDrawItem){chaseActive?itemY+itemSize:supplyWY[i]+32,2,i};}for(int i=0;i<2;i++)if((section?i!=0:i==0)&&!badgeCollected(i)&&badgeOpen[i]!=2&&(!cn_badge_crates[i]||i==0)){itemPosition(0,i);if(itemSize)items[n++]=(NativeDrawItem){itemY+32,3,i};}}
   for(int i=1;i<n;i++){NativeDrawItem a=items[i];int j=i;while(j&&items[j-1].depth>a.depth){items[j]=items[j-1];j--;}items[j]=a;}
   if(stage==2&&!section)for(int i=0;i<4;i++)if(poolAge101[i]<180){int x=cn_floor_x(poolWX101[i]-camera,poolWY101[i]),y=cn_floor_y(poolWY101[i]),w=300*cn_ground_scale(poolWY101[i]);cn_frame("water",cn_clamp(poolAge101[i]*16/180,0,15),x-w/2,y-28,w,70*cn_ground_scale(poolWY101[i]),0,255,0);}
   for(int i=0;i<n;i++){if(items[i].kind==0)cn_enemy_draw(items[i].index);else if(items[i].kind==2)cn_supply_draw(items[i].index);else if(items[i].kind==3)cn_badge_draw(items[i].index);else if(items[i].kind==4)cn_road_prop_draw(items[i].index);else cn_cover_draw(items[i].index);}
@@ -130,9 +137,9 @@ static void cn_world(void){
  for(int i=0;i<4;i++)cn_loot_draw(i);
  if(stage==5&&!boss&&state==PLAY){NativeBody u;cn_registered(&u,"boss-05-main",(native_frame/9)%8,960+(int)(sin(native_frame*.012)*470),cn_y(74),70,0,235,0);}
  for(int j=0;j<8;j++)if(cn_barrel_used[j]&&(u16)(videoFrames-cn_barrel_born[j])<30){int age=(u16)(videoFrames-cn_barrel_born[j]),rad=80+age*6;cn_frame("effects",14,cn_barrel_x[j]-rad,cn_barrel_y[j]-rad,rad*2,rad*2,0,255-age*8,0);}
- if(boss&&bossDropActive){int x=cn_x(bossDropX),y=cn_y(bossDropY);if(!bossDropType)cn_frame("weapons",nextWeapon098(),x-65,y-26,130,52,0,255,0);else if(bossDropType==1||bossDropType==3)cn_health_draw(x,y,bossDropType==3?130:110,bossDropType==3);else cn_frame("props",12,x-32,y-30,64,60,0,255,0);}
+ if(boss&&bossDropActive){int x=cn_x(bossDropX),y=cn_y(bossDropY);if(!bossDropType)cn_frame("weapons",nextWeapon098(),x-65,y-26,130,52,0,255,0);else if(bossDropType==1||bossDropType==3)cn_health_draw(x,y,bossDropType==3?130:110,bossDropType);else cn_frame("props",12,x-32,y-30,64,60,0,255,0);}
  if(!boss)for(int i=0;i<2;i++)if((section?i!=0:i==0)&&!badgeCollected(i)&&badgeOpen[i]!=2&&cn_badge_crates[i]&&i!=0)cn_badge_draw(i);
- if(badgeActive106<3&&(!boss||(!targetState097&&!sweepActive102)))for(int i=0;i<=badgeActive106;i++)if(!(badgeMask106&(1<<i)))cn_target(cn_x(badgeTargetX106[i]),cn_y(badgeTargetY106[i]),30,1.0-(double)badgeClock106/badgeLimit106,1,1);
+ if(badgeActive106<3)for(int i=0;i<=badgeActive106;i++)if(!(badgeMask106&(1<<i)))cn_target(cn_x(badgeTargetX106[i]),cn_y(badgeTargetY106[i]),30,1.0-(double)badgeClock106/badgeLimit106,1,1);
  for(int i=0;i<6;i++)if(bolts[i].active&&!boltDelay[i]){int x=cn_x(bolts[i].x+16),y=cn_y(bolts[i].y+16),r=cn_projectile_radius(i);if(boltRing[i]){cn_arc(x,y,r+3,0,6.2831853,0x092733,10,200);cn_arc(x,y,r,0,6.2831853,0x91e2e7,7,255);cn_arc(x,y,r-4,0,6.2831853,0xf2ffff,4,255);cn_arc(x,y,r+1,3.23,5.50,0xc8ffff,3,255);}else cn_frame("effects",(bolts[i].boss?0:4)+((native_frame>>3)&3),x-r,y-r,r*2,r*2,0,255,0);}
 
  if(targetState097==1&&boss)for(int i=0;i<targetCount097;i++)if(targetHP097[i])cn_target(cn_x(targetX097[i]),cn_y(targetY097[i]),39,targetLimit097?(double)(targetLimit097-targetClock097)/targetLimit097:0,(double)targetHP097[i]/(targetMax104?targetMax104:1),0);
@@ -154,7 +161,7 @@ static void cn_prewarm(void){
  const char *common[]={"props","weapons","effects","font","score-digits","feedback-damaged"};for(unsigned i=0;i<6;i++)cn_image(common[i]);char id[48];
  if(stage==5){cn_image("highway-saucer");cn_image("highway-sky");cn_image("road-materials");cn_image("roadside");cn_image("boss-05-main");}else{snprintf(id,sizeof(id),"%s-%u",cn_stems[stage],section+1);cn_image(id);}
  if(!boss){for(unsigned j=0;j<6;j++){unsigned k=chapterRoster[stage*6+j];snprintf(id,sizeof(id),"enemy-%02u",k);cn_image(id);snprintf(id,sizeof(id),"enemy-%02u-extra",k);cn_image(id);}if(stage==2&&!section)cn_image("water");if(stage==4||stage==6)cn_image("guard-slide");}
- else{unsigned k=stage==6&&vesperForm?7:stage;const char *kinds[]={"main","extra","special","sweep"};for(unsigned j=0;j<4;j++){if(k==5&&j==3)continue;snprintf(id,sizeof(id),"boss-%02u-%s",k,kinds[j]);cn_image(id);}if(stage==6)for(unsigned j=0;j<3;j++){snprintf(id,sizeof(id),"morph-%02u",j);cn_image(id);}if(stage==5){cn_image("ufo-crash");cn_image("entrance-00");cn_image("entrance-01");}}
+ else{unsigned k=stage==6&&vesperForm?7:stage;const char *kinds[]={"main","extra","special","sweep"};for(unsigned j=0;j<4;j++){if(k==5&&j==3)continue;snprintf(id,sizeof(id),"boss-%02u-%s",k,kinds[j]);cn_image(id);}if(stage==6)for(unsigned j=0;j<3;j++){snprintf(id,sizeof(id),"morph-%02u",j);cn_image(id);}if(stage==5){cn_image("ufo-crash");cn_image("entrance-00");cn_image("bunker-entry");}}
 }
 static void native_assets_init(void){memset(cn_bodies,0,sizeof(cn_bodies));cn_warm_key=-1;native_failed_assets=0;}
 static void native_assets_free(void){for(int i=0;i<28;i++){free(cn_textures[i].pixels);memset(cn_textures+i,0,sizeof(cn_textures[i]));}}

@@ -1,0 +1,9 @@
+{
+  "version": "0.4",
+  "reference": "Approved horizon/crest/approach/stop placement proposal",
+  "source": "assets/source/bunker-entry-v04.png",
+  "source_sha256": "8a80d0ca483d890eb647820b83fa4e674ff98e8ea3bf59e887eddb338626041b",
+  "art": "One continuous wide facade, open portal, alpha cutout",
+  "doors": "Native sliding panels sampled from entrance-00 frame0, clipped to new doorway",
+  "placement": "Bottom edge follows road perspective at stop depth; crest masks initial lower facade"
+}

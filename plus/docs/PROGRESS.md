@@ -1,24 +1,24 @@
-# Cryptid Nightfall Plus v0.3 progress
+# Cryptid Nightfall Plus v0.4 progress
 
-The complete campaign test candidate includes the approved v0.3 motion, boss endurance and pacing changes. See CHANGELOG-v0.3.md for details. The original SNES main branch remains unchanged.
+The complete seven-chapter v0.4 test candidate implements the approved movement, pacing, earned-drop, concurrent-badge, UFO sweep and entrance changes. See CHANGELOG-v0.4.md and BASELINE-RULES.md for the final behavior.
 
-## Completed
+Completed:
 
-- Corrected Enemy 04 mixed-facing cells in both art banks; native ground strides follow distance. Approved guard baseball slide retained.
-- Calmer boss walking, planted cast/recovery/target poses, readable pose holds and smooth vertical sweep returns.
-- Target breathing with fixed feet and aiming geometry; UFO emitter pulse and hover.
-- Distinct compact three-ring volley and charged lateral beam. All rings remain independently shootable; sweep damage follows the visible pass over player lanes.
-- Persistent half-HP Badge 3 crate. Opening during a boss challenge queues the three-target countdown; Chapter 7 uses Vesperoth.
-- Progressively higher boss HP (+25–75% by chapter) on all modes and player counts. Target rewards use the earlier HP base. Easy Chapters 1–3, medium Chapter 4, rising encounter and attack pressure through Chapters 5–7.
-- Shared v0.3 title/core/package version and exact RC Long credit.
-- All 900 unique automated gameplay/UI checks passed. Moving animation audit: 15 scenarios, 15,220 frames, with focused final return-path checks for every boss form.
-- Windows x64 release DLL cross-built without fixture exports. Updated full guide: 49 pages; Chapter 7 sprite guide: 9 pages. Representative PDF pages and native title/credit/attack captures inspected.
-- Fourteen CPU timing scenarios complete: means 2.58–6.05 ms/update, all p95 values below 16.67 ms. Full table and measurement limits are in VERIFICATION.md.
+- Time-based enemy walking with attack/hit recovery; corrected wolf facing and baseball guard slide retained.
+- Faster ground enemies, earlier visible attacks and stronger later-chapter pressure on all modes; more boss HP and stronger small saucers.
+- Calm boss intro cycle, planted combat actions and target breathing with fixed feet/hit geometry.
+- Enemy-only weapon and low-HP healing drops, quarter/third/half shared healing, chapter allowances, trainer rockets and no duplicate pending weapon.
+- Reduced ordinary crate clutter, staggered explosive barrels and crate-free final field approach.
+- Boss badge crate/targets remain visible and usable during boss target challenges and sweeps.
+- Cheaper UFO beam compositor with unchanged visible-crossing damage, plus the separate compact triple-ring volley.
+- Continuous secret-entrance crest reveal, road-width arrival and sliding doors; crash/smoke foreground retained.
+- Shared 0.4 opening/title/core/marker/package version, RC Long credit and updated 51-page full / nine-page Chapter 7 guides.
+- Linux automated scenarios, moving diagnostic captures and isolated CPU timings; Windows x64 DLL cross-built from the same source. Distribution validation is recorded in VERIFICATION.md and the accompanying machine-readable reports.
 
-## Distribution checks
+Creator testing remaining:
 
-The package checks its actual texture set across fourteen field sections, eight boss forms and every chapter conversation, plus Windows DLL exports/imports, manifest, XML, launcher, notices, version, SHA256 and ZIP integrity. Final package results are recorded in qa/distribution-v03.json after assembly.
+- Windows/RetroBat launch, audio/presentation pacing and physical Lichtknarre/vJoy/VirtualHere input.
+- Full campaign playthrough: difficulty, drop frequency, boss endurance, animation feel and UFO sweep timing on the target PC.
+- Longer play sessions and unusual sprite/target overlap combinations.
 
-## Creator playtest
-
-Windows/RetroBat runtime, physical Lichtknarre/vJoy Wiimotes over VirtualHere, audio/presentation pacing on the target PC and a human campaign playthrough remain to be tested. Automated scenarios shorten encounters and cannot replace that playthrough. Preserve the named-case save directory when updating; development savestates can become incompatible.
+Keep the case-file save directory and per-version backups. Native development savestates may be incompatible with older cores. The original SNES edition, archived builds and their links are retained.

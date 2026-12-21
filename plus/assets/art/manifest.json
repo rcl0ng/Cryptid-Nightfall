@@ -1009,6 +1009,15 @@
       "height": 1080,
       "grid": null,
       "source_sha256": "d2c04b68b007f53b0ef76dc52e8afdd0688da4fcb3f7ef6a66404e5e7f3c755b"
+    },
+    "bunker-entry": {
+      "width": 1881,
+      "height": 836,
+      "grid": [
+        1,
+        1
+      ],
+      "source_sha256": "8a80d0ca483d890eb647820b83fa4e674ff98e8ea3bf59e887eddb338626041b"
     }
   }
 }

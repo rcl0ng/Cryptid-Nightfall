@@ -24,6 +24,14 @@ def emit(name,im,grid=None):
  else:(OUT/(name+'.alpha.png')).unlink(missing_ok=True)
  manifest[name]=dict(width=im.width,height=im.height,grid=grid,source_sha256=hashlib.sha256((SRC/(name+'.png')).read_bytes()).hexdigest() if (SRC/(name+'.png')).exists() else None)
 
+def bunker_entry(p):
+ # This is one continuous alpha facade, not a 16-cell entrance atlas or a
+ # full-screen painting. Preserve its authored dimensions and runtime key.
+ im=Image.open(p).convert('RGBA');name='bunker-entry'
+ im.convert('RGB').save(OUT/(name+'.jpg'),quality=94,subsampling=0,optimize=True)
+ im.getchannel('A').save(OUT/(name+'.alpha.png'),optimize=True)
+ manifest[name]=dict(width=im.width,height=im.height,grid=[1,1],source_sha256=hashlib.sha256(p.read_bytes()).hexdigest())
+
 def atlas(p,cols=4,rows=4):
  im=Image.open(p).convert('RGBA');w,h=im.size;cell=384
  out=Image.new('RGBA',(cols*cell,rows*cell));issues=[]
@@ -93,7 +101,8 @@ def main():
  for p in sorted(SRC.glob('*.png')):
   name=p.stem
   if name=='style-a-approved' or (args.only and name not in args.only):continue
-  if re.match(r'(enemy|boss)-\d',name):issues[name]=atlas(p,6,4) if ('sweep' in name or (name.startswith('boss-') and name.endswith('-extra'))) else atlas(p)
+  if name=='bunker-entry-v04':bunker_entry(p)
+  elif re.match(r'(enemy|boss)-\d',name):issues[name]=atlas(p,6,4) if ('sweep' in name or (name.startswith('boss-') and name.endswith('-extra'))) else atlas(p)
   elif name.startswith(('props','effects','weapons','water','morph-','entrance-','ufo-crash','roadside')) or name=='guard-slide':issues[name]=atlas(p)
   elif name=='feedback-damaged':
    im=Image.open(p).convert('RGBA');box=im.getbbox();im=im.crop(box) if box else im;im.thumbnail((1120,400),Image.Resampling.LANCZOS);emit(name,im)

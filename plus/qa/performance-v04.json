@@ -1,0 +1,181 @@
+{
+  "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "machine": "x86_64",
+  "resolution": [
+    1920,
+    1080
+  ],
+  "simulation_hz": 60,
+  "sample_rate": 48000,
+  "note": "Headless Linux ctypes host, complete CPU renderer and stereo audio. No frontend presentation or physical Wiimote/network measurement. Cold asset loading may be visible in p99/max.",
+  "scenarios": [
+    {
+      "chapter": 1,
+      "scenario": "stage",
+      "players": 2,
+      "mean_ms": 3.8199549,
+      "p95_ms": 5.837282399999999,
+      "p99_ms": 8.838072209999975,
+      "max_ms": 32.313211,
+      "throughput_updates_per_sec": 261.78319539845876,
+      "simulation_updates": 240,
+      "audio_frames": 192000
+    },
+    {
+      "chapter": 1,
+      "scenario": "boss",
+      "players": 2,
+      "mean_ms": 5.327384716666668,
+      "p95_ms": 7.030435649999999,
+      "p99_ms": 12.03878117999998,
+      "max_ms": 28.632013,
+      "throughput_updates_per_sec": 187.70936457273498,
+      "simulation_updates": 240,
+      "audio_frames": 192000
+    },
+    {
+      "chapter": 2,
+      "scenario": "stage",
+      "players": 2,
+      "mean_ms": 4.2936437,
+      "p95_ms": 7.300672449999998,
+      "p99_ms": 8.935790439999986,
+      "max_ms": 11.700648,
+      "throughput_updates_per_sec": 232.90241805578793,
+      "simulation_updates": 240,
+      "audio_frames": 192000
+    },
+    {
+      "chapter": 2,
+      "scenario": "boss",
+      "players": 2,
+      "mean_ms": 4.788099420833333,
+      "p95_ms": 6.85850095,
+      "p99_ms": 8.851320589999986,
+      "max_ms": 12.867804,
+      "throughput_updates_per_sec": 208.85113530619992,
+      "simulation_updates": 240,
+      "audio_frames": 192000
+    },
+    {
+      "chapter": 3,
+      "scenario": "stage",
+      "players": 2,
+      "mean_ms": 3.2713928875000002,
+      "p95_ms": 4.449216849999999,
+      "p99_ms": 5.086293229999999,
+      "max_ms": 11.113295,
+      "throughput_updates_per_sec": 305.6801901786246,
+      "simulation_updates": 240,
+      "audio_frames": 192000
+    },
+    {
+      "chapter": 3,
+      "scenario": "boss",
+      "players": 2,
+      "mean_ms": 5.058611133333333,
+      "p95_ms": 7.734131749999998,
+      "p99_ms": 9.152182019999996,
+      "max_ms": 11.705638,
+      "throughput_updates_per_sec": 197.68271836721667,
+      "simulation_updates": 240,
+      "audio_frames": 192000
+    },
+    {
+      "chapter": 4,
+      "scenario": "stage",
+      "players": 2,
+      "mean_ms": 3.7284856916666667,
+      "p95_ms": 5.47893975,
+      "p99_ms": 6.649187869999999,
+      "max_ms": 8.345621,
+      "throughput_updates_per_sec": 268.2054009849213,
+      "simulation_updates": 240,
+      "audio_frames": 192000
+    },
+    {
+      "chapter": 4,
+      "scenario": "boss",
+      "players": 2,
+      "mean_ms": 5.4565965625,
+      "p95_ms": 7.4012782999999995,
+      "p99_ms": 11.53929403999999,
+      "max_ms": 23.453745,
+      "throughput_updates_per_sec": 183.2644192301875,
+      "simulation_updates": 240,
+      "audio_frames": 192000
+    },
+    {
+      "chapter": 5,
+      "scenario": "stage",
+      "players": 2,
+      "mean_ms": 3.943195345833333,
+      "p95_ms": 5.026482099999999,
+      "p99_ms": 5.864530499999999,
+      "max_ms": 8.820621,
+      "throughput_updates_per_sec": 253.60143545935983,
+      "simulation_updates": 240,
+      "audio_frames": 192000
+    },
+    {
+      "chapter": 5,
+      "scenario": "boss",
+      "players": 2,
+      "mean_ms": 4.814746720833333,
+      "p95_ms": 6.831345449999998,
+      "p99_ms": 7.801016779999993,
+      "max_ms": 10.186369,
+      "throughput_updates_per_sec": 207.6952450422814,
+      "simulation_updates": 240,
+      "audio_frames": 192000
+    },
+    {
+      "chapter": 6,
+      "scenario": "stage",
+      "players": 2,
+      "mean_ms": 6.526214466666667,
+      "p95_ms": 9.561764349999999,
+      "p99_ms": 11.226442009999996,
+      "max_ms": 12.350373,
+      "throughput_updates_per_sec": 153.228185360381,
+      "simulation_updates": 240,
+      "audio_frames": 192000
+    },
+    {
+      "chapter": 6,
+      "scenario": "boss",
+      "players": 2,
+      "mean_ms": 6.800385570833333,
+      "p95_ms": 8.9472825,
+      "p99_ms": 10.110144559999998,
+      "max_ms": 10.930196,
+      "throughput_updates_per_sec": 147.05048553261048,
+      "simulation_updates": 240,
+      "audio_frames": 192000
+    },
+    {
+      "chapter": 7,
+      "scenario": "stage",
+      "players": 2,
+      "mean_ms": 4.261610916666666,
+      "p95_ms": 5.2462012,
+      "p99_ms": 6.5270515399999995,
+      "max_ms": 8.186358,
+      "throughput_updates_per_sec": 234.65305011518436,
+      "simulation_updates": 240,
+      "audio_frames": 192000
+    },
+    {
+      "chapter": 7,
+      "scenario": "boss",
+      "players": 2,
+      "mean_ms": 5.2201126125,
+      "p95_ms": 6.740769849999998,
+      "p99_ms": 9.318015489999993,
+      "max_ms": 13.156682,
+      "throughput_updates_per_sec": 191.56674850374216,
+      "simulation_updates": 240,
+      "audio_frames": 192000
+    }
+  ]
+}

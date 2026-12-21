@@ -28,10 +28,10 @@ static void cn_boss_badge_draw(void){
  else if(cn_boss_badge[stage]==4||(cn_boss_badge[stage]==2&&badgeActive106==2)){cn_badge_geometry(35,157);int w,h;cn_badge_size(&w,&h);cn_body_frame(b,"props",3,cn_x(35),cn_y(157)+h/2,w,h,0);if(cn_boss_badge[stage]==4)cn_arc(cn_x(35),cn_y(157),90,0,6.2831853,0xc3c9c3,2,110);}
 }
 static int cn_boss_badge_hit(unsigned p){
- if(!boss||state!=PLAY||sweepActive102)return 0;
- if(cn_boss_badge[stage]==2&&badgeActive106==2)return targetState097?0:badgeHit106(p);
+ if(!boss||state!=PLAY)return 0;
+ if(cn_boss_badge[stage]==2&&badgeActive106==2)return badgeHit106(p);
  if(cn_boss_badge[stage]!=1||!cn_body_hit(cn_badges+2,ax[p],ay[p],0))return 0;
- if(targetState097){cn_boss_badge[stage]=4;cn_badge_crates[2]=1;}else cn_boss_badge_begin(p);
+ cn_boss_badge_begin(p);
  if(shotActive108)shotTouched108=1;hits[p]++;sound(7);return 1;
 }
 static void cn_melt_capture(void){cn_melt_w=cn_boss_body.w;cn_melt_h=cn_boss_body.h;cn_melt_x=cn_boss_body.x+cn_boss_body.w/2;cn_melt_floor=cn_boss_body.y+cn_boss_body.h;}
@@ -49,6 +49,24 @@ static void cn_cell_frame(const char *name,int frame,int x,int y,int size){Nativ
 static void cn_boss_smoke(int x,int y,int width){
  for(int j=0;j<24;j++){int age=(native_frame*2+j*23)%210,xx=x-width/2+(j*131)%width+(int)(sin((native_frame+j*17)*.035)*22);cn_ellipse(xx,y-age,20+age/3,15+age/4,0x79827e,(210-age)*150/210);}
 }
+/* Composite the glow layers once, then blend each covered screen pixel once. */
+static u32 cn_beam_over(u32 top,unsigned a,u32 below,unsigned b,unsigned *alpha){
+ unsigned behind=(b*(255-a)+127)/255,total=a+behind;*alpha=total;if(!total)return 0;u32 out=0;
+ for(unsigned shift=0;shift<=16;shift+=8)out|=((((top>>shift&255)*a+(below>>shift&255)*behind+total/2)/total)&255)<<shift;
+ return out;
+}
+static void cn_beam_span(int y,int lo,int hi,u32 color,unsigned a){
+ lo=cn_clamp(lo,0,CN_W);hi=cn_clamp(hi,0,CN_W);if(lo>=hi||!a)return;
+ u32 *p=native_video+y*CN_W+lo;unsigned inv=255-a,rr=(color>>16&255)*a+127,gg=(color>>8&255)*a+127,bb=(color&255)*a+127;
+ for(int x=lo;x<hi;x++,p++){u32 d=*p;*p=(((rr+(d>>16&255)*inv)/255)<<16)|(((gg+(d>>8&255)*inv)/255)<<8)|((bb+(d&255)*inv)/255);}
+}
+static void cn_ufo_beam_draw(int center,int origin,int tip,double fade){
+ unsigned outer=80*fade,inner,core;u32 mid=cn_beam_over(0x87efff,150*fade,0x3fc6df,outer,&inner),bright=cn_beam_over(0xe7ffff,235*fade,mid,inner,&core);
+ for(int y=cn_clamp(origin,CN_TOP,CN_BOTTOM);y<CN_BOTTOM;y++){
+  double t=(double)(y-origin)/(CN_BOTTOM-origin);int x=center+(tip-center)*t,half=12+115*t,left=x-half,right=x+half,cl=x-half/4,cr=cl+half/2+2;
+  cn_beam_span(y,left-28,left,0x3fc6df,outer);cn_beam_span(y,left,cl,mid,inner);cn_beam_span(y,cl,cr,bright,core);cn_beam_span(y,cr,right,mid,inner);cn_beam_span(y,right,right+28,0x3fc6df,outer);
+ }
+}
 static void cn_boss_draw(void){
  NativeBody *q=&cn_boss_body;q->valid=0;if(!boss||frameShown==NO_FRAME)return;
  unsigned k=stage==6&&vesperForm?7:stage,f=frameShown&63,elapsed=(u16)(videoFrames-bossVisibleSince063);int h=k==7?560:k==6?470:k==5?215:430,ground=k==5?cn_y(by+34):cn_y(by+48),center=cn_boss_center(),key=f<16?f:0;
@@ -60,7 +78,7 @@ static void cn_boss_draw(void){
  if(f>=32&&f<=34){key=elapsed>=4?19+f-32:f-32;snprintf(id,sizeof(id),"boss-%02u-%s",k,elapsed>=4?"extra":"special");}
  if(f==38||f==39){key=22+(f-38);snprintf(id,sizeof(id),"boss-%02u-extra",k);}
  if(f>=40&&f<=42){key=elapsed>=3?16+f-40:11+f-40;snprintf(id,sizeof(id),"boss-%02u-%s",k,elapsed>=3?"extra":"special");}
- if(state==PLAY&&!targetState097&&!sweepActive102&&bphase==1){unsigned step=k==5?(native_frame/7)%16:(cn_boss_stride>>12)&15;key=step/2;snprintf(id,sizeof(id),"boss-%02u-%s",k,step&1?"extra":"main");}
+ if(state==REVEAL||(state==PLAY&&!targetState097&&!sweepActive102&&bphase==1)){unsigned step=state==REVEAL?(sceneclock/10)%16:k==5?(native_frame/7)%16:(cn_boss_stride>>12)&15;key=step/2;snprintf(id,sizeof(id),"boss-%02u-%s",k,step&1?"extra":"main");}
  if((state==FAKEOUT)||(state==TRANSFORM&&!morphDone)){
   unsigned pose;if(state==FAKEOUT)pose=15-cn_clamp((deathFrame098-24)*2+cn_clamp(elapsed/5,0,1),0,15);
   else pose=transformPage==0?0:cn_clamp(morphStep*3+morphHold*3/8,0,47);
@@ -76,13 +94,13 @@ static void cn_boss_draw(void){
  }
  int x,y,w;
  if(state==BOSSDEATH&&stage!=5&&cn_melt_w>0){w=cn_melt_w;x=cn_melt_x-w/2;y=ground-h;cn_body_frame(q,id,key,x+w/2,ground,w,h,0);}
- else{cn_breath_active=state==PLAY&&targetState097==1&&k!=5;cn_breath_phase=sin(native_frame*6.283185307/120.0);cn_registered(q,id,key,center,ground,h,0,255,bossFlash?0x80fff5cb:0);cn_breath_active=0;x=q->x;y=q->y;w=q->w;h=q->h;}
+ else{cn_breath_active=state==PLAY&&targetState097==1&&k!=5;cn_breath_phase=sin(native_frame*6.283185307/150.0);cn_registered(q,id,key,center,ground,h,0,255,bossFlash?0x80fff5cb:0);cn_breath_active=0;x=q->x;y=q->y;w=q->w;h=q->h;}
  q->valid=state==PLAY&&!sweepActive102;
  if(sweepActive102==2&&(k==5||sweep>.05)){
   if(k==5){int origin=y+h-10,tip=cn_ufo_beam_x(cn_sweep_elapsed);double fade=cn_sweep_elapsed>84?(100-cn_sweep_elapsed)/16.0:1;
    cn_ellipse(center,origin,18+cn_clamp(cn_sweep_elapsed,0,20)*2,8,0xb9fbff,220);
    cn_arc(center,origin,24+cn_clamp(cn_sweep_elapsed,0,20),0,native_frame*.2,0x70edff,3,230);
-   if(cn_sweep_elapsed>=20){for(int yy=origin;yy<CN_BOTTOM;yy++){double p=(double)(yy-origin)/(CN_BOTTOM-origin);int mid=center+(tip-center)*p,half=12+115*p;cn_rect(mid-half-28,yy,(half+28)*2,1,0x3fc6df,(unsigned)(80*fade));cn_rect(mid-half,yy,half*2,1,0x87efff,(unsigned)(150*fade));cn_rect(mid-half/4,yy,half/2+2,1,0xe7ffff,(unsigned)(235*fade));}
+   if(cn_sweep_elapsed>=20){cn_ufo_beam_draw(center,origin,tip,fade);
     if(cn_sweep_elapsed<=85){cn_ufo_visible_x=tip;cn_ufo_visible_frame=videoFrames;}
    }
   }

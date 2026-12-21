@@ -53,6 +53,12 @@ s=s.replace('#include <snes.h>','#include "../src/platform.h"')
 s=s.replace('#define REG(a) (*(volatile u8 *)(a))','#define REG(a) native_registers[(unsigned)(a)&65535]')
 s=s.replace('(volatile u16 *)0x700200','(volatile u16 *)(native_sram+512)')
 s=s.replace('%llu','%u')
+# Permit badge shots during recoil while preserving boss-body invulnerability.
+assert 'if(boss){if(targetState097==5)return;}' in s
+s=s.replace('if(boss){if(targetState097==5)return;}','')
+assert 'if(!boss&&hitLoot096(p))return;if(hitPickup(p))return;' in s
+s=s.replace('if(!boss&&hitLoot096(p))return;if(hitPickup(p))return;','if(!boss&&hitLoot096(p))return;if(hitPickup(p))return;if(boss&&targetState097==5)return;')
+
 version=re.search(r'#define CN_VERSION "([^"]+)"',(ROOT/'src/version.h').read_text())[1]
 s=s.replace('v1.0.3','Plus '+version).replace('BUILT WITH PVSNESLIB','NATIVE LIBRETRO / 1080P')
 
@@ -82,6 +88,12 @@ clones=[]
 for name,alias in aliases.items():
     a,b,_=sourcefuncs[name]
     body=s[a:b]
+    if name=='moveEnemy':
+        # Original 32..224 viewport fences do not describe a 1920px actor.
+        # Clock attacks from complete rendered visibility, with readable windups.
+        body=body.replace('sx>=32&&sx<=224','cn_actor_in_play(i)')
+        body=body.replace('(sx<32||sx>224)','!cn_actor_in_play(i)')
+        body=body.replace('!walkLoops098[i]&&walkWanted097[i]<(difficulty?4:8)','!nativeWalkReadyPlus(i)')
     if name=='encounterStep':body=body.replace('(chaseActive?2:3)','nativeEnemyCapPlus()')
     if name=='menus':body=body.replace('stage=list[menuline];creditMode106=1;', 'stage=list[menuline];creditMode106=0;')
     clones.append(re.sub(r'\b'+name+r'\b',alias,body,count=1))
@@ -121,7 +133,7 @@ for stmt in globals_only.split(';'):
     for part in parts:
         n=re.match(r'\s*(\w+)',part)
         if n and n[1] not in objects:objects.append(n[1])
-objects+=['cn_walk_phase','cn_walk_phase_remainder','cn_boss_stride','cn_ufo_visible_x','cn_ufo_visible_frame','cn_damage_kind','cn_damage_frame','cn_actor_facing','cn_actor_remainder','cn_actor_last_x','cn_actor_turn','cn_lunge_x','cn_lunge_floor','cn_lunge_height','cn_boss_badge','cn_health_serial','cn_usage','native_frame','native_scene','native_sram','native_textmap','native_pad','native_x','native_y','native_off','native_previous','native_effect_counter','cn_music_pos','native_music','cn_voices','cn_badge_crates','cn_badge_center','cn_reward_context','cn_board_submitted','cn_board_previous','cn_case_id','cn_case_name','cn_case_draft','cn_case_selected','cn_case_key','cn_boss_walk_tick','cn_sweep_elapsed','cn_melt_w','cn_melt_h','cn_melt_x','cn_melt_floor','cn_desperation_active','cn_desperation_used','cn_loot_wx','cn_loot_ground','cn_loot_lift','cn_audio_return','cn_board_return','cn_menu_labels','cn_menu_count','cn_case_caps','cn_case_default','cn_case_suggested','cn_case_focus','cn_case_aim_x','cn_case_aim_y','cn_initial_key','cn_barrel_used','cn_barrel_born','cn_barrel_x','cn_barrel_y']
+objects+=['cn_actor_moving','cn_weapon_drop_at','cn_health_drop_due','cn_health_drops','cn_scenery_visit','cn_barrel_world','cn_barrel_floor','cn_barrel_start','cn_supply_start','cn_walk_phase','cn_walk_clock','cn_boss_stride','cn_ufo_visible_x','cn_ufo_visible_frame','cn_damage_kind','cn_damage_frame','cn_actor_facing','cn_actor_remainder','cn_actor_last_x','cn_actor_turn','cn_lunge_x','cn_lunge_floor','cn_lunge_height','cn_boss_badge','cn_health_serial','cn_usage','native_frame','native_scene','native_sram','native_textmap','native_pad','native_x','native_y','native_off','native_previous','native_effect_counter','cn_music_pos','native_music','cn_voices','cn_badge_crates','cn_badge_center','cn_reward_context','cn_board_submitted','cn_board_previous','cn_case_id','cn_case_name','cn_case_draft','cn_case_selected','cn_case_key','cn_boss_walk_tick','cn_sweep_elapsed','cn_melt_w','cn_melt_h','cn_melt_x','cn_melt_floor','cn_desperation_active','cn_desperation_used','cn_loot_wx','cn_loot_ground','cn_loot_lift','cn_audio_return','cn_board_return','cn_menu_labels','cn_menu_count','cn_case_caps','cn_case_default','cn_case_suggested','cn_case_focus','cn_case_aim_x','cn_case_aim_y','cn_initial_key','cn_barrel_used','cn_barrel_born','cn_barrel_x','cn_barrel_y']
 state='typedef struct {void *p;size_t n;} NativeStateObject;\nstatic NativeStateObject state_objects[]={\n'+''.join('{(void *)&'+n+',sizeof('+n+')},\n' for n in objects)+'};\n'
 (OUT/'state.inc').write_text(state)
 (OUT/'state-objects.json').write_text(json.dumps(objects,indent=2))

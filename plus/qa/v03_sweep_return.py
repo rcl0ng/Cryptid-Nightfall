@@ -1,6 +1,7 @@
 """Sweep growth advances toward the foreground and returns without a floor snap."""
 from harness import Host,ROOT
 import json
+(ROOT/'qa/run-v03').mkdir(exist_ok=True)
 rows=[];h=Host();L=h.lib
 try:
  for k in range(8):

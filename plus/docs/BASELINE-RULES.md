@@ -1,4 +1,30 @@
-# Plus v0.3 overrides (current)
+# Plus v0.4 rules (current)
+
+These rules override historical movement, reward and pacing notes below. Enemy and weapon **chapter allowances remain unchanged**; the tables and exact spawn cycles are retained below.
+
+| Chapter | Encounter quota vs base | Spawn/attack wait vs base | Boss HP vs v0.2 |
+|---|---:|---:|---:|
+| 1 | 90% | 100% | 135% |
+| 2 | 100% | 95% | 140% |
+| 3 | 110% | 88% | 150% |
+| 4 | 125% | 78% | 165% |
+| 5 | 150% | 65% | 180% |
+| 6 | 170% | 58% | 195% |
+| 7 | 185% | 50% | 210% |
+
+Factors apply to all three modes and to solo/co-op, including live P2 joining. Early chapters retain lighter pressure; Chapter 4 is the midpoint; Chapters 5–7 ramp sharply. Ground travel is 35% faster than v0.3. Rendered full-body visibility advances attack timers, replacing the inherited narrow SNES viewport fence. Mode-specific windups and minimum visibility time remain. Small saucers have 2/3/4 HP on Rookie/Agent/Veteran. Boss target-success rewards use pre-endurance HP, so larger HP is not canceled by proportionately larger target damage.
+
+- Walking uses a **time-based 16-key cycle**, independent of distance or depth: 4 updates/key on Agent/Veteran and 5 on Rookie. Flying uses 4 updates/key. Recovery from attacks/hit flashes explicitly returns to that cycle. Enemy 04 facing correction and armed guard baseball slide remain.
+- Boss intro dialogue uses a calm 16-key cycle (10 updates/key). Moving combat poses also use time, not pixel deltas. Cast/recovery/target poses remain planted. Target breathing deforms the upper body without moving feet or hit geometry.
+- **Weapon drops come from enemy kills, not ordinary crates or boss gifts.** First opportunity: kill 3. Later opportunities: five additional kills after an actual weapon drop. A pending weapon prevents another. Outside trainer, a loaded special also prevents one. Original chapter weapon restrictions and trainer rocket substitution remain.
+- **Health comes only from enemy kills when at least one living agent is at or below 35% HP**, Chapters 3–7 only. One pending heal, at most two drops per stage and a 600-update cooldown. Common quarter, occasional third and rare half heals (half requires at most 15% HP); all round up and heal both living, non-retired agents, capped at max HP. They do not revive. No health in Chapters 1–2.
+- One ordinary early score cache per stage; six explosive barrels are revealed at staggered stage-progress gates. The score cache naturally leaves before the final field view. The final n-2 viewport has no ordinary crates; the half-HP boss-badge crate is the intentional exception.
+- **Boss Badge 3 stays visible, can open, and its three targets can be shot during BOTH boss target challenges AND sweeps.** The countdown begins immediately and remains live; there is no deferred queue. Boss damage/target rules remain independent. Human Vesper reserves Badge 3 for Vesperoth.
+- The UFO charged sweep uses five non-overlapping composited bands, avoiding repeated blends of the same pixels. The moving road reuses exact shaded material strips per row; ordinary sprite drawing keeps fixed screen bounds, with a separate path for clipped doors. Damage still follows the previously rendered beam crossing each player lane. Three-ring attacks remain separate, independently shootable and unchanged in appearance.
+- The new secret-entrance facade emerges over the road crest, follows actual projected road width and opens its doors while approaching. Its base stops above the weapon HUD. Crash/smoke remain in front. Story scene IDs remain the original SNES references.
+- Title, core metadata, marker, guide and package share **v0.4**; creator credit is **RC Long**. Original weapon/player/enemy SFX, credit/continue rules, cases, endings and checkpoints are preserved.
+
+# Plus v0.3 overrides (historical; superseded above)
 
 The chapter roster/weapon table and save-credit rules below are retained. These overrides supersede older movement/pace notes:
 
@@ -16,7 +42,7 @@ These factors apply across Rookie, Agent and Veteran. Early fields allow two act
 
 Ground strides follow distance and body scale. Boss casts/recovery/targets stay planted. Wolf 04 cells 4-7 are corrected at runtime before bounds/hit calculation. Boss target breathing keeps feet and aiming geometry fixed. The UFO's visible sweep crossing gates its damage; rings remain distinct. Boss Badge 3 is always visible while offered and can queue its countdown during a boss challenge.
 
-# Plus v0.2 overrides (current)
+# Plus v0.2 overrides (retained except where superseded above)
 
 These rules supersede the historical SNES notes below; original enemy and weapon allowances remain unchanged.
 

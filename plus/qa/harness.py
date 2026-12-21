@@ -30,7 +30,7 @@ class Host:
    self.video_count+=1
    if self.capture_path:
     a=np.frombuffer(C.string_at(data,h*pitch),np.uint32).reshape(h,w)
-    rgb=np.stack([(a>>16)&255,(a>>8)&255,a&255],2).astype('uint8');Image.fromarray(rgb).save(self.capture_path);self.capture_path=None
+    rgb=np.stack([(a>>16)&255,(a>>8)&255,a&255],2).astype('uint8');Image.fromarray(rgb).save(self.capture_path,compress_level=1);self.capture_path=None
   @AUD
   def audio(a,b):pass
   @BATCH

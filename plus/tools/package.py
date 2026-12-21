@@ -18,7 +18,7 @@ def main():
  shutil.copy2(dll,ra/'cores'/dll.name);shutil.copy2(ROOT/'CryptidNightfallPlus.game',rom/'CryptidNightfallPlus.game')
  # These three paintings are development references; the native road and UFO
  # beam use their own renderer. All chapter, roster and ending assets remain.
- omit={'highway-1','highway-2','boss-05-sweep'}|{f'dialogue-{i:02d}' for i in range(1,7)}
+ omit={'highway-1','highway-2','boss-05-sweep','entrance-01'}|{f'dialogue-{i:02d}' for i in range(1,7)}
  meta=json.loads((ROOT/'assets/art/manifest.json').read_text())
  for p in (ROOT/'assets/art').iterdir():
   if not p.is_file() or p.name=='manifest.json':continue
@@ -102,18 +102,21 @@ Every ending automatically leads to the credits: RC Long; Codex/ GPT; SFX: frees
 Retry Chapter restores the normal full allowance. Retry Checkpoint grants 2 solo / 4 co-op.
 Chapter-menu visits preserve the exact saved balance, including zero.
 
-v0.3: Corrected werewolf facing and distance-driven strides, planted boss casts/recovery,
-calmer boss motion and breathing during target challenges. UFO ring impacts and its
-charged sweep have separate visual cues; sweep damage follows the visible beam.
-Badge 3 stays visible through boss challenges; opening it then queues its countdown.
-Boss HP rises 25-75% by chapter on every mode. Chapters 1-3 ease in, Chapter 4 is
-medium, and Chapters 5-7 increase encounter quotas and attack pressure.
+v0.4: Time-based walking continues through movement recovery. Intro animations use
+calm holds and boss target poses breathe. Ground enemies move faster and attack
+sooner once fully visible. Later chapters have more encounters and stronger bosses.
+Weapon and low-HP healing drops now come from enemy kills, never supply crates.
+Quarter/third/half heals are shared by living agents; no healing in Chapters 1-2.
+Boss Badge 3 remains visible and immediately shootable during targets AND sweeps.
+The UFO beam uses a cheaper compositor. The secret entrance emerges over the road
+crest and approaches at road scale, with sliding doors and the crash in front.
+Title, core, marker and package share version 0.4; creator credit is RC Long.
 
 Badge 3 uses a half-HP boss crate. Shoot the crate, then its three perimeter targets;
 the last target collects. Chapter 7 uses Vesperoth.
 Original weapon sounds, approved baseball guard slide and SNES-referenced story scenes
 are restored. New cases randomize suggested names without an x/50 counter.
-Health pickups in Chapters 3-7 alternate one-third / one-half max HP for living players.
+Healing drops are limited to low-HP situations in Chapters 3-7; they do not revive players.
 
 New rule: each boss/form has one very difficult target challenge near 20% HP.
 Its resulting desperation sweep takes one HP per player, with normal invulnerability respected.
@@ -123,8 +126,10 @@ See Documentation/PROGRESS.md and the Plus branch for the latest source checkpoi
 https://github.com/rcl0ng/Cryptid-Nightfall/tree/plus
 '''
  (dest/'READ-ME-FIRST.txt').write_text(readme)
- for n in ['PLUS-GUIDE.pdf','VERIFICATION.md','PROGRESS.md','BASELINE-RULES.md','THIRD-PARTY.md','FluidR3-GM-LICENSE.txt','DejaVu-LICENSE.txt','stb-LICENSE.txt','libretro-LICENSE.txt','SOUND-CREDITS.txt','CASE-NAME-SUGGESTIONS.txt','CHAPTER7-ENEMY-SPRITE-GUIDE-v0.3.pdf','SCENE-MAP-v0.2.json','CHANGELOG-v0.3.md']:
+ for n in ['PLUS-GUIDE.pdf','VERIFICATION.md','PROGRESS.md','BASELINE-RULES.md','THIRD-PARTY.md','FluidR3-GM-LICENSE.txt','DejaVu-LICENSE.txt','stb-LICENSE.txt','libretro-LICENSE.txt','SOUND-CREDITS.txt','CASE-NAME-SUGGESTIONS.txt','CHAPTER7-ENEMY-SPRITE-GUIDE-v0.4.pdf','SCENE-MAP-v0.2.json','ENTRANCE-v0.4.json','CHANGELOG-v0.4.md']:
   shutil.copy2(ROOT/'docs'/n,dest/'Documentation'/n)
+ for source,name in [('reports-v04.json','QA-RESULTS-v0.4.json'),('performance-v04.json','CPU-TIMINGS-v0.4.json'),('sweep-performance-v04.json','UFO-SWEEP-TIMINGS-v0.4.json')]:
+  shutil.copy2(ROOT/'qa'/source,dest/'Documentation'/name)
  sha=lambda p:hashlib.sha256(p.read_bytes()).hexdigest()
  manifest=dict(version=version,status='work in progress; release checks pending' if args.wip else 'complete campaign test candidate; automated scenario checks passed; Windows/hardware playtest pending',source_commit=subprocess.check_output(['git','rev-parse','HEAD'],cwd=ROOT,text=True).strip(),source_has_changes=subprocess.run(['git','diff','--quiet','HEAD','--','src','tools','reference','assets','docs','Makefile','CryptidNightfallPlus.game','README.md'],cwd=ROOT).returncode!=0,core_sha256=sha(dll),resolution=[1920,1080],simulation_hz=60,audio_hz=48000,controller_device_id=5377,runtime_textures=len(meta['textures']),windows_runtime_tested=False)
  (dest/'BUILD.json').write_text(json.dumps(manifest,indent=2))

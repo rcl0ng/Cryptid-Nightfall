@@ -16,6 +16,9 @@ assets:
 test: build/cryptid_nightfall_plus_qa.so
 	CN_QA_CORE=$(CURDIR)/build/cryptid_nightfall_plus_qa.so $(PYTHON) qa/regression.py
 	CN_QA_CORE=$(CURDIR)/build/cryptid_nightfall_plus_qa.so $(PYTHON) qa/bosses.py
+	CN_QA_CORE=$(CURDIR)/build/cryptid_nightfall_plus_qa.so $(PYTHON) qa/v04.py
+	CN_QA_CORE=$(CURDIR)/build/cryptid_nightfall_plus_qa.so $(PYTHON) qa/v04_join.py
+	CN_QA_CORE=$(CURDIR)/build/cryptid_nightfall_plus_qa.so $(PYTHON) qa/v04_attack.py
 windows: build/game.c
 	$(PYTHON) tools/windows_build.py
 package: all windows
